@@ -12,13 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39d6bd5f01056914cb578b97e53e17f7, type: 3}
   m_Name: Kick-back Trap
   m_EditorClassIdentifier: 
-  id: 
-  DisplayName: 
+  id: 15dde20d-6044-4781-828e-2d1a11af6298
+  DisplayName: Kick-back Trap
   Icon: {fileID: 0}
   ActivationType: 0
   Cooldown: 1
-  Costs: []
+  Costs:
+  - value: 5
+    statType: 100
   MaxHoldTime: 0
   Conditions: []
-  Effects: []
+  Effects:
+  - {fileID: 11400000, guid: 088821e58b838f643915718b07a93908, type: 2}
   <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: 0cfd19efcd6109246bdbbd9bc7fca8ab, type: 2}
