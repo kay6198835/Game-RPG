@@ -1,6 +1,7 @@
 # Sprint 24 — 2026-11-23 to 2026-11-27
 
-**Status: OPEN.** Opened 2026-11-22 (`pm-weekly-kickoff`, autonomous run — no owner present).
+**Status: CLOSED — SLIPPED** (2026-11-29 kickoff; velocity 0.04, see `sprint-25.md` › Sprint 24 Closure).
+Opened 2026-11-22 (`pm-weekly-kickoff`, autonomous run — no owner present).
 Branch `sprint-24`, created on the remote from the `sprint-23` tip (`69f59a3b`, "Merge
 pm/doc-sync-2026-11-22 into sprint-23"). `gh` CLI unavailable (`gh: program not found`) — draft PR
 **not** auto-created; run manually:
