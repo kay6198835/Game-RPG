@@ -5,7 +5,6 @@ public class Trap : SpawnSummonBase
 {
     [SerializeField] private LayerMask _targetMask;
     [SerializeField] private Animator _animator;
-    [SerializeField] private float _damage;
 
     protected override void Awake()
     {
@@ -14,12 +13,21 @@ public class Trap : SpawnSummonBase
         _animator.enabled = false;
     }
 
+    void OnEnable()
+    {
+
+        _animator.enabled = true;
+        _animator.Play("Trap", 0, 0f);
+        _animator.speed = 0f;
+    }
+
     public void OnTriggerEnter2D(Collider2D other)
     {
-        if (((1 << other.gameObject.layer) & _targetMask.value) != 0)
+        if (((1 << other.gameObject.layer) & _targetMask.value) != 0 &&
+        other.GetComponent<IEffectReceiver>() != null)
         {
-            _animator.enabled = true;
             _context.Target = other;
+            _animator.speed = 1f;
         }
     }
     public override void DespawnOneSelf()
@@ -27,9 +35,9 @@ public class Trap : SpawnSummonBase
         base.DespawnOneSelf();
         _animator.enabled = false;
     }
-
     public override void Execute()
     {
+        Debug.Log("Trap Execute");
         base.Execute();
     }
 }
