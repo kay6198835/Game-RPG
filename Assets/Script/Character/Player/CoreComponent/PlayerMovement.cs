@@ -7,6 +7,8 @@ public class PlayerMovement : MovementBase<Core>
     [SerializeField] SpawnMono dashEffectPrefab;
     GameObject dashEffectInstance;
     IObjectPoolService objectPoolManager;
+    [Range(0.1f, 20f)]
+    [SerializeField] private float dashPower;
     [Inject]
     public void Construct(IObjectResolver resolver, IObjectPoolService objectPoolManager)
     {
@@ -32,9 +34,9 @@ public class PlayerMovement : MovementBase<Core>
 
     public void Dash(Vector2 direction)
     {
-        rb.velocity = direction.normalized * MoveSpeed * 2f;
+        rb.velocity = direction.normalized * MoveSpeed * dashPower;
         dashEffectInstance = objectPoolManager.Spawn(dashEffectPrefab.gameObject, transform.position, Quaternion.identity);
-        
+
     }
 
     public void ExitDash()
