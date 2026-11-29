@@ -1,21 +1,35 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Collider2D))]
-public class Trap : SpawnEffectMono
+public class Trap : SpawnSummonBase
 {
-    [SerializeField] private Collider2D _collider;
     [SerializeField] private LayerMask _targetMask;
+    [SerializeField] private Animator _animator;
     [SerializeField] private float _damage;
 
-    protected void Awake()
+    protected override void Awake()
     {
-        _collider = GetComponent<Collider2D>();
+        base.Awake();
+        _animator = GetComponent<Animator>();
+        _animator.enabled = false;
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    public void OnTriggerEnter2D(Collider2D other)
     {
-        if (_targetMask != other.gameObject.layer) return;
-        _context.Target = other;
-        _callback.Invoke(_context);
+        if (((1 << other.gameObject.layer) & _targetMask.value) != 0)
+        {
+            _animator.enabled = true;
+            _context.Target = other;
+        }
+    }
+    public override void DespawnOneSelf()
+    {
+        base.DespawnOneSelf();
+        _animator.enabled = false;
+    }
+
+    public override void Execute()
+    {
+        base.Execute();
     }
 }
