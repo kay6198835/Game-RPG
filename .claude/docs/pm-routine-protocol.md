@@ -1,5 +1,10 @@
 # PM Routine Protocol
 
+> **2026-12-01:** the scheduled routines are being consolidated into one daily task, `pm-daily` (02:00),
+> per `.claude/docs/daily-pipeline-protocol.md`; rollout in `production/plans/pm-daily-migration.md`.
+> This protocol (worktree, command form, `.md`-only writes, evidence tiers, run log) applies to `/pm-daily`
+> unchanged. The skills named below remain runnable by hand and as logic reused by `/pm-daily`.
+
 Shared by the project-own PM skills (`/daily-standup`, `/weekly-wrapup`, `/weekly-kickoff`,
 `/doc-sync --auto`, `/module-quality-audit`) whenever they run as a scheduled routine
 (`~/.claude/scheduled-tasks/pm-*`) or with `--auto`. Adopted 2026-10-09 (owner decision).
