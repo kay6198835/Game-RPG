@@ -4,7 +4,7 @@ Date: 2026-12-01
 Sprint: sprint-25
 Branch: origin/feature/fix-bug-sprint-25
 HEAD: e4c73b45 (before this note's commit)
-Confirmed by owner: yes — 2026-12-01 23:40
+Confirmed by owner: yes — 2026-12-01 23:19
 
 ## 1. Work done
 | # | Item | Why | Commits / files | Status (done / partial / WIP / experiment) |
