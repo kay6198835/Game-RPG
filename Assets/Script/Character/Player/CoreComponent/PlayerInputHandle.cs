@@ -164,6 +164,9 @@ public class PlayerInputHandler : CharacterInputBase<Core>
         playerInput.Control.Attack.started -= OnAttack;
         playerInput.Control.Attack.canceled -= OnAttack;
 
+        playerInput.Control.Dash.started -= OnDash;
+        playerInput.Control.Dash.canceled -= OnDash;
+
         // playerInput.Control.SkillWeapon.started -= OnSkillWeapon;
         // playerInput.Control.SkillWeapon.performed -= OnSkillWeapon;
         // playerInput.Control.SkillWeapon.canceled -= OnSkillWeapon;
@@ -307,6 +310,7 @@ public class PlayerInputHandler : CharacterInputBase<Core>
     }
     private void OnDash(InputAction.CallbackContext context)
     {
+        if (Core.Player.stateMachine.CurrentState is PlayerDashState) return;
         if (context.started)
         {
             CancelInvoke(nameof(ResetDash));

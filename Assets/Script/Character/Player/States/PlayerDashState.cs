@@ -5,6 +5,8 @@ using UnityEngine;
 public class PlayerDashState : PlayerBasicState
 {
     INegativeReceiver<Core> negativeReceiver;
+    int CurrentDirection;
+    Vector2 CurrentVectorMove;
     public PlayerDashState(Player player, string animBoolName) : base(player, animBoolName)
     {
     }
@@ -12,13 +14,23 @@ public class PlayerDashState : PlayerBasicState
     {
         base.Enter();
         //stateStyle = StateStyle.Motion;
-        player.Anim.SetFloat(GameConstants.AnimationName.Parameter.DIRECTION, inputHandler.DirectionKeyboard);
+        CurrentDirection = inputHandler.MoveVector != Vector2.zero ?
+        inputHandler.DirectionKeyboard : inputHandler.AimDirectionIndex;
+
+        CurrentVectorMove = inputHandler.MoveVector != Vector2.zero ?
+        inputHandler.MoveVector : inputHandler.DirectionMouseVector;
+
+        Debug.Log("inputHandler.MoveVector: " + inputHandler.MoveVector);
+        Debug.Log("CurrentDirection: " + CurrentDirection);
+        Debug.Log("CurrentVectorMove: " + CurrentVectorMove);
+        player.Anim.SetFloat(GameConstants.AnimationName.Parameter.DIRECTION, CurrentDirection);
         player.Anim.SetBool(GameConstants.AnimationName.Parameter.IS_DASH, inputHandler.IsDash);
         player.Core.TryGetCapability(out negativeReceiver);
     }
     public override void AnimationOnAction()
     {
-        playerMovement.Dash(inputHandler.MoveVector);
+        Debug.Log("AnimationOnAction + CurrentVectorMove: " + CurrentVectorMove);
+        playerMovement.Dash(CurrentVectorMove);
         negativeReceiver.InvicisibleHurtbox(true);
     }
     public override void AnimationOffAction()
@@ -33,7 +45,8 @@ public class PlayerDashState : PlayerBasicState
         {
             stateMachine.ChangeState(player.IdleState);
             return;
-        }else
+        }
+        else
         {
             stateMachine.ChangeState(player.MoveState);
             return;
