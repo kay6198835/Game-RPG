@@ -41,12 +41,9 @@ public class RoomCell : BaseCell
         }
     }
 
-    // A wave of zero (no spawn marker, empty spawn set, spawner failure) clears the room at once:
-    // no death will ever bring the count to zero, so waiting would seal the doors for good (BUG-096).
     public void OnDoneSpawnEnemy(int enemyCount)
     {
-        EnemyCount = Mathf.Max(0, enemyCount);
-        if (EnemyCount == 0) EmitCleared();
+        EnemyCount = enemyCount;
     }
 
     public void OnSpawnExtraEnemy()
@@ -57,19 +54,17 @@ public class RoomCell : BaseCell
     public void OnEnemyDeath()
     {
         EnemyCount--;
-        if (EnemyCount == 0) EmitCleared();
-    }
-
-    private void EmitCleared()
-    {
-        Debug.Log($"[{nameof(RoomCell)}] Room {name} cleared.");
-        try
+        if (EnemyCount == 0)
         {
-            EventManager.Emit(EventID.ON_ROOM_CLEARED);
-        }
-        finally
-        {
-            EventManager.Emit(EventID.ON_OPEN_DOOR);
+            Debug.Log($"[{nameof(RoomCell)}] Room {name} cleared.");
+            try
+            {
+                EventManager.Emit(EventID.ON_ROOM_CLEARED);
+            }
+            finally
+            {
+                EventManager.Emit(EventID.ON_OPEN_DOOR);
+            }
         }
     }
 

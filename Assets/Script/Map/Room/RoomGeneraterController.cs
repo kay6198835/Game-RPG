@@ -209,18 +209,10 @@ public class RoomGeneraterController : MonoBehaviour
             SwapTileMap(GameConstants.TileName.ROOM, nextRoomCell);
             pathfindingGrid.BuildGrid(Data, nextRoomCell.transform.position);
             RoomType roomType = _mazeRooms[index].roomType;
-            // Start room: doors open on Champion confirm (PedestalChampionController emits ON_OPEN_DOOR).
-            if (roomType == RoomType.StartRoom)
-                return;
-            // Rooms with nothing to fight open at once; a failed spawn reports 0 through
-            // ON_DONE_SPAWN_ENEMY and RoomCell opens the doors (BUG-096).
-            if (AutoOpenRoomTypes.Contains(roomType) || (roomType != RoomType.BossRoom && spawnPositions.Count == 0))
+            if (AutoOpenRoomTypes.Contains(roomType))
                 EventManager.Emit(EventID.ON_OPEN_DOOR);
             else if (_enemyManager == null)
-            {
                 Debug.LogError($"[{nameof(RoomGeneraterController)}] No EnemyManager; room {_mazeRooms[index].roomName} spawns nothing.");
-                EventManager.Emit(EventID.ON_OPEN_DOOR);
-            }
             else if (roomType == RoomType.BossRoom)
                 _enemyManager.SpawnBoss(spawnPositions);
             else
