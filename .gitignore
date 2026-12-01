@@ -83,6 +83,19 @@ crashlytics-build.properties
 *.stackdump
 *.slnx
 
+# JetBrains Rider settings
+.idea/
+
+# Node.js dependencies (tools/anim-viewer)
+node_modules/
+
+# Blender auto-backups
+*.blend1
+
+# OS junk files
+.DS_Store
+Thumbs.db
+
 # CCGS framework (v1.1.2) — per-developer files, never committed
 project.local.yaml
 CLAUDE.local.md
@@ -95,5 +108,8 @@ graphify-out/
 
 # Claude Code config and instructions. The .claude/ files already in the repo stay tracked
 # (ignore rules do not untrack them); new files under .claude/ are not added.
-.claude/
+.claude/*
 CLAUDE.md
+
+# 3D source art (FBX + baked clips) used only to render sprites; kept locally, not in git
+/art-source/
