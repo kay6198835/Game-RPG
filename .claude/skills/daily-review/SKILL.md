@@ -50,3 +50,7 @@ Rejected and carried items are copied into `05` with the reason; carried items r
 ## Do not
 - Do not apply an item the owner did not approve.
 - Do not edit game code or assets; a code fix is the owner's work (record it as a task in the plan instead).
+
+## Next step
+The owner works through the day's plan and runs `/dev-daily` in the evening; the next `/pm-daily` run
+brings every carried item back with its age.

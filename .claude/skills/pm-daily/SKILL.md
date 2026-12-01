@@ -102,3 +102,7 @@ S0 <OK/...> · S1 <...> · S2 <...> · S3 <...> · S4 <...>
 ## Do not
 - Do not apply any approval item. Do not allocate bug IDs. Do not edit `.claude/`, `CLAUDE.md`, code or assets.
 - Do not report a stage as OK when it did not run.
+
+## Next step
+The owner runs `/daily-review` in the morning to approve, reject, edit or carry the approval list. After a
+`--dry-run`, nothing is applied: compare the draft with the old routine output instead.

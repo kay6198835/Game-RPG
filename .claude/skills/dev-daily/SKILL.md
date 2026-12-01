@@ -68,3 +68,7 @@ Chat in Vietnamese with key English terms in parentheses. The stored note is Eng
 - Do not edit any file other than the personal note.
 - Do not allocate bug IDs or change bug status (only `/daily-review` does).
 - Do not save before the owner confirms.
+
+## Next step
+The scheduled `/pm-daily` run at 02:00 processes the pushed note. Next morning the owner runs
+`/daily-review` to decide its approval list.
