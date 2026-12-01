@@ -19,11 +19,14 @@ Process spec: `.claude/docs/daily-pipeline-protocol.md`.
 
 ## Phase B — Owner setup on the Windows machine
 
-1. **QA worktree** (already exists on the owner's machine; no new clone). Record its path here:
-   `QA worktree: <path — to be filled by the local setup session>`. Check with `git worktree list` that it is
-   a worktree of this repo, that its `Library/` is built, and that `run-weekly.ps1 -Project <path>` touches
-   nothing in `D:/Fork/Game-RPG`. A branch can be checked out in only one worktree, so the runner's
-   `qa/weekly-automation` checkout must not also be checked out elsewhere.
+1. **QA worktree**: none. Checked 2026-12-01: no worktree of this repo has a built `Library/`
+   (`Game-RPG-pm`, `-pmds`, `-pmko` have none; `-qainbox` is a sparse `production/` checkout), and the runner
+   logs show every past QA run used the owner folder (`run-20261127-0228`, `run-20261128-0026`:
+   `project D:\Fork\Game-RPG`). Owner decision 2026-12-01: keep the owner folder and close Unity before 02:00.
+   `QA worktree: none — run-weekly.ps1 uses the owner folder D:/Fork/Game-RPG (default -Project)`.
+   Consequences: the runner auto-commits uncommitted owner work as `coding need check` (local), switches the
+   owner folder to `qa/weekly-automation` and back, and exits `SKIPPED — Editor open` when any Unity process
+   runs. `qa/weekly-automation` is not checked out in any other worktree.
 2. **Scheduled task `pm-daily`**: daily at 02:00, working folder `D:/Fork/Game-RPG`, prompt:
    `Run /pm-daily --auto. Follow .claude/docs/daily-pipeline-protocol.md and .claude/docs/pm-routine-protocol.md.`
    Completion notification on.

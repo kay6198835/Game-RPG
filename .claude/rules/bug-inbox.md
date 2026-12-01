@@ -16,9 +16,9 @@ Every other writer — `/pm-daily`, `/dev-daily`, `/doc-sync`, `/module-quality-
 `/bug-report`, `/code-review`, any script, any interactive session — records a suspected defect as a
 **note** in `production/qa/bug-inbox.md` and never creates a `production/qa/bugs/BUG-*.md` file.
 
-**Transition:** until the cut-over (`production/plans/pm-daily-migration.md` Phase D), the Saturday
-`/weekly-wrapup` routine stays the allocator and `/pm-daily` runs as `--dry-run`, whose reports are not
-applied by `/daily-review`. Exactly one allocator is active at any time.
+**Transition:** cut over on 2026-12-01 (`production/plans/pm-daily-migration.md` Phase D). From that date
+`/daily-review` is the only allocator; the Saturday `/weekly-wrapup` routine (scheduled task
+`pm-weekly-wrapup`) is disabled and allocates no IDs. Exactly one allocator is active at any time.
 
 Why: one writer only (cause: BUG-101). A note is proposed for confirmation by `/pm-daily` S2 only once
 it is at least one day old and re-read at HEAD, so a defect the owner fixes the same day never gets an ID.
