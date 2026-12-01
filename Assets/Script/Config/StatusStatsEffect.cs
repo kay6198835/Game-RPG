@@ -30,6 +30,10 @@ public enum StatusType
     ManaSpring = 16,    // Tick      Mana + per tick
     Heal = 18,          // Instant   current HP +
     ManaSurge = 20,     // Instant   current Mana +
+    // Archer kit
+    RapidFire = 22,     // Duration  AttackSpeed +
+    Longshot = 24,      // Duration  MaxRangeAttack +, PhysicalDamage +
+    Deadeye = 26,       // Duration  CritChance +, CritDamage +
 
     [Header("Debuff (odd)")]
     // ----- Debuff: giá trị lẻ -----
@@ -43,6 +47,10 @@ public enum StatusType
     ManaBurn = 15,      // Instant   current Mana -
     Knockback = 17,     // Instant   IMovement.ApplyKnockback
     Stun = 19,          // Duration  IMovement.Lock (needs AI/state-machine block)
+    // Archer kit
+    Bleed = 21,         // Tick      HP - per tick
+    HuntersMark = 23,   // Duration  Defense -, Evasion -
+    Blind = 25,         // Duration  MaxRangeAttack -, CritChance -
 }
 
 public static class StatusTypeExtensions

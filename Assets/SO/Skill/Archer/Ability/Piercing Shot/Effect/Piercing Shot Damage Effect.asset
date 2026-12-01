@@ -10,13 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0bdcbe2cff4543dd8a5dd0feb208038a, type: 3}
-  m_Name: Mage Meteor Damage Effect
-  m_EditorClassIdentifier:
-  AbilityName: Mage Meteor Damage Effect
+  m_Name: Piercing Shot Damage Effect
+  m_EditorClassIdentifier: 
+  AbilityName: New Damage Effect
   SubConditions: []
-  SubEffects: []
   Costs: []
   recipient: 1
-  baseDamage: 110
-  scalingStat: 103
-  coefficient: 1
+  baseDamage: 10
+  scalingStat: 0
+  coefficient: 5
