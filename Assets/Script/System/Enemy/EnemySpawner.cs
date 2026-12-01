@@ -35,21 +35,30 @@ public class EnemySpawner : MonoBehaviour
     }
 
     // Called by EnemyManager when RoomGeneraterController loads an uncleared combat room.
+    // Every exit emits ON_DONE_SPAWN_ENEMY — a failed or empty spawn reports 0 so the room opens
+    // instead of staying sealed (BUG-096).
     public void SpawnRoom(List<Vector2Int> positions)
     {
         spawnPosition = positions;
         if (spawnPosition == null || spawnPosition.Count == 0)
         {
             Debug.LogWarning("SpawnRoom: spawnPosition is empty");
+            EmitDoneSpawn(0);
             return;
         }
-        roomModel = mapModel.GetRandomRoom();
+        roomModel = mapModel != null ? mapModel.GetRandomRoom() : null;
         if (roomModel == null)
         {
             Debug.LogWarning("SpawnRoom: roomModel is empty");
+            EmitDoneSpawn(0);
             return;
         }
         SpawnRoomEnemies(in spawnPosition);
+    }
+
+    private static void EmitDoneSpawn(int enemyCount)
+    {
+        EventManager.Emit(EventID.ON_DONE_SPAWN_ENEMY, enemyCount);
     }
 
     // Called by EnemyManager for a BossRoom: one MapModel.EnemyModalBoss at a random spawn marker.
@@ -60,21 +69,23 @@ public class EnemySpawner : MonoBehaviour
         if (boss == null || boss.Prefab == null)
         {
             Debug.LogWarning($"[{nameof(EnemySpawner)}] SpawnBoss: MapModel has no EnemyModalBoss prefab");
+            EmitDoneSpawn(0);
             return;
         }
         if (positions == null || positions.Count == 0)
         {
             Debug.LogWarning($"[{nameof(EnemySpawner)}] SpawnBoss: boss room has no Tile_Spawn_Enemy marker");
+            EmitDoneSpawn(0);
             return;
         }
-        SpawnRequest(new RequestSpawnEnemy
+        GameObject spawned = SpawnRequest(new RequestSpawnEnemy
         {
             prefab = boss.Prefab,
             positionSpawn = positions[Random.Range(0, positions.Count)],
             data = boss.Data
         });
         Debug.Log($"[{nameof(EnemySpawner)}] Spawned boss {boss.Prefab.name}.");
-        EventManager.Emit(EventID.ON_DONE_SPAWN_ENEMY, 1);
+        EmitDoneSpawn(spawned != null ? 1 : 0);
     }
     private List<EnemySpawnEntry> GetRoomSpawnSet()
     {
@@ -98,11 +109,13 @@ public class EnemySpawner : MonoBehaviour
         if (set == null || set.Count == 0)
         {
             Debug.LogWarning("SpawnRoomEnemies: nothing to spawn");
+            EmitDoneSpawn(0);
             return;
         }
         if (spawnPosition == null || spawnPosition.Count == 0)
         {
             Debug.LogWarning("SpawnRoomEnemies: spawnPosition is empty");
+            EmitDoneSpawn(0);
             return;
         }
         foreach (var entry in set)
@@ -118,7 +131,7 @@ public class EnemySpawner : MonoBehaviour
             }
         }
         Debug.Log($"[{nameof(EnemySpawner)}] Spawned {enemyCount} enemies in room {roomModel.name}.");
-        EventManager.Emit(EventID.ON_DONE_SPAWN_ENEMY, enemyCount);
+        EmitDoneSpawn(enemyCount);
     }
 
     // it for behavior spawn extra enemy like ability enemy, trap, skill boss. Use RequestSpawnEnemy

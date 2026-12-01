@@ -8,7 +8,6 @@
 |---|---|---|---|
 | [BUG-087](bugs/BUG-087.md) | S1 | PARTIAL | `ON_PLAYER_DEATH` has zero subscribers and no `GameManager` exists — player death is a permanent hard lock with no recovery path |
 | [BUG-092](bugs/BUG-092.md) | S1 | PARTIAL | `RecoveryReductionPerTimeForDuration` does not compile — `perTime` was deleted but is still used |
-| [BUG-096](bugs/BUG-096.md) | S1 | OPEN | Rooms with no `Tile_Spawn_Enemy` marker never open their doors — the player is locked in (fix `40d2c79` reverted by `ac13ee4`) |
 | [BUG-108](bugs/BUG-108.md) | S1 | PARTIAL | `CharacterData` dropped its `[FormerlySerializedAs]` attributes — the five `Enemy - Knight*` `EntityData` assets still store `statsSO` / ` |
 | [BUG-122](bugs/BUG-122.md) | S1 | PARTIAL | `PlayerDeathState` emits `ON_PLAYER_DEATH` only on `StatusAnimation.EndRangeTrigger`, but every Paladin Die clip carries only `AnimationOnAc |
 | [BUG-065](bugs/BUG-065.md) | S2 | OPEN | `PlayerDeathState` no longer stops `PlayerMovement` — CLAUDE.md's BUG-044 "FIXED" claim is stale against current source |

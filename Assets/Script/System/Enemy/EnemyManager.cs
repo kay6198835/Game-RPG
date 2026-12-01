@@ -60,10 +60,12 @@ public class EnemyManager : MonoBehaviour
         _spawner.SpawnBoss(spawnPositions);
     }
 
+    // Without a spawner nothing will die, so report an empty wave and let the room open (BUG-096).
     private bool HasSpawner()
     {
         if (_spawner != null) return true;
         Debug.LogError($"[{nameof(EnemyManager)}] No EnemySpawner on {name}; nothing can be spawned.");
+        EventManager.Emit(EventID.ON_DONE_SPAWN_ENEMY, 0);
         return false;
     }
 }

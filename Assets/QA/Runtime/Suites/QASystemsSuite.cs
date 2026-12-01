@@ -64,7 +64,7 @@ namespace QA.Automation
             yield return Case("QA-MAP-06", "MAP", QAPriority.P2, "Combat rooms carry a spawn marker; other room types report theirs", CaseRoomSpawnMarkers());
             yield return Case("QA-MAP-08", "MAP", QAPriority.P1, "Room clear emits ON_ROOM_CLEARED once, before ON_OPEN_DOOR", CaseRoomClearedOrder());
             yield return Case("QA-MAP-09", "MAP", QAPriority.P1, "A death after the room is cleared emits nothing more", CaseRoomDeathAfterClear());
-            yield return Case("QA-MAP-10", "MAP", QAPriority.P2, "A room that spawned 0 enemies: does its door open? (BUG-096 context)", CaseRoomZeroSpawn());
+            yield return Case("QA-MAP-10", "MAP", QAPriority.P2, "A room that spawned 0 enemies opens its door once (BUG-096)", CaseRoomZeroSpawn());
 
             yield return Case("QA-PATH-01", "PATH", QAPriority.P0, "A* finds a path of walkable, adjacent waypoints to the farthest reachable tile", CasePathFound());
             yield return Case("QA-PATH-02", "PATH", QAPriority.P1, "A* to a wall tile fails cleanly", CasePathBlocked());
@@ -468,8 +468,9 @@ namespace QA.Automation
                 EventManager.UnResgister(EventID.ON_OPEN_DOOR, OnOpenDoor);
             }
             yield return null;
-            if (_doorEvents == 0) Observe("ON_DONE_SPAWN_ENEMY with 0 enemies never opens the door (a room whose spawn set came back empty stays sealed)");
-            else Note($"ON_OPEN_DOOR fired {_doorEvents} times for a 0-enemy room");
+            // BUG-096: a 0-enemy wave must open the room at once, exactly once.
+            Check(_doorEvents == 1 && room.EnemyCount == 0, "ON_DONE_SPAWN_ENEMY with 0 enemies opens the door once",
+                $"ON_OPEN_DOOR fired {_doorEvents} times for a 0-enemy room, EnemyCount {room.EnemyCount}");
         }
 
         private IEnumerator CaseMapShuffleBag()
