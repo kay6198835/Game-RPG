@@ -19,7 +19,12 @@ public interface IMovement
     void RemoveSpeedMultiplier(object source);
     void Lock(object source);
     void Unlock(object source);
+
+    void ClearImpacts();
+}
+
+public interface IMovement<TCore> : IMovement where TCore : CoreBase
+{
     void ApplyKnockback(Vector2 velocity, float duration);
     /// <summary>Drops every multiplier, lock and knockback (e.g. a pooled enemy re-spawning).</summary>
-    void ClearImpacts();
 }
