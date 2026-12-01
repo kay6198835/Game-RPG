@@ -65,8 +65,10 @@ Templates live in `.claude/docs/templates/daily/`.
 
 ### S3 QA run detail
 
-- Runner: `qa-automation/scripts/run-weekly.ps1 -Project D:\Fork\Game-RPG-qa` (dedicated QA clone, so an
-  open Editor in the owner folder never blocks the run and the owner folder never switches branch).
+- Runner: `qa-automation/scripts/run-weekly.ps1 -Project <QA worktree>`. The QA worktree is the owner's
+  existing dedicated QA worktree; its path is recorded in `production/plans/pm-daily-migration.md` (Phase B.1).
+  It keeps the run off the owner folder, so an open Editor there never blocks the run and the owner folder
+  never switches branch.
 - Daily: default run (P0 + P1 regression, P2 of changed and wired systems) plus the cases the hand-off lists.
 - Saturday 02:00: add `-Deep ALL` (full P2).
 - Until the QA clone exists, the runner falls back to the owner folder and is `SKIPPED — Editor open` when

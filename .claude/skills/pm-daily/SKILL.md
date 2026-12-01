@@ -57,8 +57,8 @@ Inputs and outputs per protocol §4. The agent writes `02-gdpm-report.md` (templ
 Reads **only** `03-handoff-to-qa.md` and `qa-automation/`. It must:
 1. Update `qa-automation/knowledge/system-state.md` (current behaviour per system) from the hand-off.
 2. Add or change cases and break-case charters for the hand-off items (QA domain only).
-3. Run `qa-automation/scripts/run-weekly.ps1 -Project D:\Fork\Game-RPG-qa` (Saturday: add `-Deep ALL`).
-   If the QA clone does not exist yet, use the default project only when no Unity Editor process is
+3. Run `qa-automation/scripts/run-weekly.ps1 -Project <QA worktree>` (path: `production/plans/pm-daily-migration.md`
+   Phase B.1; Saturday: add `-Deep ALL`). If the QA worktree path is not recorded yet, use the default project only when no Unity Editor process is
    running; otherwise `SKIPPED — Editor open`. A run that did not happen is reported as `NOT RUN`, never as 0 FAIL.
 4. Verify each fix the hand-off lists; new failures → inbox notes (Source `qa-auto`).
 5. Write `04-qa-report.md` (template `qa-report.md`). QA commits its own files on `qa/weekly-automation`

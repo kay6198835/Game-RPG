@@ -1,6 +1,6 @@
 # Migration Plan — Daily Pipeline (pm-daily)
 
-Approved by the owner on 2026-12-01 (all proposals, including: stored files in English, a dedicated QA clone,
+Approved by the owner on 2026-12-01 (all proposals, including: stored files in English, a dedicated QA worktree,
 role subagents per stage, Monday 02:00 sprint close/open, Saturday 02:00 deep QA).
 Process spec: `.claude/docs/daily-pipeline-protocol.md`.
 
@@ -19,8 +19,11 @@ Process spec: `.claude/docs/daily-pipeline-protocol.md`.
 
 ## Phase B — Owner setup on the Windows machine
 
-1. **QA clone**: `git clone <origin> D:/Fork/Game-RPG-qa`, open it once in Unity to build `Library/`.
-   The runner takes `-Project D:\Fork\Game-RPG-qa` (`run-weekly.ps1` parameter).
+1. **QA worktree** (already exists on the owner's machine; no new clone). Record its path here:
+   `QA worktree: <path — to be filled by the local setup session>`. Check with `git worktree list` that it is
+   a worktree of this repo, that its `Library/` is built, and that `run-weekly.ps1 -Project <path>` touches
+   nothing in `D:/Fork/Game-RPG`. A branch can be checked out in only one worktree, so the runner's
+   `qa/weekly-automation` checkout must not also be checked out elsewhere.
 2. **Scheduled task `pm-daily`**: daily at 02:00, working folder `D:/Fork/Game-RPG`, prompt:
    `Run /pm-daily --auto. Follow .claude/docs/daily-pipeline-protocol.md and .claude/docs/pm-routine-protocol.md.`
    Completion notification on.
