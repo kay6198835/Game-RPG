@@ -247,3 +247,21 @@ charters and S3b reports them NOT RUN (reason: planned, no suite code).
   `Assets/Scenes/Main/Test/CombatTest.unity`. The QA runner builds its own `Assets/QA/Scenes/QA_*.unity` and
   does not load CombatTest, so the run is not blocked by the move; the manual checklist path is updated.
   `CombatTest.unity` still places `Trap.prefab` (BUG-136 second half, S25-09 trap check, charter BC-20261201-05).
+- 2026-12-03 (run `20261203-0234`, S3c): the Editor stalled twice at the SYSTEMS → VITALS transition (deferred
+  `delayCall` in `QARunner.OnPlayModeChanged` never ran; no exception) → RUNNER_ERROR, VITALS / ENEMY / PLAYER
+  not run (NOTE-20261203-6). Until the harness has a fallback + stall watchdog, re-run missing groups by hand
+  with the Editor visible (`Tools > QA > Automation > Run P0 + P1`, or `run-weekly.ps1` in daytime).
+  `QAPlayerFlowRunner` (Dev side) saves into `Assets/QA/Scenes/Test/`, tracked on the owner branch; the QA run
+  deletes it (NOTE-20261203-7).
+
+## QA config — 2026-12-03 (S3c)
+
+- `static-baseline.txt`: QA-STATIC-09 potion info lines `HP +10` → `Mana +0`, `HP +24.1` (data changed in
+  `8ee8ebb6`); 7 lines removed that no longer occur at `baa9c960` (potion orphan keys / "no modifier", 3 Paladin
+  `SubEffects` orphan keys), so a return of them fails again. `modifier 0 has value 0` deliberately not
+  baselined (NOTE-20261203-2, untriaged) → QA-STATIC-09 stays FAIL.
+- `known-issues.json`: QA-STATIC-13 BUG-122 entry removed — Archer / Mage death clips now send
+  `AnimationOnAction` (QA-STATIC-13 PASS, run `20261203-0234`); a FAIL must show.
+- STATIC verdicts at `baa9c960`: QA-STATIC-08 PASS (player hurtbox layer 7, 10 role masks hit it — BUG-137
+  STATIC side); QA-STATIC-03 0 renamed-key findings outside baseline (migration complete; leftovers per
+  NOTE-20261203-5); E-4 asset scan (S3c, read-only): 4 recovery assets, every row HP / Mana.
