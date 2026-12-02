@@ -27,7 +27,6 @@ public enum ModifierType
 public sealed class StatModifier
 {    public const float MinValue = 0.1f;
     public const float MaxValue = 999f;
-    [NonSerialized] public object source;
 
     /// <summary>Chỉ số mà modifier này gắn vào.</summary>
     public StatType TargetStatType ;
