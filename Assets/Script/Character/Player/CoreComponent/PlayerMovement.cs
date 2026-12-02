@@ -8,7 +8,7 @@ public class PlayerMovement : MovementBase<Core>
     GameObject dashEffectInstance;
     IObjectPoolService objectPoolManager;
     [Range(0.1f, 20f)]
-    [SerializeField] private float dashPower;
+    private float dashPower;
     [Inject]
     public void Construct(IObjectResolver resolver, IObjectPoolService objectPoolManager)
     {
@@ -18,6 +18,7 @@ public class PlayerMovement : MovementBase<Core>
     public override void Setup()
     {
         base.Setup();
+        dashPower = GameConstants.SettingStats.DASH_POWER;
     }
     // Kept under its original (misspelt) name: five player states call it.
     public void SetVeclocity(Vector2 velocity)

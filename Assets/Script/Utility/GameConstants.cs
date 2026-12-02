@@ -132,6 +132,7 @@ public static class GameConstants
         public static float PADDING_NODE_VALUE = 0.15f;
         public static int LEVEL_MAX = 50;
         public static float DASH_DURATION = 0.1f;
+        public static float DASH_POWER = 2.5f;
         public static float TAKE_DAMAGE_FLAG_DURATION = 0.1f;
     }
     #endregion

@@ -23,6 +23,12 @@ public class PlayerDashState : PlayerBasicState
         player.Anim.SetBool(GameConstants.AnimationName.Parameter.IS_DASH, inputHandler.IsDash);
         player.Core.TryGetCapability(out negativeReceiver);
     }
+
+    public override void LogicUpdate()
+    {
+        base.LogicUpdate();
+    }
+
     public override void AnimationOnAction()
     {
         playerMovement.Dash(CurrentVectorMove);
