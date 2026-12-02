@@ -149,3 +149,30 @@ Bug status rule changed 2026-12-02 (DEC-001): Open → FIXED → Closed; IDs and
 | E1 | Inbox notes: `dashPower` 0, broken potion asset | To do |
 | E2 | Proposals for `/daily-review`: BUG-123, BUG-100 → FIXED; BUG-096 stays Open (partial) | To do |
 | E3 | `known-issues.json` for QA-PLY-06 after A9 | To do |
+
+## 7. Owner decisions, round 2 (2026-12-02)
+
+| ID | Decision |
+|---|---|
+| A4 | Not needed — the state already leaves through `AnimationEnd`. Residual risk (re-entry inside the first 0.1 s can call `ExitDash()` right after `AnimationOnAction`) is left to the QA rerun / QA-PLY-07 to show |
+| B1 | Any spawn failure (boss room or combat room) is a bug: `LogError`, never auto-open |
+| C2 | Task: walk through the post-death UI/UX flow so the owner understands it, then decide restart (new map vs in-place), coin / stat reset, player despawn, input disable |
+| C8 | Agreed — disable player input for every pausing panel (pause, stats, inventory, shop, dialogue, game over, …) |
+| C9 | Hide gameplay key rows for now; owner to re-check later |
+| D1 | Owner check, high priority — recovery potion asset |
+| D3 | Owner check, high priority — depot contents and rates |
+| D5 | Fix only if the effects involved belong to Mage / Archer (see note in chat: the guard is in the item pickup path, not class abilities) |
+| D6 | Target scale 5; set scale to 0 before the tween |
+| D7 | Leave as is; check later |
+| N2 | Design follows Q5 until after the demo phase: all permanent item modifiers share one source. QA-ITEM-05 / 08 must be updated to match (QA note) and the item GDD records it (via `/daily-review`) |
+
+## 8. New items found in round 2 (STATIC at `origin/sprint-25`)
+
+- N5: B1 vs B2 conflict — if 0 spawned enemies is a bug (B1), "0 counts as cleared" (B2) would hide it.
+- N6: Coin → stats loop does not work. `StatHandler.TryLevelup()` takes coin (`TryPayCoin`) but never raises
+  the level, so `GetLevelUpStatsBonus()` (level − 1 − spent) never grows: the player pays and gets nothing.
+  `UpgradeController` (the only caller) ignores the result and is not on any prefab or scene.
+- N7: `BonfireController` only opens the Stats panel (`UIEvents.RequestStats()`); its prefab is placed by the
+  `Tile_Spawn_Bonfire` tile, found only in `StartRoom_Entrance.json`. `RestRoom_Campfire.json` has none.
+  No script references `Tile_Spawn_Bonfire` — how the prefab is spawned needs a check.
+- N8: Root (MoveSpeed −100%) makes dash distance 0 under A3 — confirm that is intended.
