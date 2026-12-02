@@ -36,6 +36,11 @@ public class ItemController : InteractiveObjects
         }
         foreach (var effect in effects)
         {
+            if (effect == null)
+            {
+                Debug.LogWarning("Interact: effect is null");
+                continue;
+            }
             effect.Apply(target);
         }
         EventManager.Emit(EventID.ON_COLLECT_ITEM, gameObject);

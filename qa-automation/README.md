@@ -108,7 +108,7 @@ Unity itself exits with 0 (no FAIL) or 1 (FAIL in raw verdicts), or 2 if the run
 |---|---|
 | PASS | Met the expected result. |
 | FAIL | Did not meet it, and no open bug explains it. Needs a look. |
-| KNOWN | Fails because of an open bug file named in the Bug column. Not counted in the exit code. |
+| KNOWN | Fails because of an open bug file named in the Bug column, or because of owner-accepted WIP (Bug column `WIP <approval item>`, an `accepted` entry in `config/known-issues.json`, added 2026-12-01). Not counted in the exit code. |
 | SKIP | Cannot be tested as built. The reason is in Details, for example "Effects list is empty". |
 | OBSERVED | Behaviour recorded where the design is undecided. Never a failure. |
 

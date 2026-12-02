@@ -7,6 +7,9 @@ Built 2026-10-05 from `git log --follow` and the per-document trail in `docs/CHA
 Where neither source states a reason, the entry says so instead of guessing. From 2026-10-05 on,
 append entries by hand (template in `docs/systems/README.md`).
 
+## 2026-12-02 — daily-review A20261201-8: Stats panel has no C key
+- Moved note, Hotkeys bullet and Stats panel bullet: "opened by C or the HUD [C] button" → opens only when the player interacts with a bonfire (`BonfireController` → `UIEvents.RequestStats()`); no C key, no HUD button in the design (owner, 2026-12-02). No Mermaid change.
+
 ## 2026-11-19 — Player death and boss death end-of-run flows
 - **Commits:** `49c58e35` "fix death flow" (death event once); uncommitted `UIEvents.RequestReturnToMainMenu()` on `feature/fix-bug-sprint-23`
 - **Changed:** banner, scene flow diagram, section 4 `UIEvents` row, 6.2 diagram, new 6.4 and 6.5, section 8 table and binding line, closing note of section 9

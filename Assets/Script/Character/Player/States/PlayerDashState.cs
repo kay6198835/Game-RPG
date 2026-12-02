@@ -19,17 +19,12 @@ public class PlayerDashState : PlayerBasicState
 
         CurrentVectorMove = inputHandler.MoveVector != Vector2.zero ?
         inputHandler.MoveVector : inputHandler.DirectionMouseVector;
-
-        Debug.Log("inputHandler.MoveVector: " + inputHandler.MoveVector);
-        Debug.Log("CurrentDirection: " + CurrentDirection);
-        Debug.Log("CurrentVectorMove: " + CurrentVectorMove);
         player.Anim.SetFloat(GameConstants.AnimationName.Parameter.DIRECTION, CurrentDirection);
         player.Anim.SetBool(GameConstants.AnimationName.Parameter.IS_DASH, inputHandler.IsDash);
         player.Core.TryGetCapability(out negativeReceiver);
     }
     public override void AnimationOnAction()
     {
-        Debug.Log("AnimationOnAction + CurrentVectorMove: " + CurrentVectorMove);
         playerMovement.Dash(CurrentVectorMove);
         negativeReceiver.InvicisibleHurtbox(true);
     }
@@ -56,6 +51,7 @@ public class PlayerDashState : PlayerBasicState
     public override void Exit()
     {
         player.Anim.SetBool(GameConstants.AnimationName.Parameter.IS_DASH, inputHandler.IsDash);
+        negativeReceiver.InvicisibleHurtbox(false);
         playerMovement.ExitDash();
         base.Exit();
     }

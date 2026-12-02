@@ -11,6 +11,7 @@ public abstract class NegativeReceiverBase<TCore> : CoreComponentBase<TCore>, IN
     protected IVitalComponent<TCore> vital;
     protected IStatService stats;
     protected ICharacterInput input;
+    protected IMovement<TCore> movement;
     protected BoxCollider2D hurtbox;
 
     protected override void Start()
@@ -19,6 +20,7 @@ public abstract class NegativeReceiverBase<TCore> : CoreComponentBase<TCore>, IN
         Core.TryGetCapability(out vital);
         Core.TryGetCapability(out stats);
         Core.TryGetCapability(out input);
+        Core.TryGetCapability(out movement);
         hurtbox = GetComponent<BoxCollider2D>();
     }
 
@@ -44,5 +46,9 @@ public abstract class NegativeReceiverBase<TCore> : CoreComponentBase<TCore>, IN
     protected virtual float Mitigate(float amountDamage) => amountDamage;
 
     /// <summary>Side effects after HP was reduced (UI, knockback…).</summary>
-    protected virtual void OnDamaged(float finalDamage, Vector2 attackPosition) { }
+    protected virtual void OnDamaged(float finalDamage, Vector2 attackPosition)
+    {
+        var attackDirection = ((Vector2)transform.position - attackPosition).normalized;
+        movement?.ApplyKnockback(attackDirection, GameConstants.SettingStats.TAKE_DAMAGE_FLAG_DURATION);
+    }
 }

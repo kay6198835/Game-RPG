@@ -5,7 +5,7 @@ using VContainer;
 public class ItemSpawner : MonoBehaviour
 {
     [SerializeField] private ItemController droppedItemPrefab;
-    [SerializeField] private IObjectPoolService objectPoolService;
+    private IObjectPoolService objectPoolService;
     [SerializeField] private DepotItem depotItem;
     [Inject]
     public void Construct(IObjectPoolService objectPoolService)

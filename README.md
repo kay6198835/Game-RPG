@@ -98,7 +98,7 @@ interfaces (`IObjecPoolService`, `IPlayerStatService`) instead of singletons.
 
 ```
 Unity Hub → Open → this folder      (Unity 2022.3.62f3 LTS)
-Open scene: Assets/Scenes/Main/Test/LoadRandomMap.unity
+Open scene: Assets/Scenes/Main/LoadRandomMap.unity
 Press Play
 ```
 
@@ -138,9 +138,9 @@ Assets/Script/
     System/LifetimeScope/  VContainer DI composition root
 ```
 
-Deeper technical notes, conventions, and the current bug list live in
-[`CLAUDE.md`](CLAUDE.md); design documents are in [`design/gdd/`](design/gdd/) and
-architecture decisions in [`docs/architecture/`](docs/architecture/).
+Per-system technical notes live in [`docs/systems/`](docs/systems/) and the open bug list in
+[`production/qa/open-bugs.md`](production/qa/open-bugs.md); design documents are in
+[`design/gdd/`](design/gdd/) and architecture decisions in [`docs/architecture/`](docs/architecture/).
 
 ---
 
