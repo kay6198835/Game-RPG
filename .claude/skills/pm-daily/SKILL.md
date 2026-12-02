@@ -132,19 +132,37 @@ last Saturday.
 3. Append the run-log row with per-stage status.
 4. Push notification: `Daily report <work date> ready — verdict <V>, <n> approval items, <m> overdue`.
 
-## Output (chat, Vietnamese, under ~20 lines)
+## Output (chat, Vietnamese)
 ```
 🌙 PM Daily — <work date> (run <today> 02:00)      mode: <weekday | Sat | Mon | +monthly>
 S0 <OK/...> · S1 <...> · S2 <...> · S3 <...> · S4 <...>
 📊 Verdict: <V> — <reason>                         evidence: <tier>
-🐞 Fixes claimed <n> · QA verified <n> · new notes <n>
-❓ Questions for owner: <n> · ✅ Approval items: <n> (overdue <n>)
-📄 production/daily/<date>/02-gdpm-report.md
+🐞 Fixes claimed <n> · QA verified <n> (PASS / FAIL / NOT RUN) · new notes <n>
+
+⚠️ Needs your decision (<n>, overdue <m>):
+| ID | Question / proposed action (one line) | Options | Recommended |
+|---|---|---|---|
+<one row per item that needs the owner, see the rules below>
+Other approval items: <type> <n> · <type> <n> · …   (approve in /daily-review)
+
+📄 production/daily/<date>/02-gdpm-report.md → approve with /daily-review
 ```
+
+Rules for the "Needs your decision" table (owner decision 2026-12-02: the owner must be able to decide from the
+chat report alone, without opening the file):
+- Always list in full: every `decision` item, every section-4 question, every `bug-new` with severity S1 / S2,
+  and every item carried more than 7 days. Overdue items (> 14 days, > 28 days) first.
+- Each row says **what is being decided** in plain words, the options, and the recommendation. Never only an ID
+  (wrong: "DEC-001 overdue 54 days"; right: "DEC-001 — must a FIXED bug pass QA / playtest before Closed? —
+  A yes · B no Closed · C later — recommend A").
+- Every other approval item is counted by type on the "Other approval items" line.
+- The table may make the output longer than 20 lines; completeness wins over length.
 
 ## Do not
 - Do not apply any approval item. Do not allocate bug IDs. Do not edit `.claude/`, `CLAUDE.md`, code or assets.
 - Do not report a stage as OK when it did not run or did not finish every task.
+- Do not name an item that needs the owner by its ID alone in the chat output — state the question, options and
+  recommendation (Output rules).
 - Do not start the next stage while the current one has unfinished tasks; do not tell a subagent at its turn
   limit to skip or shorten work — resume it (Stage completion rule).
 
