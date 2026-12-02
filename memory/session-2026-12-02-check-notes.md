@@ -176,3 +176,36 @@ Bug status rule changed 2026-12-02 (DEC-001): Open → FIXED → Closed; IDs and
   `Tile_Spawn_Bonfire` tile, found only in `StartRoom_Entrance.json`. `RestRoom_Campfire.json` has none.
   No script references `Tile_Spawn_Bonfire` — how the prefab is spawned needs a check.
 - N8: Root (MoveSpeed −100%) makes dash distance 0 under A3 — confirm that is intended.
+
+## 9. Owner decisions, round 3 (2026-12-02)
+
+| ID | Decision |
+|---|---|
+| D5 | Check every item effect (results in section 10) |
+| N6 | Owner will fix — coin-paid level-up is an unfinished feature |
+| N7 | StartRoom bonfire is a test; the bonfire will live in the upgrade room |
+| N5 | B2 dropped: 0 spawned enemies is itself a data-asset bug (same as B1) — `LogError`, never auto-open |
+| N8 | Agreed — Root blocks dash |
+| A1 / A2 | Agreed — `GameConstants.SettingStats.DASH_POWER`, drop `[SerializeField]` on `dashPower` |
+| A4 | Owner questioned how self re-entry happens given the `OnDash` guard — explained again in chat (one press, flag up 0.1 s, inherited `LogicUpdate`, no same-state guard in `StateMachine.ChangeState`). Console check: one Space press prints `Dash: Exit` several times (`PlayerState.Exit` log). Decision pending |
+
+## 10. Item effect check (D5, STATIC at `f8fd0cc3` = `sprint-25` + memory commits)
+
+| Asset | Script | State |
+|---|---|---|
+| `Coin Effect.asset` | `CoinModifierEffect` (concrete) | OK, coinAmount 10; used by no item |
+| `New Recovery Effect Definition.asset` | `ModifierCurrentStatsEffect` | BROKEN — data under removed key `vitalModifiers`, heals nothing (D1) |
+| `New Stat Modifier Effect Definition.asset` | `ModifierMaxStatsEffect` | OK — STR +3, INT +1 Flat; used by `BaseOrds` (the only item in the depot) |
+| `New Stat Modifier Effect Definition - Copy.asset` | `ModifierMaxStatsEffect` | OK — STR +5; orphan since `Test.asset` was deleted |
+
+Code-side points:
+- E-1: `CoinModifierEffect.wallet` and `StatModifierEffect.effectReceiver` are fields on a shared ScriptableObject;
+  every pickup by any character writes them. Works today (reassigned on every `Apply`) but keeps a reference to a
+  destroyed component after a scene change. Use a local variable.
+- E-2: `ItemEffectDefinitionSO.ResourceType` has no reader — dead field.
+- E-3: `ModifierCurrentStatsEffect` with PercentAdd / PercentMult heals a percent of the **current** value, not of
+  max (`Utility.ModifierStatsCalculate` with `GetCurrentStatValue`): a 30% potion at low HP heals little. Design check.
+- E-4: `AdjustCurrentStats` silently skips any target stat that is not HP / Mana (`VitalStatType` cast).
+- E-5: `ItemController.effects` is `[SerializeField] IReadOnlyList<>` — not serializable; null unless
+  `SetDataItem()` ran, so a hand-placed item throws in `Interact()`.
+- None of the item effects is a Mage / Archer class ability; abilities use a separate path.
