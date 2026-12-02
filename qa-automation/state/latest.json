@@ -1,15 +1,22 @@
 {
-    "run":  "20261128-0026",
-    "status":  "SKIPPED",
-    "exitCode":  3,
-    "sprint":  "",
-    "head":  "",
-    "base":  "",
-    "ownerBranch":  "",
+    "run":  "20261202-0855",
+    "status":  "FAIL",
+    "exitCode":  1,
+    "sprint":  "origin/sprint-25",
+    "head":  "e169724c80",
+    "base":  "f41f451b6c",
+    "ownerBranch":  "origin/feature/fix-bug-sprint-25",
     "autoCommit":  "",
-    "reportDir":  "",
-    "totals":  null,
-    "message":  "Unity Editor is open (pid 8472); the run did not touch git or the project. Close the Editor and run qa-automation/scripts/run-weekly.ps1 by hand.",
-    "log":  "C:\\Users\\haoki\\AppData\\Local\\GameRPG-QA\\logs\\run-20261128-0026.log",
-    "finished":  "2026-11-28 00:26:56"
+    "reportDir":  "qa-automation/reports/20261202-0855",
+    "totals":  {
+                   "total":  258,
+                   "PASS":  193,
+                   "FAIL":  31,
+                   "KNOWN":  10,
+                   "SKIP":  17,
+                   "OBSERVED":  7
+               },
+    "message":  "PASS 193 / FAIL 31 / KNOWN 10 / SKIP 17 / OBSERVED 7; new FAIL: 29",
+    "log":  "C:\\Users\\haoki\\AppData\\Local\\GameRPG-QA\\logs\\run-20261202-0855.log",
+    "finished":  "2026-12-02 09:25:58"
 }
