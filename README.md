@@ -98,7 +98,7 @@ interfaces (`IObjecPoolService`, `IPlayerStatService`) instead of singletons.
 
 ```
 Unity Hub → Open → this folder      (Unity 2022.3.62f3 LTS)
-Open scene: Assets/Scenes/Main/Test/LoadRandomMap.unity
+Open scene: Assets/Scenes/Main/LoadRandomMap.unity
 Press Play
 ```
 
