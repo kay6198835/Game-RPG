@@ -27,6 +27,11 @@ public class PlayerDashState : PlayerBasicState
     public override void LogicUpdate()
     {
         base.LogicUpdate();
+        if (!inputHandler.IsDash)
+        {
+            stateMachine.ChangeState(player.IdleState);
+            return;
+        }
     }
 
     public override void AnimationOnAction()
