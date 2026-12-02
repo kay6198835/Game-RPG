@@ -209,3 +209,14 @@ Code-side points:
 - E-5: `ItemController.effects` is `[SerializeField] IReadOnlyList<>` — not serializable; null unless
   `SetDataItem()` ran, so a hand-placed item throws in `Interact()`.
 - None of the item effects is a Mage / Archer class ability; abilities use a separate path.
+
+## 11. Owner decisions, round 4 (2026-12-02)
+
+| ID | Decision | Priority |
+|---|---|---|
+| A4 | `PlayerDashState` inherits `PlayerState` directly (not `PlayerBasicState`), so the inherited `IsDash` check that re-enters Dash is gone. Follow the `PlayerDisadvantageState` pattern: fetch `inputHandler` and `playerMovement` in `Enter()`; own `LogicUpdate()` checks `IsDeath` → `DeathState` (covers A5 for Dash); exit stays on `AnimationEnd`; keep `ExitDash()` + hurtbox restore in `Exit()` | High (with A1) |
+| D1 | `ModifierCurrentStatsEffect`: make the recovery item apply correctly (recovery asset data is under the removed `vitalModifiers` key — re-author into `statsModifiers`, HP, Flat 10, Recovery, or adjust the code) | High |
+| E-3 | Percent recovery uses the current value, not max — decide and fix | High, not urgent |
+| E-4 | `AdjustCurrentStats` silently skips non-HP / Mana targets — warn or support | High, not urgent |
+| E-5 | Hand-placed item without `SetDataItem()` | Not a bug — setup error, dropped |
+| E-2 | Remove `ItemEffectDefinitionSO.ResourceType` (no reader) | To do (check `ResourceType` enum users first: `ResourceReceiver.cs`) |
