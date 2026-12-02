@@ -1,0 +1,104 @@
+# Session notes — 2026-12-02 (read-only check session)
+
+Owner asked: check bugs / issues and report, **no code or asset changes** in this session.
+This file is the only write, made at the owner's request so they can consolidate at the end of the session.
+Not committed.
+
+Checked on branch `origin/feature/fix-bug-sprint-25` (HEAD `1afb6586`), then re-checked against
+`origin/sprint-25` (HEAD `c84e65a4`, 39 commits ahead). Evidence tier: STATIC unless a QA run is cited.
+
+## 1. Topics checked
+
+1. BUG-130 dash soft lock.
+2. `dashPower` balance — which skill / agent to use.
+3. BUG-096 rooms with no spawn marker — auto-open by RoomType.
+4. UI/UX work left for the demo.
+5. Item spawn + item effects.
+6. Coin asset + item stat modifiers.
+
+## 2. Key findings (still true at `origin/sprint-25` `c84e65a4`)
+
+- **`dashPower: 0`** in `Assets/Prefab/Player/PlayerTest.prefab` (field added in `1afb6586`,
+  `PlayerMovement.Dash()` = `direction.normalized * MoveSpeed * dashPower`). Dash velocity is 0.
+  QA run `20261202-1104`: QA-PLY-06 x3 classes "dash moved the player only 0" — now a real game-side cause,
+  in addition to the test-timing issue in `CaseDash()` (`QAPlayerFlowSuite.cs:268-298`).
+- `PlayerDashState` still has no own `LogicUpdate()` → self re-entry while `IsDash` is up (0.1 s,
+  `DASH_DURATION`); `IsDash` still checked before `IsDeath` (`PlayerBasicState.cs:31-41`);
+  `negativeReceiver` still not null-checked (now also used in `Exit()`).
+- Already done on `sprint-25`: `Exit()` restores the hurtbox (A6), the 4 `Debug.Log` lines removed (A8),
+  null-effect guard in `ItemController.Interact()` (D5), `Test.asset` deleted (D4).
+- **Recovery potion asset is broken:** `Assets/SO/Item/Effect/New Recovery Effect Definition.asset` stores
+  its HP +10 under the removed key `vitalModifiers`; `statsModifiers` is empty, so the asset heals nothing.
+  The code path works (QA-ITEM-07 PASS uses a runtime-built effect).
+- Coin: `CoinModifierEffect` is concrete with `[CreateAssetMenu]`; `Coin Effect.asset` (coinAmount 10) exists;
+  `WalletComponent` is on `PlayerTest.prefab`; QA-ITEM-06 PASS. **No ItemSO uses the coin effect and the
+  depot has no coin item.** HUD does not show coin (`RealInventoryProvider.Gold` returns 0).
+- Permanent stat items work (`ModifierMaxStatsEffect` → `AdjustMaxStats`). QA-ITEM-05 / QA-ITEM-08 FAIL
+  because the tests expect one modifier source per item, while the owner's Q5 decision (2026-11-28) makes all
+  permanent modifiers share the receiver as source. Test vs design mismatch.
+- `Depot Item 1.asset`: Common 50 (BaseOrds) + Rare 50 (was `Test.asset`, now a missing reference). Rare tier is
+  dropped from the roll → effective drop rate 50% (QA-ITEM-02 note confirms).
+- `ItemPrefab.prefab` root scale is 5; `ItemSpawner.DropItem()` tweens to `Vector3.one`. First drop shrinks
+  5 → 1; pooled re-spawns keep scale 1 with no tween. `CheckRate()` always returns true (depot already rolls
+  "no drop").
+- BUG-096: `AutoOpenRoomTypes` (Shop, Rest, Treasure) in `RoomGeneraterController.cs` (`9e5921c0`, already in
+  `sprint-25`). Start room opens on Champion confirm. All 5 no-marker rooms covered. `51d67704` (open doors when
+  nothing spawns) was reverted by `48635c65` at the owner's request.
+- BUG-100 / BUG-123 look resolved in code (timed statuses use `ActiveStatus` as source; coin effect concrete).
+
+## 3. Owner decisions (2026-12-02)
+
+| ID | Item | Decision |
+|---|---|---|
+| — | Dash model | `dashPower` scales velocity per frame; dash duration = time between `AnimationOnAction` and `AnimationOffAction` in the clip |
+| A1 | `dashPower` value | Set `dashPower` to a constant in `Start()` |
+| A2 | Balance pass for the constant (`/balance-check` + `systems-designer`) | Agreed |
+| A3 | Slow / Root shorten the dash | Yes — dash follows `MoveSpeed` (model above) |
+| A4 | Dash self re-entry | Owner asked for a detailed explanation |
+| A5 | Check `IsDeath` before `IsDash` | Agreed |
+| A6 | Restore hurtbox in `Exit()` | Agreed (already on `sprint-25`) |
+| A7 | Null check on `negativeReceiver` | Agreed |
+| A8 | Remove `Debug.Log` | Done |
+| A9 | `CaseDash()` measurement timing | Note to QA |
+| A10 | New dash-spam case QA-PLY-07 | Agreed |
+| A11 | QA rerun + hand test, 3 classes | Agreed |
+| B1 | Boss room with no boss / no marker | Must never auto-open: it is a bug (log as error), not a door rule |
+| B2 | `ON_DONE_SPAWN_ENEMY` with 0 counts as cleared | Agreed |
+| B3 | PuzzleRoom / SecretRoom | None planned now |
+| B4 | Play Mode check of auto-open rooms | Not tested — make it a task note |
+| B5 | Merge `9e5921c0` | Withdrawn: already in `sprint-25` |
+| C1 | Archer / Mage death clip events | QA note already added by owner |
+| C2 | Restart ownership note (BUG-087) | Owner asked for more context |
+| C3 | Between-room upgrade screen | Pending — bonfire room already upgrades stats |
+| C4 | Boss death → interactable → main menu | Agreed |
+| C5 | Coin on HUD | Agreed |
+| C6 | Pickup notification | Not needed; only the coin count must update |
+| C7 | Damage numbers | Not needed |
+| C8 | Input still live while paused | Owner asked for detail |
+| C9 | Gameplay key rebinding not applied | Owner asked for detail |
+| C10 | HUD leftovers | Minimap needed; remove skill tree and EXP |
+| D1 | Recovery potion asset | Owner asked for detail |
+| D2 | Coin ItemSO | Agreed |
+| D3 | Depot rates | Owner asked for detail |
+| D4 | `Test.asset` | Deleted |
+| D5 | Null-effect guard | Owner asked for detail (guard already on `sprint-25`) |
+| D6 | Drop scale tween | Owner asked for detail |
+| D7 | `CheckRate()` | Owner asked for detail |
+| D8 | Delete `PlatiumOre 0-5.asset` | Agreed |
+| D9 | Where coin is spent | Buy stats at the bonfire; no shop yet, may not fit this phase |
+| E1 | Inbox notes (dashPower 0, broken potion asset) | Agreed |
+| E2 | Status proposals: BUG-096 Partial, BUG-123 / BUG-100 resolved in code | Agreed |
+| E3 | Update `known-issues.json` for QA-PLY-06 after the case fix | Agreed |
+
+## 4. New items found in the re-check
+
+- N1: `dashPower: 0` confirmed on `sprint-25` (covered by A1).
+- N2: QA-ITEM-05 / QA-ITEM-08 expect per-item modifier sources, against the owner's Q5 decision — QA case
+  update or design change needed.
+- N3: Depot keeps a missing reference in the Rare tier after `Test.asset` deletion.
+- N4: `ItemSpawner` drops on every `ON_ENEMY_DEATH`, including enemies from `SpawnExtraEnemy`
+  (summons / traps), if those emit the event — check.
+
+## 5. Open — waiting on the owner
+
+A4, C2, C8, C9, D1, D3, D5, D6, D7 explained in chat on 2026-12-02; owner decisions pending.
