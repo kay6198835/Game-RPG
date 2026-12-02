@@ -1,0 +1,17 @@
+[02:34:11] QA weekly run 20261203-0234, project D:/Fork/Game-RPG
+[02:34:13] sprint branch origin/sprint-25 at baa9c960de
+[02:34:15] merged origin/sprint-25 into qa/weekly-automation
+[02:34:17] change scan c6a8addcc3..origin/sprint-25 -> deep P2 for: ABL,CMB,ENT,ITEM,MAP,PLY,STAT,STATIC,VIT
+[02:34:17] unity -batchmode -nographics -quit -projectPath "D:/Fork/Game-RPG" -logFile "D:\Fork\Game-RPG\qa-automation\reports\20261203-0234\unity-compile.log"
+[02:34:47] unity -batchmode -nographics -projectPath "D:/Fork/Game-RPG" -runTests -testPlatform EditMode -testResults "D:\Fork\Game-RPG\qa-automation\reports\20261203-0234\unit-results.xml" -logFile "D:\Fork\Game-RPG\qa-automation\reports\20261203-0234\unity-unit.log"
+[02:35:49] unity EditMode tests exit 0
+[02:35:49] EditMode tests: 101 case(s)
+[02:35:49] unity -projectPath "D:/Fork/Game-RPG" -executeMethod QA.Automation.Editor.QARunner.RunFromCommandLine -qaOut "D:\Fork\Game-RPG\qa-automation\reports\20261203-0234" -qaMax P1 -logFile "D:\Fork\Game-RPG\qa-automation\reports\20261203-0234\unity-run.log" -qaDeep ABL,CMB,ENT,ITEM,MAP,PLY,STAT,STATIC,VIT
+[04:05:49] TIMEOUT after 90 min - killing Unity
+[04:05:55] unity test run exit -1
+[04:05:55] no results.json; crash line: none found - retrying once
+[04:05:55] unity -projectPath "D:/Fork/Game-RPG" -executeMethod QA.Automation.Editor.QARunner.RunFromCommandLine -qaOut "D:\Fork\Game-RPG\qa-automation\reports\20261203-0234" -qaMax P1 -logFile "D:\Fork\Game-RPG\qa-automation\reports\20261203-0234\unity-run.log" -qaDeep ABL,CMB,ENT,ITEM,MAP,PLY,STAT,STATIC,VIT
+[05:35:55] TIMEOUT after 90 min - killing Unity
+[05:36:00] unity test run (retry) exit -1
+[05:36:00] RUNNER ERROR: Unity produced no results.json after a retry (exit -1) - read D:\Fork\Game-RPG\qa-automation\reports\20261203-0234\unity-run.log
+[05:36:00] at <ScriptBlock>, D:\Fork\Game-RPG\qa-automation\scripts\run-weekly.ps1: line 314

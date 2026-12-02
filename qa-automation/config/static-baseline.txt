@@ -310,7 +310,8 @@ Assets/SO/Item/PlatiumOre 3.asset: in no drop table (not judged)
 Assets/SO/Item/PlatiumOre 4.asset: in no drop table (not judged)
 Assets/SO/Item/PlatiumOre 5.asset: in no drop table (not judged)
 Assets/SO/Item/Effect/Coin Effect.asset: +10 coin
-Assets/SO/Item/Effect/New Recovery Effect Definition.asset: HP +10
+Assets/SO/Item/Effect/New Recovery Effect Definition.asset: Mana +0
+Assets/SO/Item/Effect/New Recovery Effect Definition.asset: HP +24.1
 Assets/SO/Item/Effect/New Stat Modifier Effect Definition - Copy.asset: STR +5
 Assets/SO/Item/Effect/New Stat Modifier Effect Definition.asset: STR +3
 Assets/SO/Item/Effect/New Stat Modifier Effect Definition.asset: INT +1
@@ -319,14 +320,7 @@ Paladin: 8 death clip(s) send AnimationOnAction
 # 2026-12-02 (pm-daily S3c, run 20261202-1104): triaged 2026-11-28 - NOTE-20261127-1 duplicate of BUG-117 (FIXED;
 # residual unreferenced item effect assets keep orphaned keys) and NOTE-20261127-2 not a bug (empty SubEffects keys,
 # a re-save clears them). Archer lines stay under the A20261201-7 WIP entry, not here.
-Assets/SO/Item/Effect/New Recovery Effect Definition.asset (ModifierCurrentStatsEffect): targetStatType
-Assets/SO/Item/Effect/New Recovery Effect Definition.asset (ModifierCurrentStatsEffect): value
-Assets/SO/Item/Effect/New Recovery Effect Definition.asset (ModifierCurrentStatsEffect): vitalModifiers
 Assets/SO/Item/Effect/New Stat Modifier Effect Definition - Copy.asset (ModifierMaxStatsEffect): vitalModifiers
 Assets/SO/Item/Effect/New Stat Modifier Effect Definition.asset (ModifierMaxStatsEffect): vitalModifiers
-Assets/SO/Skill/Paladin/Ability/Avatar of Light/Effect/Gain For Time Effect.asset (BuffDebuffStatsForDuration): SubEffects
-Assets/SO/Skill/Paladin/Ability/Avatar of Light/Effect/Recovery Stat Effect.asset (RecoveryReductionStatsEffect): SubEffects
 Assets/SO/Skill/Paladin/Ability/Blessed Slash/Effect/Paladin Blessed Slash Damage Effect.asset (DamageEffect): SubEffects
-Assets/SO/Skill/Paladin/Ability/Blessing/Effect/Paladin Recovery Reduction Stats Effect.asset (RecoveryReductionStatsEffect): SubEffects
 Assets/SO/Skill/Paladin/Ability/Consecrate/Effect/Paladin Consecrate Damage Effect.asset (DamageEffect): SubEffects
-Assets/SO/Item/Effect/New Recovery Effect Definition.asset (ModifierCurrentStatsEffect): no modifier (the effect changes nothing)

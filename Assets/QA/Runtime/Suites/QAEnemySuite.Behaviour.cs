@@ -453,7 +453,7 @@ namespace QA.Automation
 
         #region Cases — effect receiver
 
-        // Since the 2026-11-23 stat refactor StatModifierGroup holds a single list (statsModifiers), filled through
+        // Since the 2026-11-23 stat refactor StatModifierGroup holds a single list (GetStatsModifiers), filled through
         // its constructor. A vital (current-value) modifier is a StatModifier whose target is a VitalStatType member;
         // AdjustCurrentStats skips the rest, AdjustMaxStats reads them all.
         private static StatModifierGroup MakeGroup(StatModifier stat, StatModifier vital)
