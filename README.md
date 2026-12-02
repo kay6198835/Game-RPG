@@ -138,9 +138,9 @@ Assets/Script/
     System/LifetimeScope/  VContainer DI composition root
 ```
 
-Deeper technical notes, conventions, and the current bug list live in
-[`CLAUDE.md`](CLAUDE.md); design documents are in [`design/gdd/`](design/gdd/) and
-architecture decisions in [`docs/architecture/`](docs/architecture/).
+Per-system technical notes live in [`docs/systems/`](docs/systems/) and the open bug list in
+[`production/qa/open-bugs.md`](production/qa/open-bugs.md); design documents are in
+[`design/gdd/`](design/gdd/) and architecture decisions in [`docs/architecture/`](docs/architecture/).
 
 ---
 
