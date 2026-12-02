@@ -14,15 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AbilityName: Gain For Time Effect
   SubConditions: []
-  SubEffects: []
   Costs: []
   recipient: 1
-  statusType: 6
+  statusType: 12
   statusStatsEffect: {fileID: 11400000, guid: 813b6c7c0c915cd4e868bbae1d93d26d, type: 2}
   statModifier:
-    statsModifiers:
-    - targetStatType: 103
-      type: 100
-      value: 100000
-  syncedStatusType: 6
+    GetStatsModifiers:
+    - TargetStatType: 111
+      Type: 100
+      ImpactType: 0
+      Value: 0.1
+    - TargetStatType: 108
+      Type: 100
+      ImpactType: 0
+      Value: 0.1
+  syncedStatusType: 12
   duration: 20

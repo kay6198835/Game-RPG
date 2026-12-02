@@ -12,10 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97a8e440d014abd4f87bdb945d608ad1, type: 3}
   m_Name: New Recovery Effect Definition
   m_EditorClassIdentifier: 
-  statModifierGroup:
-    statsModifiers: []
-    vitalModifiers:
-    - targetStatType: 100
-      type: 100
-      value: 10
   ResourceType: 1
+  statModifierGroup:
+    GetStatsModifiers:
+    - TargetStatType: 101
+      Type: 100
+      ImpactType: 0
+      Value: 0
+    - TargetStatType: 100
+      Type: 100
+      ImpactType: 0
+      Value: 24.1

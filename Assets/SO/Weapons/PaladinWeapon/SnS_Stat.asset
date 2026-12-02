@@ -22,13 +22,13 @@ MonoBehaviour:
   <AbilityWeapon>k__BackingField: {fileID: 0}
   <SkillWeapon>k__BackingField: {fileID: 0}
   <StatModifiers>k__BackingField:
-    statsModifiers:
-    - targetStatType: 0
-      type: 100
-      value: 2
-    - targetStatType: 102
-      type: 100
-      value: 10
+    GetStatsModifiers:
+    - TargetStatType: 0
+      Type: 100
+      Value: 2
+    - TargetStatType: 102
+      Type: 100
+      Value: 10
   nameWeapon: Sword and Shield
   idWeapon: 1
   shieldEra: {x: 0, y: 0}

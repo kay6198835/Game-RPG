@@ -15,8 +15,8 @@ MonoBehaviour:
   AbilityName: Paladin Recovery Reduction Stats Effect
   SubConditions: []
   statModifier:
-    statsModifiers:
-    - targetStatType: 100
-      type: 100
-      value: 30
+    GetStatsModifiers:
+    - TargetStatType: 100
+      Type: 100
+      Value: 30
   impactType: 0

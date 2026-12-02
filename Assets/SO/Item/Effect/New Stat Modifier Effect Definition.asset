@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: New Stat Modifier Effect Definition
   m_EditorClassIdentifier: 
   statModifierGroup:
-    statsModifiers:
-    - targetStatType: 0
-      type: 100
-      value: 3
-    - targetStatType: 2
-      type: 100
-      value: 1
+    GetStatsModifiers:
+    - TargetStatType: 0
+      Type: 100
+      Value: 3
+    - TargetStatType: 2
+      Type: 100
+      Value: 1
     vitalModifiers: []
   ResourceType: 1

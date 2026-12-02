@@ -14,17 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AbilityName: Recovery Stat Effect
   SubConditions: []
-  SubEffects: []
   Costs: []
   recipient: 1
-  statusType: 6
-  statusStatsEffect: {fileID: 11400000, guid: 813b6c7c0c915cd4e868bbae1d93d26d, type: 2}
+  statusType: 0
+  statusStatsEffect: {fileID: 0}
   statModifier:
-    statsModifiers:
-    - targetStatType: 103
-      type: 100
-      value: 0
-    - targetStatType: 110
-      type: 100
-      value: 0
+    GetStatsModifiers:
+    - TargetStatType: 100
+      Type: 100
+      ImpactType: 0
+      Value: 0.1
+    - TargetStatType: 100
+      Type: 100
+      ImpactType: 0
+      Value: 0.1
   syncedStatusType: 6
