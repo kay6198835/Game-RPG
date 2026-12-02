@@ -77,6 +77,33 @@ Stats come from `StatType.cs`:
   uses Shock or Stun 0.2s. Meteor uses Stun.
 - Paladin: Blessed Slash already reduces recovery, matching Grievous Wound. Could add Terror or Exposed.
 
+## 4. Archer-kit `StatusType` values 21-26 (as authored, 2026-12-02)
+
+Added to the `StatusType` enum (`Assets/Script/Config/StatusStatsEffect.cs:33-36,50-53`) and to
+`Assets/SO/Config/Status Status Config.asset`. Rule unchanged: **odd value = debuff, even value = buff**
+(`StatusTypeExtensions.IsBuff`); picking the status on a stat effect pre-fills these rows (AB-E13).
+Magnitudes and durations are authored per effect asset, not here.
+
+| Value | `StatusType` | Kind | Operation (enum comment) | Config stat rows (`StatType`) |
+|---|---|---|---|---|
+| 21 | `Bleed` | Debuff | Tick — HP − per tick | HP (100) |
+| 22 | `RapidFire` | Buff | Duration — AttackSpeed + | AttackSpeed (105) |
+| 23 | `HuntersMark` | Debuff | Duration — Defense −, Evasion − | Defense (104), Evasion (111) |
+| 24 | `Longshot` | Buff | Duration — MaxRangeAttack +, PhysicalDamage + | MaxRangeAttack (112), PhysicalDamage (102) |
+| 25 | `Blind` | Debuff | Duration — MaxRangeAttack −, CritChance − | MaxRangeAttack (112), CritChance (106) |
+| 26 | `Deadeye` | Buff | Duration — CritChance +, CritDamage + | CritChance (106), CritDamage (107) |
+
+- `Bleed` is a tick status: author it as a `RecoveryReductionPerTimeForDuration` with an HP row (table above).
+- `Blind` here is the enum status; it matches the section 1 "Blind" building block.
+
+**`Knockback` (17) and `Stun` (19) — enum comments are stale.** Both have an empty stat list in the config.
+The comment on `Knockback` says "Instant `IMovement.ApplyKnockback`", but `ApplyKnockback` now lives on
+`IMovement<TCore>` (`IMovement.cs:26-28`), not on `IMovement`, and hit knockback is a side effect of the hurtbox
+(`NegativeReceiverBase.OnDamaged`, `character-system.md` › Knockback), not a status. The comment on `Stun` says
+"`IMovement.Lock`"; `Lock` still exists on `IMovement`, but no code applies `StatusType.Stun` or calls
+`Lock` for it. Neither status does anything at runtime. Still to decide: whether ability knockback
+(Kick-back Trap, 3 u) goes through a status or through the hurtbox (daily-review 2026-12-01, A20261201-21).
+
 ## Notes
 
 - Reducing primary stats (STR/DEX/INT/VIT/LUK) spreads to every derived stat through

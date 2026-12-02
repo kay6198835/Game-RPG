@@ -2,7 +2,7 @@
 
 > **Sprint**: 2026-11-30 (Mon) -> 2026-12-04 (Fri) · playtest Sat 2026-12-05
 > **Companion to**: `sprint-25.md` — day-by-day breakdown + live tracker
-> **Routines: Mon–Fri 02:00 /daily-standup · Sat 22:00 /weekly-wrapup · Sat 23:00 /doc-sync --auto · Sun 22:00 /weekly-kickoff**
+> **Pipeline (since 2026-12-01): owner evening /dev-daily · 02:00 /pm-daily (Dev → GD/PM → QA → GD/PM) · morning /daily-review (approvals, bug IDs, plan changes)**
 > **Opened**: 2026-11-29 (kickoff, autonomous). Branch `sprint-25` from `sprint-24` tip (`9f90b230`).
 > Sprint 24 closed SLIPPED (Must 0.15d / 0.95d, velocity 0.04, ≈3.5d off-plan output, playtest
 > done: no). See `sprint-25.md` › Sprint 24 Closure.
@@ -11,20 +11,21 @@
 
 ## Status Verdict
 
-**SLIPPED (day 2, 2026-12-01).** Monday's Must items (S25-01 playtest, S25-02 QA rerun) not done:
-no commit on 2026-11-30, Editor.log shows 0 Play Mode entries, no new QA report. Only progress is
-`1afb6586` "update dash system" (2026-11-29 23:10, synced into `sprint-25` as `f1c57564`) — S25-04
-started early. Evidence: LOG + STATIC (compile-check SKIPPED, Editor open).
+**SLIPPED (day 3, 2026-12-02 — `/daily-review` of report 2026-12-01).** S25-02 done (QA run
+`20261202-1104` completed). New S1 regression BUG-137 (player hurtbox on layer Enemy since `9f90b230`) is
+Wednesday's first task (S25-11). Tuesday's S25-03 not touched. Both claimed fixes of 2026-12-01 (BUG-133,
+BUG-132) failed at runtime. ≈0.4d off-plan on Tue (BUG-133, BUG-132, repo cleanup). Evidence: RUNTIME +
+COMPILED + STATIC.
 
 ## Burn Summary
 
 | Bucket | Est. | Done | Remaining |
 |--------|------|------|-----------|
-| Must Have (incl. Sat playtest 0.1d) | 0.65d | ~0.05d (S25-04 started) | ~0.6d |
-| Should Have | 0.7d | 0 | 0.7d |
-| Feature story S25-F1 (capped) | 0.75d | 0 | 0.75d |
-| Off-plan | — | — | — |
-| Buffer | 1.0d | 0 | 1.0d |
+| Must Have (incl. Sat playtest 0.1d, + S25-11 0.05d) | 0.7d | ~0.1d (S25-02 ✅, S25-04 started) | ~0.6d |
+| Should Have (+ S25-10, S25-12, S25-13) | 1.15d | 0 | 1.15d |
+| Feature story S25-F1 (capped) | 0.75d | ~0.5d (Archer kit WIP, `e4c73b45`) | ≤0.25d |
+| Off-plan | — | ~0.4d (Tue: BUG-133, BUG-132, repo cleanup) | — |
+| Buffer | 1.0d | 0.5d used by S25-10 / -11 / -12 / -13 + off-plan | ~0.1d |
 
 ---
 
@@ -33,7 +34,7 @@ started early. Evidence: LOG + STATIC (compile-check SKIPPED, Editor open).
 | ID | Task | Est. | Priority | Carries |
 |----|------|------|----------|---------|
 | S25-01 | Weekly playtest from `tests/smoke/critical-paths.md` | 0.1d | Must | **32nd** |
-| S25-02 | Automated QA rerun (Editor closed) | 0.05d | Must | new |
+| S25-02 | Automated QA rerun (Editor closed) — ✅ run `20261202-1104` | 0.05d | Must | new |
 | S25-03 | BUG-122 remainder + BUG-086 + BUG-065 (death → Game Over) | 0.2d | Must | 4th / 11th / **20th** |
 | S25-04 | BUG-130 dash soft lock | 0.2d | Must | 2nd |
 | — | Saturday playtest | 0.1d | Must | — |
@@ -43,6 +44,10 @@ started early. Evidence: LOG + STATIC (compile-check SKIPPED, Editor open).
 | S25-08 | BUG-096 remainder (doors without spawn marker) | 0.15d | Should | **10th** |
 | S25-09 | BUG-136 trap runtime check | 0.05d | Should | new |
 | S25-F1 | Ability animation / trap / spawn-effect work, own commits (capped) | ≤0.75d | Feature | — |
+| S25-10 | BUG-133 follow-up: `MovementBase<TCore>` implements `IMovement<TCore>`, entity override calls `base.OnDamaged`, push 0.3 u / 0.1 s, bosses immune | 0.1d | Should | new (buffer) |
+| S25-11 | BUG-137 set `PlayerTest.prefab` › `Takedamage` layer back to 7 (Player), re-check Trap mask, QA P0 + P1 rerun | 0.05d | Must | new (buffer) |
+| S25-12 | Check `impactType` on 7 stat-effect assets (re-save), review `Gain For Time Effect` +100000 and the two zero-value Paladin effects (DEC-005) | 0.1d | Should | new (buffer) |
+| S25-13 | QA suite (`Assets/QA`): implement QA-ENT-18 + QA-VIT-17 (knockback); rewrite QA-ITEM-05 / -08 per DEC-006 | 0.25d | Should | new (buffer) |
 
 ---
 
@@ -52,17 +57,20 @@ started early. Evidence: LOG + STATIC (compile-check SKIPPED, Editor open).
 | Task | Est. | Status | Why now |
 |------|------|--------|---------|
 | S25-01 Weekly playtest from `tests/smoke/critical-paths.md` (or sign accepted risk) | 0.1d | ⬜ (missed Mon, carried) | playtest done: no; 32nd carry |
-| S25-02 Automated QA rerun with the Editor closed | 0.05d | ⬜ (missed Mon, carried) | B6 registry, `EffectReceiverBase`, trap rewrite all untested since `20261127-0228` |
+| S25-02 Automated QA rerun with the Editor closed | 0.05d | ✅ (Wed, run `20261202-1104`) | B6 registry, `EffectReceiverBase`, trap rewrite all untested since `20261127-0228` |
 
 ### Tue 2026-12-01 — Death → Game Over
 | Task | Est. | Status | Why now |
 |------|------|--------|---------|
-| S25-03 BUG-122 remainder + BUG-086 + BUG-065 | 0.2d | ⬜ | S1; BUG-065 at 20th carry; damage chain works again |
+| S25-03 BUG-122 remainder + BUG-086 + BUG-065 | 0.2d | ⬜ (not touched Tue, moved to Wed) | S1; BUG-065 at 20th carry; damage chain works again |
 
-### Wed 2026-12-02 — Dash
+### Wed 2026-12-02 — Layer fix, death → Game Over, dash
 | Task | Est. | Status | Why now |
 |------|------|--------|---------|
-| S25-04 BUG-130 dash soft lock | 0.2d | 🟡 (`1afb6586`) | QA-PLY-06 still FAILs for 3 classes after `b0cfe539` |
+| S25-11 BUG-137 hurtbox layer back to 7 | 0.05d | ⬜ | S1 regression: no enemy can damage the player; blocks runtime checks of S25-03 |
+| S25-03 BUG-122 remainder + BUG-086 + BUG-065 (+ DEC-004 despawn on death) | 0.2d | ⬜ (from Tue) | Must; needs S25-11 first |
+| S25-04 BUG-130 dash soft lock | 0.2d | 🟡 (`1afb6586`) | QA-PLY-06 still FAILs for 3 classes after `b0cfe539`; `Exit()` hurtbox / null check / logs open (BUG-130 2026-12-02 section) |
+| S25-10 BUG-133 follow-up | 0.1d | ⬜ | Claimed fix not effective at runtime (QA-ENT-11) |
 | S25-09 BUG-136 trap runtime check | 0.05d | ⬜ | Mask test fixed in `9f90b230`; one Play Mode pass confirms it |
 
 ### Thu 2026-12-03 — Owner feature + restart design
@@ -77,6 +85,8 @@ started early. Evidence: LOG + STATIC (compile-check SKIPPED, Editor open).
 | S25-08 BUG-096 remainder | 0.15d | ⬜ | S1 soft lock in marker-less rooms |
 | S25-05 BUG-127 | 0.05d | ⬜ | Ranged basic attack barely reaches |
 | S25-06 One-liners | 0.15d | ⬜ | Carried 7–10 weeks |
+| S25-12 `impactType` asset check | 0.1d | ⬜ | DEC-005 |
+| S25-13 QA suite knockback cases + ITEM-05 / -08 rewrite | 0.25d | ⬜ | BUG-133 has no player-side runtime check; DEC-006 |
 | Buffer | 1d | — | Off-plan work |
 
 ### Sat 2026-12-05 — Weekly playtest
@@ -92,8 +102,9 @@ started early. Evidence: LOG + STATIC (compile-check SKIPPED, Editor open).
 - No runtime evidence for code after `075711d9` (B6 status registry `00cc9e56`, `EffectReceiverBase`
   `4067c1a1`, `Trap.cs` `9f90b230`) — S25-02 Monday.
 - Automated runner SKIPS while the Unity Editor is open (2026-11-28) — close it before the run.
-- Large mixed asset + code commits — keep S25-F1 asset commits free of `.cs`.
-- Needs-owner notes (NOTE-20261115-7, NOTE-20261117-4, NOTE-20261122-1, NOTE-20261123-1 data half) — not tasks.
+- Large mixed asset + code commits — keep S25-F1 asset commits free of `.cs` (breached by `e4c73b45`, 2026-12-01).
+- Needs-owner notes resolved 2026-12-02 (DEC-002 … DEC-006). Open decision: DEC-007 (4th Archer skill).
+- Mage / Archer abilities are owner-accepted WIP until the owner reports the 4 abilities done (QA does not report them).
 - `gh` unavailable — draft PR not opened.
 
 ---
@@ -116,3 +127,13 @@ _(appended by `/daily-standup`)_
 - Runtime: compile-check SKIPPED (Editor open); Editor.log + Editor-prev.log 0 `error CS`, 0
   `Assets/Script/` exceptions.
 - Verdict: SLIPPED — Monday's playtest + QA rerun missed; ~3 working days left for ~0.6d Must.
+
+### 2026-12-02 (Wed) — daily-review of report 2026-12-01
+- Tue work (personal note 2026-12-01): BUG-133 knockback move (off-plan), BUG-132 test asset deleted (off-plan),
+  repo cleanup + art move (off-plan, ≈0.4d total), Archer kit WIP `e4c73b45` (S25-F1, mixes `.cs` and assets —
+  F1 acceptance breached). S25-03 not touched.
+- QA run `20261202-1104`: PASS 190 / FAIL 26 / KNOWN 10 (re-classified FAIL 22 / KNOWN 14); S25-02 ✅.
+  BUG-133 FAIL (no push), BUG-132 partial (dead tier-50 row). New S1 BUG-137 (hurtbox layer, `9f90b230`).
+- Added S25-10, S25-11 (Must, first today), S25-12, S25-13 from the buffer. New bugs BUG-137, BUG-138.
+- Decisions: DEC-001 A (Closed needs RUNTIME PASS), DEC-002 … DEC-006 decided; DEC-007 open.
+- Verdict: SLIPPED — Must ≈0.1d / 0.7d on day 3.

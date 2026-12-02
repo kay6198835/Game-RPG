@@ -126,6 +126,24 @@ AbilityDefinition.Effects        → Delivery only: who is hit   (SpawnProjectil
    several statuses. The direction of each row is its own `impactType` (A1, GDD AB-E12).
 4. **Item effects have no `StatusType`**: they are plain stat changes (`AdjustMaxStats` / `AdjustCurrentStats`),
    not statuses (owner, 2026-11-28).
+5. **`StatusType` values** (`Assets/Script/Config/StatusStatsEffect.cs`, serialized as int — never renumber):
+   **odd = debuff, even = buff**, `None` = 0 (`StatusTypeExtensions.IsBuff`). Archer-kit values added
+   (2026-12-02 doc, daily-review A20261201-21), with their config rows in `Status Status Config.asset`:
+
+   | Value | `StatusType` | Kind | Config stat rows |
+   |---|---|---|---|
+   | 21 | `Bleed` | Debuff, tick | HP |
+   | 22 | `RapidFire` | Buff, duration | AttackSpeed |
+   | 23 | `HuntersMark` | Debuff, duration | Defense, Evasion |
+   | 24 | `Longshot` | Buff, duration | MaxRangeAttack, PhysicalDamage |
+   | 25 | `Blind` | Debuff, duration | MaxRangeAttack, CritChance |
+   | 26 | `Deadeye` | Buff, duration | CritChance, CritDamage |
+
+   Full table and design use: `design/balance/status-debuff-stat-combos.md` section 4.
+   **Stale enum comments:** `Knockback` (17) says "`IMovement.ApplyKnockback`", but `ApplyKnockback` is on
+   `IMovement<TCore>` and hit knockback is a hurtbox side effect (`NegativeReceiverBase.OnDamaged`); `Stun` (19)
+   says "`IMovement.Lock`" (`Lock` exists on `IMovement`) but nothing applies the status. Both have empty
+   config rows and do nothing at runtime.
 
 *Was (2026-11-25, withdrawn 2026-11-28 — GDD AB-E9…E11):*
 - Stats picked by hand to fit **the ability's** `StatusType`.

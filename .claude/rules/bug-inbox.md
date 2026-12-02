@@ -68,6 +68,8 @@ numbers. Three-digit format: `BUG-103`, never `BUG-0103`.
 
 ## Bug status
 
-The status lifecycle (whether "Fixed" needs runtime confirmation before "Closed") is **pending an
-owner decision** after the weekly playtest flow has run for a few weeks. Until then, keep the status
-words already in use and put the `**Status**` line in the header of every bug file.
+Decided 2026-12-02 (DEC-001, option A): **Open → FIXED → Closed**. A code fix (claimed by the owner or seen in
+code, STATIC / COMPILED) sets **FIXED** and cites the commit in `**Fixed in**`. A bug becomes **Closed** only
+after RUNTIME evidence: a QA run case PASS (`/pm-daily` S3 fix-verification table) or a filled playtest sheet.
+A FIXED bug whose verification FAILs goes back to **Open** with the evidence appended. Keep the `**Status**`
+line in the header of every bug file.

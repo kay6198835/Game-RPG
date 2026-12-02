@@ -7,6 +7,9 @@ Built 2026-10-05 from `git log --follow` and the per-document trail in `docs/CHA
 Where neither source states a reason, the entry says so instead of guessing. From 2026-10-05 on,
 append entries by hand (template in `docs/systems/README.md`).
 
+## 2026-12-02 — daily-review A20261201-6: hit knockback rule
+- Damage Rule gains a Knockback subsection: owned by the shared hurtbox (`NegativeReceiverBase.OnDamaged`), player and enemies; push = victim − attacker (away); hurt animation faces the attacker (separate vector); 0.3 u over 0.1 s tuning knob; bosses not pushed; no push on a lethal hit. State tables, Formulas, Edge Cases, Tuning Knobs and AC updated. Owner approval 2026-12-02. Code: BUG-133 open, push not effective yet.
+
 ## 2026-10-09 — Edge-case table re-synced (doc-sync --auto)
 - **Commit:** branch `pm/doc-sync-2026-10-09` (base `sprint-17` `cdf68555`)
 - **From → To:** `EntityStatsSO.ModifiersAmor` "[BUG — still open, 12 weeks]" (`EntityStatsSO.cs:45`) → RESOLVED. The file was deleted in `b0512f4` (NEW-2).

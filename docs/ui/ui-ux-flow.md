@@ -44,7 +44,7 @@ health bar (`EntityUIController`).
 
 **Moved (2026-10-21):** the stats / stat-point panel. `LoadRandomMap` no longer carries the `Stats_UI_Controller`
 prefab or its Canvas, and `GameLifetimeScope` no longer registers `StatsUIController`. Stat allocation now lives
-in the GameplayUI **Stats panel** (`StatsPanel`, key C — see below; it was the Character tab until the
+in the GameplayUI **Stats panel** (`StatsPanel`, opened only at a bonfire — no key, see below; it was the Character tab until the
 `origin/feature/ui-stats-prefab` change). `StatsUIController`, `StatSlot` and the prefab are kept on disk,
 unused.
 
@@ -236,8 +236,9 @@ stateDiagram-v2
 ```
 
 - **Hotkeys** (`GameplayUIController.Update`) only work when at the HUD or when the tab window is on top,
-  so I/C/K/J never open on top of dialogue, shop, pause or Game Over. C opens the Stats panel; the tab window and
-  the Stats panel close each other so two pausing windows never stack.
+  so I/K/J never open on top of dialogue, shop, pause or Game Over. **There is no C key** for the Stats panel
+  (owner, 2026-12-02): the C binding is commented out (`GameplayUIController.cs:79`) and stays that way. The tab
+  window and the Stats panel close each other so two pausing windows never stack.
 - **Tab window** — tabs Inventory (0), Character (1), Skill tree (2), Quests (3). I/K/J open the matching
   tab; pressing the key of the tab already showing closes the window. Q/E cycle tabs (wrap-around).
   Pauses the game.
@@ -245,8 +246,11 @@ stateDiagram-v2
     right-click equips (the previously equipped item returns to that slot); hover tooltip coloured by rarity
     with a green/red stat comparison against the equipped item, flips at screen edges.
   - *Character:* name, class, level, EXP, all attributes; read-only; refreshes on `StatsChanged`.
-- **Stats panel** (`Gameplay/Windows/StatsPanel`, prefab `Assets/Prefab/UIFlow/StatsPanel.prefab`) — opened by C or
-  the HUD "Chỉ số [C]" button (top-right, where the old "Open Stats UI" button sat). Layout follows the old
+- **Stats panel** (`Gameplay/Windows/StatsPanel`, prefab `Assets/Prefab/UIFlow/StatsPanel.prefab`) — **opens only
+  when the player interacts with a bonfire** (owner, 2026-12-02): `BonfireController` → `UIEvents.RequestStats()` →
+  `GameplayUIController.OnStatsRequested()`. No C key and no HUD button is part of the design. *Code note:*
+  `GameplayUIController` still wires an optional `openStatsButton` (`:61`) if one is assigned. *Was:* "opened by C
+  or the HUD stats [C] button (top-right, where the old "Open Stats UI" button sat)". Layout follows the old
   `Stats_UI_Controller` prefab in UIFlow style: header + close X, left column "Chỉ số chính" (STR…LUK rows with
   −/+), right column "Chỉ số phụ" (2-column grid), footer with remaining points and Revert / Respec / Accept.
   Pauses the game. Each open starts a stat-point session (`IPlayerDataProvider.BeginStatSession()`); closing
