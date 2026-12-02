@@ -41,8 +41,7 @@ public abstract class CharacterInputBase<TCore> : CoreComponentBase<TCore>, ICha
     {
         CancelInvoke(nameof(ResetTakeDamage));
         Invoke(nameof(ResetTakeDamage), GameConstants.SettingStats.TAKE_DAMAGE_FLAG_DURATION);
-        hitDirectionVector = (attackPosition - (Vector2)transform.position).normalized;
-        movement?.ApplyKnockback(hitDirectionVector, GameConstants.SettingStats.TAKE_DAMAGE_FLAG_DURATION);
+        hitDirectionVector = ((Vector2)transform.position - attackPosition).normalized;
         AngleCalculate(hitDirectionVector, ref hitDirectionAngle, ref hitDirection);
         isTakeDamage = true;
     }

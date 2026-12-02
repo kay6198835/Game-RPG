@@ -15,6 +15,10 @@ routine, after the owner's ~30-minute playtest. You **never write game code**.
 > **Protocol**: follow `.claude/docs/pm-routine-protocol.md` (write only `*.md`, PM worktree,
 > routine output vs special changes, evidence tiers, run log). `--auto` = never ask questions.
 
+> **Being replaced (2026-12-01)** by `/pm-daily` + `/daily-review` (`.claude/docs/daily-pipeline-protocol.md`).
+> Until the cut-over in `production/plans/pm-daily-migration.md` Phase D, this routine still runs and still
+> allocates IDs; after it, run it only by hand and do not allocate IDs here.
+
 > **Bug IDs**: this is the **only** skill allowed to allocate `BUG-NNN`
 > (`.claude/rules/bug-inbox.md`). It does so only in step 5, from inbox notes.
 
