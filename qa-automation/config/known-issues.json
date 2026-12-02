@@ -1,5 +1,5 @@
 {
-  "_comment": "A FAIL whose case id matches 'pattern' (regex) is reported as KNOWN instead of FAIL, only while production/qa/bugs/<bug>.md exists and its Status line is not Fixed/Closed. With 'findings' (regex), the case is KNOWN only if EVERY finding line of the FAIL matches the findings of some entry for that case; any other line keeps it FAIL. Never invent an id: only bug files allocated by /weekly-wrapup. Remove an entry once the bug is fixed and the case passes.",
+  "_comment": "A FAIL whose case id matches 'pattern' (regex) is reported as KNOWN instead of FAIL, only while production/qa/bugs/<bug>.md exists and its Status line is not Fixed/Closed. With 'findings' (regex), the case is KNOWN only if EVERY finding line of the FAIL matches the findings of some entry for that case; any other line keeps it FAIL. Never invent an id: only bug files allocated by /weekly-wrapup. Remove an entry once the bug is fixed and the case passes. Owner-accepted WIP (no bug file): use 'accepted' (the approval item id) instead of 'bug'; diff-results.ps1 treats it as always open and reports 'WIP <item>'. Remove it when the owner marks the WIP done. Never use 'accepted' for a claimed fix (BUG-133 / BUG-132 stay FAIL).",
   "issues": [
     { "pattern": "^QA-CMB-01\\.", "bug": "BUG-105", "note": "AttackSO stage damage lost (attackDamege key)" },
     { "pattern": "^QA-CMB-04\\.Archer$", "bug": "BUG-095", "note": "Arrow prefab collider added in 25d869fb, but the Archer stage also has speed 1 / lifetime 4 (same as BUG-127); kept while BUG-095 is Partial" },
@@ -23,6 +23,10 @@
     { "pattern": "^QA-UNIT\\.ItemEffectDataTests\\.CommittedDropTables_", "bug": "BUG-132", "note": "Test.asset has an empty ItemName and no ItemSprite" },
     { "pattern": "^QA-STATIC-09$", "findings": "Comsuable/Test\\.asset", "bug": "BUG-132", "note": "Test.asset has an empty ItemName and no ItemSprite" },
     { "pattern": "^QA-STATIC-13$", "findings": "^(Archer|Mage): \\d+ of \\d+ death clip", "bug": "BUG-122", "note": "Archer / Mage death clips carry no AnimationOnAction (NOTE-20261120-3, duplicate of BUG-122)" },
-    { "pattern": "^QA-ITEM-10$", "bug": "BUG-120", "note": "ItemController.Interact has no null-element guard: an empty effect slot throws before ON_COLLECT_ITEM (NOTE-20261120-5, appended to BUG-120 PARTIAL; run 20261127-0141)" }
+    { "pattern": "^QA-ITEM-10$", "bug": "BUG-120", "note": "ItemController.Interact has no null-element guard: an empty effect slot throws before ON_COLLECT_ITEM (NOTE-20261120-5, appended to BUG-120 PARTIAL; run 20261127-0141). 2026-12-01: null effect now skipped with a warning - expected PASS on c6a8addc; remove this entry after a PASS" },
+    { "pattern": "^QA-ABL-0[1-3]\\.Mage\\.", "accepted": "A20261201-7", "note": "Mage abilities (all slots) owner-accepted WIP, rework in progress (hand-off 2026-12-01 section 5). Mage basic attack is NOT covered" },
+    { "pattern": "^QA-ABL-0[1-3]\\.Archer\\.", "accepted": "A20261201-7", "note": "Archer abilities owner-accepted WIP: Hawk Eye Effects [], Piercing Shot has no ability asset, Rain Arrows / Volley / Kick-back Trap effects not rebuilt (NOTE-20261202-3). Archer basic attack is NOT covered" },
+    { "pattern": "^QA-STATIC-12$", "findings": "^(Archer|Mage)\\.", "accepted": "A20261201-7", "note": "Archer / Mage bound abilities incomplete (WIP)" },
+    { "pattern": "^QA-STATIC-(01|02|03|09)$", "findings": "Assets/SO/Skill/(Archer|Mage)/|Piercing Shot\\.prefab", "accepted": "A20261201-7", "note": "Asset findings inside the Archer / Mage ability folders and the rebuilt Piercing Shot prefab (WIP)" }
   ]
 }
