@@ -1,0 +1,190 @@
+{
+    "base":  "e169724c80",
+    "head":  "c6a8addcc3",
+    "baseRef":  "e169724c80",
+    "headRef":  "origin/sprint-25",
+    "commits":  [
+                    {
+                        "sha":  "beee8dbf",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "Revert \"chore(pm-daily): daily pipeline 2026-12-01\"",
+                        "files":  [
+                                      {
+                                          "status":  "D",
+                                          "path":  "production/daily/2026-12-01/01-dev-report.md"
+                                      },
+                                      {
+                                          "status":  "D",
+                                          "path":  "production/daily/2026-12-01/02-gdpm-report.md"
+                                      },
+                                      {
+                                          "status":  "D",
+                                          "path":  "production/daily/2026-12-01/03-handoff-to-qa.md"
+                                      },
+                                      {
+                                          "status":  "D",
+                                          "path":  "production/daily/2026-12-01/04-qa-report.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/qa/bug-inbox.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/session-state/routine-log.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "35d91fb1",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "docs(process): pm-daily finish-before-next rule, split S3 into prepare/run/report",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  ".claude/docs/daily-pipeline-protocol.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  ".claude/skills/pm-daily/SKILL.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "116d4d38",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "chore(pm-daily): daily pipeline 2026-12-01",
+                        "files":  [
+                                      {
+                                          "status":  "A",
+                                          "path":  "production/daily/2026-12-01/01-dev-report.md"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "production/daily/2026-12-01/02-gdpm-report.md"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "production/daily/2026-12-01/03-handoff-to-qa.md"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "production/daily/2026-12-01/04-qa-report.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/qa/bug-inbox.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/session-state/routine-log.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "38724ba8",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "test(qa): weekly automation run 20261202-0855 on origin/sprint-25 - FAIL",
+                        "files":  [
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261202-0855/change-impact.json"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261202-0855/report.md"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261202-0855/results.json"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261202-0855/run-info.json"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261202-0855/run.log"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261202-0855/summary.json"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261202-0855/unit-results.xml"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261202-0855/unity-report.md"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261202-0855/weekly-change-impact.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/state/history.jsonl"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/state/last-success.json"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/state/latest.json"
+                                      }
+                                  ]
+                    }
+                ],
+    "merges":  2,
+    "files":  20,
+    "systems":  {
+                    "DOCS":  [
+                                 ".claude/docs/daily-pipeline-protocol.md",
+                                 ".claude/skills/pm-daily/SKILL.md",
+                                 "production/daily/2026-12-01/01-dev-report.md",
+                                 "production/daily/2026-12-01/02-gdpm-report.md",
+                                 "production/daily/2026-12-01/03-handoff-to-qa.md",
+                                 "production/daily/2026-12-01/04-qa-report.md",
+                                 "production/qa/bug-inbox.md",
+                                 "production/session-state/routine-log.md"
+                             ],
+                    "QA":  [
+                               "qa-automation/reports/20261202-0855/change-impact.json",
+                               "qa-automation/reports/20261202-0855/report.md",
+                               "qa-automation/reports/20261202-0855/results.json",
+                               "qa-automation/reports/20261202-0855/run.log",
+                               "qa-automation/reports/20261202-0855/run-info.json",
+                               "qa-automation/reports/20261202-0855/summary.json",
+                               "qa-automation/reports/20261202-0855/unit-results.xml",
+                               "qa-automation/reports/20261202-0855/unity-report.md",
+                               "qa-automation/reports/20261202-0855/weekly-change-impact.md",
+                               "qa-automation/state/history.jsonl",
+                               "qa-automation/state/last-success.json",
+                               "qa-automation/state/latest.json"
+                           ]
+                },
+    "deep":  [
+
+             ],
+    "risks":  [
+
+              ],
+    "newScripts":  [
+
+                   ],
+    "newAssets":  [
+
+                  ],
+    "deleted":  [
+
+                ],
+    "uncoveredNewScripts":  [
+
+                            ]
+}
