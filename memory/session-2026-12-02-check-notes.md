@@ -220,3 +220,57 @@ Code-side points:
 | E-4 | `AdjustCurrentStats` silently skips non-HP / Mana targets — warn or support | High, not urgent |
 | E-5 | Hand-placed item without `SetDataItem()` | Not a bug — setup error, dropped |
 | E-2 | Remove `ItemEffectDefinitionSO.ResourceType` (no reader) | To do (check `ResourceType` enum users first: `ResourceReceiver.cs`) |
+
+## 12. FINAL action list (supersedes sections 6 and the decision tables above)
+
+### High priority
+| ID | Action | Owner |
+|---|---|---|
+| A1 | `GameConstants.SettingStats.DASH_POWER`; set `dashPower` from it in `PlayerMovement.Start()`; drop `[SerializeField]` (prefab value is 0 today) | Dev |
+| A4 | `PlayerDashState` inherits `PlayerState`: fetch `inputHandler` + `playerMovement` in `Enter()`, own `LogicUpdate()` with `IsDeath` → `DeathState`, exit on `AnimationEnd`, `Exit()` keeps `ExitDash()` + hurtbox restore | Dev |
+| A7 | Null check on `negativeReceiver` (`AnimationOnAction`, `AnimationOffAction`, `Exit`) | Dev |
+| A5 | `IsDeath` before `IsDash` in `PlayerBasicState.LogicUpdate()` | Dev |
+| A11 | QA rerun + hand test, 3 classes, after A1 / A4 / A5 / A7 | QA + owner |
+| B1 | Any spawn failure or 0 spawned enemies (boss or combat room) → `LogError`, never auto-open (B2 merged here) | Dev |
+| D1 | Recovery item through `ModifierCurrentStatsEffect` must apply (asset data under removed `vitalModifiers`) | Dev — owner check |
+| D3 | Depot: remove the missing Rare reference, add coin + potion, set rates | Dev — owner check |
+| N6 | Coin-paid level-up: `StatHandler.TryLevelup()` takes coin but never raises the level | Dev (owner) |
+| C2 | Walk through the post-death UI/UX flow, then decide restart / reset / despawn / input | Owner |
+| E1 | Inbox notes: `dashPower` 0, broken recovery asset | Session / pm-daily |
+| E-3 | Percent recovery uses current value, not max (not urgent) | Dev / design |
+| E-4 | `AdjustCurrentStats` silently skips non-HP / Mana targets (not urgent) | Dev |
+
+### Normal
+| ID | Action | Owner |
+|---|---|---|
+| A2 | `/balance-check` + `systems-designer` pick `DASH_POWER` (distance ≈ MoveSpeed × DASH_POWER × 0.167 s) | Design |
+| A9 | QA note: `CaseDash()` samples from the Space press | QA |
+| A10 | New case QA-PLY-07 dash spam | QA |
+| E3 | `known-issues.json` QA-PLY-06 after A9 | QA |
+| N2 | QA-ITEM-05 / 08 follow Q5 (shared source until after the demo); item GDD records it | QA + `/daily-review` |
+| B4 | Play Mode check: Start / Shop / Rest / Buff rooms open | QA / owner |
+| C4 | Boss death → interactable → `RequestReturnToMainMenu()` | Dev |
+| C5 | Coin count on HUD (`IWallet` + `CoinChanged`) | Dev |
+| C8 | Disable player input while any pausing panel is open | Dev |
+| C9 | Hide gameplay key rows in Settings (owner re-checks later) | Dev |
+| C10 | HUD: enable minimap; remove skill tree tab, K key, EXP bar and Character-tab EXP line | Dev |
+| D2 | Coin ItemSO using `Coin Effect.asset` | Dev |
+| D6 | Drop tween: target scale 5, start from 0 | Dev |
+| D8 | Delete `PlatiumOre 0-5.asset` | Dev |
+| E-2 | Remove `ItemEffectDefinitionSO.ResourceType` and the unused `ResourceType` enum | Dev |
+| E2 | `/daily-review` proposals: BUG-123, BUG-100 → FIXED; BUG-096 stays Open | GD/PM |
+
+### Later / deferred
+C3 (bonfire room covers upgrades), D7 (`CheckRate()`), N7 (bonfire moves to the upgrade room), D9 shop (not this phase).
+
+### Not decided yet
+E-1 (SO-cached `wallet` / `effectReceiver` → local variables); orphan `New Stat Modifier Effect Definition - Copy.asset` (keep or delete).
+
+### Decided, no work
+A3 / N8 (dash follows MoveSpeed; Root blocks dash), D9 (coin buys stats at the bonfire).
+
+### Done
+A6 (hurtbox restored in `Exit()`), A8 (`Debug.Log` removed), C1 (QA note), D4 (`Test.asset` deleted), D5 (null-effect guard + item effect check).
+
+### Dropped
+B2, B3, B5, C6, C7, E-5.
