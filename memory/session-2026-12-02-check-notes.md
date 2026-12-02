@@ -102,3 +102,50 @@ Checked on branch `origin/feature/fix-bug-sprint-25` (HEAD `1afb6586`), then re-
 ## 5. Open — waiting on the owner
 
 A4, C2, C8, C9, D1, D3, D5, D6, D7 explained in chat on 2026-12-02; owner decisions pending.
+
+## 6. Updated action list (state at `origin/sprint-25` `c84e65a4` + owner decisions)
+
+Bug status rule changed 2026-12-02 (DEC-001): Open → FIXED → Closed; IDs and status changes go through
+`/daily-review` only.
+
+| ID | Action | State |
+|---|---|---|
+| A1 | `PlayerMovement`: set `dashPower` from a constant in `Start()` (prefab value is 0 today) | To do — highest |
+| A2 | `/balance-check` + `systems-designer` pick the constant (distance ≈ MoveSpeed × dashPower × 0.167 s) | To do |
+| A3 | Dash follows `MoveSpeed`, so Slow / Root shorten it — record in the GDD | Decided |
+| A4 | `PlayerDashState` own `LogicUpdate()`: no self re-entry, only `IsDeath` check | Explained — decision pending |
+| A5 | `IsDeath` before `IsDash` in `PlayerBasicState.LogicUpdate()` | To do |
+| A6 | Hurtbox restored in `Exit()` | Done on `sprint-25` |
+| A7 | Null check on `negativeReceiver` in `AnimationOnAction`, `AnimationOffAction` and `Exit` | To do |
+| A8 | Remove `Debug.Log` | Done |
+| A9 | QA note: `CaseDash()` samples from the Space press | To do (QA note) |
+| A10 | New case QA-PLY-07 dash spam | To do (QA) |
+| A11 | QA rerun + hand test, 3 classes, after A1 / A4 / A5 / A7 | To do |
+| B1 | Boss room with no boss / no marker: `LogError` (bug, never auto-open); optional data check at map load | To do; combat-room failure handling — decision pending |
+| B2 | `ON_DONE_SPAWN_ENEMY` 0 counts as cleared | To do |
+| B3 | Puzzle / Secret rooms | Dropped (none planned) |
+| B4 | Play Mode check: Start / Shop / Rest / Buff rooms open | To do (task note) |
+| B5 | Merge `9e5921c0` | Dropped (already in `sprint-25`) |
+| C1 | Archer / Mage death clip events | QA note added by owner |
+| C2 | Restart ownership note (BUG-087, S25-07) | Explained — decision pending |
+| C3 | Between-room upgrade screen | Deferred (bonfire room covers it) |
+| C4 | Boss death → interactable → `RequestReturnToMainMenu()` | To do |
+| C5 | Coin count on HUD (`IWallet` + `CoinChanged`) | To do |
+| C6 | Pickup notification | Dropped |
+| C7 | Damage numbers | Dropped |
+| C8 | Disable player input while a pausing panel is open | Explained — decision pending |
+| C9 | Hide or apply gameplay key rebinding | Explained — decision pending |
+| C10 | HUD: enable minimap; remove skill tree and EXP bar | To do |
+| D1 | Re-author recovery potion asset (`statsModifiers`, HP, Flat 10, Recovery) | Explained — decision pending |
+| D2 | Coin ItemSO using `Coin Effect.asset` | To do |
+| D3 | Depot: remove the missing Rare reference, add coin + potion, set rates | Explained — decision pending |
+| D4 | `Test.asset` | Done (deleted) |
+| D5 | Null-effect guard | Done on `sprint-25`; residual (null list, partial apply) — decision pending |
+| D6 | Drop scale tween (prefab scale 5 → tween to 1) | Explained — decision pending |
+| D7 | `CheckRate()` delete or per-enemy multiplier; check drops from extra-spawned enemies (N4) | Explained — decision pending |
+| D8 | Delete `PlatiumOre 0-5.asset` | To do |
+| D9 | Coin spent on stats at the bonfire; shop out of this phase | Decided — bonfire coin purchase is the open task |
+| N2 | QA-ITEM-05 / 08 vs Q5 shared source | Decision pending |
+| E1 | Inbox notes: `dashPower` 0, broken potion asset | To do |
+| E2 | Proposals for `/daily-review`: BUG-123, BUG-100 → FIXED; BUG-096 stays Open (partial) | To do |
+| E3 | `known-issues.json` for QA-PLY-06 after A9 | To do |
