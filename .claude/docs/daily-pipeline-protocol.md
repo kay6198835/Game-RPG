@@ -50,15 +50,20 @@ At 02:00 the calendar date has already moved on, so the pipeline never selects w
 ## 4. Stage contracts
 
 Each stage runs as its own subagent with a role agent, and reads **only** its listed inputs. This mirrors a
-real studio hand-off: QA never sees the personal note, only the hand-off. A stage that fails or cannot run
-writes its file anyway with `STATUS: NOT RUN — <reason>`, and the later stages continue.
+real studio hand-off: QA never sees the personal note, only the hand-off. Stages run one at a time:
+a stage starts only when the previous one has finished **every** task in its list (finish before next,
+owner decision 2026-12-02). A subagent that stops at its turn limit is resumed until its tasks are done; running
+out of turns, time or context is never a reason to skip or shorten a task. Only a real blocker (missing input
+or access, Editor open, a failing tool or script, a git conflict) lets a stage stop early: it then writes its
+file anyway with `STATUS: NOT RUN — <task>: <blocker>` (stage status `PARTIAL`), and the later stages continue.
+Details: `.claude/skills/pm-daily/SKILL.md` "Stage completion rule".
 
 | Stage | Agent | Inputs | Output |
 |---|---|---|---|
 | S0 Preflight | (orchestrator) | git, `routine-log.md`, `.claude/scripts/compile-check.sh`, `editor-log.sh` | Preflight block at the top of `01-dev-report.md` |
 | S1 Dev | `lead-programmer` | `personal-note.md`, commits + diffs for the work date, S0 block | `01-dev-report.md` (template `daily/dev-report.md`) |
 | S2 GD/PM | `producer` + `game-designer` (design alignment section) | `01-dev-report.md`, sprint plan + daily plan, `design/gdd/`, `systems-index.md`, `production/qa/open-bugs.md`, `bug-inbox.md`, `production/decisions/decision-log.md`, previous `02-gdpm-report.md` (carried approval items) | `02-gdpm-report.md` (draft), `03-handoff-to-qa.md` |
-| S3 QA | `qa-lead` | `03-handoff-to-qa.md`, `qa-automation/` (cases, config, knowledge, state) | Updated `qa-automation/knowledge/system-state.md`, new / changed cases, test run, `04-qa-report.md`, inbox notes (Source `qa-auto`) |
+| S3 QA (S3a prepare · S3b run · S3c report) | `qa-lead` (S3a, S3c), orchestrator (S3b) | `03-handoff-to-qa.md`, `qa-automation/` (cases, config, knowledge, state) | Updated `qa-automation/knowledge/system-state.md`, new / changed cases, test run, `04-qa-report.md`, inbox notes (Source `qa-auto`) |
 | S4 GD/PM | `producer` | `02` draft + `04-qa-report.md` | `02-gdpm-report.md` (final: QA section, verdict, approval list), routine-log row, push notification |
 
 Templates live in `.claude/docs/templates/daily/`.

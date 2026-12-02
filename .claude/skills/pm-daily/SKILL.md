@@ -17,6 +17,28 @@ allowed-tools: Read, Glob, Grep, Bash, Write, Edit, Agent
 **Analysis only.** No stage edits game code, assets, GDDs, `docs/`, bug files, bug status, the decision log,
 sprint plans or `.claude/`. Every wanted change is an approval item in `02-gdpm-report.md`.
 
+## Stage completion rule (finish before next)
+
+Adopted 2026-12-02 (owner decision). Cause: on 2026-12-02 the S1 and S3 subagents hit their turn limit, the
+orchestrator told them to "stop and write the report", S3 never updated cases or `system-state.md`, and S4 ran
+anyway — two half-finished stages instead of finished ones.
+
+1. **One stage at a time, one task at a time.** A stage is done only when every task in its list is done and
+   its output file exists. The next stage does not start before that. Inside a stage, tasks run in the listed
+   order and each is finished before the next begins.
+2. **A turn limit is not a failure.** When a subagent stops at its turn limit, the orchestrator sends it
+   `continue — finish the remaining tasks: <list>` (SendMessage) and repeats until every task is done. Never
+   tell it to skip, shorten or "write what you have". If the same task makes no progress across 3 resumes,
+   treat it as a blocker (rule 3).
+3. **Only a real blocker justifies `NOT RUN`**: missing input or access, Unity Editor open, a tool or script
+   that fails, a git conflict. The output then names the blocked task and the blocker
+   (`NOT RUN — <task>: <blocker>`), the stage status is `PARTIAL`, and later stages continue (protocol §4).
+   Running out of turns, time or context is never a blocker.
+4. **Small task lists.** Give each subagent at most about 4 tasks; split a bigger stage into sub-stages (S3a /
+   S3b / S3c below). The orchestrator pre-digests large inputs (for example the FAIL list of a QA run grouped
+   by system and case ID) so the subagent does not spend its turns reading raw files.
+5. **Status is honest.** A stage is `OK` only when every task finished; the run-log row lists each stage's status.
+
 ## S0 — Preflight (orchestrator)
 
 1. **Duplicate guard**: if `production/session-state/routine-log.md` already has a `pm-daily` row dated
@@ -52,17 +74,35 @@ Inputs and outputs per protocol §4. The agent writes `02-gdpm-report.md` (templ
   (`decision` item). No ID is allocated here.
 - Compute sprint progress from the daily plan, including off-plan work as scope creep.
 
-## S3 — QA (subagent `qa-lead`)
+## S3 — QA (three sub-stages, in order; each finished before the next)
 
-Reads **only** `03-handoff-to-qa.md` and `qa-automation/`. It must:
+QA reads **only** `03-handoff-to-qa.md` and `qa-automation/`. QA-domain edits are made in a worktree checked
+out detached at `origin/qa/weekly-automation` (`D:/Fork/Game-RPG-qainbox`, sparse checkout must include
+`/qa-automation/`), never in the owner folder.
+
+**S3a — Prepare (subagent `qa-lead`)**
 1. Update `qa-automation/knowledge/system-state.md` (current behaviour per system) from the hand-off.
-2. Add or change cases and break-case charters for the hand-off items (QA domain only).
-3. Run `qa-automation/scripts/run-weekly.ps1 -Project <QA worktree>` (path: `production/plans/pm-daily-migration.md`
-   Phase B.1; Saturday: add `-Deep ALL`). If the QA worktree path is not recorded yet, use the default project only when no Unity Editor process is
-   running; otherwise `SKIPPED — Editor open`. A run that did not happen is reported as `NOT RUN`, never as 0 FAIL.
-4. Verify each fix the hand-off lists; new failures → inbox notes (Source `qa-auto`).
-5. Write `04-qa-report.md` (template `qa-report.md`). QA commits its own files on `qa/weekly-automation`
-   as the runner already does.
+2. Add or change cases and break-case charters for the hand-off items (QA domain only), so the run in S3b
+   already covers them. Cases that test owner-accepted WIP (hand-off "known broken") become KNOWN, not deleted.
+3. Commit (`test(qa): pm-daily S3a cases + system-state <work date>`) and push to `qa/weekly-automation`.
+
+**S3b — Run (orchestrator)**
+1. `qa-automation/scripts/run-weekly.ps1 -Project <QA worktree> -NoSprintMerge` (path: `production/plans/pm-daily-migration.md`
+   Phase B.1; Saturday: add `-Deep ALL`), run in the background and wait for it. If the QA worktree path is not
+   recorded yet, use the default project only when no Unity Editor process is running; otherwise
+   `SKIPPED — Editor open`. A run that did not happen is reported as `NOT RUN`, never as 0 FAIL.
+   `-NoSprintMerge`: the PM worktree holds uncommitted reports at this point; the QA branch is merged in Persist.
+2. After the run, `git -C D:/Fork/Game-RPG status --porcelain` must match the state before the run. Tracked
+   files the runner deleted under `Assets/QA/Scenes` (known runner defect, 2026-11-27 and 2026-12-02) are
+   restored with `git -C D:/Fork/Game-RPG checkout HEAD -- <paths>` and listed in `04` and the run log.
+3. Pre-digest the results for S3c: totals, and the new FAIL / flaky list grouped by system with case IDs.
+
+**S3c — Analyse and report (subagent `qa-lead`)**
+1. Group the new FAILs by root cause: owner-accepted WIP, test defect / stale baseline, real regression.
+2. Verify each fix the hand-off lists (PASS / FAIL / NOT RUN + reason, case IDs); new failures → inbox notes
+   (Source `qa-auto`).
+3. Fix test defects and baselines found in step 1 (QA domain only), commit and push to `qa/weekly-automation`.
+4. Write `04-qa-report.md` (template `qa-report.md`).
 
 ## S4 — GD/PM final (subagent `producer`)
 
@@ -86,8 +126,11 @@ last Saturday.
 
 1. Commit `production/daily/<date>/*.md`, inbox notes and the playtest sheet as routine output
    (`chore(pm-daily): daily pipeline <work date>`) per protocol §3.
-2. Append the run-log row with per-stage status.
-3. Push notification: `Daily report <work date> ready — verdict <V>, <n> approval items, <m> overdue`.
+2. When S3b ran: merge the QA branch into the sprint branch from the PM worktree
+   (`git -C D:/Fork/Game-RPG-pm merge --no-ff origin/qa/weekly-automation -m "Merge qa/weekly-automation into sprint-NN (pm-daily <work date>)"`,
+   then push). A conflict → `merge --abort`, report it, leave the merge to the owner.
+3. Append the run-log row with per-stage status.
+4. Push notification: `Daily report <work date> ready — verdict <V>, <n> approval items, <m> overdue`.
 
 ## Output (chat, Vietnamese, under ~20 lines)
 ```
@@ -101,7 +144,9 @@ S0 <OK/...> · S1 <...> · S2 <...> · S3 <...> · S4 <...>
 
 ## Do not
 - Do not apply any approval item. Do not allocate bug IDs. Do not edit `.claude/`, `CLAUDE.md`, code or assets.
-- Do not report a stage as OK when it did not run.
+- Do not report a stage as OK when it did not run or did not finish every task.
+- Do not start the next stage while the current one has unfinished tasks; do not tell a subagent at its turn
+  limit to skip or shorten work — resume it (Stage completion rule).
 
 ## Next step
 The owner runs `/daily-review` in the morning to approve, reject, edit or carry the approval list. After a
