@@ -7,6 +7,9 @@ Built 2026-10-05 from `git log --follow` and the per-document trail in `docs/CHA
 Where neither source states a reason, the entry says so instead of guessing. From 2026-10-05 on,
 append entries by hand (template in `docs/systems/README.md`).
 
+## 2026-12-02 — daily-review A20261201-20: six rows re-verified
+- TD-025, TD-032, TD-040, TD-044 → CLOSED; TD-006 re-scoped to `SpawnCharacter.cs` only (S / Low / 4); TD-014 re-scoped to PlayMode tests (EditMode: 101 `[Test]`), unblocked. Evidence NOTE-20261201-4, re-checked against `Assets/` (STATIC). Owner approval 2026-12-02.
+
 ## 2026-11-28 — TD-022 resolved in code (doc-sync --auto)
 - **Commit:** `7a41d7c4` (2026-11-24, `sprint-24`); docs on `pm/doc-sync-2026-11-28`.
 - **Changed:** TD-022 row only. The register header (`Last updated: 2026-10-05`) and the other rows were not re-verified.

@@ -7,6 +7,9 @@ Built 2026-10-05 from `git log --follow` and the per-document trail in `docs/CHA
 Where neither source states a reason, the entry says so instead of guessing. From 2026-10-05 on,
 append entries by hand (template in `docs/systems/README.md`).
 
+## 2026-12-02 — daily-review A20261201-19: statsModifiers, ImpactType rule, owner rule Q5
+- `authoredModifiers` → `statsModifiers` (`343a3830`); new Detailed Rules bullets: `ImpactType` (value is a magnitude, serialized `impactType` Recovery = add / Reduction = subtract, applied by `StatSheet`; mirrors AB-E12) and owner rule Q5 / DEC-006 (permanent item modifiers use the receiver as source, no single item removable; timed statuses are their own `ActiveStatus` source). Owner approval 2026-12-02.
+
 ## 2026-11-14 — BUG-063 note re-synced to the stat split (doc-sync)
 - **Commit:** code `a0e250fb` (2026-11-09); doc change by `/doc-sync --auto` on `pm/doc-sync-2026-11-14`
 - **Sections touched:** top banner ("New since this GDD was authored")

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2289088622062752276}
   - component: {fileID: 5972698537148799152}
   - component: {fileID: 3282263910915662309}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: Takedamage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -617,6 +617,7 @@ MonoBehaviour:
   core: {fileID: 0}
   rb: {fileID: 0}
   dashEffectPrefab: {fileID: 2378406913456426731, guid: 124fbb2bbdc56874293d1cd442e0237a, type: 3}
+  dashPower: 0
 --- !u!1 &7081596654052828374
 GameObject:
   m_ObjectHideFlags: 0

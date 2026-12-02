@@ -19,10 +19,10 @@ MonoBehaviour:
   statusType: 1
   statusStatsEffect: {fileID: 11400000, guid: 813b6c7c0c915cd4e868bbae1d93d26d, type: 2}
   statModifier:
-    statsModifiers:
-    - targetStatType: 108
-      type: 200
-      value: 0.2
-      impactType: 1
+    GetStatsModifiers:
+    - TargetStatType: 0
+      Type: 100
+      ImpactType: 0
+      Value: 0
   syncedStatusType: 1
   duration: 5

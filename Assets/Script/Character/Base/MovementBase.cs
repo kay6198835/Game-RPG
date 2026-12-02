@@ -6,7 +6,7 @@ using UnityEngine;
 /// movement. Subclasses keep their own steering (input velocity / A* path following) and must
 /// respect <see cref="CanMove"/> and <see cref="SpeedMultiplier"/>.
 /// </summary>
-public abstract class MovementBase<TCore> : CoreComponentBase<TCore>, IMovement where TCore : CoreBase
+public abstract class MovementBase<TCore> : CoreComponentBase<TCore>, IMovement<TCore> where TCore : CoreBase
 {
     [SerializeField] protected Rigidbody2D rb;
 

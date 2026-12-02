@@ -2,6 +2,9 @@
 
 Newest first. Entries before 2026-10-05 reconstructed from `CLAUDE.md` history, `docs/CHANGELOG-DOCS.md` and `git log`.
 
+## 2026-12-02 — daily-review A20261201-8: Stats panel has no C key
+- README `Gameplay/` row: "StatsPanel … key C" → opens only on bonfire interaction (`UIEvents.RequestStats()`), no C key (owner, 2026-12-02).
+
 ## 2026-10-31 — `ON_PLAYER_READY` emitter (doc-truth re-sync)
 - **Commit:** `786c031b` / `6e484f0c` (on `origin/sprint-20`)
 - **Changed:** the player-ready event is emitted from `VitalStatsComponent.ReloadComponent()`; `Reborn()` is now `CharacterBase.Reborn()` → `core.ReloadCore()`.

@@ -104,8 +104,8 @@ re-synced 2026-08-20; design intent unchanged since 2026-07-13.
 | `RoomCell` has no alive-count field of any kind | **It has one, and it is the owner.** `RoomCell.EnemyCount` (`RoomCell.cs:22`) plus `OnDoneSpawnEnemy(int)`, `OnSpawnExtraEnemy()` and `OnEnemyDeath()`; at zero it emits `ON_CLEAR_ENEMY` (`RoomCell.cs:44-62`). `RoomGridController` forwards the three spawn/death events to the current cell |
 | `EventID` has 6 values; still no `ON_ENEMY_DEATH` / `ON_ROOM_CLEAR` | **20 values.** Both exist, plus `ON_DONE_SPAWN_ENEMY`, `ON_SPAWN_EXTRA_ENEMY`, `ON_PLAYER_DEATH`, `ON_REALOAD_GAME` and six `ON_*_STATS_*_UI` events. `ON_ROOM_CLEAR` still has no producer |
 | `DungeonRoomSO.RoomFile` has no `roomData` field | **Still true** — `roomName`, `filePath`, `roomType` only. Room→preset mapping remains the `MapModel.GetRandomRoom()` shuffle-bag |
-| BUG-ES-1 / BUG-033: `GetSpawnSet()` can return `null` and neither caller guards it | **Still live**, and now precisely locatable: `EnemySpawner.cs:62` reads `if (set.Count == 0 \|\| set == null)` — it dereferences `set` **before** the null test, so a `null` return NREs on that line. `LevelManager.SpawnRoomEnemies()` has the same gap at line 252 |
-| BUG-ES-2: two parallel spawn drivers, neither via `EnemyManager` | **Still true**, unchanged |
+| BUG-ES-1 / BUG-033: `GetSpawnSet()` can return `null` and neither caller guards it | **Resolved (re-verified 2026-12-02, STATIC).** `EnemySpawner.SpawnRoomEnemies()` (`EnemySpawner.cs:94-102`) tests `set == null \|\| set.Count == 0` before use, logs a warning and returns; `SpawnBoss()` guards a missing boss prefab and empty markers (`:57-69`). `LevelManager.SpawnRoomEnemies()` no longer exists — the method lives in `EnemySpawner`. BUG-033 FIXED (line 45). *Was (2026-07-13):* "Still live", and now precisely locatable: `EnemySpawner.cs:62` reads `if (set.Count == 0 \|\| set == null)` — it dereferences `set` **before** the null test, so a `null` return NREs on that line. `LevelManager.SpawnRoomEnemies()` has the same gap at line 252 |
+| BUG-ES-2: two parallel spawn drivers, neither via `EnemyManager` | **Resolved since `5e4ddb06` (2026-11-18; re-verified 2026-12-02, daily-review A20261201-18).** `EnemyManager` is the spawn driver: `RoomGeneraterController.LoadRoom()` calls `_enemyManager.SpawnBoss(spawnPositions)` for a `BossRoom` and `_enemyManager.SpawnRoom(spawnPositions)` otherwise (`RoomGeneraterController.cs:214-219`); `EnemyManager.SpawnRoom()` / `SpawnBoss()` forward to its `EnemySpawner` (`EnemyManager.cs:51-61`). `LevelManager` no longer has a `SpawnRoomEnemies()` driver. *Was (2026-07-13):* "Still true, unchanged" |
 | RNG is unseeded `UnityEngine.Random`, so AC-A3/A4 determinism is unreachable | **Still true**, unchanged |
 
 ### New findings from the 2026-08-20 audit
@@ -188,7 +188,19 @@ resized only when the enemy-type count changes):
 - `GetSpawnSet()` returns **`null`** (not an empty list) when `enemiesOfRoom.Count == 0` — this is
   **BUG-ES-1**, still unguarded by either caller (see Runtime drivers below).
 
-**Runtime drivers — two parallel, both still live:**
+> **Re-verified 2026-12-02 (daily-review A20261201-18) — one driver, through `EnemyManager`, since `5e4ddb06`
+> (2026-11-18).** `RoomGeneraterController.LoadRoom()`, for an uncleared room whose type does not auto-open,
+> calls `_enemyManager.SpawnBoss(spawnPositions)` for a `BossRoom` and `_enemyManager.SpawnRoom(spawnPositions)`
+> otherwise (`RoomGeneraterController.cs:207-219`; `spawnPositions` = the room's `Tile_Spawn_Enemy` cells; no
+> `EnemyManager` → error logged, nothing spawns). `EnemyManager.SpawnRoom()` / `SpawnBoss()` forward to its
+> `EnemySpawner` (error logged if none, `EnemyManager.cs:51-68`). `EnemySpawner.SpawnRoom()` draws
+> `roomModel = mapModel.GetRandomRoom()` and pool-spawns the `GetSpawnSet()` result at random markers;
+> `EnemySpawner.SpawnBoss()` pool-spawns the one `MapModel.EnemyModalBoss` at a random marker without
+> drawing from the bag. Both emit `ON_DONE_SPAWN_ENEMY` with the count. `EnemySpawner` no longer subscribes
+> `ON_GET_SPAWN_POSITIONS`, and `LevelManager` no longer has `SpawnRoomEnemies()`. BUG-ES-2 is resolved.
+> The two-driver description below is the 2026-07-13 snapshot, kept as history.
+
+**Runtime drivers (2026-07-13 snapshot — superseded, see note above) — two parallel, both still live:**
 1. **`EnemySpawner.cs`** (`Assets/Script/System/Enemy/`) — **no longer an empty stub.** `OnEnable`/`OnDisable`
    subscribe/unsubscribe `EventID.ON_GET_SPAWN_POSITIONS` → `OnDoneLoadRoomGrid(object obj)`. That
    handler casts `obj` to `List<Vector2Int>` (the marker positions — see Tile_Spawn_Enemy below), draws
@@ -202,7 +214,10 @@ resized only when the enemy-type count changes):
    drivers read a `[SerializeField] RoomModel roomModel` field independently — **BUG-ES-2** (duplicate
    spawn driver, neither routes through `EnemyManager`) is unchanged.
 
-**`EnemyManager.cs`** — unchanged since 2026-07-09, still exactly:
+**`EnemyManager.cs`** — *superseded 2026-12-02:* it is the pathfinding service and, since `5e4ddb06`
+(2026-11-18), the spawn driver (`SpawnRoom()`, `SpawnBoss()` forwarding to `EnemySpawner`; `Awake()` with a
+duplicate guard). It still owns no alive-count, no room lifecycle and no event subscriptions (those live in
+`RoomCell`). *Was (2026-07-13):* unchanged since 2026-07-09, still exactly:
 ```csharp
 public class EnemyManager : MonoBehaviour
 {
@@ -364,10 +379,12 @@ this method deterministically today.
 
 ### States and Transitions (per-room combat lifecycle) — **[PLANNED — not in code yet]**
 
-> The lifecycle below is **not implemented**. Today spawning is a manual Editor action
-> (`LevelManager.SpawnRoomEnemies()` via the "Spawn Enemy" button) with no state machine, door
-> lock, alive-count, or events. `EnemyManager` is the ratified runtime driver (ADR-0002) but has
-> not been written.
+> The lifecycle below is **not implemented as a state machine in `EnemyManager`**. Today (re-verified
+> 2026-12-02) spawning runs at room load: `RoomGeneraterController.LoadRoom()` → `EnemyManager.SpawnRoom()` /
+> `SpawnBoss()` → `EnemySpawner` (since `5e4ddb06`, 2026-11-18). The alive-count and the clear event live in
+> `RoomCell` (`EnemyCount`, `ON_CLEAR_ENEMY`), not in `EnemyManager`. *Was (2026-07-13):* "spawning is a manual
+> Editor action (`LevelManager.SpawnRoomEnemies()` via the "Spawn Enemy" button) … `EnemyManager` has not been
+> written."
 
 `EnemyManager` (singleton — ratified in ADR-0002) would drive the room state:
 
@@ -379,7 +396,9 @@ this method deterministically today.
 | `Cleared` | `aliveCount == 0` (or room spawns 0 enemies) | `EventManager.Emit(ON_CLEAR_ENEMY)` (existing subscriber opens doors) + `Emit(ON_ROOM_CLEAR)`; mark `RoomCell.IsCleared = true` | room re-entered while cleared → stay `Cleared` (no re-lock, no re-spawn) |
 
 A room that is **already cleared** on `ON_LOAD_MAP` would skip `Populating` entirely (doors stay
-open). None of this table is implemented — `EnemyManager` has no `Awake`, no state, no subscriptions.
+open). This table is not implemented as written — `EnemyManager` has an `Awake` (duplicate guard) and the
+`SpawnRoom()` / `SpawnBoss()` entry points (2026-11-18), but no state and no event subscriptions; the room
+state lives in `RoomCell`.
 
 ### Room → `RoomModel` Resolution (Open Q#4 — **RESOLVED 2026-07-13**)
 
