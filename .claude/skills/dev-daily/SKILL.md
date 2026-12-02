@@ -43,6 +43,14 @@ not already answer:
 **Consistency checks — ask whenever one fails:**
 - Every commit belongs to a work item; every work item has a status and a reason.
 - A commit message says "fix"/"sửa" without a bug or note ID → ask which defect.
+- Commit messages are free text (owner decision 2026-12-02: no bug ID / system convention required). So read
+  every commit's diff, not only its message, and map it to bugs / notes / systems yourself; ask the owner when
+  the mapping is not certain.
+- A commit touches a system its message does not name (e.g. a trap commit that also changes the player prefab,
+  layers or Physics settings — cause of BUG-137) → show a one-line summary of that file's diff and ask whether
+  it was intended.
+- Any prefab / scene / `ProjectSettings/` change to a layer, tag, collider, `LayerMask` or Physics collision
+  setting → always list it and ask, even when the commit message explains the commit.
 - A vague owner answer ("sửa dash", "update logic") → ask what exactly changed and what the player sees.
 - A changed file in an `Approved` system → ask whether the design changed.
 - Uncommitted changes exist → ask: commit now, or record as WIP (the 02:00 run cannot see them).

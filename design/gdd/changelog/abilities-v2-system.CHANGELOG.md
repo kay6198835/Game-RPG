@@ -4,6 +4,9 @@ Change log for [`design/gdd/abilities-v2-system.md`](../abilities-v2-system.md).
 this file records **when** it changed, **what** changed (**from → to**) and **why**. Newest first.
 Append entries by hand (template in `docs/systems/README.md`).
 
+## 2026-12-02 — AB-E17 wording aligned with AB-E5
+- AB-E17: "Its Payloads use `Recipient = Target` like any other" → "Its Payloads apply to `ctx.Target` — at that moment the caster — like any other Payload (AB-E5)". No behaviour change. Owner request 2026-12-02.
+
 ## 2026-12-02 — daily-review A20261201-5: `Recipient` only on Delivery (AB-E5 rewritten, AB-E18 withdrawn, EC-20 removed, OQ-19 added)
 - AB-E5 AS-BUILT "every effect names a `Recipient`" → CONFIRMED `[PLANNED]` "`Recipient` only on Delivery; a Payload always applies to `ctx.Target`"; AB-E18 withdrawn (text kept); EC-20 and the `DamageEffect` Caster warning dropped; `Recipient` tuning row moved to Delivery; OQ-19 (life steal → new Delivery with `TargetEffects` / `CasterEffects`, not scheduled); rule index (PLANNED 9 → 10, AS-BUILT 39 → 38, WITHDRAWN 3 → 4). Owner approval 2026-12-02. Code still has `Recipient` on every effect (change pending, not scheduled).
 
