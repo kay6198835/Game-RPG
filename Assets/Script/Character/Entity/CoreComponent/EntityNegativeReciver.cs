@@ -16,6 +16,7 @@ public class EntityNegativeReciver : NegativeReceiverBase<EntityCore>
 
     protected override void OnDamaged(float finalDamage, Vector2 attackPosition)
     {
+        base.OnDamaged(finalDamage, attackPosition);
         // NEED CHECK: removed — EntityUIController now redraws on IVitalComponent.CurrentStatsChanged.
         //entityUIController.UpdateUIHealth(UpdateUIHealth());
         entityMovement.SetPositionToCheck(attackPosition);
