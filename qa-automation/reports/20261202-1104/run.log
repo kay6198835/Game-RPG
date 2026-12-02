@@ -1,0 +1,18 @@
+[11:04:39] QA weekly run 20261202-1104, project D:ForkGame-RPG
+[11:04:39] RUNNER ERROR: git rev-parse --abbrev-ref HEAD (exit 128): fatal: cannot change to 'D:ForkGame-RPG': No such file or directory
+[11:04:39] at Git, D:\Fork\Game-RPG\qa-automation\scripts\run-weekly.ps1: line 59
+at <ScriptBlock>, D:\Fork\Game-RPG\qa-automation\scripts\run-weekly.ps1: line 184
+[11:04:39]   (ignored) git rev-parse --verify qa/weekly-automation (exit 128): fatal: cannot change to 'D:ForkGame-RPG': No such file or directory
+[11:04:39] PUSH FAILED for qa/weekly-automation: git push origin refs/heads/qa/weekly-automation:refs/heads/qa/weekly-automation (exit 128): fatal: cannot change to 'D:ForkGame-RPG': No such file or directory
+[11:04:39] exit 2
+[11:04:53] QA weekly run 20261202-1104, project D:/Fork/Game-RPG
+[11:04:56] sprint branch origin/sprint-25 at c6a8addcc3
+[11:04:56] merged origin/sprint-25 into qa/weekly-automation
+[11:04:57] change scan e169724c80..origin/sprint-25 -> deep P2 for: none
+[11:04:57] unity -batchmode -nographics -quit -projectPath "D:/Fork/Game-RPG" -logFile "D:\Fork\Game-RPG\qa-automation\reports\20261202-1104\unity-compile.log"
+[11:05:57] unity -batchmode -nographics -projectPath "D:/Fork/Game-RPG" -runTests -testPlatform EditMode -testResults "D:\Fork\Game-RPG\qa-automation\reports\20261202-1104\unit-results.xml" -logFile "D:\Fork\Game-RPG\qa-automation\reports\20261202-1104\unity-unit.log"
+[11:08:05] unity EditMode tests exit 0
+[11:08:06] EditMode tests: 101 case(s)
+[11:08:06] unity -projectPath "D:/Fork/Game-RPG" -executeMethod QA.Automation.Editor.QARunner.RunFromCommandLine -qaOut "D:\Fork\Game-RPG\qa-automation\reports\20261202-1104" -qaMax P1 -logFile "D:\Fork\Game-RPG\qa-automation\reports\20261202-1104\unity-run.log"
+[11:19:52] unity test run exit 1
+[11:19:59] PASS 190 / FAIL 26 / KNOWN 10 / SKIP 11 / OBSERVED 4; new FAIL: 0
