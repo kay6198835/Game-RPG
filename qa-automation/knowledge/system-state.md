@@ -15,7 +15,8 @@ Format per system:
 - Cases: <QA-XXX-NN, …>
 ```
 
-Last update: hand-off 2026-12-01 (build `sprint-25` @ `c6a8addc`). Previous QA run `20261202-0855`
+Last update: hand-off 2026-12-01 (build `sprint-25` @ `c6a8addc`); S3c triage of run `20261202-1104` added
+2026-12-02 notes under ENT and ITEM. Previous QA run `20261202-0855`
 (`38724ba8`, FAIL, built from the reverted pipeline run) is history only. Break-case charters:
 `qa-automation/cases/break-charters.md`. Cases marked "planned" in the catalog have no suite code yet
 (it lives in `Assets/QA/`, outside this stage's worktree); until it is written their checks run as the
@@ -68,6 +69,13 @@ listed MANUAL rows and charters, and S3b reports them NOT RUN with that reason.
   relaxed to "only along the push".
 - Run `20261202-0855` history: every QA-ENT-08.<Role> FAILed because the player hurtbox sat on layer Enemy (6)
   in that build; compare on `c6a8addc` and list only new FAILs as new.
+- 2026-12-02 (S3c, run `20261202-1104` on `c6a8addc`): carried, not new. Cause found: `9f90b230` (2026-11-29)
+  moved `PlayerTest.prefab` › `Takedamage` from layer Player (7) to Enemy (6); enemy masks are 128, so no enemy
+  damages the player (QA-ENT-08 × 10, QA-STATIC-08). Player weapons / abilities target layer 6, so the Paladin
+  most likely hits himself and dies (QA-CMB-02 / -03, QA-ABL-01.Paladin.*, cascade into QA-PLY-03 / -05.Archer).
+  Inbox NOTE-20261202-5. Re-check all of these on the first build that restores the layer.
+- BUG-133 measured (run `20261202-1104`): QA-ENT-11 PASS, enemy drift < 0.05 u during the take-damage state →
+  no enemy knockback at all (fix claim FAIL); the old wrong-way push (0.1 u, KNOWN in `20261127-0228`) is gone.
 - Break-case ideas: pooled re-spawn after being hit (movement state and turn-to-attacker reset?); two enemies
   hit in one frame.
 - Cases: QA-ENT-01…17, QA-ENT-08.<Role>, QA-ENT-18 (new), QA-ENT-19 (new), MAN-ENT-11, MAN-ENT-09;
@@ -93,6 +101,12 @@ listed MANUAL rows and charters, and S3b reports them NOT RUN with that reason.
   (missing guid `17e6d265…`, line 18) → about half of all rolls drop nothing (report the ratio, do not hide it).
   Pickup before `SetDataItem()` may NRE at `ItemController.cs:37` (`effects` null) — NOTE-20261202-2 second
   half, not triaged; report as an inbox note if seen.
+- 2026-12-02 (S3c): permanent item modifiers share the receiver as source since `00cc9e56` (owner Q5,
+  2026-11-28, `EffectReceiverBase.cs:72-75`): QA-ITEM-05 ("one new source per item") and QA-ITEM-08 ("each
+  pickup removable on its own") FAIL on stale expectations; suite change pending GD/PM confirmation of Q5.
+  BUG-132 (run `20261202-1104`): no nameless / invisible drop (QA-ITEM-02 drops `Item Test` with a sprite, unit
+  `CommittedDropTables_` PASS, no `Test.asset` finding) but the dead tier-50 row remains (QA-STATIC-02 guid
+  `17e6d265…`, QA-STATIC-10 "tier Rare 50 % but no item") → half the rolls drop nothing.
 - Break-case ideas: pickup in the spawn frame; 20+ drops in a row (no nameless / invisible item, no NRE).
 - Cases: QA-ITEM-01…12, QA-ITEM-10 (expected changed), QA-ITEM-13 (new), QA-ITEM-14 (new), QA-STATIC-02,
   QA-STATIC-09, QA-STATIC-10, MAN-ITEM-02, MAN-ITEM-05 (new); charter BC-20261201-06.
