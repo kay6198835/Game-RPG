@@ -7,6 +7,9 @@ Built 2026-10-05 from `git log --follow` and the per-document trail in `docs/CHA
 Where neither source states a reason, the entry says so instead of guessing. From 2026-10-05 on,
 append entries by hand (template in `docs/systems/README.md`).
 
+## 2026-12-02 — daily-review A20261201-18: EnemyManager is the spawn driver
+- BUG-ES-2 row, Runtime drivers block, `EnemyManager.cs` paragraph and the lifecycle note: "two parallel drivers, neither via `EnemyManager`" / "`EnemyManager` has no `Awake`" → one driver since `5e4ddb06` (2026-11-18): `RoomGeneraterController.LoadRoom()` → `EnemyManager.SpawnRoom()` / `SpawnBoss()` → `EnemySpawner` (boss from `MapModel.EnemyModalBoss`). Re-verified against code 2026-12-02 (STATIC). Owner approval 2026-12-02.
+
 ## 2026-11-28 — Debug emitter deleted (doc-sync --auto)
 - **Commit:** `070bc0a5` (2026-11-24, `sprint-24`); docs re-synced on `pm/doc-sync-2026-11-28`.
 - **Changed:** re-sync note under "The whole system is blocked downstream by TD-036".

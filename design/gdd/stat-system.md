@@ -105,8 +105,24 @@ different coefficients.
 >
 > Field names were disambiguated in the same pass — there were three things called `modifiers`:
 > `WeaponStats.modifiers` → **`WeaponStats.StatModifiers`**, and
-> `StatModifierGroup.modifiers` → **`StatModifierGroup.authoredModifiers`**. Authored data is
-> preserved through `FormerlySerializedAs`.
+> `StatModifierGroup.modifiers` → **`StatModifierGroup.authoredModifiers`**, renamed again in `343a3830`
+> to **`StatModifierGroup.statsModifiers`** (read through `GetStatsModifiers`). Authored data is
+> preserved through `FormerlySerializedAs("authoredModifiers")`.
+
+- **Modifier direction — `ImpactType`** `[IMPLEMENTED]` (owner, 2026-11-26; mirrors
+  [`abilities-v2-system.md`](abilities-v2-system.md) AB-E12). `StatModifier.value` is a **magnitude** and is
+  never negative (the constructor drops the sign and clamps to 0.1 … 999). The **serialized `impactType`** of
+  each row decides the sign: `Recovery` = add, `Reduction` = subtract. `StatSheet.ApplyModifiers` applies it
+  (`StatSheet.cs:189-190`: Reduction → `−Value`, Recovery → `+Value`), and every other reader of `Value`
+  (`EffectReceiverBase.AdjustCurrentStats` for current HP / Mana) checks `ImpactType` the same way. A
+  negative number in a data file is never how a reduction is written.
+- **Modifier sources — owner rule Q5** (DEC-006, approved 2026-12-02). **Permanent item modifiers use the
+  receiver as their source** (`EffectReceiverBase.AdjustMaxStats` → `AddModifiersFromSource(this, …)`,
+  `EffectReceiverBase.cs:72-75`): every permanent modifier of a character shares that one source, so they
+  stack, never expire, and are removed only all together (`RemoveModifiersFromSource(receiver)`) or by the
+  stat reload on respawn — **no single item can be removed on its own**. **Timed statuses are their own
+  source**: each `ActiveStatus` adds and removes its own modifiers (AB-E20, AB-E22). This narrows the
+  "owning instance" rule above for item pickups: an item instance is not a modifier source.
 
 > ✅ **Both defects found by the 2026-08-20 audit are now fixed.**
 >
@@ -114,7 +130,7 @@ different coefficients.
 >    against its own doc-comment and ADR-0001; two leaked `STR +1 Flat` modifiers reached
 >    `Assets/SO/Stat/PlayerStats.asset` and `Test.asset` and were committed to git. The assets were
 >    cleaned on `sprint-10`, and the attribute was removed on 2026-08-21, so the leak cannot recur.
->    Note the distinction that caused the confusion: `StatModifierGroup.authoredModifiers` (the
+>    Note the distinction that caused the confusion: `StatModifierGroup.statsModifiers` (was `authoredModifiers`; the
 >    bundle on `WeaponStats`) is **correctly** serialized and must stay that way — `SnS_Stat.asset`
 >    authors real data there. Only `Stat.modifiers`, the per-stat runtime list, is non-serialized.
 > 2. **Derived stats recalculate again.** `BaseStatsSO.RecalculateDerived()` previously skipped its

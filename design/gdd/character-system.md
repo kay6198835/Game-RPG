@@ -81,7 +81,7 @@ when to use a skill.
 | **Move** | MoveVector ≠ 0 | MoveVector = 0 | velocity = MoveVector × speed |
 | **Attack** | LMB + weapon equipped + `CanAttack` passes | `animationFinished` event | frozen (velocity = 0) |
 | **Skill** | E or RMB + `CanUseAbility` | `animationFinished` event | frozen (velocity = 0) |
-| **TakeDamage** | `INegativeReceiver.TakeDamage()` called | `animationFinished` event | frozen; knockback dir set |
+| **TakeDamage** | `INegativeReceiver.TakeDamage()` called | `animationFinished` event | frozen; hurt-animation facing set toward the attacker; pushed away by the hurtbox knockback (see Damage Rule › Knockback) |
 | **EquipUnequip** | F key + weapon nearby | `animationFinished` event | frozen |
 | **Interact** | G key + interactable nearby | `animationFinished` event | frozen |
 
@@ -105,7 +105,7 @@ Enter(player) → Activate() → Cast() [held] → Do() [released or DoNonCast t
 | **Idle** | Default; timer expires or enters first | Target detected OR `idleDurationTime` elapsed | random 45° wander |
 | **Move** | From Idle; target detected or wander timer | `moveDurationTime` elapsed (no target) OR attack range reached | towards target or random |
 | **Attack** | Within `rangeCheckAttack` + `CanAttack` passes | `animationFinished` event | frozen |
-| **TakeDamage** | `INegativeReceiver.TakeDamage()` called, health > 0 | `animationFinished` event | frozen; knockback dir set |
+| **TakeDamage** | `INegativeReceiver.TakeDamage()` called, health > 0 | `animationFinished` event | frozen; hurt-animation facing set toward the attacker; pushed away by the hurtbox knockback unless a boss (see Damage Rule › Knockback) |
 | **Death** | health ≤ 0 **[BUG — unreachable; see Edge Cases]** | despawn | frozen |
 
 **Target detection [BUG — disabled]:** the design is that `EntityInput.Update()` resolves a target within `rangeCheckFieldOfView` every frame. In source, the call is commented out — `EntityInput.cs:67` reads `//GetTargetInRange();`, and that method is the only writer of `targetTransform`. `TargetTransform` is therefore permanently `null`: enemies never detect the player, `EntityMoveState` always takes the no-target branch, and `EntityAttackState.cs:24` would NullRef if reached. Restore it **with** a null guard and `OverlapCircleNonAlloc` (TD-037 / TD-005).
@@ -129,8 +129,26 @@ INegativeReceiver.TakeDamage(int amountDamage, Vector2 attackPosition)
   - Player: `NegativeReciver` (a `CoreComponent<Core>`, *not* `Core` itself) — implemented, emits `ON_PLAYER_DEATH`
   - Enemy: **two** implementers, which is the defect. `EntityCore.TakeDamage()` throws `NotImplementedException` (BUG-042), while `EntityNegativeReciver.TakeDamage()` decrements its own `currentHealth`, resolves `PlayerInputHandler` off an `EntityCore` (→ NRE) and emits `ON_PLAYER_DEATH` on an *enemy* death (BUG-053)
   - Target shape per story S10-01: `EntityCore` is the sole implementer, health routed through `EntityStatsSO`, `EntityNegativeReciver.cs` deleted
-- `attackPosition` is used only to compute knockback direction — it does not affect damage amount
+- `attackPosition` is used only for direction — the knockback push and the hurt-animation facing (see below) — it does not affect damage amount
 - After health reaches 0, further `TakeDamage` calls are no-ops
+
+### Knockback (owner, 2026-12-02 — daily-review A20261201-6)
+
+- **Owner:** the shared hurtbox, `NegativeReceiverBase.OnDamaged` (the side-effect hook that runs after HP was
+  reduced). One rule for the player and for enemies; a subclass may add side effects but must not drop the push.
+- **Push direction:** `victim position − attacker position`, normalized — the victim is pushed **away** from the
+  attack position.
+- **Hurt animation facing:** the TakeDamage animation **faces the attacker** (`attacker position − victim
+  position`). This is a **separate vector** from the push: the character looks at the hit's source while it
+  slides away from it. The two must not share one field.
+- **Strength:** a tuning knob, default **0.3 units over 0.1 s** (see Tuning Knobs).
+- **Bosses are not pushed** (they still play the hurt reaction).
+- **No push on a lethal hit:** the hit that brings HP to 0 goes to death with no knockback.
+- **Code status (2026-12-02):** BUG-133 open — the push is not effective yet. `NegativeReceiverBase.OnDamaged`
+  calls `IMovement.ApplyKnockback(direction, TAKE_DAMAGE_FLAG_DURATION)` with a unit vector (≈ 0.1 u, no
+  strength knob); `EntityNegativeReciver.OnDamaged` overrides it without calling the base (enemies are not
+  pushed); a lethal hit already returns before `OnDamaged`. The facing / push split is not in code:
+  `CharacterInputBase` keeps one `hitDirectionVector`.
 
 ---
 
@@ -151,9 +169,17 @@ entityArmor     = baseArmor + modifiersArmor           [defined, NOT applied in 
 finalDamage     = rawDamage                            [CURRENT — no armor reduction]
                   [PLANNED: finalDamage = rawDamage - target.entityArmor]
 
-# Knockback direction
-knockbackDir    = Atan2((attackPos - entityPos).x, (attackPos - entityPos).y)
+# Hurt-animation facing (faces the attacker)
+hurtFacingDir   = Atan2((attackPos - victimPos).x, (attackPos - victimPos).y)
                   → converted to degrees → quantized to 8 directions (45° bins, 0=NE…7=N)
+
+# Knockback push (away from the attacker) — separate vector from hurtFacingDir
+pushDir         = normalize(victimPos - attackPos)
+pushDisplacement = pushDir × knockbackDistance        over knockbackDuration
+                  default knockbackDistance = 0.3 u, knockbackDuration = 0.1 s
+                  → push speed = 0.3 / 0.1 = 3 u/s for 0.1 s
+pushDisplacement = 0  when the victim is a boss, or when the hit is lethal
+                  [CURRENT: unit vector over TAKE_DAMAGE_FLAG_DURATION ≈ 0.1 u; enemies not pushed — BUG-133]
 ```
 
 ---
@@ -169,6 +195,9 @@ knockbackDir    = Atan2((attackPos - entityPos).x, (attackPos - entityPos).y)
 | `EntityStatsSO.ModifiersAmor` read | ✅ **RESOLVED (re-synced 2026-10-09)** — `EntityStatsSO.cs` was deleted (`b0512f4`); entities use `EnemyStatSO : BaseStatsSO` (NEW-2 FIXED). *Was:* **[BUG — still open, 12 weeks]** getter is `get => ModifiersAmor;` and the setter also reads and writes itself → `StackOverflowException`, which is uncatchable and kills the Editor rather than logging. Latent only because armour is not applied in the damage formula yet (`EntityStatsSO.cs:45-56`, TD-011) | Fix getter/setter to use the lowercase `modifiersAmor` field |
 | Skill used without weapon | `AbilityHolder` may invoke skill while `WeaponHolder.Weapon == null` — unchecked | `PlayerBasicState` should gate skill check on `WeaponHolder.Weapon != null` |
 | Enemy attack at edge of chase range | Possible: entity attacks at range 10f then exits attack but re-enters immediately | `rangeCheckAttack` must be ≤ chase range; gate checked each frame |
+| Knockback on a lethal hit | No push: `TakeDamage` returns before `OnDamaged` when the hit is lethal | No push; the character goes to its death state (A20261201-6) |
+| Knockback on an enemy / a boss | **[BUG-133]** `EntityNegativeReciver.OnDamaged` overrides the base without calling it — no enemy is pushed | Every non-boss enemy is pushed like the player; a boss is never pushed (A20261201-6) |
+| Attack position equals the victim position (zero vector) | `normalized` of a zero vector is zero — no push, facing unchanged | No push and keep the previous facing; never divide by zero |
 | `AnimationPlayerController.OnEnable` | ✅ **RESOLVED** — line 21 registers `EndAnimation`, mirrored at line 29 (Bug #9) | — |
 
 ---
@@ -203,6 +232,9 @@ All values live in ScriptableObject assets — never hardcode in state classes.
 | Enemy move duration | `EntityData` | `moveDurationTime` | varies | Seconds before idle |
 | Enemy chase range | `EntityData` | `rangeCheckChase` **[GAP — field still missing]** | — | Max pursuit distance. Note: the literal `10` at `EntityMoveState.cs:27` is a no-target **timeout in seconds** after the rewrite, not a chase range (TD-019) |
 | Ability cooldown | per `ActivateSkill` SO | per-skill field | varies | Set in `Exit()` phase |
+| Hit knockback distance | **[PLANNED — field not in code, BUG-133]** | `knockbackDistance` | 0.3 u (feel knob; try 0.2–0.5) | Distance a non-lethal hit pushes the player or a non-boss enemy away from the attacker (A20261201-6) |
+| Hit knockback duration | **[PLANNED]** today `GameConstants.SettingStats.TAKE_DAMAGE_FLAG_DURATION` | `knockbackDuration` | 0.1 s (feel knob) | Time over which the push distance is covered |
+| Knockback immunity | **[PLANNED]** | per character (bosses) | bosses = immune | A boss plays the hurt reaction but is not pushed |
 
 ---
 
@@ -225,7 +257,9 @@ All values live in ScriptableObject assets — never hardcode in state classes.
 
 ### Player Damage & Death
 - [ ] `INegativeReceiver.TakeDamage()` decrements `PlayerData.currentHealth`
-- [ ] Knockback direction in TakeDamage animation matches attacker position
+- [ ] On a non-lethal hit the TakeDamage animation **faces the attacker** (8-direction bin of `attacker − player`)
+- [ ] On a non-lethal hit the player is pushed **away** from the attacker by 0.3 u (± 0.05 u) over 0.1 s — **currently false** (BUG-133)
+- [ ] On a lethal hit the player is not pushed
 - [ ] `currentHealth ≤ 0` emits `ON_PLAYER_DEATH`; scene reloads to StartScene
 
 ### Enemy AI
@@ -237,6 +271,8 @@ All values live in ScriptableObject assets — never hardcode in state classes.
 
 ### Enemy Damage & Death
 - [ ] `INegativeReceiver.TakeDamage()` decrements entity health via `EntityStatsSO.ModifiersHealth` — **currently false**: damage goes to `EntityNegativeReciver.currentHealth` instead (TD-036)
-- [ ] TakeDamage state plays stun + directional knockback animation
+- [ ] TakeDamage state plays the stun / hurt animation facing the attacker
+- [ ] A non-boss enemy hit (non-lethal) is pushed away from the attacker by 0.3 u (± 0.05 u) over 0.1 s — **currently false** (BUG-133: the entity override skips the push)
+- [ ] A boss hit is not pushed; a lethal hit pushes no enemy
 - [ ] `health ≤ 0` transitions to `EntityDeathState`; entity despawns
 - [x] `EntityDeathState` extends `EntityState` (not MonoBehaviour) — done

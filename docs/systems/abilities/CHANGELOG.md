@@ -2,6 +2,9 @@
 
 Newest first. Entries before 2026-10-05 reconstructed from `CLAUDE.md` history, `docs/CHANGELOG-DOCS.md`, the bug files and `git log`.
 
+## 2026-12-02 — daily-review A20261201-21: StatusType 21-26 documented
+- README "Status" list gains item 5: `StatusType` 21-26 (Bleed, RapidFire, HuntersMark, Longshot, Blind, Deadeye) with config rows; stale `Knockback` 17 / `Stun` 19 enum comments noted. Also added to `design/balance/status-debuff-stat-combos.md` section 4 (no changelog there). Owner approval 2026-12-02.
+
 ## 2026-11-28 — Code table re-synced (doc-truth, doc-sync --auto)
 - **Commit:** `f2a580b2` (folder `SpawnMono/` → `SpawnMonoEffect/`, new `SpawnMono/Trap`), `bb142acc` (`Core/ActiveStatus`), `00cc9e56` (`ImpactMono/SourceEffect` deleted); docs on `pm/doc-sync-2026-11-28`.
 - **Changed:** README code table only (`Core/`, `Conditions/`, `Runtime/` rows) and the `Last verified` line.
