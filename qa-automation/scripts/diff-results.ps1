@@ -28,11 +28,19 @@ $runInfo = if (Test-Path $RunInfoFile) { Get-Content -Raw -Encoding UTF8 $RunInf
 $impactFile = Join-Path $OutDir 'change-impact.json'
 $impact = if (Test-Path $impactFile) { Get-Content -Raw -Encoding UTF8 $impactFile | ConvertFrom-Json } else { $null }
 $known = (Get-Content -Raw -Encoding UTF8 $KnownFile | ConvertFrom-Json).issues
+# An entry with "accepted" (an owner approval item, e.g. A20261201-7) instead of "bug" covers owner-accepted
+# WIP: it has no bug file, is always open, and is reported as 'WIP <item>'. Remove it when the owner closes the item.
+foreach ($k in @($known)) {
+    if (-not ($k.PSObject.Properties.Name -contains 'bug') -and ($k.PSObject.Properties.Name -contains 'accepted')) {
+        $k | Add-Member -NotePropertyName bug -NotePropertyValue "WIP $($k.accepted)"
+    }
+}
 $bugsDir = Join-Path $Repo 'production\qa\bugs'
 
 # --- bug file status ----------------------------------------------------------------------------------
 $bugCache = @{}
 function BugState([string]$bug) {
+    if ($bug -like 'WIP *') { return 'open' }
     if ($bugCache.ContainsKey($bug)) { return $bugCache[$bug] }
     $file = Join-Path $bugsDir "$bug.md"
     $state = 'missing'

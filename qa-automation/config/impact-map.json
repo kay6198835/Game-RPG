@@ -12,6 +12,7 @@
     { "pattern": "^Assets/Script/Character/Base/(AbilityHolderBase)", "systems": ["ABL"], "label": "Shared ability holder" },
     { "pattern": "^Assets/Script/Character/Base/(WeaponHolderBase)", "systems": ["CMB"], "label": "Shared weapon holder" },
     { "pattern": "^Assets/Script/Character/Base/(VitalStatsBase|StatHandlerBase|NegativeReceiverBase|EffectReceiverBase)", "systems": ["VIT"], "label": "Shared vitals / stats / damage" },
+    { "pattern": "^Assets/Script/Character/Base/MovementBase|^Assets/Script/Interface/IMovement", "systems": ["VIT"], "label": "Movement / knockback (hurtbox pipeline, BUG-133)" },
     { "pattern": "^Assets/Script/Character/Base/(CharacterData|CharacterBase)", "systems": ["PLY"], "label": "Shared character data" },
     { "pattern": "^Assets/Script/Character/Base/", "systems": ["PLY"], "label": "Shared character base (state machine, core hub)" },
     { "pattern": "^Assets/Script/System/Abilities/", "systems": ["ABL"], "label": "Abilities v2" },
@@ -28,6 +29,7 @@
     { "pattern": "^Assets/Script/Map/|^Assets/Script/LevelEdit/|^Assets/Script/Database-SO/|^Assets/Data/Json/Room/", "systems": ["MAP"], "label": "Map / rooms / level data" },
     { "pattern": "^Assets/Script/Manager/EventManager", "systems": ["EVT"], "label": "Event bus" },
     { "pattern": "^Assets/Script/UIFlow/|^Assets/Script/UI/", "systems": ["UI"], "label": "UI" },
+    { "pattern": "^Assets/Script/Config/StatusStatsEffect", "systems": ["ABL"], "label": "Status type config (AB-E13)" },
     { "pattern": "^Assets/Script/Interface/", "systems": ["PLY"], "label": "Shared interfaces" },
     { "pattern": "^Assets/Script/FastTest/", "systems": ["QA"], "label": "Debug / test harnesses" },
     { "pattern": "^Assets/SO/Skill/", "systems": ["ABL"], "label": "Ability assets" },
@@ -61,6 +63,8 @@
     { "pattern": "^Assets/Script/Character/Entity/|^Assets/Script/Character/Player/CoreComponent/(ResourceReceiver|Interact)|^Assets/Script/Character/Player/States/PlayerResourceReceiverState|^Assets/Prefab/Item/", "alsoCheck": ["ITEM"], "why": "Item drop on enemy death and the player pickup (QA-ITEM-02..04) run in the ENEMY scene" },
     { "pattern": "^Assets/Script/System/Item/|^Assets/SO/Item/", "alsoCheck": ["ENT"], "why": "ItemSpawner listens to ON_ENEMY_DEATH; QA-ITEM-02..04 live in the enemy suite" },
     { "pattern": "^Assets/Script/System/Pathfinding/", "alsoCheck": ["ENT"], "why": "Enemy wander and chase (QA-ENT-10 / QA-ENT-15) path on a PathfindingGrid" },
+    { "pattern": "^Assets/Script/Interface/IMovement|^Assets/Script/Character/Base/(MovementBase|CharacterInputBase)", "alsoCheck": ["ENT", "PLY"], "why": "Knockback and hit facing run for the player and every enemy (QA-ENT-11 drift, QA-VIT-17, QA-ENT-18)" },
+    { "pattern": "^Assets/Script/Config/StatusStatsEffect", "alsoCheck": ["STATIC"], "why": "StatusType values must stay unique, one config row each (QA-STATIC-14)" },
     { "pattern": "\\.asset$", "alsoCheck": ["STATIC"], "why": "Asset edits: missing script / orphaned key / saved-modifier checks" }
   ],
   "systemToGroup": {
