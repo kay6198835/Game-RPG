@@ -322,7 +322,7 @@ namespace QA.Automation
                     AnimatorClipInfo[] clips = P.Anim.GetCurrentAnimatorClipInfo(0);
                     AnimatorStateInfo info = P.Anim.GetCurrentAnimatorStateInfo(0);
                     Note($"animator at {t:0.000}s: clip {(clips.Length > 0 ? clips[0].clip.name : "none")}, normalized {info.normalizedTime:0.00}, in transition {P.Anim.IsInTransition(0)}, velocity {(body != null ? body.velocity.ToString() : "-")}");
-                    Note($"  movement at {t:0.000}s: PlayerMovement.MoveSpeed {movement?.MoveSpeed:0.##}, Dash() called {(effectField?.GetValue(movement) != null)}, hurtbox enabled {(hurtbox != null ? hurtbox.enabled.ToString() : "?")}, movement body is the player body {ReferenceEquals(rbField?.GetValue(movement), body)}");
+                    Note($"  movement at {t:0.000}s: PlayerMovement.MoveSpeed {movement?.MoveSpeed:0.##}, Dash() called {(effectField?.GetValue(movement) != null)}, hurtbox enabled {(hurtbox != null ? hurtbox.enabled.ToString() : "?")}, movement body is the player body {ReferenceEquals(rbField?.GetValue(movement), body)}, knocked back {movement?.IsKnockedBack}, CanMove {movement?.CanMove}, HP {_rig.Hp:0.##}, live summons {FindObjectsOfType<SpawnMono>().Count(s => s.isActiveAndEnabled)}");
                 }
                 if (!inDash && wasDash && exitAt < 0f) exitAt = t;
                 wasDash = inDash;
