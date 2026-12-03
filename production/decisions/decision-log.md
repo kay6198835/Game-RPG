@@ -47,8 +47,8 @@ Migration: open bug-inbox notes marked "Needs owner" are proposed as `decision` 
 | Options | Recorded as decided (items B1, B2, B3, N7) |
 | Due | — |
 | Status | Decided |
-| Outcome | B1: any spawn failure, or a combat / boss room that spawns 0 enemies, is a data bug — `LogError`, never auto-open the doors (B2 merged into B1). B3: no Puzzle or Secret rooms. N7: bonfires go in upgrade rooms; the Start-room bonfire is for testing only. 2026-12-03 addition: the Buff room type joins the auto-open list (Shop / Rest / Treasure / Buff) — 2026-12-03 |
-| Follow-up | A20261202-4 (BUG-096 re-scope), A20261202-17 (map-system GDD), Dev task: Buff room auto-open |
+| Outcome | B1: any spawn failure, or a combat / boss room that spawns 0 enemies, is a data bug — `LogError`, never auto-open the doors (B2 merged into B1). B3: no Puzzle or Secret rooms. N7: bonfires go in upgrade rooms; the Start-room bonfire is for testing only. 2026-12-03 addition (owner Q4): the Buff room must open on entry. Already true — `BuffRoom_PowerShrine` is authored as `RoomType.TreasureRoom` (`roomType: 4` in `Maze_Storage.asset`), which is in `AutoOpenRoomTypes` (`RoomGeneraterController.cs:300-305`); no code change. There is no separate Buff room type — 2026-12-03 |
+| Follow-up | A20261202-4 (BUG-096 re-scope), A20261202-17 (map-system GDD: Buff room = TreasureRoom), QA-MAP-11 manual door check |
 
 ### DEC-010 — Demo UI scope
 
