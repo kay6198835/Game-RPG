@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: erika_attack_up45_State1_dir3
+  m_Name: erika_attack_up45_State1_dir3
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -90,8 +90,6 @@ AnimationClip:
       value: {fileID: 5304451724556024210, guid: d0805b19eabcb6945b9523714daeb882, type: 3}
     - time: 1.1333333
       value: {fileID: -1556424698009327005, guid: d0805b19eabcb6945b9523714daeb882, type: 3}
-    - time: 1.1666666
-      value: {fileID: -6176862679855422358, guid: d0805b19eabcb6945b9523714daeb882, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -149,13 +147,12 @@ AnimationClip:
     - {fileID: -4916887735259383210, guid: d0805b19eabcb6945b9523714daeb882, type: 3}
     - {fileID: 5304451724556024210, guid: d0805b19eabcb6945b9523714daeb882, type: 3}
     - {fileID: -1556424698009327005, guid: d0805b19eabcb6945b9523714daeb882, type: 3}
-    - {fileID: -6176862679855422358, guid: d0805b19eabcb6945b9523714daeb882, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 1.1999999
+    m_StopTime: 1.1666666
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -189,7 +186,7 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 1.1666666
+  - time: 1.1333333
     functionName: AnimationFinishTrigger
     data: 
     objectReferenceParameter: {fileID: 0}
