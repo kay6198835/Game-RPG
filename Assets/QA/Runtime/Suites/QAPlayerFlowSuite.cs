@@ -288,6 +288,10 @@ namespace QA.Automation
         private IEnumerator CaseDash()
         {
             yield return WaitIdle();
+            // The probe target has a solid collider and earlier cases leave it wherever they placed it; for the
+            // third class it sat in the dash lane and stopped the body dead (run 20261203-1146). Park it below.
+            Note($"probe target was at {(Vector2)target.transform.position}, player at {(Vector2)P.transform.position}");
+            target.MoveTo((Vector2)P.transform.position + Vector2.down * 6f);
             Vector2 aim = (Vector2)P.transform.position + Vector2.right * 3f;
             _input.AimAt(aim);
             yield return Frames(2);
