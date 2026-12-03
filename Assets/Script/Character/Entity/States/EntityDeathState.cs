@@ -1,4 +1,4 @@
-public class EntityDeathState : EntityBasicState
+public class EntityDeathState : EntityState
 {
     public EntityDeathState(Entity etity, EntityStateMachine stateMachine, EntityData entityData, string animBoolName) : base(etity, stateMachine, entityData, animBoolName)
     {
@@ -7,7 +7,6 @@ public class EntityDeathState : EntityBasicState
     public override void Enter()
     {
         base.Enter();
-        entityMovement.StopMove();
     }
 
     public override void LogicUpdate()

@@ -3,8 +3,8 @@
 Date: 2026-12-03
 Sprint: sprint-25
 Branch: origin/feature/fix-bug-sprint-25
-HEAD: 3c76c27d
-Confirmed by owner: yes — 2026-12-03 14:10 ICT
+HEAD: 071a405f
+Confirmed by owner: yes — 2026-12-03 14:10 ICT; addendum confirmed — 2026-12-03 15:01 ICT
 
 ## 1. Work done
 | # | Item | Why | Commits / files | Status (done / partial / WIP / experiment) |
@@ -14,7 +14,12 @@ Confirmed by owner: yes — 2026-12-03 14:10 ICT
 | 3 | Paladin kit: numbers tuned, then effects chosen from the class design (owner picks S1, C1, B1, A1): Blessed Slash lifesteal, Consecrate Weaken, Blessing Might + Haste (heal unlinked), Avatar of Light heal + IronSkin + Blur + Regeneration (HP cost removed) | Paladin abilities were "DPS-negative" and had missing or wrong-kind effects (NOTE-20261203-1 context). Spec: `memory/paladin-kit-quick-spec-2026-12-03.md`. Also covers part of S25-12 (zero-value Paladin effects re-authored) | `f9b5ad7`, `b99ac82`; `Assets/SO/Skill/Paladin/Ability/**` | done (data); not tested in Play Mode |
 | 4 | Not Dev work — QA / pipeline domain, listed for completeness: dash probe changes in `QAPlayerFlowSuite.cs` (`2a93368c`, `f08aa897`, `28555644`); automated QA runs `20261203-1111`, `-1133`, `-1146`, `-1200` (all FAIL); `/pm-daily` dash verification (`86d26610`); `/daily-review` applies (`6c7fcb33` BUG-130 FIXED, `6b0266f3` BUG-137/130 closed, BUG-100 fixed, inbox triage); merges | Pipeline output | see commits | — |
 
-All kit assets were written as YAML outside the Editor; no C# change. Built in PR kay6198835/Game-RPG#76 (merged).
+| 5 | Owner decisions of 2026-12-02 implemented (Claude, on owner request in the review session): DEC-013 dash cooldown (`DASH_COOLDOWN` 0.5 s placeholder) + Root / Stun block the dash (`PlayerMovement.CanDash`); B1 `EnemySpawner` spawn failures and 0-enemy rooms log `LogError`, doors stay shut; C8 gameplay input off while a pausing panel is open (`UIEvents.GamePausedChanged`); C9 gameplay key-rebinding rows hidden; C10 Skill tree tab / K key / EXP bar / Character-tab EXP line removed; D6 drop tween scale 0 → 5; D8 `PlatiumOre 0-5` deleted; E-2 `ResourceType` field + enum deleted | Owner decisions DEC-009 … DEC-013 (approved 2026-12-03 `/daily-review`) | `3cbb1ebb` (merged into `sprint-25` `e0b4dfa5`) | done (headless compile passes); not tested in Play Mode |
+| 8 | Death states no longer re-enter themselves: `PlayerDeathState : PlayerState` (was `PlayerDisadvantageState`, whose `LogicUpdate` called `ChangeState(DeathState)` every frame) and `EntityDeathState : EntityState` (was `EntityBasicState`); `EntityDeathState.Enter()` no longer calls `entityMovement.StopMove()` | Residual of S25-03 found in review (Exit / Enter and a `"Death: Exit"` log every frame) | `071a405f` | done; not tested in Play Mode. Check: an enemy killed while moving must not slide (StopMove removed); `.claude/rules/ai-code.md` still says `EntityDeathState : EntityBasicState` |
+| 6 | Hawk Eye animation re-reference: 24 clips (State 1–3 × 8 directions) now use the Erika buff sprites; clip length 5 s → 0.27 s; events kept (Start / OnAction / FinishTrigger) | Use the new buff art (`23a40ce8`) for Hawk Eye | `eb69b177`; `Assets/Animation/Player/Archer/Ability-Skill/Hawk Eye/**` | partial — every direction points at `erika_buff_dir6.png`; owner fixes per-direction sheets tomorrow |
+| 7 | `RecoveryReductionPerTimeForDuration.OnValidate`: forces `statusType = None` / `statusStatsEffect = null` and converts non-vital rows to HP (same rule as `RecoveryReductionStatsEffect`) | A per-time effect changes **current** HP / Mana permanently, tick by tick; it is not a timed max-stat change that reverts, so it carries no status (owner) | `071a405f` | done; not tested in Play Mode |
+
+All kit assets were written as YAML outside the Editor; no C# change in items 1–3. Built in PR kay6198835/Game-RPG#76 (merged).
 
 ## 2. Bugs touched
 | Bug / note | What was done | Tested in Play Mode? | Confidence (high / medium / low) |
@@ -23,11 +28,15 @@ All kit assets were written as YAML outside the Editor; no C# change. Built in P
 | NOTE-20261203-8 | Piercing Shot debuff row (`STR`, Recovery, 0 on a Slow status) re-authored as ArmorBreak Defense −30 % 6 s in `a68c087`. Proposed outcome: Resolved | no | medium |
 | S25-12 (DEC-005) | Paladin zero-value effects re-authored (Blessed Slash lifesteal HP +10, Avatar heal +100, `Gain For Time Effect` now Blur Evasion +15 / MS +10 %, 10 s) | no | medium |
 | BUG-100 | No change today. FIXED (STATIC) since 2026-12-03 `/daily-review`; owner asks QA to verify it today so it can close | no | medium |
+| BUG-122, BUG-086, BUG-065 (S25-03) | No code change today. Owner reports the death flow done: `PlayerDeathState` emits `ON_PLAYER_DEATH` on `AnimationOnAction` (`49c58e35`); all 24 death clips (8 per class) carry `AnimationOnAction` and do not loop (QA-STATIC-13 PASS); QA-VIT-07 and QA-VIT-08 PASS at runtime (runs `20261203-0907`, `-1200`); after the event `PlayerManager` despawns the player (DEC-004), so no slide after death (BUG-065). Pipeline: re-check and propose Closed. The per-frame self re-entry found in review is fixed in `071a405f` (item 8); the comment at `PlayerDisadvantageState.cs:20` is now stale | no (QA runtime PASS) | high |
+| BUG-096 | B1 part done in `3cbb1ebb` (`LogError` on every `EnemySpawner` failure path); manual door check QA-MAP-11 still owner work | no | medium |
 | BUG-113 | No change today. Still Open in its bug file, but at HEAD `StatSheet.GetStatValue()` returns `FinalValue` (`Assets/Script/System/StatSystem/StatSheet.cs:43`) and `VitalStatsBase.Recovery()` clamps to it (`Assets/Script/Character/Base/VitalStatsBase.cs:92`), so the one-max-definition fix looks present. Owner asks QA to verify it today | no | low (not traced to a commit) |
 
 ## 3. Pending
 - Kit runtime check in the Editor (Console import errors, each ability in Play Mode) — waiting on the owner (tomorrow).
 - GDD updates for the three kits — waiting on a `gdd` approval item in `/daily-review`.
+- Hawk Eye per-direction sprite sheets (`eb69b177`) — owner, tomorrow.
+- Minimap (C10): check that `MapGridController` is active in `LoadRandomMap` — owner.
 
 ## 4. Risk accepted
 | Risk | Why accepted | Until |
@@ -43,6 +52,7 @@ All kit assets were written as YAML outside the Editor; no C# change. Built in P
 - Mage and Archer kits replace the kits in `design/gdd/class-abilities-archer-mage.md` (Mage M1–M4, Archer A1–A4, "Unbound shell" row) — intended? yes — update the GDD from the two memory specs (`gdd` approval item).
 - Paladin values replace the placeholder Paladin values listed as-built in `design/gdd/abilities-v2-system.md` and fill the Paladin self-heal / self-buff intent in `class-abilities-archer-mage.md` — intended? yes — update the GDD from `memory/paladin-kit-quick-spec-2026-12-03.md`.
 - Archer slot 3 now binds `Piercing Shot Ability.asset` instead of `Rain Arrows.asset` (unbound, kept) — intended? yes.
+- Per-time vital effects carry no status (item 7): extends the AB-E13 exception (owner Q2, 2026-12-03) from instant to per-time vital effects. Opening a DoT / HoT asset (Burn, ManaBurn, Bleed, Regeneration rows of the kits) in the Editor now clears its `statusType` — intended? yes — update `abilities-v2-system.md` AB-E13 (`gdd` approval item).
 - No rule or flow change.
 
 ## 6. Decisions made today
@@ -50,6 +60,9 @@ All kit assets were written as YAML outside the Editor; no C# change. Built in P
 - `RecoveryReductionStatsEffect` instant change without status is by design — the assets were wrong, not the system.
 - Stats are designed from the class design, not from what code reads today: AttackSpeed, Evasion and player Defense are unfinished features.
 - Paladin kit: S1, C1, B1, A1.
+- DEC-007 (4th Archer skill): no new skill. All three classes now bind four abilities — Paladin: Blessed Slash, Consecrate, Blessing, Avatar of Light; Archer: Hawk Eye, Kick-back Trap, Volley, Piercing Shot; Mage: Fireball, Chain Lightning (Thunderbolt), Frost Nova (Frozen), Meteor. Close DEC-007 and drop the skill task from S25-F1.
+- `RecoveryReductionPerTimeForDuration` reduces / restores the current vital permanently over time and carries no `StatusType` (same as the instant effect).
+- The Mage / Archer WIP hold (A20261201-7, NOTE-20261202-3) ends: QA reports ability results for every class from now on.
 
 ## 7. Open questions / unsure
 - None.
@@ -59,11 +72,14 @@ All kit assets were written as YAML outside the Editor; no C# change. Built in P
 - Please verify today (owner request):
   - BUG-100: two overlapping timed buffs plus an item buff on the same character; let one timed buff expire — the other timed buff and the item buff stay (stat sheet values). Pass closes the bug.
   - BUG-113: equip gear with +HP (or a max-HP buff), take a small hit, heal — HP must rise and never drop below the pre-heal value; HUD max HP / Mana must include the gear; enemy HP bar never above 100 %. If it passes, propose FIXED + Closed with the fixing commit.
-- Known broken, do not report: no UI or VFX for statuses; Mage area abilities show lightning placeholder VFX; AttackSpeed / Evasion / player Defense changes have no gameplay effect; Piercing Shot does not pierce.
+- Abilities: the WIP hold is over — run and report every ability case (QA-ABL-01 / -02 / -03) for all 12 abilities of Paladin, Archer and Mage; failures are real results now.
+- S25-03 death flow: QA-VIT-07 / -08 on all three classes if the rig allows; the Game Over panel opens once after `ON_PLAYER_DEATH`; `PlayerDeathState` entered once (no re-entry, `071a405f`); an enemy killed mid-move stops and emits `ON_ENEMY_DEATH` once (QA-ENT death cases).
+- `3cbb1ebb`: QA-PLY-07 (dash spam vs `DASH_COOLDOWN`), QA-PLY-10 (Stun / Root block the dash); B1 `LogError` on a failed or 0-enemy combat spawn (QA-MAP-10 now logs an error by design); C8 no player input while a pausing panel is open; C9 Settings shows UI keys only; C10 no Skill tree tab or K key, no EXP bar or EXP line; D6 drops grow from scale 0 to 5.
+- Known broken, do not report: Hawk Eye shows the direction-6 sprite in every direction (owner fixing);  no UI or VFX for statuses; Mage area abilities show lightning placeholder VFX; AttackSpeed / Evasion / player Defense changes have no gameplay effect; Piercing Shot does not pierce.
 
 ## 9. Uncommitted / WIP
 - None.
 
 ## 10. Tomorrow plan and blockers
-- Plan: test the three kits in the Editor; S25-11 (BUG-137) and S25-03 Must items; S25-10 (BUG-133 follow-up).
+- Plan: test the three kits in the Editor; fix Hawk Eye direction sheets; Play Mode check of `3cbb1ebb`; QA-MAP-11 door check. S25-11 and S25-04 are Closed; S25-03 waits for the review to close BUG-122 / -086 / -065.
 - Blockers: none known.
