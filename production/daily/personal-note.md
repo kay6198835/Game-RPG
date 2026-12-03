@@ -3,8 +3,8 @@
 Date: 2026-12-03
 Sprint: sprint-25
 Branch: origin/feature/fix-bug-sprint-25
-HEAD: 071a405f
-Confirmed by owner: yes — 2026-12-03 14:10 ICT; addendum confirmed — 2026-12-03 15:01 ICT
+HEAD: 38b75964
+Confirmed by owner: yes — 2026-12-03 14:10 ICT; addendum confirmed — 2026-12-03 15:01 ICT; evening addendum confirmed — 2026-12-03 23:46 ICT
 
 ## 1. Work done
 | # | Item | Why | Commits / files | Status (done / partial / WIP / experiment) |
@@ -18,6 +18,13 @@ Confirmed by owner: yes — 2026-12-03 14:10 ICT; addendum confirmed — 2026-12
 | 8 | Death states no longer re-enter themselves: `PlayerDeathState : PlayerState` (was `PlayerDisadvantageState`, whose `LogicUpdate` called `ChangeState(DeathState)` every frame) and `EntityDeathState : EntityState` (was `EntityBasicState`); `EntityDeathState.Enter()` no longer calls `entityMovement.StopMove()` (redundant: Move / Investigate already call it on Exit, and movement uses `rb.MovePosition`, so no velocity is left) | Residual of S25-03 found in review (Exit / Enter and a `"Death: Exit"` log every frame) | `071a405f` | done; not tested in Play Mode. `.claude/rules/ai-code.md` still says `EntityDeathState : EntityBasicState` |
 | 6 | Hawk Eye animation re-reference: 24 clips (State 1–3 × 8 directions) now use the Erika buff sprites; clip length 5 s → 0.27 s; events kept (Start / OnAction / FinishTrigger) | Use the new buff art (`23a40ce8`) for Hawk Eye | `eb69b177`; `Assets/Animation/Player/Archer/Ability-Skill/Hawk Eye/**` | partial — every direction points at `erika_buff_dir6.png`; owner fixes per-direction sheets tomorrow |
 | 7 | `RecoveryReductionPerTimeForDuration.OnValidate`: forces `statusType = None` / `statusStatsEffect = null` and converts non-vital rows to HP (same rule as `RecoveryReductionStatsEffect`) | A per-time effect changes **current** HP / Mana permanently, tick by tick; it is not a timed max-stat change that reverts, so it carries no status (owner) | `071a405f` | done; not tested in Play Mode |
+
+| 9 | Status icon UI/UX — data path only: `StatusStats.Icon` (one sprite per `StatusType` in `Status Status Config`) → `StatsEffectBase.statusIcon` (copied in the Editor by `SyncModifiersFromStatusType`) → `StatusRequest.Icon` → `ActiveStatus.Icon`; `EffectReceiverBase.ActiveStatuses` exposes the live list; a `StatusEffect` GameObject (layer 0) added to `CombatTest.unity`. No view yet: nothing draws the icons. Intended UI: player icons in the HUD, enemy icons above the head | Show players which buffs / debuffs are active on the player and on enemies (owner) | `stash@{0}` only — `EffectReceiverBase.cs`, `Config/StatusStatsEffect.cs`, `Abilities/Core/ActiveStatus.cs`, `Abilities/Effects/StatEffectBase.cs`, `Scenes/Main/Test/CombatTest.unity` | WIP — not committed, not scheduled (not tomorrow) |
+| 10 | PixelStatusFX art imported: buff / debuff overlays, applied pop-ups, stat up / down arrows, 16 px status icons (+ recolors) | Source art for status icons and status VFX (item 9) | `124702f7`; `Assets/Sprite/VFX/StatusEffect/PixelStatusFX/**` | done (import only, not used yet) |
+| 11 | Erika (Archer) and Nightshade sprite pivots `y 0.425 → 0.5` (~384 `.meta` files, attack / buff / crouch sheets and normal maps); one Paladin idle `.meta` gets a sprite ID | New art re-import; 0.5 is the wanted pivot (owner) | `124702f7`; `Assets/Sprite/Erika/**`, `Assets/Sprite/Nightshade/**` | done; owner checks alignment visually |
+| 12 | Archer Volley re-timed on direction 6: State 1 drops its last frame (1.2 s → 1.167 s, `AnimationFinishTrigger` 1.167 → 1.133); State 3 becomes a 3-loop hold (0.567 s → 1.167 s; `AnimationOnAction` 0.1 → 0.3, `AnimationFinishTrigger` 0.4 → 1.033, `AnimationEnd` 0.533 → 1.133) | Owner retimed Volley but only on direction 6 | `124702f7`; `Assets/Animation/Player/Archer/Ability-Skill/Volley/Archer Volley State 1/…_dir6.anim`, `…State 3/…_dir6.anim` | partial — the other 7 directions still use the old timing; owner asked Claude to align them to dir6 (separate commit after this note) |
+
+Merge `38b75964` (`pm/daily-review-2026-12-01` into the owner branch) changes no file.
 
 All kit assets were written as YAML outside the Editor; no C# change in items 1–3. Built in PR kay6198835/Game-RPG#76 (merged).
 
@@ -43,7 +50,7 @@ All kit assets were written as YAML outside the Editor; no C# change in items 1�
 |---|---|---|
 | AttackSpeed is read by no code (Haste, Exhaust attack-speed halves do nothing) | Unfinished feature, not unused stat; data is ready for it | AttackSpeed feature lands |
 | Player Defense mitigation and Evasion are not read (IronSkin, Blur) | Same | Player mitigation / Evasion feature lands |
-| StatusType has no UI / VFX; Mage areas use the lightning placeholder VFX | Test by stat values first | UI / VFX for statuses and Mage abilities |
+| StatusType has no UI / VFX (status icons are WIP in a stash, item 9, not scheduled); Mage areas use the lightning placeholder VFX | Test by stat values first | UI / VFX for statuses and Mage abilities |
 | `pierceCount` not read: Piercing Shot stops at the first enemy | Damage + debuff are the core of the ability | Projectile pierce implemented |
 | Lifesteal relies on `Recipient = Caster` inside a hit delivery (GDD AB-E5 plans to remove `Recipient`, OQ-19) | Only path available today | AB-E5 / OQ-19 is implemented |
 | Burn, ManaBurn, Bleed, Regeneration are the first users of `RecoveryReductionPerTimeForDuration` | Owner will test | Tick path verified in Play Mode |
@@ -53,6 +60,7 @@ All kit assets were written as YAML outside the Editor; no C# change in items 1�
 - Paladin values replace the placeholder Paladin values listed as-built in `design/gdd/abilities-v2-system.md` and fill the Paladin self-heal / self-buff intent in `class-abilities-archer-mage.md` — intended? yes — update the GDD from `memory/paladin-kit-quick-spec-2026-12-03.md`.
 - Archer slot 3 now binds `Piercing Shot Ability.asset` instead of `Rain Arrows.asset` (unbound, kept) — intended? yes.
 - Per-time vital effects carry no status (item 7): extends the AB-E13 exception (owner Q2, 2026-12-03) from instant to per-time vital effects. Opening a DoT / HoT asset (Burn, ManaBurn, Bleed, Regeneration rows of the kits) in the Editor now clears its `statusType` — intended? yes — update `abilities-v2-system.md` AB-E13 (`gdd` approval item).
+- Status icons (item 9): new UI — player status icons in the HUD, enemy status icons above the head; one icon per `StatusType` in `Status Status Config` — intended? yes — affects `docs/ui/ui-ux-flow.md` (HUD) and `abilities-v2-system.md` (`StatusType` as UI label, AB-E22) once the feature lands; not scheduled yet.
 - No rule or flow change.
 
 ## 6. Decisions made today
@@ -65,7 +73,7 @@ All kit assets were written as YAML outside the Editor; no C# change in items 1�
 - The Mage / Archer WIP hold (A20261201-7, NOTE-20261202-3) ends: QA reports ability results for every class from now on.
 
 ## 7. Open questions / unsure
-- None.
+- Issue to check (not a bug yet — the status icon system does not exist): per-time effects (Burn, ManaBurn, Bleed, Regeneration) carry no `StatusType` (item 7, `071a405f`; the Editor clears it on open), so with status icons they would show no icon. Owner direction: revisit the rule so a per-time effect may keep a `StatusType`, possibly restricted to some stats (e.g. vital stats only). Decide before the status icon view lands (AB-E13 update as a `gdd` item at that time).
 
 ## 8. For QA
 - Please test: the "For QA" sections of `memory/mage-kit-quick-spec-2026-12-03.md`, `memory/archer-kit-quick-spec-2026-12-03.md`, `memory/paladin-kit-quick-spec-2026-12-03.md`. Verify by stat and vital values (HP, Mana, MoveSpeed, PD, Defense on the stat sheet, damage numbers), cost paid and cooldown.
@@ -75,10 +83,11 @@ All kit assets were written as YAML outside the Editor; no C# change in items 1�
 - Abilities: the WIP hold is over — run and report every ability case (QA-ABL-01 / -02 / -03) for all 12 abilities of Paladin, Archer and Mage; failures are real results now.
 - S25-03 death flow: QA-VIT-07 / -08 on all three classes if the rig allows; the Game Over panel opens once after `ON_PLAYER_DEATH`; `PlayerDeathState` entered once (no re-entry, `071a405f`).
 - `3cbb1ebb`: QA-PLY-07 (dash spam vs `DASH_COOLDOWN`), QA-PLY-10 (Stun / Root block the dash); B1 `LogError` on a failed or 0-enemy combat spawn (QA-MAP-10 now logs an error by design); C8 no player input while a pausing panel is open; C9 Settings shows UI keys only; C10 no Skill tree tab or K key, no EXP bar or EXP line; D6 drops grow from scale 0 to 5.
-- Known broken, do not report: Hawk Eye shows the direction-6 sprite in every direction (owner fixing);  no UI or VFX for statuses; Mage area abilities show lightning placeholder VFX; AttackSpeed / Evasion / player Defense changes have no gameplay effect; Piercing Shot does not pierce.
+- Known broken, do not report: Archer Volley State 1 / State 3 timing differs between direction 6 and the other directions (alignment in progress); Hawk Eye shows the direction-6 sprite in every direction (owner fixing);  no UI or VFX for statuses; Mage area abilities show lightning placeholder VFX; AttackSpeed / Evasion / player Defense changes have no gameplay effect; Piercing Shot does not pierce.
 
 ## 9. Uncommitted / WIP
-- None.
+- `stash@{0}` (WIP on `124702f7`) — status icon data path (item 9), 4 scripts + `CombatTest.unity`. Not committed: the 02:00 run cannot see it.
+- `Assets/SO/Skill/Mage/Ability/Chain Lightning/Effect/Mage Chain Lightning Mana Burn Effect.asset` — local change (`statusType` 15 → None, `statusStatsEffect` cleared by the per-time rule). Owner discards it; it will come back each time the asset is opened until the open question in section 7 is decided.
 
 ## 10. Tomorrow plan and blockers
 - Plan: test the three kits in the Editor; fix Hawk Eye direction sheets; Play Mode check of `3cbb1ebb`; QA-MAP-11 door check. S25-11 and S25-04 are Closed; S25-03 waits for the review to close BUG-122 / -086 / -065.
