@@ -17,7 +17,6 @@ namespace UIFlow
         // Thứ tự trang trong TabWindow — phải khớp với mảng pages trong Inspector.
         private const int InventoryTab = 0;
         private const int CharacterTab = 1;
-        private const int SkillTab = 2;
         private const int QuestTab = 3;
 
         [SerializeField] private UIManager uiManager;
@@ -77,7 +76,6 @@ namespace UIFlow
 
             if (UIInput.WasPressed(KeyBindings.Inventory)) ToggleTab(InventoryTab);
             // else if (UIInput.WasPressed(KeyBindings.Character)) ToggleStats();
-            else if (UIInput.WasPressed(KeyBindings.SkillTree)) ToggleTab(SkillTab);
             else if (UIInput.WasPressed(KeyBindings.QuestLog)) ToggleTab(QuestTab);
         }
 

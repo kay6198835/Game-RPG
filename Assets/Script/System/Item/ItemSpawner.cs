@@ -7,6 +7,7 @@ public class ItemSpawner : MonoBehaviour
     [SerializeField] private ItemController droppedItemPrefab;
     private IObjectPoolService objectPoolService;
     [SerializeField] private DepotItem depotItem;
+    [SerializeField] private float dropScale = 5f;
     [Inject]
     public void Construct(IObjectPoolService objectPoolService)
     {
@@ -37,7 +38,8 @@ public class ItemSpawner : MonoBehaviour
         var itemObject = objectPoolService.Spawn(droppedItemPrefab.gameObject, ((GameObject)obj).transform.position, Quaternion.identity);
         var itemController = itemObject.GetComponent<ItemController>();
         itemController.SetDataItem(rolled);
-        itemObject.transform.DOScale(Vector3.one, 0.25f).SetEase(Ease.OutBack);
+        itemObject.transform.localScale = Vector3.zero;
+        itemObject.transform.DOScale(Vector3.one * dropScale, 0.25f).SetEase(Ease.OutBack);
     }
 
 

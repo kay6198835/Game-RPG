@@ -19,6 +19,7 @@ public abstract class MovementBase<TCore> : CoreComponentBase<TCore>, IMovement<
     public Vector2 Velocity => rb != null ? rb.velocity : Vector2.zero;
     public bool IsKnockedBack => Time.time < knockbackEndTime;
     public bool CanMove => locks.Count == 0 && !IsKnockedBack;
+    public bool IsLocked => locks.Count > 0;
     public float SpeedMultiplier => speedMultiplier;
 
     // NEED CHECK: new 2026-11-04 — Player and Entity both move at StatType.MoveSpeed (was: PlayerMoveState
