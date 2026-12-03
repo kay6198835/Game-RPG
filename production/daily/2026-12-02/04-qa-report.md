@@ -182,3 +182,47 @@ night Editor stalls, and that game code is not the cause.
 - **QA-STATIC-09**: potion Mana row `Value: 0` (NOTE-20261203-2, section 4 Q6).
 
 The flaky-suspect list (25) is the FFPPF pattern caused by the BUG-137 fix and the earlier runs. These cases are not flaky.
+
+## 10. Addendum: dash re-run 20261203-1038 (after the CaseDash fix `d0e5d086`)
+
+Run `20261203-1038` (owner folder, Editor closed, `-NoSprintMerge -UnityTimeoutMin 30`): compile OK, EditMode
+101/101, PASS 215 / FAIL 5 / KNOWN 10 / SKIP 7 / OBSERVED 4, new FAIL 0, 11 min. QA commit `95209f05`. The owner
+folder was clean before and after; no tracked file was deleted (the legacy scene is gone, DEC-012).
+
+| Case | Result | Measured (from the Space press) |
+|---|---|---|
+| QA-PLY-06.Paladin | **PASS** | enter 0.017 s, exit 0.450 s, 1 entry, peak speed 8.0000, distance 1.4400 (expected 1.3360 ± 0.30) |
+| QA-PLY-06.Archer | **PASS** | same as Paladin: 0.017 s / 0.450 s / 1 entry / 8.0000 / 1.4400 |
+| QA-PLY-06.Mage | **FAIL** | enter 0.017 s, exit 0.450 s, 1 entry, **peak speed 0.0000, distance 0.0000** |
+
+- Paladin and Archer: dash A4 / A5 verified at runtime (one dash per press, exits on `AnimationEnd` within 0.6 s,
+  distance within tolerance; the 1.44 vs 1.336 gap is the frame quantisation of the 0.167 s window).
+- Mage: the state enters and exits on the same timeline (so `AnimationEnd` fires), but the body never gets a
+  velocity. The Mage dash clips are identical to the Archer ones (OnAction 0.1 s, OffAction 0.267 s, End 0.4 s, all
+  8 directions) and `Mage.controller` uses the same dash blend tree; no cause found by reading. Open questions:
+  whether `AnimationOnAction` reaches `PlayerDashState` for Mage, and whether the Mage case is affected by the
+  Archer cases that run before it (Archer Kick-back Trap left the player stuck in `PlayerSkillWeaponState` for
+  4 s). Needs the owner's manual dash with **Mage** and, if it works by hand, a harness check (run Mage first).
+- Remaining FAILs are known: QA-ENT-11 (BUG-133 strength, 0.1 u), QA-ITEM-05 / -08 (stale per-item source,
+  A20261202-21), Archer / Mage ranged and WIP abilities.
+
+## 11. Addendum: Mage dash cause found, all classes PASS (run 20261203-1200)
+
+The owner's manual Mage dash works, so QA probed the harness over three runs (`20261203-1059`, `-1111`, `-1146`).
+For Mage, every input matched Paladin and Archer (dash vector (1, 0), `dashPower` 2.5, `MoveSpeed` 3.2, `CanMove`,
+Dynamic body), the animator played `Mage_Dash_dir5`, `Dash()` was called and the hurtbox turned off on
+`AnimationOnAction`, with no knockback, no damage and no leftover summon — yet the velocity was 0 right after.
+
+**Cause (test defect):** the solid `QAProbeTarget` collider, left by the Archer ranged / ability cases at
+(4.32, 3.20), sat 0.6 u to the right of the player after the Mage pick moved it to (3.72, 3.20). The dash ran into it
+and stopped at once. Fixed in QA `28555644`: `CaseDash` parks the target 6 u below the player and logs its position.
+
+| Case | Run `20261203-1200` |
+|---|---|
+| QA-PLY-06.Paladin | **PASS**: enter 0.017 s, exit 0.450 s, 1 entry, 1.2800 u |
+| QA-PLY-06.Archer | **PASS**: enter 0.017 s, exit 0.450 s, 1 entry, 1.4400 u |
+| QA-PLY-06.Mage | **PASS**: enter 0.017 s, exit 0.450 s, 1 entry, 1.2800 u |
+
+Totals: PASS 216 / FAIL 4 / KNOWN 10 / SKIP 7 / OBSERVED 4, new FAIL 0, EditMode 101/101 (QA commit `1a970cf4`).
+**Dash A4 / A5 (BUG-130) is verified at runtime on all three classes**; A20261202-3 can move BUG-130 to FIXED,
+and to Closed once the max-duration guard (A20261202-26) is decided. The diagnostic notes stay in the case.

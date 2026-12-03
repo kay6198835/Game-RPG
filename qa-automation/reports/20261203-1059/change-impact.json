@@ -1,0 +1,133 @@
+{
+    "base":  "41af2f9a79",
+    "head":  "dc6721f9ee",
+    "baseRef":  "41af2f9a79",
+    "headRef":  "origin/sprint-25",
+    "commits":  [
+                    {
+                        "sha":  "8f00eca8",
+                        "date":  "2026-12-03",
+                        "author":  "Kay",
+                        "subject":  "chore(pm-daily): dash re-run results 2026-12-02 (Paladin/Archer PASS, Mage FAIL)",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/daily/2026-12-02/02-gdpm-report.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/daily/2026-12-02/04-qa-report.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "95209f05",
+                        "date":  "2026-12-03",
+                        "author":  "Kay",
+                        "subject":  "test(qa): weekly automation run 20261203-1038 on origin/sprint-25 - FAIL",
+                        "files":  [
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261203-1038/change-impact.json"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261203-1038/report.md"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261203-1038/results.json"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261203-1038/run-info.json"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261203-1038/run.log"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261203-1038/summary.json"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261203-1038/unit-results.xml"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261203-1038/unity-report.md"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261203-1038/weekly-change-impact.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/state/history.jsonl"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/state/last-success.json"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/state/latest.json"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "d0e5d086",
+                        "date":  "2026-12-03",
+                        "author":  "Kay",
+                        "subject":  "test(qa): CaseDash samples from the Space press (A9)",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/QA/Runtime/Suites/QAPlayerFlowSuite.cs"
+                                      }
+                                  ]
+                    }
+                ],
+    "merges":  2,
+    "files":  15,
+    "systems":  {
+                    "DOCS":  [
+                                 "production/daily/2026-12-02/02-gdpm-report.md",
+                                 "production/daily/2026-12-02/04-qa-report.md"
+                             ],
+                    "QA":  [
+                               "Assets/QA/Runtime/Suites/QAPlayerFlowSuite.cs",
+                               "qa-automation/reports/20261203-1038/change-impact.json",
+                               "qa-automation/reports/20261203-1038/report.md",
+                               "qa-automation/reports/20261203-1038/results.json",
+                               "qa-automation/reports/20261203-1038/run.log",
+                               "qa-automation/reports/20261203-1038/run-info.json",
+                               "qa-automation/reports/20261203-1038/summary.json",
+                               "qa-automation/reports/20261203-1038/unit-results.xml",
+                               "qa-automation/reports/20261203-1038/unity-report.md",
+                               "qa-automation/reports/20261203-1038/weekly-change-impact.md",
+                               "qa-automation/state/history.jsonl",
+                               "qa-automation/state/last-success.json",
+                               "qa-automation/state/latest.json"
+                           ]
+                },
+    "deep":  [
+
+             ],
+    "risks":  [
+
+              ],
+    "newScripts":  [
+
+                   ],
+    "newAssets":  [
+
+                  ],
+    "deleted":  [
+
+                ],
+    "uncoveredNewScripts":  [
+
+                            ]
+}

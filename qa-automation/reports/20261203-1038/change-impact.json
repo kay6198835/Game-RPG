@@ -1,0 +1,263 @@
+{
+    "base":  "ddd92501b1",
+    "head":  "41af2f9a79",
+    "baseRef":  "ddd92501b1",
+    "headRef":  "origin/sprint-25",
+    "commits":  [
+                    {
+                        "sha":  "41af2f9a",
+                        "date":  "2026-12-03",
+                        "author":  "Kay",
+                        "subject":  "chore(pm-daily): correct dash QA result 2026-12-02 (test defect)",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/daily/2026-12-02/02-gdpm-report.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/daily/2026-12-02/04-qa-report.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "31f8dc95",
+                        "date":  "2026-12-03",
+                        "author":  "Kay",
+                        "subject":  "docs(daily-review): Q2 answer, A20261202-6 rejected, DEC-009 Buff room fix",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/daily/2026-12-02/05-owner-approval.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/decisions/decision-log.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "3b3b8625",
+                        "date":  "2026-12-03",
+                        "author":  "Kay",
+                        "subject":  "docs(daily-review): apply approvals 2026-12-02 (decisions)",
+                        "files":  [
+                                      {
+                                          "status":  "A",
+                                          "path":  "production/daily/2026-12-02/05-owner-approval.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/decisions/decision-log.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "46c8fcfe",
+                        "date":  "2026-12-03",
+                        "author":  "Kay",
+                        "subject":  "chore(qa): remove legacy player-flow probe tool",
+                        "files":  [
+                                      {
+                                          "status":  "D",
+                                          "path":  "Assets/QA/Scenes/Test.meta"
+                                      },
+                                      {
+                                          "status":  "D",
+                                          "path":  "Assets/QA/Scenes/Test/QAPlayerFlow.unity"
+                                      },
+                                      {
+                                          "status":  "D",
+                                          "path":  "Assets/QA/Scenes/Test/QAPlayerFlow.unity.meta"
+                                      },
+                                      {
+                                          "status":  "D",
+                                          "path":  "Assets/Script/FastTest/QAProbe.meta"
+                                      },
+                                      {
+                                          "status":  "D",
+                                          "path":  "Assets/Script/FastTest/QAProbe/Editor.meta"
+                                      },
+                                      {
+                                          "status":  "D",
+                                          "path":  "Assets/Script/FastTest/QAProbe/Editor/GameRPG.QAProbe.Editor.asmdef"
+                                      },
+                                      {
+                                          "status":  "D",
+                                          "path":  "Assets/Script/FastTest/QAProbe/Editor/GameRPG.QAProbe.Editor.asmdef.meta"
+                                      },
+                                      {
+                                          "status":  "D",
+                                          "path":  "Assets/Script/FastTest/QAProbe/Editor/QAPlayerFlowRunner.cs"
+                                      },
+                                      {
+                                          "status":  "D",
+                                          "path":  "Assets/Script/FastTest/QAProbe/Editor/QAPlayerFlowRunner.cs.meta"
+                                      },
+                                      {
+                                          "status":  "D",
+                                          "path":  "Assets/Script/FastTest/QAProbe/QAInputDriver.cs"
+                                      },
+                                      {
+                                          "status":  "D",
+                                          "path":  "Assets/Script/FastTest/QAProbe/QAInputDriver.cs.meta"
+                                      },
+                                      {
+                                          "status":  "D",
+                                          "path":  "Assets/Script/FastTest/QAProbe/QAPlayerFlowProbe.cs"
+                                      },
+                                      {
+                                          "status":  "D",
+                                          "path":  "Assets/Script/FastTest/QAProbe/QAPlayerFlowProbe.cs.meta"
+                                      },
+                                      {
+                                          "status":  "D",
+                                          "path":  "Assets/Script/FastTest/QAProbe/QAProbeTarget.cs"
+                                      },
+                                      {
+                                          "status":  "D",
+                                          "path":  "Assets/Script/FastTest/QAProbe/QAProbeTarget.cs.meta"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "9a884b0b",
+                        "date":  "2026-12-03",
+                        "author":  "Kay",
+                        "subject":  "chore(pm-daily): QA re-run addendum 2026-12-02",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/daily/2026-12-02/02-gdpm-report.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/daily/2026-12-02/04-qa-report.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/session-state/routine-log.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "de283e8d",
+                        "date":  "2026-12-03",
+                        "author":  "Kay",
+                        "subject":  "test(qa): weekly automation run 20261203-0907 on origin/sprint-25 - FAIL",
+                        "files":  [
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261203-0907/change-impact.json"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261203-0907/report.md"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261203-0907/results.json"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261203-0907/run-info.json"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261203-0907/run.log"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261203-0907/summary.json"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261203-0907/unit-results.xml"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261203-0907/unity-report.md"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261203-0907/weekly-change-impact.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/state/history.jsonl"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/state/last-success.json"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/state/latest.json"
+                                      }
+                                  ]
+                    }
+                ],
+    "merges":  4,
+    "files":  32,
+    "systems":  {
+                    "DOCS":  [
+                                 "production/daily/2026-12-02/02-gdpm-report.md",
+                                 "production/daily/2026-12-02/04-qa-report.md",
+                                 "production/daily/2026-12-02/05-owner-approval.md",
+                                 "production/decisions/decision-log.md",
+                                 "production/session-state/routine-log.md"
+                             ],
+                    "QA":  [
+                               "Assets/QA/Scenes/Test.meta",
+                               "Assets/QA/Scenes/Test/QAPlayerFlow.unity",
+                               "Assets/QA/Scenes/Test/QAPlayerFlow.unity.meta",
+                               "Assets/Script/FastTest/QAProbe.meta",
+                               "Assets/Script/FastTest/QAProbe/Editor.meta",
+                               "Assets/Script/FastTest/QAProbe/Editor/GameRPG.QAProbe.Editor.asmdef",
+                               "Assets/Script/FastTest/QAProbe/Editor/GameRPG.QAProbe.Editor.asmdef.meta",
+                               "Assets/Script/FastTest/QAProbe/Editor/QAPlayerFlowRunner.cs",
+                               "Assets/Script/FastTest/QAProbe/Editor/QAPlayerFlowRunner.cs.meta",
+                               "Assets/Script/FastTest/QAProbe/QAInputDriver.cs",
+                               "Assets/Script/FastTest/QAProbe/QAInputDriver.cs.meta",
+                               "Assets/Script/FastTest/QAProbe/QAPlayerFlowProbe.cs",
+                               "Assets/Script/FastTest/QAProbe/QAPlayerFlowProbe.cs.meta",
+                               "Assets/Script/FastTest/QAProbe/QAProbeTarget.cs",
+                               "Assets/Script/FastTest/QAProbe/QAProbeTarget.cs.meta",
+                               "qa-automation/reports/20261203-0907/change-impact.json",
+                               "qa-automation/reports/20261203-0907/report.md",
+                               "qa-automation/reports/20261203-0907/results.json",
+                               "qa-automation/reports/20261203-0907/run.log",
+                               "qa-automation/reports/20261203-0907/run-info.json",
+                               "qa-automation/reports/20261203-0907/summary.json",
+                               "qa-automation/reports/20261203-0907/unit-results.xml",
+                               "qa-automation/reports/20261203-0907/unity-report.md",
+                               "qa-automation/reports/20261203-0907/weekly-change-impact.md",
+                               "qa-automation/state/history.jsonl",
+                               "qa-automation/state/last-success.json",
+                               "qa-automation/state/latest.json"
+                           ]
+                },
+    "deep":  [
+
+             ],
+    "risks":  [
+
+              ],
+    "newScripts":  [
+
+                   ],
+    "newAssets":  [
+
+                  ],
+    "deleted":  [
+                    "Assets/QA/Scenes/Test/QAPlayerFlow.unity",
+                    "Assets/Script/FastTest/QAProbe/Editor/GameRPG.QAProbe.Editor.asmdef",
+                    "Assets/Script/FastTest/QAProbe/Editor/QAPlayerFlowRunner.cs",
+                    "Assets/Script/FastTest/QAProbe/QAInputDriver.cs",
+                    "Assets/Script/FastTest/QAProbe/QAPlayerFlowProbe.cs",
+                    "Assets/Script/FastTest/QAProbe/QAProbeTarget.cs"
+                ],
+    "uncoveredNewScripts":  [
+
+                            ]
+}

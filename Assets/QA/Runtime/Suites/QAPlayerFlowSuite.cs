@@ -263,36 +263,98 @@ namespace QA.Automation
 
         #region Cases — basic attack
 
-        // Dash (91c42d79, merge 8459e384): Space sets IsDash; PlayerBasicState enters PlayerDashState, which moves the
-        // player on AnimationOnAction toward the mouse direction and goes back to Idle / Move on AnimationEnd.
+        // Dash (DEC-008): Space sets IsDash; PlayerBasicState enters PlayerDashState, which moves the player on
+        // AnimationOnAction toward the aim, stops on AnimationOffAction and leaves only on AnimationEnd.
+        // Sampled every frame from the Space press (A9): the whole dash (~0.4 s) is shorter than the old 0.6 s
+        // entry watch, so measuring only after that watch saw no dash frame and reported 0.
+        private const float DashWindowSeconds = 0.167f;
+        private const float DashExitLimitSeconds = 0.6f;
+        private const float DashSampleSeconds = 1.5f;
+
+        // Diagnostics for a dash that enters and exits but never moves (Mage, run 20261203-1038).
+        private void NoteDashEntry(PlayerDashState state, Rigidbody2D body)
+        {
+            const BindingFlags any = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+            object vector = typeof(PlayerDashState).GetField("CurrentVectorMove", any)?.GetValue(state);
+            PlayerInputHandler live = P.GetComponentInChildren<PlayerInputHandler>(true);
+            PlayerMovement movement = P.GetComponentInChildren<PlayerMovement>(true);
+            object dashPower = typeof(PlayerMovement).GetField("dashPower", any)?.GetValue(movement);
+            Note($"at dash enter: CurrentVectorMove {vector}, MoveVector {live?.MoveVector}, DirectionMouseVector {live?.DirectionMouseVector}, " +
+                 $"rig input is the live handler {ReferenceEquals(live, _rig.Input)}");
+            Note($"at dash enter: dashPower {dashPower}, CanMove {movement?.CanMove}, knocked back {movement?.IsKnockedBack}, " +
+                 $"body {(body != null ? $"{body.bodyType}, simulated {body.simulated}, constraints {body.constraints}" : "null")}");
+        }
+
         private IEnumerator CaseDash()
         {
             yield return WaitIdle();
-            Vector2 start = P.transform.position;
-            Vector2 aim = start + Vector2.right * 3f;
+            // The probe target has a solid collider and earlier cases leave it wherever they placed it; for the
+            // third class it sat in the dash lane and stopped the body dead (run 20261203-1146). Park it below.
+            Note($"probe target was at {(Vector2)target.transform.position}, player at {(Vector2)P.transform.position}");
+            target.MoveTo((Vector2)P.transform.position + Vector2.down * 6f);
+            Vector2 aim = (Vector2)P.transform.position + Vector2.right * 3f;
             _input.AimAt(aim);
             yield return Frames(2);
-            bool entered = false;
-            _input.KeyDown(Key.Space);
-            yield return WatchFor(0.3f, () => P.StateMachine.CurrentState is PlayerDashState, v => entered |= v);
-            _input.KeyUp();
-            yield return WatchFor(0.3f, () => P.StateMachine.CurrentState is PlayerDashState, v => entered |= v);
-            Check(entered, "Space entered PlayerDashState", $"Space did not enter PlayerDashState: state {P.StateMachine.CurrentState?.GetType().Name}");
-            if (!entered) yield break;
 
-            float farthest = 0f;
-            float towardAim = 0f;
-            float end = Time.time + 1.5f;
-            while (Time.time < end && P.StateMachine.CurrentState is PlayerDashState)
+            Rigidbody2D body = P.RigidbodyPlayer;
+            float moveSpeed = _rig.Stats.GetStatValue(StatType.MoveSpeed);
+            Vector2 start = P.transform.position;
+            float pressTime = Time.time;
+            float enterAt = -1f, exitAt = -1f, farthest = 0f, towardAim = 0f, peakSpeed = 0f;
+            int enters = 0, clipSamples = 0;
+            bool wasDash = false, released = false;
+            const BindingFlags anyField = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+            PlayerMovement movement = P.GetComponentInChildren<PlayerMovement>(true);
+            FieldInfo effectField = typeof(PlayerMovement).GetField("dashEffectInstance", anyField);
+            FieldInfo rbField = typeof(PlayerMovement).BaseType?.GetField("rb", anyField);
+            effectField?.SetValue(movement, null);
+            Collider2D hurtbox = null;
+            foreach (NegativeReceiverBase<Core> receiver in P.GetComponentsInChildren<NegativeReceiverBase<Core>>(true))
+                if (typeof(NegativeReceiverBase<Core>).GetField("hurtbox", anyField)?.GetValue(receiver) is Collider2D c) { hurtbox = c; break; }
+
+            _input.KeyDown(Key.Space);
+            while (Time.time - pressTime < DashSampleSeconds)
             {
                 yield return null;
+                float t = Time.time - pressTime;
+                if (!released && t >= 0.05f) { _input.KeyUp(); released = true; }
+                bool inDash = P.StateMachine.CurrentState is PlayerDashState;
+                if (inDash && !wasDash) { enters++; if (enterAt < 0f) { enterAt = t; NoteDashEntry((PlayerDashState)P.StateMachine.CurrentState, body); } }
+                if (inDash && clipSamples < 3 && t >= 0.05f * (clipSamples + 1))
+                {
+                    clipSamples++;
+                    AnimatorClipInfo[] clips = P.Anim.GetCurrentAnimatorClipInfo(0);
+                    AnimatorStateInfo info = P.Anim.GetCurrentAnimatorStateInfo(0);
+                    Note($"animator at {t:0.000}s: clip {(clips.Length > 0 ? clips[0].clip.name : "none")}, normalized {info.normalizedTime:0.00}, in transition {P.Anim.IsInTransition(0)}, velocity {(body != null ? body.velocity.ToString() : "-")}");
+                    Note($"  movement at {t:0.000}s: PlayerMovement.MoveSpeed {movement?.MoveSpeed:0.##}, Dash() called {(effectField?.GetValue(movement) != null)}, hurtbox enabled {(hurtbox != null ? hurtbox.enabled.ToString() : "?")}, movement body is the player body {ReferenceEquals(rbField?.GetValue(movement), body)}, knocked back {movement?.IsKnockedBack}, CanMove {movement?.CanMove}, HP {_rig.Hp:0.##}, live summons {FindObjectsOfType<SpawnMono>().Count(s => s.isActiveAndEnabled)}");
+                }
+                if (!inDash && wasDash && exitAt < 0f) exitAt = t;
+                wasDash = inDash;
                 Vector2 now = P.transform.position;
                 farthest = Mathf.Max(farthest, Vector2.Distance(start, now));
                 towardAim = Mathf.Max(towardAim, Vector2.Dot(now - start, Vector2.right));
+                if (body != null) peakSpeed = Mathf.Max(peakSpeed, body.velocity.magnitude);
+                if (exitAt >= 0f && t > exitAt + 0.2f) break;
             }
-            Check(farthest >= 0.3f, $"dash moved the player {farthest:0.##}", $"dash moved the player only {farthest:0.##} (no AnimationOnAction on the dash clip?)");
-            Check(towardAim >= farthest * 0.7f, $"moved {towardAim:0.##} toward the aim point", $"moved {farthest:0.##} but only {towardAim:0.##} toward the aim point");
-            Note($"speed stat MoveSpeed {_rig.Stats.GetStatValue(StatType.MoveSpeed):0.##}");
+            if (!released) _input.KeyUp();
+
+            Note($"MoveSpeed {moveSpeed:0.##}, DASH_POWER {GameConstants.SettingStats.DASH_POWER:0.##}, peak speed {peakSpeed:0.0000}");
+            Note($"timeline from the press: enter {(enterAt >= 0f ? $"{enterAt:0.000}s" : "never")}, exit {(exitAt >= 0f ? $"{exitAt:0.000}s" : "not within 1.5s")}, entries {enters}");
+            Check(enters >= 1, "Space entered PlayerDashState", $"Space did not enter PlayerDashState within {DashSampleSeconds}s: state {P.StateMachine.CurrentState?.GetType().Name}");
+            if (enters == 0) { _input.ClearAim(); yield break; }
+            Check(enters == 1, "one dash for one press", $"{enters} dash entries for one press");
+            Check(exitAt >= 0f && exitAt <= DashExitLimitSeconds,
+                $"left the dash {exitAt:0.000}s after the press (limit {DashExitLimitSeconds}s)",
+                exitAt < 0f ? $"still in PlayerDashState {DashSampleSeconds}s after the press" : $"left the dash {exitAt:0.000}s after the press (limit {DashExitLimitSeconds}s)");
+
+            float expected = moveSpeed * GameConstants.SettingStats.DASH_POWER * DashWindowSeconds;
+            float tolerance = 0.3f * Mathf.Max(moveSpeed, 0.01f) / 3.2f;
+            Check(Near(farthest, expected, tolerance),
+                $"dash moved the player {farthest:0.0000} (expected {expected:0.0000} ± {tolerance:0.00})",
+                $"dash moved the player {farthest:0.0000}, expected {expected:0.0000} ± {tolerance:0.00}");
+            Check(farthest > 0.0001f && towardAim >= farthest * 0.7f,
+                $"moved {towardAim:0.0000} toward the aim point",
+                $"moved {farthest:0.0000} but only {towardAim:0.0000} toward the aim point");
             _input.ClearAim();
             yield return WaitIdle(true);
         }
