@@ -271,6 +271,20 @@ namespace QA.Automation
         private const float DashExitLimitSeconds = 0.6f;
         private const float DashSampleSeconds = 1.5f;
 
+        // Diagnostics for a dash that enters and exits but never moves (Mage, run 20261203-1038).
+        private void NoteDashEntry(PlayerDashState state, Rigidbody2D body)
+        {
+            const BindingFlags any = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+            object vector = typeof(PlayerDashState).GetField("CurrentVectorMove", any)?.GetValue(state);
+            PlayerInputHandler live = P.GetComponentInChildren<PlayerInputHandler>(true);
+            PlayerMovement movement = P.GetComponentInChildren<PlayerMovement>(true);
+            object dashPower = typeof(PlayerMovement).GetField("dashPower", any)?.GetValue(movement);
+            Note($"at dash enter: CurrentVectorMove {vector}, MoveVector {live?.MoveVector}, DirectionMouseVector {live?.DirectionMouseVector}, " +
+                 $"rig input is the live handler {ReferenceEquals(live, _rig.Input)}");
+            Note($"at dash enter: dashPower {dashPower}, CanMove {movement?.CanMove}, knocked back {movement?.IsKnockedBack}, " +
+                 $"body {(body != null ? $"{body.bodyType}, simulated {body.simulated}, constraints {body.constraints}" : "null")}");
+        }
+
         private IEnumerator CaseDash()
         {
             yield return WaitIdle();
@@ -293,7 +307,7 @@ namespace QA.Automation
                 float t = Time.time - pressTime;
                 if (!released && t >= 0.05f) { _input.KeyUp(); released = true; }
                 bool inDash = P.StateMachine.CurrentState is PlayerDashState;
-                if (inDash && !wasDash) { enters++; if (enterAt < 0f) enterAt = t; }
+                if (inDash && !wasDash) { enters++; if (enterAt < 0f) { enterAt = t; NoteDashEntry((PlayerDashState)P.StateMachine.CurrentState, body); } }
                 if (!inDash && wasDash && exitAt < 0f) exitAt = t;
                 wasDash = inDash;
                 Vector2 now = P.transform.position;
