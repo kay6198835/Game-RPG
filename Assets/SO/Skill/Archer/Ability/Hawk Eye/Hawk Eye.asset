@@ -12,13 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39d6bd5f01056914cb578b97e53e17f7, type: 3}
   m_Name: Hawk Eye
   m_EditorClassIdentifier: 
-  id: 
-  DisplayName: 
+  id: 5fa7b93d-eb1d-4ba9-a41c-66dc962ba155
+  DisplayName: Hawk Eye
   Icon: {fileID: 0}
   ActivationType: 0
-  Cooldown: 1
-  Costs: []
+  Cooldown: 18
+  Costs:
+  - value: 20
+    statType: 101
   MaxHoldTime: 0
   Conditions: []
-  Effects: []
+  Effects:
+  - {fileID: 11400000, guid: f4bb83a3b9bbe584eb88ab77ef5bff17, type: 2}
   <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: ee2ce73bf36ac834cbe606a59e737bcd, type: 2}

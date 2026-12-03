@@ -12,13 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39d6bd5f01056914cb578b97e53e17f7, type: 3}
   m_Name: Volley
   m_EditorClassIdentifier: 
-  id: 
-  DisplayName: 
+  id: 281df2ab-ed1a-4cc4-b0fb-753aa1f29946
+  DisplayName: Volley
   Icon: {fileID: 0}
   ActivationType: 0
-  Cooldown: 1
-  Costs: []
+  Cooldown: 10
+  Costs:
+  - value: 25
+    statType: 101
   MaxHoldTime: 0
   Conditions: []
-  Effects: []
+  Effects:
+  - {fileID: 11400000, guid: 8226fc17de967c64a89b73228d79b89a, type: 2}
   <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: 8b72a884ef9dc164ab6ae244f8a1beeb, type: 2}
