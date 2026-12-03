@@ -324,3 +324,7 @@ Assets/SO/Item/Effect/New Stat Modifier Effect Definition - Copy.asset (Modifier
 Assets/SO/Item/Effect/New Stat Modifier Effect Definition.asset (ModifierMaxStatsEffect): vitalModifiers
 Assets/SO/Skill/Paladin/Ability/Blessed Slash/Effect/Paladin Blessed Slash Damage Effect.asset (DamageEffect): SubEffects
 Assets/SO/Skill/Paladin/Ability/Consecrate/Effect/Paladin Consecrate Damage Effect.asset (DamageEffect): SubEffects
+# 2026-12-04 (pm-daily S3c, run 20261204-0227): the A20261201-7 WIP entry was removed in S3a (hold ended); the one
+# Archer line it covered is the same empty SubEffects key (NOTE-20261127-2 class). Rain Arrows is unbound since
+# Piercing Shot replaced it (a68c0873), so the asset is unreferenced.
+Assets/SO/Skill/Archer/Ability/Rain Arrow/Effect/Archer Rain Arrow Damage Effect.asset (DamageEffect): SubEffects
