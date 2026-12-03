@@ -33,7 +33,7 @@ Re-run `/map-systems` to add new systems or revise priorities.
 | 13 | HUD | UI | Presentation | MVP | Partially built, undesigned | *(none — `UI/StatsUIController.cs`, `UI/UIController.cs`; `UIManager` still an empty stub)* |
 | 14 | Per-Run Upgrades | Progression | Presentation | MVP | Not Started | — |
 | 15 | Start Menu | UI/Meta | Presentation | MVP | Partially built, undesigned | *(none — `UI/UIController.cs` UI Toolkit main menu / settings / pause)* |
-| 16 | Minimap | UI | Presentation | Vertical Slice | **Implemented** | *(in CLAUDE.md — `MapGridController`, DOTween)* |
+| 16 | Minimap | UI | Presentation | Vertical Slice | **Implemented** | *(in CLAUDE.md — `MapGridController`, DOTween)*; in the demo HUD (DEC-010 C10, 2026-12-03) |
 | 17 | Object Pooling | Foundation | Foundation | Alpha | **Implemented** | *(none — `Assets/Script/System/PoolableService/`)* |
 | 18 | Level Editor Tool | Tools | Tools | Alpha | Designed | *(implemented — editor-only)* |
 | 19 | Stat System | Foundation | Foundation | MVP | Designed | design/gdd/stat-system.md |

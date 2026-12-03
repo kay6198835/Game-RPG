@@ -84,9 +84,23 @@ when to use a skill.
 | **TakeDamage** | `INegativeReceiver.TakeDamage()` called | `animationFinished` event | frozen; hurt-animation facing set toward the attacker; pushed away by the hurtbox knockback (see Damage Rule › Knockback) |
 | **EquipUnequip** | F key + weapon nearby | `animationFinished` event | frozen |
 | **Interact** | G key + interactable nearby | `animationFinished` event | frozen |
+| **Dash** | Space (`IsDash`) and `PlayerMovement.CanDash`: no movement lock (Stun), MoveSpeed > 0 (Root), dash cooldown elapsed | Dash clip `AnimationEnd` only → Idle (no input) or Move | direction = move input, else toward the mouse; velocity `MoveSpeed × DASH_POWER` from `AnimationOnAction` to `AnimationOffAction`; hurtbox off in that window |
+| **Death** | `IsDeath` (sticky) | — | frozen |
 
 **Transition priority (highest wins when multiple conditions are true):**
-`TakeDamage > EquipUnequip > Interact > Attack > Skill > Move > Idle`
+`Death > Dash > TakeDamage > EquipUnequip > Interact > Attack > Skill > Move > Idle`
+
+### Dash (DEC-008, DEC-013 — added 2026-12-03)
+
+- One Space press = one dash. `PlayerDashState` ignores input while it runs (`LogicUpdate()` is empty) and
+  leaves **only** on the clip's `AnimationEnd` event. Every Dash clip must carry `AnimationOnAction`,
+  `AnimationOffAction` and `AnimationEnd`; a Dash clip or override without them is a content bug (owner
+  2026-12-03: no max-duration fallback).
+- Death is checked before Dash in `PlayerBasicState`, but the dash itself does not check `IsDeath`: a lethal hit
+  mid-dash is applied when the dash ends, at most ≈ 0.4 s later (R1, accepted risk).
+- Root (MoveSpeed 0) and Stun (any `IMovement.Lock`) block the dash input (DEC-013 b / c).
+- A dash cooldown (`DASH_COOLDOWN`) starts when the dash is entered (DEC-013 a).
+- `Exit()` re-enables the hurtbox and stops the body.
 
 **Attack gate:** `PlayerBasicState` checks `inputHandler.IsAttack && weaponHolder.Weapon != null && weaponHolder.CanAttack()` each frame (`PlayerBasicState.cs:43-49`). Corrected 2026-08-20 — `CheckCanAttack()` no longer exists. The current weapon API is `CanAttack()` / `CanChain()` / `OnAttackEnter(Player)` / `OnActivate()` / `OnDeactivate()`; cooldown and stage selection live in `Weapon.OnAttackEnter()`.
 
@@ -144,7 +158,10 @@ INegativeReceiver.TakeDamage(int amountDamage, Vector2 attackPosition)
 - **Strength:** a tuning knob, default **0.3 units over 0.1 s** (see Tuning Knobs).
 - **Bosses are not pushed** (they still play the hurt reaction).
 - **No push on a lethal hit:** the hit that brings HP to 0 goes to death with no knockback.
-- **Code status (2026-12-02):** BUG-133 open — the push is not effective yet. `NegativeReceiverBase.OnDamaged`
+- **Code status (2026-12-03):** wiring fixed in `f03a5d09` (`MovementBase` implements `IMovement`; the entity
+  override calls the base) — QA-ENT-11 sees the enemy move 0.08 u. The strength (0.3 u) and boss immunity are
+  set in the stat balance pass (owner Q7, 2026-12-03); BUG-133 stays open until then.
+- **Code status (2026-12-02, superseded):** BUG-133 open — the push is not effective yet. `NegativeReceiverBase.OnDamaged`
   calls `IMovement.ApplyKnockback(direction, TAKE_DAMAGE_FLAG_DURATION)` with a unit vector (≈ 0.1 u, no
   strength knob); `EntityNegativeReciver.OnDamaged` overrides it without calling the base (enemies are not
   pushed); a lethal hit already returns before `OnDamaged`. The facing / push split is not in code:
@@ -168,6 +185,12 @@ entityArmor     = baseArmor + modifiersArmor           [defined, NOT applied in 
 # Damage
 finalDamage     = rawDamage                            [CURRENT — no armor reduction]
                   [PLANNED: finalDamage = rawDamage - target.entityArmor]
+
+# Dash (DEC-008)
+dashVelocity    = dashDir.normalized × MoveSpeed × DASH_POWER        (DASH_POWER = 2.5)
+dashDistance    ≈ MoveSpeed × DASH_POWER × window                   (window = OnAction..OffAction ≈ 0.167 s)
+                  e.g. MoveSpeed 3.2 → ≈ 1.33 u; Slow / Haste scale the distance; Root (MoveSpeed 0) blocks the dash
+nextDashTime    = dashEnterTime + DASH_COOLDOWN                      (DEC-013 a)
 
 # Hurt-animation facing (faces the attacker)
 hurtFacingDir   = Atan2((attackPos - victimPos).x, (attackPos - victimPos).y)
@@ -197,6 +220,11 @@ pushDisplacement = 0  when the victim is a boss, or when the hit is lethal
 | Enemy attack at edge of chase range | Possible: entity attacks at range 10f then exits attack but re-enters immediately | `rangeCheckAttack` must be ≤ chase range; gate checked each frame |
 | Knockback on a lethal hit | No push: `TakeDamage` returns before `OnDamaged` when the hit is lethal | No push; the character goes to its death state (A20261201-6) |
 | Knockback on an enemy / a boss | **[BUG-133]** `EntityNegativeReciver.OnDamaged` overrides the base without calling it — no enemy is pushed | Every non-boss enemy is pushed like the player; a boss is never pushed (A20261201-6) |
+| Dash clip never fires `AnimationEnd` | Player stays in `PlayerDashState` | Content bug in the clip / override — no code fallback (owner 2026-12-03) |
+| Lethal hit mid-dash | Death applied when the dash ends (≤ 0.4 s) | Accepted (R1, DEC-008) |
+| Space while rooted (MoveSpeed 0) or stunned (movement lock) | No dash (`CanDash` false) | Same (DEC-013) |
+| Space mashed | One dash per press; a new dash only after `DASH_COOLDOWN` | Same (DEC-013); QA-PLY-07 |
+| Slow / Haste during a dash | Distance scales with MoveSpeed | Same (dash uses the live MoveSpeed) |
 | Attack position equals the victim position (zero vector) | `normalized` of a zero vector is zero — no push, facing unchanged | No push and keep the previous facing; never divide by zero |
 | `AnimationPlayerController.OnEnable` | ✅ **RESOLVED** — line 21 registers `EndAnimation`, mirrored at line 29 (Bug #9) | — |
 
@@ -232,6 +260,8 @@ All values live in ScriptableObject assets — never hardcode in state classes.
 | Enemy move duration | `EntityData` | `moveDurationTime` | varies | Seconds before idle |
 | Enemy chase range | `EntityData` | `rangeCheckChase` **[GAP — field still missing]** | — | Max pursuit distance. Note: the literal `10` at `EntityMoveState.cs:27` is a no-target **timeout in seconds** after the rewrite, not a chase range (TD-019) |
 | Ability cooldown | per `ActivateSkill` SO | per-skill field | varies | Set in `Exit()` phase |
+| Dash power | `GameConstants.SettingStats.DASH_POWER` **[CONSTANT — moves to an SO after the balance pass A2]** | — | 2.5 | Dash speed = MoveSpeed × this |
+| Dash cooldown | `GameConstants.SettingStats.DASH_COOLDOWN` **[CONSTANT — value set in the balance pass]** | — | 0.5 s (placeholder) | Minimum time between two dash starts (DEC-013) |
 | Hit knockback distance | **[PLANNED — field not in code, BUG-133]** | `knockbackDistance` | 0.3 u (feel knob; try 0.2–0.5) | Distance a non-lethal hit pushes the player or a non-boss enemy away from the attacker (A20261201-6) |
 | Hit knockback duration | **[PLANNED]** today `GameConstants.SettingStats.TAKE_DAMAGE_FLAG_DURATION` | `knockbackDuration` | 0.1 s (feel knob) | Time over which the push distance is covered |
 | Knockback immunity | **[PLANNED]** | per character (bosses) | bosses = immune | A boss plays the hurt reaction but is not pushed |
@@ -244,6 +274,12 @@ All values live in ScriptableObject assets — never hardcode in state classes.
 - [ ] Player moves in 8 directions at `PlayerData.movementVelocities` speed
 - [ ] Releasing WASD decelerates player to a stop over ~0.1s (not instant)
 - [ ] Direction-facing updates from mouse position for attack/skill aiming
+
+### Player Dash
+- [x] One Space press = one dash of ≈ MoveSpeed × 2.5 × 0.167 s (≈ 1.33 u at MoveSpeed 3.2), exit ≤ 0.6 s after the press, never stuck (QA-PLY-06, run `20261203-1200`, all classes)
+- [ ] Mashing Space: dash starts are at least `DASH_COOLDOWN` apart (QA-PLY-07)
+- [ ] No dash while stunned or rooted (QA-PLY-10)
+- [ ] A lethal hit mid-dash ends in death within 0.4 s (QA-PLY-09, R1)
 
 ### Player Combat
 - [ ] LMB with weapon equipped triggers Attack state; movement freezes
