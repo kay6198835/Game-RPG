@@ -33,6 +33,9 @@ param(
     [int]$UnityTimeoutMin = 90,
     # PM worktree used to merge the QA branch into the sprint branch without touching the owner's folder.
     [string]$PmWorktree = 'D:\Fork\Game-RPG-pm',
+    # A20261202-23: the night run hung with a minimized Editor; Normal keeps the window visible.
+    [ValidateSet('Normal', 'Minimized')]
+    [string]$UnityWindowStyle = 'Normal',
     [switch]$NoSprintMerge
 )
 $ErrorActionPreference = 'Stop'
@@ -146,8 +149,8 @@ function Unity-Exe {
 }
 
 function Run-Unity([string]$exe, [string]$arguments, [int]$timeoutMin) {
-    Log "unity $arguments"
-    $p = Start-Process -FilePath $exe -ArgumentList $arguments -PassThru -WindowStyle Minimized
+    Log "unity (window $UnityWindowStyle) $arguments"
+    $p = Start-Process -FilePath $exe -ArgumentList $arguments -PassThru -WindowStyle $UnityWindowStyle
     if (-not $p.WaitForExit($timeoutMin * 60 * 1000)) {
         Log "TIMEOUT after $timeoutMin min - killing Unity"
         try { $p.Kill() } catch { }

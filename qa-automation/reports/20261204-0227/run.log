@@ -1,0 +1,19 @@
+[02:27:43] QA weekly run 20261204-0227, project D:/Fork/Game-RPG
+[02:27:43] owner tree dirty (1 paths) on origin/feature/fix-bug-sprint-25 -> commit 'coding need check'
+[02:27:44] auto-commit 40d0004f on origin/feature/fix-bug-sprint-25 (local, not pushed)
+[02:27:45] sprint branch origin/sprint-25 at 7d936f2642
+[02:27:49] merged origin/sprint-25 into qa/weekly-automation
+[02:27:50] change scan dc6721f9ee..origin/sprint-25 -> deep P2 for: ABL,ENT,ITEM,MAP,PLY,STATIC,UI,VIT
+[02:27:50] unity -batchmode -nographics -quit -projectPath "D:/Fork/Game-RPG" -logFile "D:\Fork\Game-RPG\qa-automation\reports\20261204-0227\unity-compile.log"
+[02:33:08] unity -batchmode -nographics -projectPath "D:/Fork/Game-RPG" -runTests -testPlatform EditMode -testResults "D:\Fork\Game-RPG\qa-automation\reports\20261204-0227\unit-results.xml" -logFile "D:\Fork\Game-RPG\qa-automation\reports\20261204-0227\unity-unit.log"
+[02:33:35] unity EditMode tests exit 0
+[02:33:35] EditMode tests: 101 case(s)
+[02:33:35] unity -projectPath "D:/Fork/Game-RPG" -executeMethod QA.Automation.Editor.QARunner.RunFromCommandLine -qaOut "D:\Fork\Game-RPG\qa-automation\reports\20261204-0227" -qaMax P1 -logFile "D:\Fork\Game-RPG\qa-automation\reports\20261204-0227\unity-run.log" -qaDeep ABL,ENT,ITEM,MAP,PLY,STATIC,UI,VIT
+[04:03:35] TIMEOUT after 90 min - killing Unity
+[04:03:40] unity test run exit -1
+[04:03:40] no results.json; crash line: none found - retrying once
+[04:03:40] unity -projectPath "D:/Fork/Game-RPG" -executeMethod QA.Automation.Editor.QARunner.RunFromCommandLine -qaOut "D:\Fork\Game-RPG\qa-automation\reports\20261204-0227" -qaMax P1 -logFile "D:\Fork\Game-RPG\qa-automation\reports\20261204-0227\unity-run.log" -qaDeep ABL,ENT,ITEM,MAP,PLY,STATIC,UI,VIT
+[05:33:40] TIMEOUT after 90 min - killing Unity
+[05:33:45] unity test run (retry) exit -1
+[05:33:45] RUNNER ERROR: Unity produced no results.json after a retry (exit -1) - read D:\Fork\Game-RPG\qa-automation\reports\20261204-0227\unity-run.log
+[05:33:45] at <ScriptBlock>, D:\Fork\Game-RPG\qa-automation\scripts\run-weekly.ps1: line 314
