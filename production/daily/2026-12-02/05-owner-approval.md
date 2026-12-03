@@ -37,7 +37,7 @@ Report: production/daily/2026-12-02/02-gdpm-report.md · Reviewed: 2026-12-03 (m
 | A20261202-7 | approved | — | NOTE-20261202-4 → Duplicate of BUG-128 |
 | A20261202-25 | approved | — | NOTE-20261203-4 → Duplicate of BUG-133 |
 | A20261202-27 | approved | — | NOTE-20261203-5 resolved |
-| A20261202-13 … -20 | approved | Plan, GDD / doc and QA known-issue updates | Pending application (not yet written) |
+| A20261202-13 … -20 | approved | Plan, GDD / doc and QA known-issue updates | Applied (third pass): sprint-25 daily plan; character-system (dash), abilities-v2, stat-system, map-system, ui-ux-flow + systems-index, item-system; known-issues cleanup on `qa/weekly-automation` `5d9058f7` |
 | A20261201-12 | decided by owner | DEC-007: the 4th Archer skill is chosen and in progress | DEC-007 entry to be updated once the skill name is recorded |
 
 ## Notes for QA (next S3 run)
@@ -68,3 +68,10 @@ Applied: BUG-137 / BUG-130 CLOSED, BUG-100 FIXED (STATIC), BUG-096 / BUG-133 / B
 NOTE-20261202-4, NOTE-20261203-3, -4, -5, -7 triaged, `open-bugs.md` regenerated.
 Not yet applied: A20261202-13 … -20 text edits, DEC-007 update, the approved Dev / QA tasks (DEC-013, DEC-010
 C8–C10, DEC-011 D6 / D8 / E-2, B1 `LogError`, A20261202-21 test cases).
+
+## Third pass (2026-12-03 afternoon, owner: "do the approved work")
+| Area | Done | Commit |
+|---|---|---|
+| Dev (owner folder, feature branch, not pushed) | DEC-013 dash cooldown + Root / Stun gate; B1 `LogError`; C8 input off while paused; C9 gameplay key rows hidden; C10 skill tree tab / K key / EXP removed; D6 drop scale 0 → 5; D8 `PlatiumOre 0-5` deleted; E-2 `ResourceType` deleted. Headless compile passes. N6 left to the owner; minimap scene check open | `b346e8c3` |
+| QA (`qa/weekly-automation`, pushed) | QA-PLY-07 / -09 / -10, QA-ITEM-05 / -08 rewritten for N2, QA-ITEM-14 (BUG-100), known-issues cleanup (A20261202-20), runner `-UnityWindowStyle Normal` (A20261202-23) | `5d9058f7` |
+| Docs (this commit) | A20261202-13 … -19, DEC-007 / DEC-013 rows, stale QAProbe mentions | (this commit) |

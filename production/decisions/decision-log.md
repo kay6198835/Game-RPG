@@ -20,7 +20,7 @@ Migration: open bug-inbox notes marked "Needs owner" are proposed as `decision` 
 | Decider | Owner (as GD) |
 | Options | A: Barbed Arrow (projectile + Bleed tick, existing effect types) · B: Disengage Shot (back-dash + Blind arrow, movement inside an ability) · C: Mark & Execute (HuntersMark, bonus damage on a marked target, needs a new condition) |
 | Due | 2026-12-08 |
-| Status | Open — carried 2026-12-02: owner does not know the detailed mechanics yet; decide after Hawk Eye / Piercing Shot are bound |
+| Status | Decided by the owner 2026-12-03 — the 4th skill is chosen and in implementation (S25-F1); its name is recorded from the next dev report. *Was:* Open — carried 2026-12-02 |
 | Outcome | — |
 | Follow-up | `class-abilities-archer-mage.md`, Abilities v2 AB-K1 table (A20261201-22) |
 
@@ -96,7 +96,7 @@ Migration: open bug-inbox notes marked "Needs owner" are proposed as `decision` 
 | Due | — |
 | Status | Decided |
 | Outcome | (a) yes — a dash cooldown is added; its value is set in the stat balance pass (A2). (b) yes — a rooted player cannot start a dash (no i-frames while rooted). (c) yes — a stunned / locked player cannot start a dash — 2026-12-03 |
-| Follow-up | Dev task: cooldown + Root / Stun gate in the dash input path (`PlayerInputHandle.OnDash` / `PlayerBasicState`); A20261202-14 GDD dash section; QA-PLY-10 expectations |
+| Follow-up | Done 2026-12-03: `PlayerMovement.CanDash` (no lock, MoveSpeed > 0, cooldown) gates `PlayerBasicState`; `DASH_COOLDOWN` 0.5 s placeholder (`b346e8c3`, feature branch); GDD dash section (A20261202-14); QA-PLY-07 / -10 (`5d9058f7`) |
 
 ### DEC-001 — Bug status lifecycle: does "Fixed" need runtime confirmation before "Closed"?
 
