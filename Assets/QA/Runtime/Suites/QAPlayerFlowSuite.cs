@@ -271,9 +271,27 @@ namespace QA.Automation
         private const float DashExitLimitSeconds = 0.6f;
         private const float DashSampleSeconds = 1.5f;
 
+        // Diagnostics for a dash that enters and exits but never moves (Mage, run 20261203-1038).
+        private void NoteDashEntry(PlayerDashState state, Rigidbody2D body)
+        {
+            const BindingFlags any = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+            object vector = typeof(PlayerDashState).GetField("CurrentVectorMove", any)?.GetValue(state);
+            PlayerInputHandler live = P.GetComponentInChildren<PlayerInputHandler>(true);
+            PlayerMovement movement = P.GetComponentInChildren<PlayerMovement>(true);
+            object dashPower = typeof(PlayerMovement).GetField("dashPower", any)?.GetValue(movement);
+            Note($"at dash enter: CurrentVectorMove {vector}, MoveVector {live?.MoveVector}, DirectionMouseVector {live?.DirectionMouseVector}, " +
+                 $"rig input is the live handler {ReferenceEquals(live, _rig.Input)}");
+            Note($"at dash enter: dashPower {dashPower}, CanMove {movement?.CanMove}, knocked back {movement?.IsKnockedBack}, " +
+                 $"body {(body != null ? $"{body.bodyType}, simulated {body.simulated}, constraints {body.constraints}" : "null")}");
+        }
+
         private IEnumerator CaseDash()
         {
             yield return WaitIdle();
+            // The probe target has a solid collider and earlier cases leave it wherever they placed it; for the
+            // third class it sat in the dash lane and stopped the body dead (run 20261203-1146). Park it below.
+            Note($"probe target was at {(Vector2)target.transform.position}, player at {(Vector2)P.transform.position}");
+            target.MoveTo((Vector2)P.transform.position + Vector2.down * 6f);
             Vector2 aim = (Vector2)P.transform.position + Vector2.right * 3f;
             _input.AimAt(aim);
             yield return Frames(2);
@@ -283,8 +301,16 @@ namespace QA.Automation
             Vector2 start = P.transform.position;
             float pressTime = Time.time;
             float enterAt = -1f, exitAt = -1f, farthest = 0f, towardAim = 0f, peakSpeed = 0f;
-            int enters = 0;
+            int enters = 0, clipSamples = 0;
             bool wasDash = false, released = false;
+            const BindingFlags anyField = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+            PlayerMovement movement = P.GetComponentInChildren<PlayerMovement>(true);
+            FieldInfo effectField = typeof(PlayerMovement).GetField("dashEffectInstance", anyField);
+            FieldInfo rbField = typeof(PlayerMovement).BaseType?.GetField("rb", anyField);
+            effectField?.SetValue(movement, null);
+            Collider2D hurtbox = null;
+            foreach (NegativeReceiverBase<Core> receiver in P.GetComponentsInChildren<NegativeReceiverBase<Core>>(true))
+                if (typeof(NegativeReceiverBase<Core>).GetField("hurtbox", anyField)?.GetValue(receiver) is Collider2D c) { hurtbox = c; break; }
 
             _input.KeyDown(Key.Space);
             while (Time.time - pressTime < DashSampleSeconds)
@@ -293,7 +319,15 @@ namespace QA.Automation
                 float t = Time.time - pressTime;
                 if (!released && t >= 0.05f) { _input.KeyUp(); released = true; }
                 bool inDash = P.StateMachine.CurrentState is PlayerDashState;
-                if (inDash && !wasDash) { enters++; if (enterAt < 0f) enterAt = t; }
+                if (inDash && !wasDash) { enters++; if (enterAt < 0f) { enterAt = t; NoteDashEntry((PlayerDashState)P.StateMachine.CurrentState, body); } }
+                if (inDash && clipSamples < 3 && t >= 0.05f * (clipSamples + 1))
+                {
+                    clipSamples++;
+                    AnimatorClipInfo[] clips = P.Anim.GetCurrentAnimatorClipInfo(0);
+                    AnimatorStateInfo info = P.Anim.GetCurrentAnimatorStateInfo(0);
+                    Note($"animator at {t:0.000}s: clip {(clips.Length > 0 ? clips[0].clip.name : "none")}, normalized {info.normalizedTime:0.00}, in transition {P.Anim.IsInTransition(0)}, velocity {(body != null ? body.velocity.ToString() : "-")}");
+                    Note($"  movement at {t:0.000}s: PlayerMovement.MoveSpeed {movement?.MoveSpeed:0.##}, Dash() called {(effectField?.GetValue(movement) != null)}, hurtbox enabled {(hurtbox != null ? hurtbox.enabled.ToString() : "?")}, movement body is the player body {ReferenceEquals(rbField?.GetValue(movement), body)}, knocked back {movement?.IsKnockedBack}, CanMove {movement?.CanMove}, HP {_rig.Hp:0.##}, live summons {FindObjectsOfType<SpawnMono>().Count(s => s.isActiveAndEnabled)}");
+                }
                 if (!inDash && wasDash && exitAt < 0f) exitAt = t;
                 wasDash = inDash;
                 Vector2 now = P.transform.position;

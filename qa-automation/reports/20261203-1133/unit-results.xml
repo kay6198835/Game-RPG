@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="101" result="Passed" total="101" passed="101" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 04:36:00Z" end-time="2026-12-03 04:36:05Z" duration="4.7423761">
+  <test-suite type="TestSuite" id="1118" name="Game RPG" fullname="Game RPG" runstate="Runnable" testcasecount="101" result="Passed" start-time="2026-12-03 04:36:00Z" end-time="2026-12-03 04:36:05Z" duration="4.742376" total="101" passed="101" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1231" name="GameRPG.EditModeTests.dll" fullname="D:/Fork/Game-RPG/Library/ScriptAssemblies/GameRPG.EditModeTests.dll" runstate="Runnable" testcasecount="101" result="Passed" start-time="2026-12-03 04:36:00Z" end-time="2026-12-03 04:36:05Z" duration="4.617762" total="101" passed="101" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="8368" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestFixture" id="1119" name="AbilityDefinitionTests" fullname="AbilityDefinitionTests" classname="AbilityDefinitionTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-03 04:36:00Z" end-time="2026-12-03 04:36:00Z" duration="0.295303" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1126" name="GetCostValues_ReturnsTheCostOfThatStatOrZero" fullname="AbilityDefinitionTests.GetCostValues_ReturnsTheCostOfThatStatOrZero" methodname="GetCostValues_ReturnsTheCostOfThatStatOrZero" classname="AbilityDefinitionTests" runstate="Runnable" seed="1565533706" result="Passed" start-time="2026-12-03 04:36:00Z" end-time="2026-12-03 04:36:00Z" duration="0.103565" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1127" name="NewDefinition_HasNonNullListsAndAPositiveCooldown" fullname="AbilityDefinitionTests.NewDefinition_HasNonNullListsAndAPositiveCooldown" methodname="NewDefinition_HasNonNullListsAndAPositiveCooldown" classname="AbilityDefinitionTests" runstate="Runnable" seed="1496151110" result="Passed" start-time="2026-12-03 04:36:00Z" end-time="2026-12-03 04:36:00Z" duration="0.051439" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1123" name="TryStart_HpCostTooHigh_IsRefused" fullname="AbilityDefinitionTests.TryStart_HpCostTooHigh_IsRefused" methodname="TryStart_HpCostTooHigh_IsRefused" classname="AbilityDefinitionTests" runstate="Runnable" seed="391169721" result="Passed" start-time="2026-12-03 04:36:00Z" end-time="2026-12-03 04:36:00Z" duration="0.008902" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1121" name="TryStart_ManaCostAffordable_Starts" fullname="AbilityDefinitionTests.TryStart_ManaCostAffordable_Starts" methodname="TryStart_ManaCostAffordable_Starts" classname="AbilityDefinitionTests" runstate="Runnable" seed="581844188" result="Passed" start-time="2026-12-03 04:36:00Z" end-time="2026-12-03 04:36:00Z" duration="0.003299" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1122" name="TryStart_ManaCostTooHigh_IsRefused" fullname="AbilityDefinitionTests.TryStart_ManaCostTooHigh_IsRefused" methodname="TryStart_ManaCostTooHigh_IsRefused" classname="AbilityDefinitionTests" runstate="Runnable" seed="1747988338" result="Passed" start-time="2026-12-03 04:36:00Z" end-time="2026-12-03 04:36:00Z" duration="0.001900" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1120" name="TryStart_NoCostNoCondition_AlwaysStarts" fullname="AbilityDefinitionTests.TryStart_NoCostNoCondition_AlwaysStarts" methodname="TryStart_NoCostNoCondition_AlwaysStarts" classname="AbilityDefinitionTests" runstate="Runnable" seed="54331281" result="Passed" start-time="2026-12-03 04:36:00Z" end-time="2026-12-03 04:36:00Z" duration="0.002086" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1125" name="TryStart_NullCostOrConditionEntry_IsSkipped" fullname="AbilityDefinitionTests.TryStart_NullCostOrConditionEntry_IsSkipped" methodname="TryStart_NullCostOrConditionEntry_IsSkipped" classname="AbilityDefinitionTests" runstate="Runnable" seed="1096981142" result="Passed" start-time="2026-12-03 04:36:00Z" end-time="2026-12-03 04:36:00Z" duration="0.006252" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1124" name="TryStart_OneOfTwoCostsUnaffordable_IsRefused" fullname="AbilityDefinitionTests.TryStart_OneOfTwoCostsUnaffordable_IsRefused" methodname="TryStart_OneOfTwoCostsUnaffordable_IsRefused" classname="AbilityDefinitionTests" runstate="Runnable" seed="2064086397" result="Passed" start-time="2026-12-03 04:36:00Z" end-time="2026-12-03 04:36:00Z" duration="0.002401" asserts="0">
+          <properties />
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1128" name="AStarTests" fullname="AStarTests" classname="AStarTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-12-03 04:36:00Z" end-time="2026-12-03 04:36:01Z" duration="0.578730" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1147" name="CommittedRoom_PathToAWallTile_FailsCleanly" fullname="AStarTests.CommittedRoom_PathToAWallTile_FailsCleanly" methodname="CommittedRoom_PathToAWallTile_FailsCleanly" classname="AStarTests" runstate="Runnable" seed="1021095321" result="Passed" start-time="2026-12-03 04:36:00Z" end-time="2026-12-03 04:36:00Z" duration="0.186751" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1146" name="CommittedRoom_PathToFarthestReachableTile_IsWalkableAdjacentAndEndsAtTarget" fullname="AStarTests.CommittedRoom_PathToFarthestReachableTile_IsWalkableAdjacentAndEndsAtTarget" methodname="CommittedRoom_PathToFarthestReachableTile_IsWalkableAdjacentAndEndsAtTarget" classname="AStarTests" runstate="Runnable" seed="822444316" result="Passed" start-time="2026-12-03 04:36:00Z" end-time="2026-12-03 04:36:01Z" duration="0.157439" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1148" name="CommittedRoom_SameQueryTwice_GivesTheSamePath" fullname="AStarTests.CommittedRoom_SameQueryTwice_GivesTheSamePath" methodname="CommittedRoom_SameQueryTwice_GivesTheSamePath" classname="AStarTests" runstate="Runnable" seed="1206646350" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.147999" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1131" name="FindPath_AroundAWall_TakesTheOnlyShortestDetour" fullname="AStarTests.FindPath_AroundAWall_TakesTheOnlyShortestDetour" methodname="FindPath_AroundAWall_TakesTheOnlyShortestDetour" classname="AStarTests" runstate="Runnable" seed="2048706313" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.005990" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1143" name="FindPath_DiagonalBetweenTwoWalls_IsNotAllowed" fullname="AStarTests.FindPath_DiagonalBetweenTwoWalls_IsNotAllowed" methodname="FindPath_DiagonalBetweenTwoWalls_IsNotAllowed" classname="AStarTests" runstate="Runnable" seed="1056016439" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.001426" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1132" name="FindPath_DiagonalPastOneWallCorner_IsNotAllowed" fullname="AStarTests.FindPath_DiagonalPastOneWallCorner_IsNotAllowed" methodname="FindPath_DiagonalPastOneWallCorner_IsNotAllowed" classname="AStarTests" runstate="Runnable" seed="1307942388" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.007759" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1140" name="FindPath_FromAWallTile_Fails" fullname="AStarTests.FindPath_FromAWallTile_Fails" methodname="FindPath_FromAWallTile_Fails" classname="AStarTests" runstate="Runnable" seed="1999046757" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.001322" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1145" name="FindPath_OnALargerGrid_WaypointsAreWalkableAndAdjacent" fullname="AStarTests.FindPath_OnALargerGrid_WaypointsAreWalkableAndAdjacent" methodname="FindPath_OnALargerGrid_WaypointsAreWalkableAndAdjacent" classname="AStarTests" runstate="Runnable" seed="1236115363" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.003043" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1130" name="FindPath_OpenDiagonal_StepsDiagonally" fullname="AStarTests.FindPath_OpenDiagonal_StepsDiagonally" methodname="FindPath_OpenDiagonal_StepsDiagonally" classname="AStarTests" runstate="Runnable" seed="964976608" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.002879" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1144" name="FindPath_SameQueryAfterAnotherSearch_GivesTheSamePath" fullname="AStarTests.FindPath_SameQueryAfterAnotherSearch_GivesTheSamePath" methodname="FindPath_SameQueryAfterAnotherSearch_GivesTheSamePath" classname="AStarTests" runstate="Runnable" seed="2011480937" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.002989" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1138" name="FindPath_StartEqualsTarget_ReturnsASingleWaypoint" fullname="AStarTests.FindPath_StartEqualsTarget_ReturnsASingleWaypoint" methodname="FindPath_StartEqualsTarget_ReturnsASingleWaypoint" classname="AStarTests" runstate="Runnable" seed="1185931766" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.001928" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1129" name="FindPath_StraightCorridor_ReturnsEveryTileInOrder" fullname="AStarTests.FindPath_StraightCorridor_ReturnsEveryTileInOrder" methodname="FindPath_StraightCorridor_ReturnsEveryTileInOrder" classname="AStarTests" runstate="Runnable" seed="698662865" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.002081" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1141" name="FindPath_TargetOutsideTheGrid_Fails" fullname="AStarTests.FindPath_TargetOutsideTheGrid_Fails" methodname="FindPath_TargetOutsideTheGrid_Fails" classname="AStarTests" runstate="Runnable" seed="732867923" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.001322" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1142" name="FindPath_TargetWalledOff_Fails" fullname="AStarTests.FindPath_TargetWalledOff_Fails" methodname="FindPath_TargetWalledOff_Fails" classname="AStarTests" runstate="Runnable" seed="822496105" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.001376" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1139" name="FindPath_ToAWallTile_FailsCleanly" fullname="AStarTests.FindPath_ToAWallTile_FailsCleanly" methodname="FindPath_ToAWallTile_FailsCleanly" classname="AStarTests" runstate="Runnable" seed="686671635" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.005194" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1133" name="GetNode_PointInsideATile_MapsToThatTile" fullname="AStarTests.GetNode_PointInsideATile_MapsToThatTile" methodname="GetNode_PointInsideATile_MapsToThatTile" classname="AStarTests" runstate="Runnable" seed="1940565074" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.001736" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1136" name="IsLineWalkable_DiagonalPastAWallCorner_IsFalse" fullname="AStarTests.IsLineWalkable_DiagonalPastAWallCorner_IsFalse" methodname="IsLineWalkable_DiagonalPastAWallCorner_IsFalse" classname="AStarTests" runstate="Runnable" seed="1901448871" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.004767" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1134" name="IsLineWalkable_OpenFloor_IsTrue" fullname="AStarTests.IsLineWalkable_OpenFloor_IsTrue" methodname="IsLineWalkable_OpenFloor_IsTrue" classname="AStarTests" runstate="Runnable" seed="2056829518" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.001518" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1137" name="IsLineWalkable_OutsideTheGrid_IsFalse" fullname="AStarTests.IsLineWalkable_OutsideTheGrid_IsFalse" methodname="IsLineWalkable_OutsideTheGrid_IsFalse" classname="AStarTests" runstate="Runnable" seed="1588773164" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.001336" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1135" name="IsLineWalkable_ThroughAWall_IsFalse" fullname="AStarTests.IsLineWalkable_ThroughAWall_IsFalse" methodname="IsLineWalkable_ThroughAWall_IsFalse" classname="AStarTests" runstate="Runnable" seed="1664459285" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.001593" asserts="0">
+          <properties />
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1149" name="DepotItemTests" fullname="DepotItemTests" classname="DepotItemTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.147514" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1157" name="CommittedDepot_RollsOnlyItemsOfItsTableAndIsDeterministicPerSeed" fullname="DepotItemTests.CommittedDepot_RollsOnlyItemsOfItsTableAndIsDeterministicPerSeed" methodname="CommittedDepot_RollsOnlyItemsOfItsTableAndIsDeterministicPerSeed" classname="DepotItemTests" runstate="Runnable" seed="1701290818" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.063143" asserts="0">
+          <properties />
+          <output><![CDATA[[DepotItem] Depot Item 1: tier Rare khai TierRate 50 nhưng listItems không có item nào thuộc tier này — tier bị loại khỏi tổng và khỏi vòng roll.
+]]></output>
+        </test-case>
+        <test-case id="1153" name="TierWithoutAnyItem_IsExcludedFromTheDropRate" fullname="DepotItemTests.TierWithoutAnyItem_IsExcludedFromTheDropRate" methodname="TierWithoutAnyItem_IsExcludedFromTheDropRate" classname="DepotItemTests" runstate="Runnable" seed="481051084" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.012192" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1150" name="TryRollItem_EmptyDepot_NeverDrops" fullname="DepotItemTests.TryRollItem_EmptyDepot_NeverDrops" methodname="TryRollItem_EmptyDepot_NeverDrops" classname="DepotItemTests" runstate="Runnable" seed="1495983634" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.007921" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1154" name="TryRollItem_ReportsTheTierOfTheItemItReturns" fullname="DepotItemTests.TryRollItem_ReportsTheTierOfTheItemItReturns" methodname="TryRollItem_ReportsTheTierOfTheItemItReturns" classname="DepotItemTests" runstate="Runnable" seed="1812553291" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.017481" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1156" name="TryRollItem_SameSeed_GivesTheSameItem" fullname="DepotItemTests.TryRollItem_SameSeed_GivesTheSameItem" methodname="TryRollItem_SameSeed_GivesTheSameItem" classname="DepotItemTests" runstate="Runnable" seed="858497587" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.004978" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1155" name="TryRollItem_ThirtyPercentTier_DropsAboutThirtyPercentOfRolls" fullname="DepotItemTests.TryRollItem_ThirtyPercentTier_DropsAboutThirtyPercentOfRolls" methodname="TryRollItem_ThirtyPercentTier_DropsAboutThirtyPercentOfRolls" classname="DepotItemTests" runstate="Runnable" seed="150546932" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.010229" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1151" name="TryRollItem_TierAtHundredPercent_AlwaysDropsAnItemOfTheTable" fullname="DepotItemTests.TryRollItem_TierAtHundredPercent_AlwaysDropsAnItemOfTheTable" methodname="TryRollItem_TierAtHundredPercent_AlwaysDropsAnItemOfTheTable" classname="DepotItemTests" runstate="Runnable" seed="656813281" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.009356" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1152" name="TryRollItem_TierWithZeroRate_NeverDrops" fullname="DepotItemTests.TryRollItem_TierWithZeroRate_NeverDrops" methodname="TryRollItem_TierWithZeroRate_NeverDrops" classname="DepotItemTests" runstate="Runnable" seed="286374320" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.007018" asserts="0">
+          <properties />
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1158" name="EventManagerTests" fullname="EventManagerTests" classname="EventManagerTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.048244" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1163" name="Emit_AfterEveryListenerRemoved_DoesNotThrow" fullname="EventManagerTests.Emit_AfterEveryListenerRemoved_DoesNotThrow" methodname="Emit_AfterEveryListenerRemoved_DoesNotThrow" classname="EventManagerTests" runstate="Runnable" seed="694037454" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.020061" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1162" name="Emit_CallsEveryListenerOfTheEventOnce" fullname="EventManagerTests.Emit_CallsEveryListenerOfTheEventOnce" methodname="Emit_CallsEveryListenerOfTheEventOnce" classname="EventManagerTests" runstate="Runnable" seed="1024686613" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.002488" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1159" name="Emit_DeliversPayloadOnceToRegisteredListener" fullname="EventManagerTests.Emit_DeliversPayloadOnceToRegisteredListener" methodname="Emit_DeliversPayloadOnceToRegisteredListener" classname="EventManagerTests" runstate="Runnable" seed="1457545193" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.002254" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1165" name="Emit_DoesNotReachListenersOfAnotherEvent" fullname="EventManagerTests.Emit_DoesNotReachListenersOfAnotherEvent" methodname="Emit_DoesNotReachListenersOfAnotherEvent" classname="EventManagerTests" runstate="Runnable" seed="86938648" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.002038" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1160" name="Emit_WithoutPayload_DeliversNull" fullname="EventManagerTests.Emit_WithoutPayload_DeliversNull" methodname="Emit_WithoutPayload_DeliversNull" classname="EventManagerTests" runstate="Runnable" seed="1950496951" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.002112" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1164" name="UnResgister_OneListener_KeepsTheOther" fullname="EventManagerTests.UnResgister_OneListener_KeepsTheOther" methodname="UnResgister_OneListener_KeepsTheOther" classname="EventManagerTests" runstate="Runnable" seed="1512486129" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.002430" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1161" name="UnResgister_StopsDelivery" fullname="EventManagerTests.UnResgister_StopsDelivery" methodname="UnResgister_StopsDelivery" classname="EventManagerTests" runstate="Runnable" seed="2051674303" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.002592" asserts="0">
+          <properties />
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1166" name="ItemEffectDataTests" fullname="ItemEffectDataTests" classname="ItemEffectDataTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.152838" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1171" name="AddModifiersFromSource_NullListOrNullEntry_IsSkipped" fullname="ItemEffectDataTests.AddModifiersFromSource_NullListOrNullEntry_IsSkipped" methodname="AddModifiersFromSource_NullListOrNullEntry_IsSkipped" classname="ItemEffectDataTests" runstate="Runnable" seed="1959438933" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.032300" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1170" name="AddModifiersFromSource_SameItemListFromTwoPickups_StacksAndRemovesIndependently" fullname="ItemEffectDataTests.AddModifiersFromSource_SameItemListFromTwoPickups_StacksAndRemovesIndependently" methodname="AddModifiersFromSource_SameItemListFromTwoPickups_StacksAndRemovesIndependently" classname="ItemEffectDataTests" runstate="Runnable" seed="400018082" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.004508" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1173" name="ClearModifiers_RemovesEverySource" fullname="ItemEffectDataTests.ClearModifiers_RemovesEverySource" methodname="ClearModifiers_RemovesEverySource" classname="ItemEffectDataTests" runstate="Runnable" seed="223114010" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.003477" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1179" name="CommittedDropTables_EveryItemHasANameASpriteAndLoadableEffects" fullname="ItemEffectDataTests.CommittedDropTables_EveryItemHasANameASpriteAndLoadableEffects" methodname="CommittedDropTables_EveryItemHasANameASpriteAndLoadableEffects" classname="ItemEffectDataTests" runstate="Runnable" seed="1296355247" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.062926" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1174" name="NewItemSO_HasAnEmptyEffectList" fullname="ItemEffectDataTests.NewItemSO_HasAnEmptyEffectList" methodname="NewItemSO_HasAnEmptyEffectList" classname="ItemEffectDataTests" runstate="Runnable" seed="783988347" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.002196" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1172" name="RemoveModifiersFromSource_UnknownSource_ChangesNothing" fullname="ItemEffectDataTests.RemoveModifiersFromSource_UnknownSource_ChangesNothing" methodname="RemoveModifiersFromSource_UnknownSource_ChangesNothing" classname="ItemEffectDataTests" runstate="Runnable" seed="576986526" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.002205" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1167" name="StatModifier_ImpactType_IsTheOneGivenToTheConstructor" fullname="ItemEffectDataTests.StatModifier_ImpactType_IsTheOneGivenToTheConstructor" methodname="StatModifier_ImpactType_IsTheOneGivenToTheConstructor" classname="ItemEffectDataTests" runstate="Runnable" seed="152334224" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.002001" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1168" name="StatModifier_WithSource_CopiesValuesAndLeavesTheAuthoredOneUnstamped" fullname="ItemEffectDataTests.StatModifier_WithSource_CopiesValuesAndLeavesTheAuthoredOneUnstamped" methodname="StatModifier_WithSource_CopiesValuesAndLeavesTheAuthoredOneUnstamped" classname="ItemEffectDataTests" runstate="Runnable" seed="490840780" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.005429" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1169" name="StatModifierGroup_Constructor_ExposesTheGivenModifiers" fullname="ItemEffectDataTests.StatModifierGroup_Constructor_ExposesTheGivenModifiers" methodname="StatModifierGroup_Constructor_ExposesTheGivenModifiers" classname="ItemEffectDataTests" runstate="Runnable" seed="229164276" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.003898" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1175" name="Wallet_AddCoins_AddsExactly" fullname="ItemEffectDataTests.Wallet_AddCoins_AddsExactly" methodname="Wallet_AddCoins_AddsExactly" classname="ItemEffectDataTests" runstate="Runnable" seed="1600034060" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.003864" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1178" name="Wallet_ReloadComponent_ResetsToZero" fullname="ItemEffectDataTests.Wallet_ReloadComponent_ResetsToZero" methodname="Wallet_ReloadComponent_ResetsToZero" classname="ItemEffectDataTests" runstate="Runnable" seed="1093842121" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.002660" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1177" name="Wallet_TryPayCoin_ExactBalance_PaysToZero" fullname="ItemEffectDataTests.Wallet_TryPayCoin_ExactBalance_PaysToZero" methodname="Wallet_TryPayCoin_ExactBalance_PaysToZero" classname="ItemEffectDataTests" runstate="Runnable" seed="768262929" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.002861" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1176" name="Wallet_TryPayCoin_MoreThanOwned_IsRefusedAndKeepsTheBalance" fullname="ItemEffectDataTests.Wallet_TryPayCoin_MoreThanOwned_IsRefusedAndKeepsTheBalance" methodname="Wallet_TryPayCoin_MoreThanOwned_IsRefusedAndKeepsTheBalance" classname="ItemEffectDataTests" runstate="Runnable" seed="1135812025" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:01Z" duration="0.002151" asserts="0">
+          <properties />
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1180" name="MapModelTests" fullname="MapModelTests" classname="MapModelTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:04Z" duration="2.399026" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1186" name="CommittedMapModel_DealsEveryRoomOncePerCycle" fullname="MapModelTests.CommittedMapModel_DealsEveryRoomOncePerCycle" methodname="CommittedMapModel_DealsEveryRoomOncePerCycle" classname="MapModelTests" runstate="Runnable" seed="94081764" result="Passed" start-time="2026-12-03 04:36:01Z" end-time="2026-12-03 04:36:04Z" duration="2.353302" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1181" name="GetRandomRoom_DealsEveryRoomOncePerCycle" fullname="MapModelTests.GetRandomRoom_DealsEveryRoomOncePerCycle" methodname="GetRandomRoom_DealsEveryRoomOncePerCycle" classname="MapModelTests" runstate="Runnable" seed="398814019" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.014310" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1183" name="GetRandomRoom_SkipsNullEntries" fullname="MapModelTests.GetRandomRoom_SkipsNullEntries" methodname="GetRandomRoom_SkipsNullEntries" classname="MapModelTests" runstate="Runnable" seed="273809910" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.003682" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1182" name="GetRandomRoom_StartsANewCycleWhenTheBagIsEmpty" fullname="MapModelTests.GetRandomRoom_StartsANewCycleWhenTheBagIsEmpty" methodname="GetRandomRoom_StartsANewCycleWhenTheBagIsEmpty" classname="MapModelTests" runstate="Runnable" seed="1020008968" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.007016" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1184" name="GetRandomRoom_WithNoRoom_ReturnsNull" fullname="MapModelTests.GetRandomRoom_WithNoRoom_ReturnsNull" methodname="GetRandomRoom_WithNoRoom_ReturnsNull" classname="MapModelTests" runstate="Runnable" seed="937425368" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.002986" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1185" name="GetRandomRoom_WithOnlyNullEntries_ReturnsNull" fullname="MapModelTests.GetRandomRoom_WithOnlyNullEntries_ReturnsNull" methodname="GetRandomRoom_WithOnlyNullEntries_ReturnsNull" classname="MapModelTests" runstate="Runnable" seed="1810926416" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.002937" asserts="0">
+          <properties />
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1187" name="ObjectPoolManagerTests" fullname="ObjectPoolManagerTests" classname="ObjectPoolManagerTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.073437" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1189" name="Release_DeactivatesAndNextSpawnReusesTheSameInstance" fullname="ObjectPoolManagerTests.Release_DeactivatesAndNextSpawnReusesTheSameInstance" methodname="Release_DeactivatesAndNextSpawnReusesTheSameInstance" classname="ObjectPoolManagerTests" runstate="Runnable" seed="1212631481" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.037799" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1192" name="Release_ObjectThatNeverCameFromThePool_IsIgnored" fullname="ObjectPoolManagerTests.Release_ObjectThatNeverCameFromThePool_IsIgnored" methodname="Release_ObjectThatNeverCameFromThePool_IsIgnored" classname="ObjectPoolManagerTests" runstate="Runnable" seed="1462302686" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.003846" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1191" name="Release_Twice_DoesNotQueueTheInstanceTwice" fullname="ObjectPoolManagerTests.Release_Twice_DoesNotQueueTheInstanceTwice" methodname="Release_Twice_DoesNotQueueTheInstanceTwice" classname="ObjectPoolManagerTests" runstate="Runnable" seed="1130317919" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.005505" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1188" name="Spawn_ReturnsActiveInstanceAtRequestedPosition" fullname="ObjectPoolManagerTests.Spawn_ReturnsActiveInstanceAtRequestedPosition" methodname="Spawn_ReturnsActiveInstanceAtRequestedPosition" classname="ObjectPoolManagerTests" runstate="Runnable" seed="1181357129" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.006200" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1190" name="Spawn_TwiceWithoutRelease_GivesTwoDistinctInstances" fullname="ObjectPoolManagerTests.Spawn_TwiceWithoutRelease_GivesTwoDistinctInstances" methodname="Spawn_TwiceWithoutRelease_GivesTwoDistinctInstances" classname="ObjectPoolManagerTests" runstate="Runnable" seed="1358837506" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.004460" asserts="0">
+          <properties />
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1193" name="RoomJsonTests" fullname="RoomJsonTests" classname="RoomJsonTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.515366" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1196" name="EveryRoomJson_HasAtLeastOneFloorTile" fullname="RoomJsonTests.EveryRoomJson_HasAtLeastOneFloorTile" methodname="EveryRoomJson_HasAtLeastOneFloorTile" classname="RoomJsonTests" runstate="Runnable" seed="1395742953" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.289307" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1195" name="EveryRoomJson_ParsesWithMatchingTilesPosesAndLayers" fullname="RoomJsonTests.EveryRoomJson_ParsesWithMatchingTilesPosesAndLayers" methodname="EveryRoomJson_ParsesWithMatchingTilesPosesAndLayers" classname="RoomJsonTests" runstate="Runnable" seed="2031779111" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.213040" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1194" name="RoomFolder_ContainsRoomFiles" fullname="RoomJsonTests.RoomFolder_ContainsRoomFiles" methodname="RoomFolder_ContainsRoomFiles" classname="RoomJsonTests" runstate="Runnable" seed="415759380" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.003950" asserts="0">
+          <properties />
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1197" name="RoomModelTests" fullname="RoomModelTests" classname="RoomModelTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.122697" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1203" name="CommittedRooms_SpawnSetStaysWithinBudgetPlusOverflow" fullname="RoomModelTests.CommittedRooms_SpawnSetStaysWithinBudgetPlusOverflow" methodname="CommittedRooms_SpawnSetStaysWithinBudgetPlusOverflow" classname="RoomModelTests" runstate="Runnable" seed="1883014698" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.066911" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1200" name="GetSpawnSet_GroupsRepeatedPicksIntoOneEntryPerEnemyType" fullname="RoomModelTests.GetSpawnSet_GroupsRepeatedPicksIntoOneEntryPerEnemyType" methodname="GetSpawnSet_GroupsRepeatedPicksIntoOneEntryPerEnemyType" classname="RoomModelTests" runstate="Runnable" seed="576143819" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.018906" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1202" name="GetSpawnSet_SameSeed_GivesTheSameSet" fullname="RoomModelTests.GetSpawnSet_SameSeed_GivesTheSameSet" methodname="GetSpawnSet_SameSeed_GivesTheSameSet" classname="RoomModelTests" runstate="Runnable" seed="252959682" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.006057" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1199" name="GetSpawnSet_SingleEnemyType_SpendsBudgetDownToTenPercent" fullname="RoomModelTests.GetSpawnSet_SingleEnemyType_SpendsBudgetDownToTenPercent" methodname="GetSpawnSet_SingleEnemyType_SpendsBudgetDownToTenPercent" classname="RoomModelTests" runstate="Runnable" seed="317519202" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.003298" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1198" name="GetSpawnSet_WithNoEnemyType_ReturnsNull" fullname="RoomModelTests.GetSpawnSet_WithNoEnemyType_ReturnsNull" methodname="GetSpawnSet_WithNoEnemyType_ReturnsNull" classname="RoomModelTests" runstate="Runnable" seed="805889750" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.002651" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1201" name="GetSpawnSet_WithSmallWeights_SpendsBetweenNinetyAndHundredPercentOfBudget" fullname="RoomModelTests.GetSpawnSet_WithSmallWeights_SpendsBetweenNinetyAndHundredPercentOfBudget" methodname="GetSpawnSet_WithSmallWeights_SpendsBetweenNinetyAndHundredPercentOfBudget" classname="RoomModelTests" runstate="Runnable" seed="2044423846" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.009240" asserts="0">
+          <properties />
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1204" name="StatPointSessionTests" fullname="StatPointSessionTests" classname="StatPointSessionTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.082538" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1212" name="Accept_CommitsThePointsSoTheyCannotBeTakenBack" fullname="StatPointSessionTests.Accept_CommitsThePointsSoTheyCannotBeTakenBack" methodname="Accept_CommitsThePointsSoTheyCannotBeTakenBack" classname="StatPointSessionTests" runstate="Runnable" seed="136892307" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.028081" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1206" name="Begin_OpensWithTheUnspentPoints" fullname="StatPointSessionTests.Begin_OpensWithTheUnspentPoints" methodname="Begin_OpensWithTheUnspentPoints" classname="StatPointSessionTests" runstate="Runnable" seed="570506203" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.002104" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1205" name="Constructor_RejectsNullService" fullname="StatPointSessionTests.Constructor_RejectsNullService" methodname="Constructor_RejectsNullService" classname="StatPointSessionTests" runstate="Runnable" seed="763590908" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.007539" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1213" name="Restore_RefundsEveryCommittedPoint" fullname="StatPointSessionTests.Restore_RefundsEveryCommittedPoint" methodname="Restore_RefundsEveryCommittedPoint" classname="StatPointSessionTests" runstate="Runnable" seed="1811754867" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.005375" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1211" name="Revert_UndoesEverySpendOfTheSession" fullname="StatPointSessionTests.Revert_UndoesEverySpendOfTheSession" methodname="Revert_UndoesEverySpendOfTheSession" classname="StatPointSessionTests" runstate="Runnable" seed="2003737349" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.003884" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1210" name="TryDecrease_OnlyTakesBackPointsSpentThisSession" fullname="StatPointSessionTests.TryDecrease_OnlyTakesBackPointsSpentThisSession" methodname="TryDecrease_OnlyTakesBackPointsSpentThisSession" classname="StatPointSessionTests" runstate="Runnable" seed="104239853" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.002349" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1214" name="TryIncrease_OnePoint_RaisesFinalValueOfThePrimaryByOne" fullname="StatPointSessionTests.TryIncrease_OnePoint_RaisesFinalValueOfThePrimaryByOne" methodname="TryIncrease_OnePoint_RaisesFinalValueOfThePrimaryByOne" classname="StatPointSessionTests" runstate="Runnable" seed="161934587" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.007011" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1208" name="TryIncrease_RefusesADerivedStat" fullname="StatPointSessionTests.TryIncrease_RefusesADerivedStat" methodname="TryIncrease_RefusesADerivedStat" classname="StatPointSessionTests" runstate="Runnable" seed="835965349" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.002117" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1209" name="TryIncrease_RefusesWhenNoPointIsLeft" fullname="StatPointSessionTests.TryIncrease_RefusesWhenNoPointIsLeft" methodname="TryIncrease_RefusesWhenNoPointIsLeft" classname="StatPointSessionTests" runstate="Runnable" seed="1765905393" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.002051" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1207" name="TryIncrease_SpendsOnePointOnThePrimaryStat" fullname="StatPointSessionTests.TryIncrease_SpendsOnePointOnThePrimaryStat" methodname="TryIncrease_SpendsOnePointOnThePrimaryStat" classname="StatPointSessionTests" runstate="Runnable" seed="1630152655" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.002157" asserts="0">
+          <properties />
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1215" name="StatSheetTests" fullname="StatSheetTests" classname="StatSheetTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:05Z" duration="0.166656" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1228" name="AddPrimaryPoint_OnDerivedStat_IsRefused" fullname="StatSheetTests.AddPrimaryPoint_OnDerivedStat_IsRefused" methodname="AddPrimaryPoint_OnDerivedStat_IsRefused" classname="StatSheetTests" runstate="Runnable" seed="1061154127" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.029800" asserts="0">
+          <properties />
+          <output><![CDATA[[StatSheet] Defense is not a primary stat.
+]]></output>
+        </test-case>
+        <test-case id="1219" name="AddPrimaryPoint_RaisesChangedOnceForThatStat" fullname="StatSheetTests.AddPrimaryPoint_RaisesChangedOnceForThatStat" methodname="AddPrimaryPoint_RaisesChangedOnceForThatStat" classname="StatSheetTests" runstate="Runnable" seed="462722724" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:04Z" duration="0.010760" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1230" name="CommittedStatAssets_AreUnchangedAfterASheetIsBuffed" fullname="StatSheetTests.CommittedStatAssets_AreUnchangedAfterASheetIsBuffed" methodname="CommittedStatAssets_AreUnchangedAfterASheetIsBuffed" classname="StatSheetTests" runstate="Runnable" seed="1878780812" result="Passed" start-time="2026-12-03 04:36:04Z" end-time="2026-12-03 04:36:05Z" duration="0.061229" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1221" name="FlatModifier_AddsItsValueToFinalValue" fullname="StatSheetTests.FlatModifier_AddsItsValueToFinalValue" methodname="FlatModifier_AddsItsValueToFinalValue" classname="StatSheetTests" runstate="Runnable" seed="1744610493" result="Passed" start-time="2026-12-03 04:36:05Z" end-time="2026-12-03 04:36:05Z" duration="0.002969" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1227" name="ModifierOnPrimaryStat_ReachesDerivedStatAsPrimaryBonus" fullname="StatSheetTests.ModifierOnPrimaryStat_ReachesDerivedStatAsPrimaryBonus" methodname="ModifierOnPrimaryStat_ReachesDerivedStatAsPrimaryBonus" classname="StatSheetTests" runstate="Runnable" seed="961002740" result="Passed" start-time="2026-12-03 04:36:05Z" end-time="2026-12-03 04:36:05Z" duration="0.002764" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1217" name="Modifiers_ApplyFlatThenPercentAddThenPercentMult" fullname="StatSheetTests.Modifiers_ApplyFlatThenPercentAddThenPercentMult" methodname="Modifiers_ApplyFlatThenPercentAddThenPercentMult" classname="StatSheetTests" runstate="Runnable" seed="729880315" result="Passed" start-time="2026-12-03 04:36:05Z" end-time="2026-12-03 04:36:05Z" duration="0.002479" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1220" name="NewSheet_FromProfile_ComputesPrimaryBaseAndDerivedFormula" fullname="StatSheetTests.NewSheet_FromProfile_ComputesPrimaryBaseAndDerivedFormula" methodname="NewSheet_FromProfile_ComputesPrimaryBaseAndDerivedFormula" classname="StatSheetTests" runstate="Runnable" seed="1123114784" result="Passed" start-time="2026-12-03 04:36:05Z" end-time="2026-12-03 04:36:05Z" duration="0.003336" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1216" name="NewSheet_WithoutProfile_StartsAtZero" fullname="StatSheetTests.NewSheet_WithoutProfile_StartsAtZero" methodname="NewSheet_WithoutProfile_StartsAtZero" classname="StatSheetTests" runstate="Runnable" seed="1879755465" result="Passed" start-time="2026-12-03 04:36:05Z" end-time="2026-12-03 04:36:05Z" duration="0.002114" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1222" name="PercentAddModifiers_SumBeforeMultiplyingOnce" fullname="StatSheetTests.PercentAddModifiers_SumBeforeMultiplyingOnce" methodname="PercentAddModifiers_SumBeforeMultiplyingOnce" classname="StatSheetTests" runstate="Runnable" seed="121411486" result="Passed" start-time="2026-12-03 04:36:05Z" end-time="2026-12-03 04:36:05Z" duration="0.002808" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1223" name="PercentMultModifier_MultipliesAfterFlat" fullname="StatSheetTests.PercentMultModifier_MultipliesAfterFlat" methodname="PercentMultModifier_MultipliesAfterFlat" classname="StatSheetTests" runstate="Runnable" seed="1098820434" result="Passed" start-time="2026-12-03 04:36:05Z" end-time="2026-12-03 04:36:05Z" duration="0.002852" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1226" name="PrimaryPoint_RaisesDerivedStatThroughItsCoefficient" fullname="StatSheetTests.PrimaryPoint_RaisesDerivedStatThroughItsCoefficient" methodname="PrimaryPoint_RaisesDerivedStatThroughItsCoefficient" classname="StatSheetTests" runstate="Runnable" seed="1901347062" result="Passed" start-time="2026-12-03 04:36:05Z" end-time="2026-12-03 04:36:05Z" duration="0.004834" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1218" name="RemoveModifiersFromSource_KeepsOtherSources" fullname="StatSheetTests.RemoveModifiersFromSource_KeepsOtherSources" methodname="RemoveModifiersFromSource_KeepsOtherSources" classname="StatSheetTests" runstate="Runnable" seed="117537500" result="Passed" start-time="2026-12-03 04:36:05Z" end-time="2026-12-03 04:36:05Z" duration="0.002713" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1225" name="RemoveModifiersFromSource_OnProfileSheet_KeepsOtherSourceModifier" fullname="StatSheetTests.RemoveModifiersFromSource_OnProfileSheet_KeepsOtherSourceModifier" methodname="RemoveModifiersFromSource_OnProfileSheet_KeepsOtherSourceModifier" classname="StatSheetTests" runstate="Runnable" seed="1710244447" result="Passed" start-time="2026-12-03 04:36:05Z" end-time="2026-12-03 04:36:05Z" duration="0.003285" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1224" name="RemoveModifiersFromSource_RestoresValueAndLeavesNoModifier" fullname="StatSheetTests.RemoveModifiersFromSource_RestoresValueAndLeavesNoModifier" methodname="RemoveModifiersFromSource_RestoresValueAndLeavesNoModifier" classname="StatSheetTests" runstate="Runnable" seed="1878090284" result="Passed" start-time="2026-12-03 04:36:05Z" end-time="2026-12-03 04:36:05Z" duration="0.003122" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1229" name="TwoSheetsFromOneProfile_DoNotShareModifiers" fullname="StatSheetTests.TwoSheetsFromOneProfile_DoNotShareModifiers" methodname="TwoSheetsFromOneProfile_DoNotShareModifiers" classname="StatSheetTests" runstate="Runnable" seed="1236413251" result="Passed" start-time="2026-12-03 04:36:05Z" end-time="2026-12-03 04:36:05Z" duration="0.003345" asserts="0">
+          <properties />
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
