@@ -33,6 +33,17 @@ namespace UIFlow
         /// <summary>Gameplay xin rời màn chơi về menu chính (ví dụ: tương tác sau khi boss chết).</summary>
         public static event Action ReturnToMainMenuRequested;
 
+        /// <summary>A pausing panel opened (true) or the last one closed (false). DEC-010 C8: gameplay input listens.</summary>
+        public static event Action<bool> GamePausedChanged;
+        public static bool IsGamePaused { get; private set; }
+
+        public static void SetGamePaused(bool paused)
+        {
+            if (IsGamePaused == paused) return;
+            IsGamePaused = paused;
+            GamePausedChanged?.Invoke(paused);
+        }
+
         public static void RequestDialogue(IReadOnlyList<DialogueLine> lines, Action onFinished = null)
             => DialogueRequested?.Invoke(lines, onFinished);
 
@@ -66,6 +77,8 @@ namespace UIFlow
             DamageNumberRequested = null;
             SkillUsed = null;
             ReturnToMainMenuRequested = null;
+            GamePausedChanged = null;
+            IsGamePaused = false;
         }
 
         public static void OnOpenConfirmPanel(ConfirnData data)

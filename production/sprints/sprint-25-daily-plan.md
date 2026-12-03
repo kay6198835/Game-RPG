@@ -11,7 +11,12 @@
 
 ## Status Verdict
 
-**SLIPPED (day 3, 2026-12-02 — `/daily-review` of report 2026-12-01).** S25-02 done (QA run
+**SLIPPED (day 4, 2026-12-03 — `/daily-review` of report 2026-12-02).** Must: S25-11 ✅ (BUG-137 Closed,
+RUNTIME), S25-04 ✅ (BUG-130 Closed, RUNTIME `20261203-1200`); S25-03 still untouched (Thu first). Off-plan
+Wed ≈0.3d (stat rename / E-4 / migration); scope check FAIL +33 %. Thu: owner decisions of 2026-12-02
+implemented (`3cbb1ebb`) and QA cases written (`5d9058f7`) — both off-plan, approved in review.
+
+*Previous verdict:* **SLIPPED (day 3, 2026-12-02 — `/daily-review` of report 2026-12-01).** S25-02 done (QA run
 `20261202-1104` completed). New S1 regression BUG-137 (player hurtbox on layer Enemy since `9f90b230`) is
 Wednesday's first task (S25-11). Tuesday's S25-03 not touched. Both claimed fixes of 2026-12-01 (BUG-133,
 BUG-132) failed at runtime. ≈0.4d off-plan on Tue (BUG-133, BUG-132, repo cleanup). Evidence: RUNTIME +
@@ -21,8 +26,8 @@ COMPILED + STATIC.
 
 | Bucket | Est. | Done | Remaining |
 |--------|------|------|-----------|
-| Must Have (incl. Sat playtest 0.1d, + S25-11 0.05d) | 0.7d | ~0.1d (S25-02 ✅, S25-04 started) | ~0.6d |
-| Should Have (+ S25-10, S25-12, S25-13) | 1.15d | 0 | 1.15d |
+| Must Have (incl. Sat playtest 0.1d, + S25-11 0.05d) | 0.7d | ~0.35d (S25-02 ✅, S25-11 ✅, S25-04 ✅) | ~0.35d (S25-03, playtest) |
+| Should Have (+ S25-10, S25-12, S25-13) | 1.15d | ~0.3d (S25-10 🟡 wiring, S25-13 ✅ ITEM rewrite + dash cases) | ~0.85d |
 | Feature story S25-F1 (capped) | 0.75d | ~0.5d (Archer kit WIP, `e4c73b45`) | ≤0.25d |
 | Off-plan | — | ~0.4d (Tue: BUG-133, BUG-132, repo cleanup) | — |
 | Buffer | 1.0d | 0.5d used by S25-10 / -11 / -12 / -13 + off-plan | ~0.1d |
@@ -67,26 +72,27 @@ COMPILED + STATIC.
 ### Wed 2026-12-02 — Layer fix, death → Game Over, dash
 | Task | Est. | Status | Why now |
 |------|------|--------|---------|
-| S25-11 BUG-137 hurtbox layer back to 7 | 0.05d | ⬜ | S1 regression: no enemy can damage the player; blocks runtime checks of S25-03 |
+| S25-11 BUG-137 hurtbox layer back to 7 | 0.05d | ✅ (`f03a5d09`; Closed 2026-12-03, QA-ENT-08 × 10) | S1 regression: no enemy can damage the player; blocks runtime checks of S25-03 |
 | S25-03 BUG-122 remainder + BUG-086 + BUG-065 (+ DEC-004 despawn on death) | 0.2d | ⬜ (from Tue) | Must; needs S25-11 first |
-| S25-04 BUG-130 dash soft lock | 0.2d | 🟡 (`1afb6586`) | QA-PLY-06 still FAILs for 3 classes after `b0cfe539`; `Exit()` hurtbox / null check / logs open (BUG-130 2026-12-02 section) |
-| S25-10 BUG-133 follow-up | 0.1d | ⬜ | Claimed fix not effective at runtime (QA-ENT-11) |
+| S25-04 BUG-130 dash soft lock | 0.2d | ✅ (Closed 2026-12-03, QA-PLY-06 × 3 run `20261203-1200`; no max-duration guard — owner rejected A20261202-26) | *was 🟡 (`1afb6586`)* | QA-PLY-06 still FAILs for 3 classes after `b0cfe539`; `Exit()` hurtbox / null check / logs open (BUG-130 2026-12-02 section) |
+| S25-10 BUG-133 follow-up | 0.1d | 🟡 wiring done (`f03a5d09`, QA-ENT-11 0.08 u); strength / boss immunity → stat balance pass (owner Q7) | Claimed fix not effective at runtime (QA-ENT-11) |
 | S25-09 BUG-136 trap runtime check | 0.05d | ⬜ | Mask test fixed in `9f90b230`; one Play Mode pass confirms it |
 
 ### Thu 2026-12-03 — Owner feature + restart design
 | Task | Est. | Status | Why now |
 |------|------|--------|---------|
-| S25-F1 Ability animation / trap / spawn-effect work, own commits | ≤0.75d | ⬜ | Declared feature; only after the Must items above |
+| S25-03 BUG-122 remainder + BUG-086 + BUG-065 | 0.2d | ⬜ (**first**, carried from Tue / Wed) | Must, untouched for 3 days |
+| S25-F1 Ability animation / trap / spawn-effect work, own commits | ≤0.75d | 🟡 (Archer 4th skill chosen, DEC-007, in progress) | Declared feature; only after the Must items above |
 | S25-07 BUG-087 design note | 0.3d | ⬜ | Death reaches Game Over after S25-03; restart path undefined for 10 sprints |
 
 ### Fri 2026-12-04 — Cleanup + buffer
 | Task | Est. | Status | Why now |
 |------|------|--------|---------|
-| S25-08 BUG-096 remainder | 0.15d | ⬜ | S1 soft lock in marker-less rooms |
+| S25-08 BUG-096 remainder | 0.15d | 🟡 re-scoped (B1 `LogError` in `3cbb1ebb`; owner manual door check QA-MAP-11 left) | S1 soft lock in marker-less rooms |
 | S25-05 BUG-127 | 0.05d | ⬜ | Ranged basic attack barely reaches |
 | S25-06 One-liners | 0.15d | ⬜ | Carried 7–10 weeks |
 | S25-12 `impactType` asset check | 0.1d | ⬜ | DEC-005 |
-| S25-13 QA suite knockback cases + ITEM-05 / -08 rewrite | 0.25d | ⬜ | BUG-133 has no player-side runtime check; DEC-006 |
+| S25-13 QA suite knockback cases + ITEM-05 / -08 rewrite | 0.25d | 🟡 ITEM-05 / -08 rewritten, QA-ITEM-14 (BUG-100), QA-PLY-07 / -09 / -10 added (`5d9058f7`); knockback cases QA-ENT-18 / QA-VIT-17 left | BUG-133 has no player-side runtime check; DEC-006 |
 | Buffer | 1d | — | Off-plan work |
 
 ### Sat 2026-12-05 — Weekly playtest
@@ -137,3 +143,15 @@ _(appended by `/daily-standup`)_
 - Added S25-10, S25-11 (Must, first today), S25-12, S25-13 from the buffer. New bugs BUG-137, BUG-138.
 - Decisions: DEC-001 A (Closed needs RUNTIME PASS), DEC-002 … DEC-006 decided; DEC-007 open.
 - Verdict: SLIPPED — Must ≈0.1d / 0.7d on day 3.
+
+### 2026-12-03 (Thu) — daily-review of report 2026-12-02
+- QA: attended re-run `20261203-0907` (no hang, 22 min) and dash harness fix run `20261203-1200` (QA-PLY-06 PASS × 3).
+- Bugs: BUG-137 Closed, BUG-130 Closed (guard A20261202-26 rejected), BUG-100 FIXED (STATIC), BUG-096 re-scoped,
+  BUG-133 stays Open (numbers to the balance pass). Decisions DEC-008 … DEC-013 recorded; DEC-007 chosen, in progress.
+- Owner decisions of 2026-12-02 implemented in `3cbb1ebb` (merged into `sprint-25` `e0b4dfa5`): DEC-013 dash
+  cooldown + Root / Stun gate, B1 `LogError`, C8 / C9 / C10, D6, D8, E-2. Pulled forward from the Sprint 26 backlog by
+  the owner (off-plan, ≈0.3d). N6 stays with the owner. Minimap scene check (C10) open.
+- Legacy QAProbe tool deleted (DEC-012, `46c8fcf`); Erika buff art committed (`23a40ce`).
+- Sprint 26 backlog: A2 stat balance pass (dash power / cooldown, knockback 0.3 u + boss immunity, Paladin values,
+  potion Mana row), N6 coin level-up, QA-ENT-18 / QA-VIT-17.
+- Verdict: SLIPPED — Must ≈0.35d / 0.7d on day 4; S25-03 first on Thu.

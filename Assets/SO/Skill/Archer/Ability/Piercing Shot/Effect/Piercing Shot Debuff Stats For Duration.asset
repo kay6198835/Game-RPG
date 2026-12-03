@@ -12,17 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71c343067de33184e9bfce550a8e4826, type: 3}
   m_Name: Piercing Shot Debuff Stats For Duration
   m_EditorClassIdentifier: 
-  AbilityName: New Buff Debuff Stats For Duration
+  AbilityName: Piercing Shot Armor Break Effect
   SubConditions: []
   Costs: []
   recipient: 1
-  statusType: 1
+  statusType: 5
   statusStatsEffect: {fileID: 11400000, guid: 813b6c7c0c915cd4e868bbae1d93d26d, type: 2}
   statModifier:
     GetStatsModifiers:
-    - TargetStatType: 0
-      Type: 100
-      ImpactType: 0
-      Value: 0
-  syncedStatusType: 1
-  duration: 5
+    - TargetStatType: 104
+      Type: 200
+      ImpactType: 1
+      Value: 0.3
+  syncedStatusType: 5
+  duration: 6

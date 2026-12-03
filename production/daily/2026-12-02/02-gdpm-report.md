@@ -177,6 +177,9 @@ buffer 1.0d (≈0.1d left). Effort below is a PM estimate from the diffs.
 >   **Re-run `20261203-1038`:** Paladin and Archer PASS (1.44 u, exit 0.45 s, one dash per press); **Mage FAIL**
 >   (enters and exits the dash, but peak speed 0, distance 0). Cause unknown; owner manual Mage check needed
 >   (`04` section 10).
+>   **Resolved (run `20261203-1200`):** the Mage FAIL was a test defect — the solid probe target, left at
+>   (4.32, 3.20) by the Archer cases, blocked the Mage dash lane. With the target parked (QA `28555644`), all three
+>   classes PASS (1.28–1.44 u, exit 0.45 s, one dash per press). BUG-130 dash fix verified at runtime (`04` section 11).
 > - BUG-133: the enemy moves 0.08 on a hit, about 0.1 u against 0.3 u in the GDD (partial).
 > - C1 death has RUNTIME PASS (QA-VIT-07).
 > - QA-ITEM-08 FAIL is a test defect (N2 shared source).

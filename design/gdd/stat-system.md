@@ -106,12 +106,16 @@ different coefficients.
 > Field names were disambiguated in the same pass — there were three things called `modifiers`:
 > `WeaponStats.modifiers` → **`WeaponStats.StatModifiers`**, and
 > `StatModifierGroup.modifiers` → **`StatModifierGroup.authoredModifiers`**, renamed again in `343a3830`
-> to **`StatModifierGroup.statsModifiers`** (read through `GetStatsModifiers`). Authored data is
-> preserved through `FormerlySerializedAs("authoredModifiers")`.
+> to **`StatModifierGroup.statsModifiers`**, and on 2026-12-02 (`24702638`, `8ee8ebb6`) to the public
+> list **`StatModifierGroup.GetStatsModifiers`**. `StatModifier` fields are now public
+> **`TargetStatType` / `Type` / `ImpactType` / `Value` / `Source`**. There is **no `FormerlySerializedAs`**
+> any more: the 24 assets were migrated in the same change (QA-STATIC-03, 0 old keys), but an asset from an
+> older branch loads with an empty modifier list.
 
 - **Modifier direction — `ImpactType`** `[IMPLEMENTED]` (owner, 2026-11-26; mirrors
   [`abilities-v2-system.md`](abilities-v2-system.md) AB-E12). `StatModifier.value` is a **magnitude** and is
-  never negative (the constructor drops the sign and clamps to 0.1 … 999). The **serialized `impactType`** of
+  never negative. The clamp (sign dropped, 0.1 … 999) runs only on the `WithSource` path when modifiers are
+  added to a `StatSheet`; the constructor keeps the authored value. The **serialized `ImpactType`** of
   each row decides the sign: `Recovery` = add, `Reduction` = subtract. `StatSheet.ApplyModifiers` applies it
   (`StatSheet.cs:189-190`: Reduction → `−Value`, Recovery → `+Value`), and every other reader of `Value`
   (`EffectReceiverBase.AdjustCurrentStats` for current HP / Mana) checks `ImpactType` the same way. A
@@ -130,7 +134,7 @@ different coefficients.
 >    against its own doc-comment and ADR-0001; two leaked `STR +1 Flat` modifiers reached
 >    `Assets/SO/Stat/PlayerStats.asset` and `Test.asset` and were committed to git. The assets were
 >    cleaned on `sprint-10`, and the attribute was removed on 2026-08-21, so the leak cannot recur.
->    Note the distinction that caused the confusion: `StatModifierGroup.statsModifiers` (was `authoredModifiers`; the
+>    Note the distinction that caused the confusion: `StatModifierGroup.GetStatsModifiers` (was `statsModifiers` / `authoredModifiers`; the
 >    bundle on `WeaponStats`) is **correctly** serialized and must stay that way — `SnS_Stat.asset`
 >    authors real data there. Only `Stat.modifiers`, the per-stat runtime list, is non-serialized.
 > 2. **Derived stats recalculate again.** `BaseStatsSO.RecalculateDerived()` previously skipped its

@@ -1,6 +1,9 @@
 # Player Flow — Manual Cases (PENDING owner)
 
 **Scope**: spawn → pick class → basic attack → abilities, for Paladin / Archer / Mage.
+> **2026-12-03:** the `QAPlayerFlowProbe` tool and its scene were deleted (DEC-012, `46c8fcf`). The automated part
+> is now `QAPlayerFlowSuite` in the QA runner (`run-weekly.ps1`, PLAYER group); the references below are history.
+
 **Automated part**: `Assets/QA/Scenes/Test/QAPlayerFlow.unity` + `QAPlayerFlowProbe` (Tools > QA > Player Flow >
 Build and Run). Reports land in `production/qa/evidence/auto/player-flow-*.md`. The cases below cannot
 be judged by numbers and are left for a human pass. **Status: PENDING** for every row.

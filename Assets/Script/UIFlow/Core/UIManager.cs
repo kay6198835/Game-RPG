@@ -50,7 +50,11 @@ namespace UIFlow
         private void OnDestroy()
         {
             // Rời scene khi đang tạm dừng thì phải trả thời gian về bình thường.
-            if (controlsTimeScale) Time.timeScale = 1f;
+            if (controlsTimeScale)
+            {
+                Time.timeScale = 1f;
+                UIEvents.SetGamePaused(false);
+            }
             BlockEscape = false;
         }
 
@@ -133,6 +137,7 @@ namespace UIFlow
             {
                 bool pause = _stack.Exists(panel => panel.PausesGame);
                 Time.timeScale = pause ? 0f : 1f;
+                UIEvents.SetGamePaused(pause);
             }
             StackChanged?.Invoke();
         }

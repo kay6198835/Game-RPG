@@ -16,9 +16,12 @@ MonoBehaviour:
   DisplayName: Chain Lightning
   Icon: {fileID: 0}
   ActivationType: 0
-  Cooldown: 1
-  Costs: []
+  Cooldown: 5
+  Costs:
+  - value: 15
+    statType: 101
   MaxHoldTime: 0
   Conditions: []
-  Effects: []
+  Effects:
+  - {fileID: 11400000, guid: 5b5cc81d3866454d94285e4a837f958d, type: 2}
   <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: 1d2c8cf507f3df746b377e4d2494719d, type: 2}

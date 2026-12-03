@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3551c5d68af9dd4dbd570c6d2682e46, type: 3}
+  m_Name: Mage Meteor Spawn Summon Effect
+  m_EditorClassIdentifier:
+  AbilityName: Mage Meteor Spawn Summon Effect
+  SubConditions: []
+  Costs: []
+  recipient: 0
+  SubEffects:
+  - {fileID: 11400000, guid: 7672ed493d7e479598ab2c867cd77483, type: 2}
+  Prefab: {fileID: 3832935941256940613, guid: 8d9296e8b5e546adb08333b6b9f6ac54, type: 3}
+  SpawnOffset: 0.8
+  Lifetime: 0

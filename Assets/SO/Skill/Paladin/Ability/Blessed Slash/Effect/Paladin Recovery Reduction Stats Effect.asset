@@ -12,11 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dee5ff6af2e785d4ea569cf0904b8e80, type: 3}
   m_Name: Paladin Recovery Reduction Stats Effect
   m_EditorClassIdentifier: 
-  AbilityName: Paladin Recovery Reduction Stats Effect
+  AbilityName: Paladin Blessed Slash Lifesteal Effect
   SubConditions: []
+  Costs: []
+  recipient: 0
+  statusType: 0
+  statusStatsEffect: {fileID: 0}
   statModifier:
     GetStatsModifiers:
     - TargetStatType: 100
       Type: 100
-      Value: 30
-  impactType: 0
+      ImpactType: 0
+      Value: 10
+  syncedStatusType: 0

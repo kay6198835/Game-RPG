@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3551c5d68af9dd4dbd570c6d2682e46, type: 3}
   m_Name: Archer Kick-back Trap Summon Effect
   m_EditorClassIdentifier: 
-  AbilityName: Archer Rain Arrows Summon Effect
+  AbilityName: Archer Kick-back Trap Summon Effect
   SubConditions: []
   Costs: []
   recipient: 0
   SubEffects:
-  - {fileID: 11400000, guid: e018ae965d08b6f41885b24ff059e366, type: 2}
+  - {fileID: 11400000, guid: 31f74c2c6ea145be82e9f3e21d4b0c5c, type: 2}
+  - {fileID: 11400000, guid: 4653b391ed50484c88f202dbc07bcd2f, type: 2}
   Prefab: {fileID: 7046959216787944026, guid: 53e07ce6e988182448c29097b6a0b65e, type: 3}
   SpawnOffset: 0.8
-  Lifetime: 0
+  Lifetime: 15

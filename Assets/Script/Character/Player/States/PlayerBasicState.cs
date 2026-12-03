@@ -34,7 +34,7 @@ public class PlayerBasicState : PlayerState
             stateMachine.ChangeState(player.DeathState);
             return;
         }
-        if (inputHandler.IsDash)
+        if (inputHandler.IsDash && playerMovement.CanDash)
         {
             stateMachine.ChangeState(player.DashState);
             return;

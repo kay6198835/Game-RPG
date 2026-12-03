@@ -133,6 +133,8 @@ public static class GameConstants
         public static int LEVEL_MAX = 50;
         public static float DASH_DURATION = 0.1f;
         public static float DASH_POWER = 2.5f;
+        // DEC-013: placeholder until the stat balance pass sets the value.
+        public static float DASH_COOLDOWN = 0.5f;
         public static float TAKE_DAMAGE_FLAG_DURATION = 0.1f;
     }
     #endregion

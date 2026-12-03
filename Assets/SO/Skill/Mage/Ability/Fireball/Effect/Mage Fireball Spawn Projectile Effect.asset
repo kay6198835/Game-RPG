@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bff5defe3cd80a48a60df64120a7161, type: 3}
+  m_Name: Mage Fireball Spawn Projectile Effect
+  m_EditorClassIdentifier:
+  AbilityName: Mage Fireball Spawn Projectile Effect
+  SubConditions: []
+  Costs: []
+  recipient: 0
+  SubEffects:
+  - {fileID: 11400000, guid: 97130efc8be0417dbafa5cccf8ef376b, type: 2}
+  - {fileID: 11400000, guid: aca7fe105cc947afaee9687969408097, type: 2}
+  Prefab: {fileID: 4126750918345662210, guid: 54548365e2d04e90af80e29e18d029f3, type: 3}
+  SpawnOffset: 0.7
+  Lifetime: 0.82

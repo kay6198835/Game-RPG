@@ -22,6 +22,7 @@ public class PlayerDashState : PlayerBasicState
         player.Anim.SetFloat(GameConstants.AnimationName.Parameter.DIRECTION, CurrentDirection);
         player.Anim.SetBool(GameConstants.AnimationName.Parameter.IS_DASH, inputHandler.IsDash);
         player.Core.TryGetCapability(out negativeReceiver);
+        playerMovement.StartDashCooldown();
     }
 
     public override void LogicUpdate()

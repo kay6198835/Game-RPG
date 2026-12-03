@@ -2,6 +2,19 @@
 
 > 📜 Change log: [changelog/ui-ux-flow.CHANGELOG.md](changelog/ui-ux-flow.CHANGELOG.md)
 
+> **Demo UI scope — owner decisions 2026-12-02 (DEC-010, A20261202-18), code `3cbb1ebb` (2026-12-03):**
+> - **C8:** gameplay input is disabled while any `pausesGame` panel is open. `UIManager.Refresh()` calls
+>   `UIEvents.SetGamePaused(bool)`; `PlayerInputHandler` disables / re-enables its `Control` map on
+>   `UIEvents.GamePausedChanged` (disabling cancels held actions). Section 9 finding 3 is resolved by this.
+> - **C9:** gameplay key-rebinding rows are hidden in Settings (only `isUiKey` rows are built) until the
+>   overrides are applied to `PlayerInput`; the owner re-checks later. Section 9 finding 4 is resolved by hiding.
+> - **C10:** minimap on; skill tree and EXP removed — the Skill tree tab is hidden (`TabPage.IsAvailable`
+>   false, Q/E skip it), the K binding is gone, the HUD EXP bar is always hidden and the Character tab no
+>   longer shows an EXP line. The minimap itself is `LoadRandomMap`'s `MapGridController`; whether its
+>   canvas needs turning on is an owner scene check (not changed in code).
+> - **C3** (between-room upgrade screen) deferred — the bonfire covers stat upgrades. **C6** (pickup
+>   notification) and **C7** (floating damage numbers) dropped.
+
 > **Scope:** branch `origin/feature/ui-flow-maingameplay`, read from source on 2026-10-05.
 > **Re-synced 2026-10-10 (`sprint-18` `617bb2bb`):** the gameplay scene path is `Main/LoadRandomMap` (no `Test/`).
 > `221d54be` also added `Gameplay/Windows/ConfirnPanel` (opened by `GameplayUIController` on
@@ -188,7 +201,7 @@ two-click confirm. Load → select slot → `EnterGameplay()`.
 **Settings** (shared with the in-game pause menu) — three tabs:
 - *Audio:* master / music / SFX sliders — apply immediately.
 - *Graphics:* resolution, quality, fullscreen, VSync — apply immediately (resolution only in builds).
-- *Keys:* one row per `KeyBindings` entry. Click → "press a key"; Esc cancels (except when rebinding
+- *Keys:* one row per **UI** `KeyBindings` entry (`isUiKey`; gameplay rows hidden, C9). Click → "press a key"; Esc cancels (except when rebinding
   Pause itself); a conflicting binding gets the old key swapped onto it, with a message. While listening,
   `UIManager.BlockEscape` stops Esc from closing the panel and is released one frame later. Reset button.
 - No Apply/Cancel: every change is live; PlayerPrefs are flushed when the panel hides.
@@ -236,10 +249,10 @@ stateDiagram-v2
 ```
 
 - **Hotkeys** (`GameplayUIController.Update`) only work when at the HUD or when the tab window is on top,
-  so I/K/J never open on top of dialogue, shop, pause or Game Over. **There is no C key** for the Stats panel
+  so I/J never open on top of dialogue, shop, pause or Game Over (K removed with the skill tree, C10). **There is no C key** for the Stats panel
   (owner, 2026-12-02): the C binding is commented out (`GameplayUIController.cs:79`) and stays that way. The tab
   window and the Stats panel close each other so two pausing windows never stack.
-- **Tab window** — tabs Inventory (0), Character (1), Skill tree (2), Quests (3). I/K/J open the matching
+- **Tab window** — tabs Inventory (0), Character (1), Skill tree (2, **hidden** since C10), Quests (3). I/J open the matching
   tab; pressing the key of the tab already showing closes the window. Q/E cycle tabs (wrap-around).
   Pauses the game.
   - *Inventory:* 24-slot grid; drag-and-drop swaps slots (ghost icon has `raycastTarget = false`);
@@ -293,8 +306,8 @@ Constraints for anyone adding death UI:
   (`WaitForSecondsRealtime`, `Time.unscaledDeltaTime`, DOTween `SetUpdate(true)`, Animator *Unscaled Time*).
   To show the body for a moment before pausing, open a first panel with `pausesGame` off and open Game Over
   from it.
-- `Update()` still ticks while paused, so gameplay input and the player state machine keep running until
-  the player is disabled (planned, not implemented).
+- `Update()` still ticks while paused, but gameplay input is off: the `Control` action map is disabled while a
+  `pausesGame` panel is open (C8, `3cbb1ebb`).
 - New panels must be children of the `UIManager` object (its `Awake` binds them) and are opened by
   `GameplayUIController`, not by gameplay code.
 
@@ -375,12 +388,12 @@ Ordered by how much they affect someone actually playing the flow.
    save directly.
 2. ✅ **Resolved 2026-10-05.** *Was:* the HUD on the real map showed placeholder stats (HP "0 / 1", name "?",
    empty hotbar). `RealPlayerDataProvider` now reads the real player (section 8).
-3. **Pausing does not stop player input (needs Play Mode check).** `timeScale = 0` freezes physics and
+3. ✅ **Resolved 2026-12-03 (C8, `3cbb1ebb`; Play Mode check pending).** *Was:* **Pausing does not stop player input (needs Play Mode check).** `timeScale = 0` freezes physics and
    animation, but `BaseEntity.Update()` still ticks `LogicUpdate()`, and the left mouse button is the
    Attack binding. Clicking Pause/Shop/Inventory buttons while paused on the real map can therefore queue
    attacks or state changes that play out on resume. Usual fix: disable the `Control` action map while a
    `pausesGame` panel is open.
-4. **Gameplay key rebinding looks live but is not.** Settings lists Move, Dash, Equip, Interact as
+4. ✅ **Resolved 2026-12-03 by hiding the gameplay rows (C9, `3cbb1ebb`).** *Was:* **Gameplay key rebinding looks live but is not.** Settings lists Move, Dash, Equip, Interact as
    rebindable; the new key is only stored in PlayerPrefs (`ApplyBindingOverride` is a TODO). The list also
    omits the real ability keys (1-4), Q (pickup, `ResourceReceiver`) and mouse Attack/Block, so conflict
    detection cannot warn that e.g. Inventory → `1` collides with Primary Ability. Either hide gameplay rows

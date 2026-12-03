@@ -108,7 +108,7 @@ code; the bug file is still Open. A pre-push static gate now exists for pushes t
 | R38 | `CharacterData.animationController` → `RuntimeAnimatorController` + `[FormerlySerializedAs("aima")]`; `EntityData.aima` / `movementVelocities` / `rangeCheckAttack` removed; `StatType.MaxRangeAttack` 112 / `MinRangeAttack` 113; move speed from `StatType.MoveSpeed` | `6094aa10` | BUG-116 looks fixed; BUG-108 |
 | R39 | `AutoOpenRoomTypes` (Shop / Rest / Treasure) open doors on load; Buff room authored as `TreasureRoom` | `6094aa10` | BUG-096: only Boss left |
 | R40 | `[FormerlySerializedAs("authoredModifiers")]` on `StatModifierGroup.statsModifiers` | `1370136c` | BUG-121 half fixed |
-| R41 | `FastTest/QAProbe/` automated player-flow probe | `79ad79b2` | Test tooling only |
+| R41 | `FastTest/QAProbe/` automated player-flow probe | `79ad79b2` | Test tooling only — **deleted 2026-12-03** (DEC-012, `46c8fcf`); `Assets/QA/Runtime/Suites/QAPlayerFlowSuite.cs` replaces it |
 
 Triage hints for Saturday: inbox NOTE-20261105-1 (standup) and NOTE-20261105-2 (this pass).
 
