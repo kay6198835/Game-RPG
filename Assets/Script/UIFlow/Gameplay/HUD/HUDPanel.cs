@@ -47,10 +47,8 @@ namespace UIFlow
         {
             hpBar.SetValue(stats.currentHP, stats.maxHP);
             manaBar.SetValue(stats.currentMana, stats.maxMana);
-            // Gameplay thật chưa có EXP (expToNextLevel = 0) → ẩn thanh thay vì hiện "0 / 0".
-            bool hasExp = stats.expToNextLevel > 0;
-            expBar.gameObject.SetActive(hasExp);
-            if (hasExp) expBar.SetValue(stats.exp, stats.expToNextLevel);
+            // DEC-010 C10: EXP removed from the demo.
+            expBar.gameObject.SetActive(false);
             nameText.text = $"{stats.characterName}  <size=75%><color=#BBB>{stats.className}</color></size>";
             levelText.text = stats.level.ToString();
         }

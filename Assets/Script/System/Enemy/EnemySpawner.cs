@@ -40,13 +40,13 @@ public class EnemySpawner : MonoBehaviour
         spawnPosition = positions;
         if (spawnPosition == null || spawnPosition.Count == 0)
         {
-            Debug.LogWarning("SpawnRoom: spawnPosition is empty");
+            Debug.LogError($"[{nameof(EnemySpawner)}] SpawnRoom: combat room has no Tile_Spawn_Enemy marker — doors stay shut");
             return;
         }
         roomModel = mapModel.GetRandomRoom();
         if (roomModel == null)
         {
-            Debug.LogWarning("SpawnRoom: roomModel is empty");
+            Debug.LogError($"[{nameof(EnemySpawner)}] SpawnRoom: MapModel returned no RoomModel — doors stay shut");
             return;
         }
         SpawnRoomEnemies(in spawnPosition);
@@ -59,12 +59,12 @@ public class EnemySpawner : MonoBehaviour
         EnemyModal boss = mapModel != null ? mapModel.EnemyModalBoss : null;
         if (boss == null || boss.Prefab == null)
         {
-            Debug.LogWarning($"[{nameof(EnemySpawner)}] SpawnBoss: MapModel has no EnemyModalBoss prefab");
+            Debug.LogError($"[{nameof(EnemySpawner)}] SpawnBoss: MapModel has no EnemyModalBoss prefab — doors stay shut");
             return;
         }
         if (positions == null || positions.Count == 0)
         {
-            Debug.LogWarning($"[{nameof(EnemySpawner)}] SpawnBoss: boss room has no Tile_Spawn_Enemy marker");
+            Debug.LogError($"[{nameof(EnemySpawner)}] SpawnBoss: boss room has no Tile_Spawn_Enemy marker — doors stay shut");
             return;
         }
         SpawnRequest(new RequestSpawnEnemy
@@ -97,12 +97,12 @@ public class EnemySpawner : MonoBehaviour
         List<EnemySpawnEntry> set = GetRoomSpawnSet();
         if (set == null || set.Count == 0)
         {
-            Debug.LogWarning("SpawnRoomEnemies: nothing to spawn");
+            Debug.LogError($"[{nameof(EnemySpawner)}] SpawnRoomEnemies: RoomModel spawn set is empty — doors stay shut");
             return;
         }
         if (spawnPosition == null || spawnPosition.Count == 0)
         {
-            Debug.LogWarning("SpawnRoomEnemies: spawnPosition is empty");
+            Debug.LogError($"[{nameof(EnemySpawner)}] SpawnRoomEnemies: spawnPosition is empty — doors stay shut");
             return;
         }
         foreach (var entry in set)
@@ -117,6 +117,8 @@ public class EnemySpawner : MonoBehaviour
                 enemyCount++;
             }
         }
+        if (enemyCount == 0)
+            Debug.LogError($"[{nameof(EnemySpawner)}] SpawnRoomEnemies: room {roomModel.name} spawned 0 enemies (no entry has a prefab) — doors stay shut");
         Debug.Log($"[{nameof(EnemySpawner)}] Spawned {enemyCount} enemies in room {roomModel.name}.");
         EventManager.Emit(EventID.ON_DONE_SPAWN_ENEMY, enemyCount);
     }

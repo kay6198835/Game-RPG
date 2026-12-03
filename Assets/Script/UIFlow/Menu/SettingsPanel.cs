@@ -138,6 +138,8 @@ namespace UIFlow
         {
             foreach (KeyBindings.Binding binding in KeyBindings.All)
             {
+                // DEC-010 C9: gameplay keys are not applied to PlayerInput yet, so their rows stay hidden.
+                if (!binding.isUiKey) continue;
                 KeyBindingRow row = Instantiate(keyRowTemplate, keyListContainer);
                 row.gameObject.SetActive(true);
                 row.Bind(binding, message =>

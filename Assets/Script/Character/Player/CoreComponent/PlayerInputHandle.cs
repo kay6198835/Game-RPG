@@ -108,10 +108,18 @@ public class PlayerInputHandler : CharacterInputBase<Core>
 
 
     }
+    // DEC-010 C8: no gameplay input while a pausing panel is open. Disabling the map cancels held actions.
+    private void OnGamePausedChanged(bool paused)
+    {
+        if (paused) playerInput.Control.Disable();
+        else playerInput.Control.Enable();
+    }
+
     #region OnMethod
     protected void OnEnable()
     {
-        playerInput.Control.Enable();
+        UIFlow.UIEvents.GamePausedChanged += OnGamePausedChanged;
+        if (!UIFlow.UIEvents.IsGamePaused) playerInput.Control.Enable();
         playerInput.Control.Movement.started += OnMove;
         playerInput.Control.Movement.performed += OnMove;
         playerInput.Control.Movement.canceled += OnMove;
@@ -198,6 +206,7 @@ public class PlayerInputHandler : CharacterInputBase<Core>
 
         playerInput.Control.Interactor.started -= OnInteractor;
         playerInput.Control.Interactor.canceled -= OnInteractor;
+        UIFlow.UIEvents.GamePausedChanged -= OnGamePausedChanged;
         playerInput.Control.Disable();
 
     }

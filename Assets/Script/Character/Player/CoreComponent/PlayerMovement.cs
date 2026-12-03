@@ -40,6 +40,16 @@ public class PlayerMovement : MovementBase<Core>
 
     }
 
+    private float nextDashTime;
+
+    // DEC-013: Root (MoveSpeed 0) and Stun (a movement lock) block the dash input; a cooldown stops spamming.
+    public bool CanDash => !IsLocked && MoveSpeed > 0f && Time.time >= nextDashTime;
+
+    public void StartDashCooldown()
+    {
+        nextDashTime = Time.time + GameConstants.SettingStats.DASH_COOLDOWN;
+    }
+
     public void ExitDash()
     {
         rb.velocity = Vector2.zero;

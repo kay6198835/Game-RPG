@@ -11,6 +11,9 @@ namespace UIFlow
     /// </summary>
     public class SkillTreePanel : TabPage
     {
+        // DEC-010 C10: skill tree removed from the demo; the page and its tab button stay hidden.
+        public override bool IsAvailable => false;
+
         [SerializeField] private Transform tierContainer;
         [SerializeField] private GameObject rowTemplate;     // Có HorizontalLayoutGroup
         [SerializeField] private Button nodeTemplate;
