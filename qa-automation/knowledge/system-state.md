@@ -15,25 +15,55 @@ Format per system:
 - Cases: <QA-XXX-NN, …>
 ```
 
-Last update: hand-off **2026-12-02** (build `sprint-25` @ `baa9c960`, compiled; nothing Play-Mode tested by Dev,
-every claim static). Earlier: hand-off 2026-12-01 (`c6a8addc`); S3c triage of run `20261202-1104`. Run
+Last update: hand-off **2026-12-03** (build `sprint-25` @ `7d936f26`, compiled; run date 2026-12-04). Earlier:
+hand-off 2026-12-02 (`baa9c960`), 2026-12-01 (`c6a8addc`); S3c triage of run `20261202-1104`. Run
 `20261202-0855` (`38724ba8`) is history only. Break-case charters: `qa-automation/cases/break-charters.md`.
 Cases marked "planned" in the catalog have no suite code yet; S3a may only rename identifiers in
 `Assets/QA/` (no new C# logic without a compile check), so planned checks run as the listed MANUAL rows and
 charters and S3b reports them NOT RUN (reason: planned, no suite code).
 
-## Do not report (hand-off 2026-12-02 section 5)
+## Do not report (hand-off 2026-12-03 section 5)
 
 | Item | Until |
 |---|---|
-| R1: death applied up to 0.4 s late when hit mid-dash (`PlayerDashState.LogicUpdate` empty by design) — KNOWN on QA-PLY-09 only, > 0.4 s is a FAIL | owner A2 balance pass |
-| R3: redundant `IsDash` branch `PlayerBasicState.cs:78` | permanent (no case, never a FAIL) |
-| A7: no null checks between core components | permanent (no case) |
-| Mage / Archer abilities incl. Hawk Eye `Effects: []`, Piercing Shot | owner marks A20261201-7 done |
+| AttackSpeed has no gameplay effect (Hawk Eye / Blessing Haste, Frost Nova Exhaust) — record the stat value only | stat balance pass |
+| Player Defense mitigation and Evasion not read (IronSkin, Blur) | stat balance pass |
+| Piercing Shot does not pierce (`pierceCount` unread) | later |
+| No status UI / VFX; Mage areas use lightning placeholder VFX | status-icon work |
+| Hawk Eye shows the dir6 sprite in every direction; Volley State 1 / 3 timing (owner checks dirs 0-7) | sprint 26 / owner check |
+| Ability numbers are first-pass kit values — report mismatches with hand-off §1, never balance opinions | stat balance pass |
+| R1: death applied up to 0.4 s late when hit mid-dash — KNOWN on QA-PLY-09 only, > 0.4 s is a FAIL (DEC-008) | demo |
 | Knockback 0.1 u instead of 0.3 u, bosses pushed | BUG-133 open (observation) |
-| Paladin Blessing / Avatar of Light values 0.1 | owner answer NOTE-20261203-1 (02 §4 Q1) |
+| Pickup before `SetDataItem()` throws (hand-placed item) — setup error, not a bug (DEC-011 E-5) | — |
+| `LogError` from a failed / 0-enemy spawn (QA-MAP-10, any QA-LOG line from `EnemySpawner`) — by design (DEC-009 B1) | — |
+| Per-time effect `ActiveStatus.Type` = None — record the observed type (DEC-015) | owner decision |
+| Stun cannot be produced in game — test Stun only through a direct `IMovement.Lock()` (NOTE-20261204-2, DEC-014) | owner decision |
+| A7: no null checks between core components | permanent (no case) |
 
-## PLY — Dash (current behaviour, hand-off 2026-12-02)
+**Not on this list on purpose:** the dash cooldown / Root / Lock bypass (NOTE-20261204-1) is a real FAIL. The
+Mage / Archer WIP hold (A20261201-7) **ended 2026-12-03**: all three classes are judged; its `accepted` entries are
+gone from `known-issues.json`. NOTE-20261203-1 (Paladin 0.1 values) is superseded by the Paladin kit (§ ABL).
+R3 is no longer "redundant": the `:78` branch is the bypass (§ PLY — Dash).
+
+## PLY — Dash (current behaviour, hand-off 2026-12-03)
+
+- Design (`character-system.md` Dash, DEC-013 a / b / c, since 2026-12-03 `3cbb1ebb`): `PlayerMovement.CanDash` =
+  no movement lock (`IsLocked`, `MovementBase.Lock(source)`) **and** MoveSpeed > 0 **and** `Time.time >=
+  nextDashTime`; `StartDashCooldown()` on dash enter; `GameConstants.SettingStats.DASH_COOLDOWN` = 0.5 s
+  (`public static float`, placeholder). A press during the cooldown, while rooted (MoveSpeed 0) or locked
+  (Stun) does **not** enter `PlayerDashState` (no i-frames). **DEC-013 b replaces the old line "rooted: 0 u
+  moved and still leaves the dash": a rooted player cannot start a dash.**
+- Actual at HEAD (static, NOTE-20261204-1): `PlayerBasicState.cs:37` checks `IsDash && CanDash`, but
+  `PlayerBasicState.cs:78` `else if (inputHandler.IsDash)` enters the dash **without** `CanDash` → expect
+  QA-PLY-07 (spam: gaps < 0.5 s) and QA-PLY-10 (Root / Lock: >= 1 entry) to **FAIL** — a real FAIL linked to
+  NOTE-20261204-1, never KNOWN. S3b / S3c report counts: dash enters per spam window, enters while rooted, while
+  locked. If the cooldown holds anyway, record the exact input sequence (S4 needs it for the NOTE severity).
+- BUG-130 regression (P0): QA-PLY-06 × 3 still PASS (one dash per press, ≈ 1.3-1.44 u, exit ≈ 0.45 s).
+- Pause (since `3cbb1ebb`): `UIEvents.GamePausedChanged` / `IsGamePaused`; `PlayerInputHandler` disables the
+  Control map while a pausing panel is open → no move / attack / ability / dash; full input after close; static
+  reset on play start. Break case: open / close a pausing panel mid-dash and mid-cast (BC-20261203-07).
+
+## PLY — Dash (history, hand-off 2026-12-02)
 
 - Expected behaviour: one Space press = one dash. `PlayerBasicState` checks death **before** dash. Dash speed =
   `MoveSpeed × DASH_POWER` (`GameConstants`, const 2.5, no longer a serialized field; the stale `dashPower: 0`
@@ -41,8 +71,8 @@ charters and S3b reports them NOT RUN (reason: planned, no suite code).
   that window); `LogicUpdate()` is empty, so the dash leaves **only** on `AnimationEnd` → Idle (no move input)
   or Move. `Exit()` re-enables the hurtbox and stops the velocity. Distance ≈ 1.33 u (MoveSpeed ≈ 3.2 × 2.5 ×
   0.167 s), tolerance ± 0.3 u per class MoveSpeed; exit within ≤ 0.6 s of the press. Direction = move input if
-  held, else the mouse direction. Root / MoveSpeed 0 → 0 u. `OnDash` ignores Space while in `PlayerDashState`
-  (no re-entry; no cooldown — design question 02 §4 Q3). All class controllers (Paladin, Archer, Mage,
+  held, else the mouse direction. ~~Root / MoveSpeed 0 → 0 u~~ (superseded 2026-12-03, DEC-013 b: no dash at
+  all while rooted). `OnDash` ignores Space while in `PlayerDashState` (no re-entry; cooldown added 2026-12-03). All class controllers (Paladin, Archer, Mage,
   Player) carry `IsDash` — since 2026-12-02 (`f03a5d09`, `224b8ee5`, `a1b30b19`, `0904ea93`). No GDD section yet
   (A20261202-14).
 - Recent changes: the three `Debug.Log` per dash (incl. `Dash: Exit`) removed → judge via the state machine
@@ -55,6 +85,21 @@ charters and S3b reports them NOT RUN (reason: planned, no suite code).
   OnAction, hit before i-frames (knockback + dash velocity on one Rigidbody).
 - Cases: QA-PLY-06.<Class>, QA-PLY-07…10 (planned), QA-VIT-16, MAN-PLY-08, MAN-PLY-10, MAN-PLY-11; charters
   BC-20261202-01…05.
+
+## PLY / VIT — Player death (hand-off 2026-12-03, `071a405f`)
+
+- Expected behaviour: `PlayerDeathState : PlayerState` (no inherited per-frame `ChangeState`), entered once per
+  death; `ON_PLAYER_DEATH` exactly once; Game Over panel opens once; no slide — velocity ≈ 0 within 0.1 s of
+  entering the state, position change after death < 0.05 u (also when killed while moving or dashing).
+- Fixes to verify (DEC-001: Closed only on runtime PASS; fill PASS / FAIL / NOT RUN + reason):
+  BUG-086 (QA-VIT-08, P0), BUG-122 (QA-VIT-07, P0, all three classes), BUG-065 (no slide, P1). Their
+  `known-issues.json` entries were removed 2026-12-03 S3a: a FAIL shows as FAIL.
+- Coverage limit: `QAVitalsSuite` is wired to **Paladin only** (`QASceneBuilder`), so QA-VIT-07 / -08 run on
+  Paladin. Archer / Mage death: QA-PLY-09 (each class only if the player suite runs it per class — today it runs
+  once, last) and planned QA-VIT-20.<Class>; interim charter BC-20261203-09. Report Archer / Mage as NOT RUN
+  (reason: suite wired to Paladin) unless the charter is played.
+- Break-case ideas: die while Haste / Blessing is active, then restart (no buff carried over, BC-20261203-08).
+- Cases: QA-VIT-07, QA-VIT-08, QA-PLY-09, QA-VIT-20.<Class> (planned), QA-VIT-18 (planned).
 
 ## STAT — Stat modifiers (current behaviour, hand-off 2026-12-02)
 
@@ -74,6 +119,21 @@ charters and S3b reports them NOT RUN (reason: planned, no suite code).
   findings only).
 - Cases: QA-STAT-01…07, QA-STAT-10, QA-STATIC-03, QA-STATIC-04, QA-STATIC-09, QA-VIT-01…05 / -09…-13,
   QA-ENT-14, QA-CMB-* (weapon damage must equal the 2026-12-01 run), QA-ITEM-05 / -07 / -08.
+
+## MAP — Spawner errors and doors (hand-off 2026-12-03, `3cbb1ebb`)
+
+- Expected behaviour: every `EnemySpawner` failure path (no `Tile_Spawn_Enemy` marker, no `RoomModel`, no boss
+  prefab, empty spawn set, empty `spawnPosition`, 0 enemies spawned) and `EnemyManager` without a spawner →
+  `Debug.LogError(... "doors stay shut")`; doors stay shut (DEC-009 B1, by design). Start / Shop / Rest /
+  Treasure (incl. `BuffRoom_PowerShrine`) open on entry.
+- QA harness: `QAHarness.OnLog` turns any `LogError` inside a case into a FAIL line `Error: <message> @ <frame>`
+  and outside a case into a `QA-LOG.<group>` line. QA-MAP-10 calls `RoomCell.OnDoneSpawnEnemy(0)` directly (no
+  `EnemySpawner`, so no error at HEAD); if the spawner error does appear, `known-issues.json` maps it as
+  `accepted DEC-009 B1` (QA-MAP-10 and QA-LOG.* lines matching `[EnemySpawner] ... doors stay shut` only) — never
+  an exception FAIL. Any other error line stays FAIL.
+- Fix to verify: BUG-096 — QA-MAP-10 (0-enemy room: no `ON_OPEN_DOOR`, expected now PASS-as-design, not
+  OBSERVED) + QA-MAP-11 (owner manual door walk incl. `BuffRoom_PowerShrine`).
+- Cases: QA-MAP-01, -08, -09, -10, QA-MAP-11 (manual), QA-MAP-06.
 
 ## MAP — Room doors (hand-off 2026-12-02, B4)
 
@@ -149,8 +209,14 @@ charters and S3b reports them NOT RUN (reason: planned, no suite code).
   BUG-133 — S3c reads the drift as the push and checks its sign. Re-run QA-ENT-08 × 10 (BUG-137, expect PASS)
   and QA-ENT-11 (BUG-133) at `f03a5d09` or later. A* path following vs knockback velocity is a regression
   watch.
+- **2026-12-03 (`071a405f`):** `EntityDeathState : EntityState`, no `StopMove()` in `Enter()`. Expected:
+  `ON_ENEMY_DEATH` exactly once per death, released to the pool, room counter and item drop unchanged; the
+  enemy does not slide after death (QA-ENT-12 drift). Stale rule text in `.claude/rules/ai-code.md` — the
+  testable rule is "exactly one `ON_ENEMY_DEATH` per enemy death and release to the pool". Slows from the kits
+  (Frost Nova −30 %, Trap −40 %, Volley −25 %) must wear off (enemy MoveSpeed back after the duration).
 - Break-case ideas: pooled re-spawn after being hit (movement state and turn-to-attacker reset?); two enemies
-  hit in one frame.
+  hit in one frame; DoT kill (Burn / Bleed tick kills: one `ON_ENEMY_DEATH`, room counter right, status list
+  cleared — BC-20261203-05).
 - Cases: QA-ENT-01…17, QA-ENT-08.<Role>, QA-ENT-18 (new), QA-ENT-19 (new), MAN-ENT-11, MAN-ENT-09;
   charters BC-20261201-03, -04.
 
@@ -190,12 +256,57 @@ charters and S3b reports them NOT RUN (reason: planned, no suite code).
 - 2026-12-02 E-4 (`24702638`): `ModifierCurrentStatsEffect` / `RecoveryReductionStatsEffect` `OnValidate` turns
   every non-vital row (not HP / Mana / Coin) into an HP row; `RecoveryReductionStatsEffect` also forces
   `statusType = None` and clears the status config. An instant recovery / reduction acts on HP or Mana only.
+- 2026-12-03 (`3cbb1ebb`): drop tween scale 0 → 5 (D6) — OBSERVED whether the item looks oversized, no FAIL;
+  `ResourceType` enum + field removed (E-2; orphan `ResourceType` keys in item assets are harmless — QA-STATIC-03
+  may list them: report as orphan-key findings, S3c decides); `PlatiumOre 0-5.asset` deleted (D8, 0 references —
+  a QA-STATIC-02 guid finding for it is a FAIL). Pickup before `SetDataItem()` throwing on a hand-placed item is
+  a setup error (DEC-011 E-5), not a bug.
+- BUG-100 (owner request, P1): QA-ITEM-14 (two overlapping timed buffs + an item buff) — only the expired buff's
+  modifiers leave. BUG-113 (owner request, P1): gear +HP → HUD max HP / Mana include the gear, heal clamps at the
+  gear-inclusive max, enemy HP bar never above 100 % — planned QA-UI-02, interim charter BC-20261203-10.
 - Break-case ideas: pickup in the spawn frame; 20+ drops in a row (no nameless / invisible item, no NRE).
 - Cases: QA-ITEM-01…12, QA-ITEM-05 / -08 (expected changed 2026-12-02), QA-ITEM-07.RealPotion (planned),
-  MAN-ITEM-06, QA-ITEM-10 (expected changed), QA-ITEM-13 (new), QA-ITEM-14 (new), QA-STATIC-02,
+  MAN-ITEM-06, QA-ITEM-10 (expected changed), QA-ITEM-13 (new), QA-ITEM-14 (BUG-100, suite code), QA-ITEM-15 (planned
+  spawn-frame pickup; was the duplicate "QA-ITEM-14" row, renumbered 2026-12-03), QA-ITEM-16 (planned, drop tween),
+  QA-STATIC-02,
   QA-STATIC-09, QA-STATIC-10, MAN-ITEM-02, MAN-ITEM-05 (new); charter BC-20261201-06.
 
-## ABL — Abilities v2
+## ABL — Class kits (hand-off 2026-12-03; all 12 abilities judged, WIP hold A20261201-7 ended)
+
+Values after Defense; MD = MagicDamage, PD = PhysicalDamage. Costs are Mana (never HP). Report observed numbers
+against this table (mismatch = FAIL line with both numbers; balance opinions are out of scope).
+
+| Class | Key / slot | Ability | Effect (expected) | Cost | CD |
+|---|---|---|---|---|---|
+| Mage (`e6177483`) | 1 Primary | Fireball | projectile speed 11, ≈ 9 u; `15 + 0.25 × MD` (≈ 25); Burn HP −5 every 1 s × 5 (t = 0…4 s); re-hit refreshes Burn end time, never stacks | 0 | 0.6 s |
+| Mage | 2 Secondary | Chain Lightning ("Thunderbolt") | area r 1.2 at aim, max 8; `30 + 0.4 × MD` (≈ 46); ManaBurn Mana −10 every 0.5 s × 6 (no negative Mana) | 15 | 5 s |
+| Mage | 3 Utility | Frost Nova ("Frozen") | r 1.5, max 12; `20 + 0.3 × MD` (≈ 32); Slow MoveSpeed −30 % 4 s; Exhaust AttackSpeed −20 % 4 s | 20 | 8 s |
+| Mage | 4 Ultimate | Meteor | r 3.0, max 16; `80 + 2 × MD` (≈ 160) | 50 | 30 s |
+| Archer (`a68c0873`) | 1 Primary | Hawk Eye | self Haste MoveSpeed +20 % (3.2 → 3.84), AttackSpeed +30 %, 8 s | 20 | 18 s |
+| Archer | 2 Secondary | Kick-back Trap | trap at aim, lifetime 15 s; stepping enemy: Bleed HP −8 every 1 s × 5, Slow −40 % 3 s; untriggered trap despawns at 15 s | 15 | 8 s |
+| Archer | 3 Utility | Volley | rain at aim, `4 + 0.1 × PD` (≈ 8.2) per wave, each enemy at most once per wave; Slow −25 % 1.5 s refreshed per wave | 25 | 10 s |
+| Archer | 4 Ultimate (`Slot: 3`) | Piercing Shot (replaces Rain Arrows) | projectile speed 18, ≈ 11 u; `60 + 1.5 × PD` (≈ 123); ArmorBreak Defense −30 % 6 s (a second shot inside 6 s hits harder) | 30 | 12 s |
+| Paladin (`f9b5ad78`, `b99ac826`) | 1 Primary | Blessed Slash | `20 + 0.6 × PD` (≈ 45); +10 HP to caster per enemy hit (none on a miss, clamped at max); slash ≈ 6 u (0.4 s) | 5 | 3 s |
+| Paladin | 2 Secondary | Consecrate | `25 + 0.8 × MD` (≈ 57), r 2, max 4; Weaken PD −20 % 4 s per enemy hit | 20 | 6 s |
+| Paladin | 3 Utility | Blessing | self Might PD +20 %, Haste AttackSpeed +20 % / MoveSpeed +10 %, 8 s, no heal | 20 | 12 s |
+| Paladin | 4 Ultimate | Avatar of Light | HP +100 at cast (clamped); IronSkin Defense +50 % (26 → 39); Blur Evasion +15 (3.5 → 18.5) / MoveSpeed +10 %; Regeneration +8 HP every 1 s × 10; 10 s | 60 | 45 s |
+
+- Per-time vital effects (`071a405f`, BUG-092 / BUG-118 context): `RecoveryReductionPerTimeForDuration.OnValidate`
+  forces `statusType = None` and converts non-vital rows to HP. Ticks: first on the next frame, then every
+  `perTime`, `timeCount` ticks in all, none at or after the end. Totals: Burn 5 × −5 HP, ManaBurn 6 × −10 Mana,
+  Bleed 5 × −8 HP, Regen 10 × +8 HP; no exception. `ActiveStatus.Type` may read None — record, do not FAIL
+  (DEC-015). Planned QA-ABL-04.<Effect>; interim QA-ABL-01 notes + charters BC-20261203-03 / -04 / -05.
+- `IEffectReceiver` at HEAD: `ApplyDamage(float, Vector2, AbilityContext context = null)`, `AdjustMaxStats` /
+  `AdjustCurrentStats(group, AbilityContext context = null, Action callback = null)`, `ApplyStatus(StatusRequest)`,
+  `AdjustMaxForDuration(group, float, AbilityContext = null, Action = null)`,
+  `AdjustMaxPerTimeForDuration(group, float, float, AbilityContext = null, Action = null)`. `QAProbeTarget`
+  matches (checked 2026-12-03 S3a against `origin/sprint-25`). The probe ignores stat / status effects, so
+  slows, ArmorBreak and ticks on the probe are not observable — QA-ABL-01 judges damage, cost and cooldown there.
+- Hotbar: 12 new ability assets bound through `AbilityBindings` → QA-UI-01 × 3.
+- Cases: QA-ABL-01…03.<Class>.<Slot> (all three classes judged), QA-ABL-04.<Effect> (planned),
+  QA-ABL-05.<Ability> (planned), QA-UI-01, QA-STATIC-12; charters BC-20261203-01…06.
+
+## ABL — Abilities v2 (history up to 2026-12-02)
 
 - Expected behaviour: Paladin abilities hit through `DamageEffect` → hurtbox pipeline (AB-E7) and never hit the
   Paladin (BUG-137 cascade).
@@ -239,7 +350,23 @@ charters and S3b reports them NOT RUN (reason: planned, no suite code).
 
 - Expected behaviour: player HUD and enemy HP bar redraw on `CurrentStatsChanged` after every hit
   (impact-map VIT → UI).
-- Cases: QA-VIT-02, MAN-UI-01, MAN-CMB-04.
+- Cases: QA-VIT-02, MAN-UI-01, MAN-CMB-04, QA-UI-02 (planned, BUG-113).
+
+## UI — Demo cuts and pause (hand-off 2026-12-03, `3cbb1ebb`)
+
+- Expected behaviour: Settings shows UI keys only (C9); Skill tab, K key, EXP bar and EXP line removed;
+  `TabPage.IsAvailable` (C10) → no Skill tab, K does nothing, no EXP bar / line, no NRE on HUD or tab open. A
+  pausing panel disables the gameplay Control map (see PLY — Dash, Pause).
+- Cases: QA-UI-03 (planned, pause input lock), QA-UI-04 (planned, demo cuts); interim charters BC-20261203-07,
+  BC-20261203-11.
+
+## QA harness — 2026-12-03 (`46c8fcfe`)
+
+- Legacy `Assets/Script/FastTest/QAProbe/**` deleted (DEC-012 D). `Assets/QA` has no code reference to it (only
+  "copied from" comments). Compile must pass.
+- Run notes (S3b): Unity window **visible** (`-UnityWindowStyle Normal`, default in `run-weekly.ps1` since
+  `5d9058f7`); record whether SYSTEMS → VITALS stalls (verification row for NOTE-20261203-6 / A20261203-14):
+  all groups finish → PASS; stall → same diagnosis lines as run `20261203-0234`.
 
 ## QA tooling
 
@@ -265,3 +392,18 @@ charters and S3b reports them NOT RUN (reason: planned, no suite code).
 - STATIC verdicts at `baa9c960`: QA-STATIC-08 PASS (player hurtbox layer 7, 10 role masks hit it — BUG-137
   STATIC side); QA-STATIC-03 0 renamed-key findings outside baseline (migration complete; leftovers per
   NOTE-20261203-5); E-4 asset scan (S3c, read-only): 4 recovery assets, every row HP / Mana.
+
+## QA config — 2026-12-03 hand-off (S3a, run 2026-12-04)
+
+- `known-issues.json` removed: the four `accepted A20261201-7` entries (QA-ABL-0[1-3].Mage / .Archer, QA-STATIC-12
+  Archer / Mage, QA-STATIC-01/02/03/09 Archer / Mage ability folders) — WIP hold ended; `accepted NOTE-20261203-1`
+  (Paladin Ultimate 0.1 values, superseded by the kit); `BUG-086` (QA-VIT-08) and `BUG-122` (QA-VIT-07) — fix
+  verification, a FAIL must show as FAIL.
+- `known-issues.json` added: `accepted DEC-009 B1` for `EnemySpawner` / `EnemyManager` "doors stay shut"
+  `LogError` lines on QA-MAP-10 and `QA-LOG.*` (findings-scoped; any other error line stays FAIL).
+- Not mapped on purpose: QA-PLY-07 / QA-PLY-10 (NOTE-20261204-1, real FAIL). Section-5 items with no case
+  today (AttackSpeed, Evasion / Defense, pierce, `ActiveStatus.Type`): if a case FAILs only on one of them, S3c
+  reports it as KNOWN-by-hand-off with the section-5 row, not a new FAIL.
+- Static scope (P2): new / changed `.asset` under `Assets/SO/Skill/**` (missing script, orphan keys, zero-value
+  rows) and the deleted `PlatiumOre 0-5.asset` (no dangling guid) — QA-STATIC-01 / -02 / -03 / -09 / -12, now
+  judged for Archer and Mage too.
