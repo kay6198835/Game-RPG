@@ -22,6 +22,8 @@ All kit assets were written as YAML outside the Editor; no C# change. Built in P
 | NOTE-20261203-1 | Owner ruling: `RecoveryReductionStatsEffect` (instant vital change, no status) is correct by design. The defect was in the Paladin assets (missing or wrong-kind effects), fixed in `b99ac82`. Proposed outcome: Not a bug / by design (assets resolved) | no | high (ruling), medium (assets) |
 | NOTE-20261203-8 | Piercing Shot debuff row (`STR`, Recovery, 0 on a Slow status) re-authored as ArmorBreak Defense −30 % 6 s in `a68c087`. Proposed outcome: Resolved | no | medium |
 | S25-12 (DEC-005) | Paladin zero-value effects re-authored (Blessed Slash lifesteal HP +10, Avatar heal +100, `Gain For Time Effect` now Blur Evasion +15 / MS +10 %, 10 s) | no | medium |
+| BUG-100 | No change today. FIXED (STATIC) since 2026-12-03 `/daily-review`; owner asks QA to verify it today so it can close | no | medium |
+| BUG-113 | No change today. Still Open in its bug file, but at HEAD `StatSheet.GetStatValue()` returns `FinalValue` (`Assets/Script/System/StatSystem/StatSheet.cs:43`) and `VitalStatsBase.Recovery()` clamps to it (`Assets/Script/Character/Base/VitalStatsBase.cs:92`), so the one-max-definition fix looks present. Owner asks QA to verify it today | no | low (not traced to a commit) |
 
 ## 3. Pending
 - Kit runtime check in the Editor (Console import errors, each ability in Play Mode) — waiting on the owner (tomorrow).
@@ -54,6 +56,9 @@ All kit assets were written as YAML outside the Editor; no C# change. Built in P
 
 ## 8. For QA
 - Please test: the "For QA" sections of `memory/mage-kit-quick-spec-2026-12-03.md`, `memory/archer-kit-quick-spec-2026-12-03.md`, `memory/paladin-kit-quick-spec-2026-12-03.md`. Verify by stat and vital values (HP, Mana, MoveSpeed, PD, Defense on the stat sheet, damage numbers), cost paid and cooldown.
+- Please verify today (owner request):
+  - BUG-100: two overlapping timed buffs plus an item buff on the same character; let one timed buff expire — the other timed buff and the item buff stay (stat sheet values). Pass closes the bug.
+  - BUG-113: equip gear with +HP (or a max-HP buff), take a small hit, heal — HP must rise and never drop below the pre-heal value; HUD max HP / Mana must include the gear; enemy HP bar never above 100 %. If it passes, propose FIXED + Closed with the fixing commit.
 - Known broken, do not report: no UI or VFX for statuses; Mage area abilities show lightning placeholder VFX; AttackSpeed / Evasion / player Defense changes have no gameplay effect; Piercing Shot does not pierce.
 
 ## 9. Uncommitted / WIP
