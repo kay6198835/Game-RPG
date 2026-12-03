@@ -16,17 +16,13 @@ MonoBehaviour:
   SubConditions: []
   Costs: []
   recipient: 1
-  statusType: 0
+  statusType: 4
   statusStatsEffect: {fileID: 11400000, guid: 813b6c7c0c915cd4e868bbae1d93d26d, type: 2}
   statModifier:
     GetStatsModifiers:
     - TargetStatType: 102
       Type: 200
-      Value: 2
       ImpactType: 0
-    - TargetStatType: 0
-      Type: 100
-      Value: 20
-      ImpactType: 0
-  syncedStatusType: 0
-  duration: 3
+      Value: 0.25
+  syncedStatusType: 4
+  duration: 8
