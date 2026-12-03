@@ -1,0 +1,900 @@
+{
+    "base":  "c6a8addcc3",
+    "head":  "baa9c960de",
+    "baseRef":  "c6a8addcc3",
+    "headRef":  "origin/sprint-25",
+    "commits":  [
+                    {
+                        "sha":  "baa9c960",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "missed",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/Script/System/StatSystem/StatModifier.cs"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "aea4dcf5",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "docs(daily): personal note 2026-12-02",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/daily/personal-note.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "8ee8ebb6",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "update data missed change name",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Enemy/Role/Assasin/Weapon/AssasinWeaponStats.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Enemy/Role/Boss/Weapon/BossWeaponStats.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Enemy/Role/Brute/Weapon/BruteWeaponStats.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Enemy/Role/Elite/Weapon/EliteWeaponStats.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Enemy/Role/FastSwarm/Weapon/FastSwarmWeaponStats.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Enemy/Role/RangedCaster/Weapon/RangedCasterWeaponStats.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Enemy/Role/Scatter/Weapon/ScatterWeaponStats.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Enemy/Role/Sniper/Weapon/SniperWeaponStats.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Enemy/Role/Tank/Weapon/TankWeaponStats.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Enemy/Role/TrashMelee/Weapon/TrashMeleeWeaponStats.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Item/Effect/New Recovery Effect Definition.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Item/Effect/New Stat Modifier Effect Definition - Copy.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Item/Effect/New Stat Modifier Effect Definition.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Skill/Archer/Ability/Hawk Eye/Effect/Hawk Eye Effect Stats For Duration 1.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Skill/Archer/Ability/Hawk Eye/Effect/Hawk Eye Effect Stats For Duration.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Skill/Archer/Ability/Piercing Shot/Effect/Piercing Shot Debuff Stats For Duration.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Skill/Paladin/Ability/Avatar of Light/Effect/Gain For Time Effect.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Skill/Paladin/Ability/Avatar of Light/Effect/Recovery Stat Effect.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Skill/Paladin/Ability/Blessed Slash/Effect/Paladin Recovery Reduction Stats Effect.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Skill/Paladin/Ability/Blessing/Effect/Paladin Buff - Debuff Stat Effect.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Skill/Paladin/Ability/Blessing/Effect/Paladin Recovery Reduction Stats Effect.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Weapons/ArcherWeapon/Range Weapon Stats.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Weapons/MageWeapon/Mage Weapon Stats.asset"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/SO/Weapons/PaladinWeapon/SnS_Stat.asset"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "24702638",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "fix bug",
+                        "files":  [
+                                      {
+                                          "status":  "R",
+                                          "path":  "Assets/SO/Skill/Archer/Ability/Piercing Shot/Piercing Shot.asset"
+                                      },
+                                      {
+                                          "status":  "R",
+                                          "path":  "Assets/SO/Skill/Archer/Ability/Piercing Shot/Piercing Shot.asset.meta"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/Script/System/Abilities/Effects/RecoveryReductionStatsEffect.cs"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/Script/System/Item/ItemEffectDefinition/ModifierCurrentStatsEffect.cs"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/Script/System/StatSystem/StatModifier.cs"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/Script/System/StatSystem/StatModifierGroup.cs"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "0904ea93",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "fix bug",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/Script/Character/Player/States/PlayerDashState.cs"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "a1b30b19",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "fix bug",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/Script/Character/Player/States/PlayerDashState.cs"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "224b8ee5",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "fix bug",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/Script/Character/Player/CoreComponent/PlayerMovement.cs"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/Script/Character/Player/States/PlayerBasicState.cs"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/Script/Character/Player/States/PlayerDashState.cs"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/Script/Utility/GameConstants.cs"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "4f562301",
+                        "date":  "2026-12-02",
+                        "author":  "Claude",
+                        "subject":  "docs(memory): final action list, session 2026-12-02",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "memory/session-2026-12-02-check-notes.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "f3419a76",
+                        "date":  "2026-12-02",
+                        "author":  "Claude",
+                        "subject":  "docs(memory): round 4 decisions (dash state base, item effects), session 2026-12-02",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "memory/session-2026-12-02-check-notes.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "21c5f3a7",
+                        "date":  "2026-12-02",
+                        "author":  "Claude",
+                        "subject":  "docs(memory): round 3 decisions and item effect check, session 2026-12-02",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "memory/session-2026-12-02-check-notes.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "f8fd0cc3",
+                        "date":  "2026-12-02",
+                        "author":  "Claude",
+                        "subject":  "docs(memory): owner decisions round 2 and new findings, session 2026-12-02",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "memory/session-2026-12-02-check-notes.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "f743b16a",
+                        "date":  "2026-12-02",
+                        "author":  "Claude",
+                        "subject":  "docs(memory): updated action list for session 2026-12-02",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "memory/session-2026-12-02-check-notes.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "8f94b0f5",
+                        "date":  "2026-12-02",
+                        "author":  "Claude",
+                        "subject":  "docs(memory): session check notes 2026-12-02 (BUG-130, BUG-096, demo UI, items)",
+                        "files":  [
+                                      {
+                                          "status":  "A",
+                                          "path":  "memory/session-2026-12-02-check-notes.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "c84e65a4",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "docs(readme): point to docs/systems and open-bugs instead of untracked CLAUDE.md",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "README.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "c14caf0b",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "docs(readme): fix dev scene path (Assets/Scenes/Main/LoadRandomMap.unity)",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "README.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "5109d7a1",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "docs(process): decision table in pm-daily output, dev-daily diff-based commit mapping; fix BUG-ES-1 row and AB-E17 wording",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  ".claude/skills/dev-daily/SKILL.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  ".claude/skills/pm-daily/SKILL.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "design/gdd/abilities-v2-system.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "design/gdd/changelog/abilities-v2-system.CHANGELOG.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "design/gdd/changelog/enemy-spawn-system.CHANGELOG.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "design/gdd/enemy-spawn-system.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "f03a5d09",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "fix bug",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/Prefab/Player/PlayerTest.prefab"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/Script/Character/Base/MovementBase.cs"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/Script/Character/Entity/CoreComponent/EntityNegativeReciver.cs"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "Assets/Script/Character/Player/States/PlayerDashState.cs"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "9026057e",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "docs(daily-review): apply approvals 2026-12-01",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  ".claude/rules/bug-inbox.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "design/balance/status-debuff-stat-combos.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "design/gdd/abilities-v2-system.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "design/gdd/changelog/abilities-v2-system.CHANGELOG.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "design/gdd/changelog/character-system.CHANGELOG.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "design/gdd/changelog/enemy-spawn-system.CHANGELOG.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "design/gdd/changelog/stat-system.CHANGELOG.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "design/gdd/character-system.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "design/gdd/enemy-spawn-system.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "design/gdd/stat-system.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "docs/changelog/tech-debt-register.CHANGELOG.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "docs/systems/abilities/CHANGELOG.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "docs/systems/abilities/README.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "docs/systems/ui/CHANGELOG.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "docs/systems/ui/README.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "docs/tech-debt-register.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "docs/ui/changelog/ui-ux-flow.CHANGELOG.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "docs/ui/ui-ux-flow.md"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "production/daily/2026-12-01/05-owner-approval.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/decisions/decision-log.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/qa/bug-inbox.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/qa/bugs/BUG-092.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/qa/bugs/BUG-100.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/qa/bugs/BUG-118.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/qa/bugs/BUG-126.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/qa/bugs/BUG-130.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/qa/bugs/BUG-132.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/qa/bugs/BUG-133.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/qa/bugs/BUG-136.md"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "production/qa/bugs/BUG-137.md"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "production/qa/bugs/BUG-138.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/qa/open-bugs.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/sprints/sprint-25-daily-plan.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "51b9055a",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "chore(pm-daily): run log 2026-12-01",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/session-state/routine-log.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "2ba0f526",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "chore(pm-daily): daily pipeline 2026-12-01",
+                        "files":  [
+                                      {
+                                          "status":  "A",
+                                          "path":  "production/daily/2026-12-01/01-dev-report.md"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "production/daily/2026-12-01/02-gdpm-report.md"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "production/daily/2026-12-01/03-handoff-to-qa.md"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "production/daily/2026-12-01/04-qa-report.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "production/qa/bug-inbox.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "723ef9a6",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "test(qa): pm-daily S3c triage 2026-12-01",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/cases/case-catalog.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/config/static-baseline.txt"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/knowledge/system-state.md"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "3740578b",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "test(qa): weekly automation run 20261202-1104 on origin/sprint-25 - FAIL",
+                        "files":  [
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261202-1104/change-impact.json"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261202-1104/report.md"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261202-1104/results.json"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261202-1104/run-info.json"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261202-1104/run.log"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261202-1104/summary.json"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261202-1104/unit-results.xml"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261202-1104/unity-report.md"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/reports/20261202-1104/weekly-change-impact.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/state/history.jsonl"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/state/last-success.json"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/state/latest.json"
+                                      }
+                                  ]
+                    },
+                    {
+                        "sha":  "67764a5d",
+                        "date":  "2026-12-02",
+                        "author":  "Kay",
+                        "subject":  "test(qa): pm-daily S3a cases + system-state 2026-12-01",
+                        "files":  [
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/README.md"
+                                      },
+                                      {
+                                          "status":  "A",
+                                          "path":  "qa-automation/cases/break-charters.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/cases/case-catalog.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/config/impact-map.json"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/config/known-issues.json"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/knowledge/system-state.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/manual/manual-weekly-checklist.md"
+                                      },
+                                      {
+                                          "status":  "M",
+                                          "path":  "qa-automation/scripts/diff-results.ps1"
+                                      }
+                                  ]
+                    }
+                ],
+    "merges":  5,
+    "files":  101,
+    "systems":  {
+                    "ABL":  [
+                                "Assets/Script/System/Abilities/Effects/RecoveryReductionStatsEffect.cs",
+                                "Assets/SO/Skill/Archer/Ability/Hawk Eye/Effect/Hawk Eye Effect Stats For Duration 1.asset",
+                                "Assets/SO/Skill/Archer/Ability/Hawk Eye/Effect/Hawk Eye Effect Stats For Duration.asset",
+                                "Assets/SO/Skill/Archer/Ability/Piercing Shot/Effect/Piercing Shot Debuff Stats For Duration.asset",
+                                "Assets/SO/Skill/Archer/Ability/Piercing Shot/Piercing Shot.asset",
+                                "Assets/SO/Skill/Archer/Ability/Piercing Shot/Piercing Shot.asset.meta",
+                                "Assets/SO/Skill/Paladin/Ability/Avatar of Light/Effect/Gain For Time Effect.asset",
+                                "Assets/SO/Skill/Paladin/Ability/Avatar of Light/Effect/Recovery Stat Effect.asset",
+                                "Assets/SO/Skill/Paladin/Ability/Blessed Slash/Effect/Paladin Recovery Reduction Stats Effect.asset",
+                                "Assets/SO/Skill/Paladin/Ability/Blessing/Effect/Paladin Buff - Debuff Stat Effect.asset",
+                                "Assets/SO/Skill/Paladin/Ability/Blessing/Effect/Paladin Recovery Reduction Stats Effect.asset"
+                            ],
+                    "CMB":  [
+                                "Assets/SO/Weapons/ArcherWeapon/Range Weapon Stats.asset",
+                                "Assets/SO/Weapons/MageWeapon/Mage Weapon Stats.asset",
+                                "Assets/SO/Weapons/PaladinWeapon/SnS_Stat.asset"
+                            ],
+                    "DOCS":  [
+                                 ".claude/rules/bug-inbox.md",
+                                 ".claude/skills/dev-daily/SKILL.md",
+                                 ".claude/skills/pm-daily/SKILL.md",
+                                 "design/balance/status-debuff-stat-combos.md",
+                                 "design/gdd/abilities-v2-system.md",
+                                 "design/gdd/changelog/abilities-v2-system.CHANGELOG.md",
+                                 "design/gdd/changelog/character-system.CHANGELOG.md",
+                                 "design/gdd/changelog/enemy-spawn-system.CHANGELOG.md",
+                                 "design/gdd/changelog/stat-system.CHANGELOG.md",
+                                 "design/gdd/character-system.md",
+                                 "design/gdd/enemy-spawn-system.md",
+                                 "design/gdd/stat-system.md",
+                                 "docs/changelog/tech-debt-register.CHANGELOG.md",
+                                 "docs/systems/abilities/CHANGELOG.md",
+                                 "docs/systems/abilities/README.md",
+                                 "docs/systems/ui/CHANGELOG.md",
+                                 "docs/systems/ui/README.md",
+                                 "docs/tech-debt-register.md",
+                                 "docs/ui/changelog/ui-ux-flow.CHANGELOG.md",
+                                 "docs/ui/ui-ux-flow.md",
+                                 "memory/session-2026-12-02-check-notes.md",
+                                 "production/daily/2026-12-01/01-dev-report.md",
+                                 "production/daily/2026-12-01/02-gdpm-report.md",
+                                 "production/daily/2026-12-01/03-handoff-to-qa.md",
+                                 "production/daily/2026-12-01/04-qa-report.md",
+                                 "production/daily/2026-12-01/05-owner-approval.md",
+                                 "production/daily/personal-note.md",
+                                 "production/decisions/decision-log.md",
+                                 "production/qa/bug-inbox.md",
+                                 "production/qa/bugs/BUG-092.md",
+                                 "production/qa/bugs/BUG-100.md",
+                                 "production/qa/bugs/BUG-118.md",
+                                 "production/qa/bugs/BUG-126.md",
+                                 "production/qa/bugs/BUG-130.md",
+                                 "production/qa/bugs/BUG-132.md",
+                                 "production/qa/bugs/BUG-133.md",
+                                 "production/qa/bugs/BUG-136.md",
+                                 "production/qa/bugs/BUG-137.md",
+                                 "production/qa/bugs/BUG-138.md",
+                                 "production/qa/open-bugs.md",
+                                 "production/session-state/routine-log.md",
+                                 "production/sprints/sprint-25-daily-plan.md",
+                                 "README.md"
+                             ],
+                    "ENT":  [
+                                "Assets/Script/Character/Entity/CoreComponent/EntityNegativeReciver.cs",
+                                "Assets/SO/Enemy/Role/Assasin/Weapon/AssasinWeaponStats.asset",
+                                "Assets/SO/Enemy/Role/Boss/Weapon/BossWeaponStats.asset",
+                                "Assets/SO/Enemy/Role/Brute/Weapon/BruteWeaponStats.asset",
+                                "Assets/SO/Enemy/Role/Elite/Weapon/EliteWeaponStats.asset",
+                                "Assets/SO/Enemy/Role/FastSwarm/Weapon/FastSwarmWeaponStats.asset",
+                                "Assets/SO/Enemy/Role/RangedCaster/Weapon/RangedCasterWeaponStats.asset",
+                                "Assets/SO/Enemy/Role/Scatter/Weapon/ScatterWeaponStats.asset",
+                                "Assets/SO/Enemy/Role/Sniper/Weapon/SniperWeaponStats.asset",
+                                "Assets/SO/Enemy/Role/Tank/Weapon/TankWeaponStats.asset",
+                                "Assets/SO/Enemy/Role/TrashMelee/Weapon/TrashMeleeWeaponStats.asset"
+                            ],
+                    "ITEM":  [
+                                 "Assets/Script/System/Item/ItemEffectDefinition/ModifierCurrentStatsEffect.cs",
+                                 "Assets/SO/Item/Effect/New Recovery Effect Definition.asset",
+                                 "Assets/SO/Item/Effect/New Stat Modifier Effect Definition - Copy.asset",
+                                 "Assets/SO/Item/Effect/New Stat Modifier Effect Definition.asset"
+                             ],
+                    "PLY":  [
+                                "Assets/Prefab/Player/PlayerTest.prefab",
+                                "Assets/Script/Character/Player/CoreComponent/PlayerMovement.cs",
+                                "Assets/Script/Character/Player/States/PlayerBasicState.cs",
+                                "Assets/Script/Character/Player/States/PlayerDashState.cs",
+                                "Assets/Script/Utility/GameConstants.cs"
+                            ],
+                    "QA":  [
+                               "qa-automation/cases/break-charters.md",
+                               "qa-automation/cases/case-catalog.md",
+                               "qa-automation/config/impact-map.json",
+                               "qa-automation/config/known-issues.json",
+                               "qa-automation/config/static-baseline.txt",
+                               "qa-automation/knowledge/system-state.md",
+                               "qa-automation/manual/manual-weekly-checklist.md",
+                               "qa-automation/README.md",
+                               "qa-automation/reports/20261202-1104/change-impact.json",
+                               "qa-automation/reports/20261202-1104/report.md",
+                               "qa-automation/reports/20261202-1104/results.json",
+                               "qa-automation/reports/20261202-1104/run.log",
+                               "qa-automation/reports/20261202-1104/run-info.json",
+                               "qa-automation/reports/20261202-1104/summary.json",
+                               "qa-automation/reports/20261202-1104/unit-results.xml",
+                               "qa-automation/reports/20261202-1104/unity-report.md",
+                               "qa-automation/reports/20261202-1104/weekly-change-impact.md",
+                               "qa-automation/scripts/diff-results.ps1",
+                               "qa-automation/state/history.jsonl",
+                               "qa-automation/state/last-success.json",
+                               "qa-automation/state/latest.json"
+                           ],
+                    "STAT":  [
+                                 "Assets/Script/System/StatSystem/StatModifier.cs",
+                                 "Assets/Script/System/StatSystem/StatModifierGroup.cs"
+                             ],
+                    "VIT":  [
+                                "Assets/Script/Character/Base/MovementBase.cs"
+                            ]
+                },
+    "deep":  [
+                 "ABL",
+                 "CMB",
+                 "ENT",
+                 "ITEM",
+                 "MAP",
+                 "PLY",
+                 "STAT",
+                 "STATIC",
+                 "VIT"
+             ],
+    "risks":  [
+                  {
+                      "why":  "Knockback and hit facing run for the player and every enemy (QA-ENT-11 drift, QA-VIT-17, QA-ENT-18)",
+                      "alsoCheck":  [
+                                        "ENT",
+                                        "PLY"
+                                    ],
+                      "files":  [
+                                    "Assets/Script/Character/Base/MovementBase.cs"
+                                ]
+                  },
+                  {
+                      "why":  "Item drop on enemy death and the player pickup (QA-ITEM-02..04) run in the ENEMY scene",
+                      "alsoCheck":  [
+                                        "ITEM"
+                                    ],
+                      "files":  [
+                                    "Assets/Script/Character/Entity/CoreComponent/EntityNegativeReciver.cs"
+                                ]
+                  },
+                  {
+                      "why":  "ItemSpawner listens to ON_ENEMY_DEATH; QA-ITEM-02..04 live in the enemy suite",
+                      "alsoCheck":  [
+                                        "ENT"
+                                    ],
+                      "files":  [
+                                    "Assets/Script/System/Item/ItemEffectDefinition/ModifierCurrentStatsEffect.cs",
+                                    "Assets/SO/Item/Effect/New Recovery Effect Definition.asset",
+                                    "Assets/SO/Item/Effect/New Stat Modifier Effect Definition - Copy.asset",
+                                    "Assets/SO/Item/Effect/New Stat Modifier Effect Definition.asset"
+                                ]
+                  },
+                  {
+                      "why":  "Damage formulas, vitals max values and asset serialization all read the stat system",
+                      "alsoCheck":  [
+                                        "VIT",
+                                        "CMB",
+                                        "ENT",
+                                        "STATIC"
+                                    ],
+                      "files":  [
+                                    "Assets/Script/System/StatSystem/StatModifier.cs",
+                                    "Assets/Script/System/StatSystem/StatModifierGroup.cs"
+                                ]
+                  },
+                  {
+                      "why":  "Dash power, knockback duration and room-type names are constants read by player states, the hurtbox pipeline and the map (hand-off 2026-12-02)",
+                      "alsoCheck":  [
+                                        "VIT",
+                                        "ENT",
+                                        "MAP"
+                                    ],
+                      "files":  [
+                                    "Assets/Script/Utility/GameConstants.cs"
+                                ]
+                  },
+                  {
+                      "why":  "Asset edits: missing script / orphaned key / saved-modifier checks",
+                      "alsoCheck":  [
+                                        "STATIC"
+                                    ],
+                      "files":  [
+                                    "Assets/SO/Enemy/Role/Assasin/Weapon/AssasinWeaponStats.asset",
+                                    "Assets/SO/Enemy/Role/Boss/Weapon/BossWeaponStats.asset",
+                                    "Assets/SO/Enemy/Role/Brute/Weapon/BruteWeaponStats.asset",
+                                    "Assets/SO/Enemy/Role/Elite/Weapon/EliteWeaponStats.asset",
+                                    "Assets/SO/Enemy/Role/FastSwarm/Weapon/FastSwarmWeaponStats.asset",
+                                    "Assets/SO/Enemy/Role/RangedCaster/Weapon/RangedCasterWeaponStats.asset",
+                                    "Assets/SO/Enemy/Role/Scatter/Weapon/ScatterWeaponStats.asset",
+                                    "Assets/SO/Enemy/Role/Sniper/Weapon/SniperWeaponStats.asset",
+                                    "Assets/SO/Enemy/Role/Tank/Weapon/TankWeaponStats.asset",
+                                    "Assets/SO/Enemy/Role/TrashMelee/Weapon/TrashMeleeWeaponStats.asset",
+                                    "Assets/SO/Item/Effect/New Recovery Effect Definition.asset",
+                                    "Assets/SO/Item/Effect/New Stat Modifier Effect Definition - Copy.asset",
+                                    "Assets/SO/Item/Effect/New Stat Modifier Effect Definition.asset",
+                                    "Assets/SO/Skill/Archer/Ability/Hawk Eye/Effect/Hawk Eye Effect Stats For Duration 1.asset",
+                                    "Assets/SO/Skill/Archer/Ability/Hawk Eye/Effect/Hawk Eye Effect Stats For Duration.asset",
+                                    "Assets/SO/Skill/Archer/Ability/Piercing Shot/Effect/Piercing Shot Debuff Stats For Duration.asset",
+                                    "Assets/SO/Skill/Archer/Ability/Piercing Shot/Piercing Shot.asset",
+                                    "Assets/SO/Skill/Paladin/Ability/Avatar of Light/Effect/Gain For Time Effect.asset",
+                                    "Assets/SO/Skill/Paladin/Ability/Avatar of Light/Effect/Recovery Stat Effect.asset",
+                                    "Assets/SO/Skill/Paladin/Ability/Blessed Slash/Effect/Paladin Recovery Reduction Stats Effect.asset",
+                                    "Assets/SO/Skill/Paladin/Ability/Blessing/Effect/Paladin Buff - Debuff Stat Effect.asset",
+                                    "Assets/SO/Skill/Paladin/Ability/Blessing/Effect/Paladin Recovery Reduction Stats Effect.asset",
+                                    "Assets/SO/Weapons/ArcherWeapon/Range Weapon Stats.asset",
+                                    "Assets/SO/Weapons/MageWeapon/Mage Weapon Stats.asset",
+                                    "Assets/SO/Weapons/PaladinWeapon/SnS_Stat.asset"
+                                ]
+                  }
+              ],
+    "newScripts":  [
+
+                   ],
+    "newAssets":  [
+
+                  ],
+    "deleted":  [
+
+                ],
+    "uncoveredNewScripts":  [
+
+                            ]
+}

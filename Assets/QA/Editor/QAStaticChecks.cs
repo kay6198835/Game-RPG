@@ -440,13 +440,13 @@ namespace QA.Automation.Editor
                     continue;
                 }
                 if (effect is not StatModifierEffect) continue;
-                // Since the 2026-11-23 stat refactor the group has one list (statsModifiers). ModifierMaxStatsEffect
+                // Since the 2026-11-23 stat refactor the group has one list (GetStatsModifiers since 2026-12-02). ModifierMaxStatsEffect
                 // applies every entry; ModifierCurrentStatsEffect (AdjustCurrentStats) skips entries whose target is
                 // not a VitalStatType member.
-                SerializedProperty used = so.FindProperty("statModifierGroup.statsModifiers");
+                SerializedProperty used = so.FindProperty("statModifierGroup.GetStatsModifiers");
                 if (used == null)
                 {
-                    findings.Add($"{where}: statModifierGroup.statsModifiers not found (field renamed?)");
+                    findings.Add($"{where}: statModifierGroup.GetStatsModifiers not found (field renamed?)");
                     continue;
                 }
                 bool max = effect is ModifierMaxStatsEffect;
@@ -455,8 +455,8 @@ namespace QA.Automation.Editor
                 for (int i = 0; i < used.arraySize; i++)
                 {
                     SerializedProperty m = used.GetArrayElementAtIndex(i);
-                    float value = m.FindPropertyRelative("value")?.floatValue ?? 0f;
-                    int target = m.FindPropertyRelative("targetStatType")?.intValue ?? -1;
+                    float value = m.FindPropertyRelative("Value")?.floatValue ?? 0f;
+                    int target = m.FindPropertyRelative("TargetStatType")?.intValue ?? -1;
                     if (Mathf.Approximately(value, 0f)) findings.Add($"{where}: modifier {i} has value 0");
                     if (!max && target == (int)VitalStatType.Coin)
                         findings.Add($"{where}: vital modifier {i} targets Coin; VitalStatsBase never seeds Coin, so it does nothing (use CoinModifierEffect)");
