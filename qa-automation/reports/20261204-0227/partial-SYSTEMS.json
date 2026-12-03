@@ -1,0 +1,410 @@
+{
+    "group": "SYSTEMS",
+    "scene": "Assets/QA/Scenes/QA_Systems.unity",
+    "started": "2026-12-04 04:04:05",
+    "finished": "2026-12-04 04:04:06",
+    "cases": [
+        {
+            "id": "QA-EVT-01",
+            "title": "Emit delivers the payload to a registered listener",
+            "system": "EVT",
+            "priority": "P0",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.09449386596679688,
+            "notes": [
+                "ok: listener called once with the payload"
+            ]
+        },
+        {
+            "id": "QA-EVT-02",
+            "title": "UnResgister stops delivery",
+            "system": "EVT",
+            "priority": "P0",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.012203216552734375,
+            "notes": [
+                "ok: no call after UnResgister"
+            ]
+        },
+        {
+            "id": "QA-EVT-03",
+            "title": "Two listeners on one event both receive it; Emit with no listener is safe",
+            "system": "EVT",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.026604175567626954,
+            "notes": [
+                "ok: both listeners called once",
+                "ok: Emit with every listener removed does not throw"
+            ]
+        },
+        {
+            "id": "QA-EVT-04",
+            "title": "A listener that unregisters itself during Emit: the others still receive it, it gets no later Emit",
+            "system": "EVT",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.055571556091308597,
+            "notes": [
+                "ok: both listeners ran on the Emit during which A unregistered",
+                "ok: A got no later Emit, B still does"
+            ]
+        },
+        {
+            "id": "QA-STAT-01",
+            "title": "Flat modifier adds its value to FinalValue",
+            "system": "STAT",
+            "priority": "P0",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.013613700866699219,
+            "notes": [
+                "ok: Defense 26 -> 31"
+            ]
+        },
+        {
+            "id": "QA-STAT-02",
+            "title": "PercentAdd modifiers sum before multiplying",
+            "system": "STAT",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.00323486328125,
+            "notes": [
+                "ok: +10% +20% -> 33.8 (x1.3)"
+            ]
+        },
+        {
+            "id": "QA-STAT-03",
+            "title": "PercentMult modifier multiplies",
+            "system": "STAT",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.019182205200195314,
+            "notes": [
+                "ok: (base+4) x1.5 -> 45"
+            ]
+        },
+        {
+            "id": "QA-STAT-04",
+            "title": "RemoveModifiersFromSource restores the value",
+            "system": "STAT",
+            "priority": "P0",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.016488075256347657,
+            "notes": [
+                "ok: back to 26, 0 modifiers"
+            ]
+        },
+        {
+            "id": "QA-STAT-05",
+            "title": "Removing one source keeps another source's modifier",
+            "system": "STAT",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.01590728759765625,
+            "notes": [
+                "ok: item modifier kept: 29"
+            ]
+        },
+        {
+            "id": "QA-STAT-06",
+            "title": "Working on an Instantiate copy leaves the stat asset unchanged",
+            "system": "STAT",
+            "priority": "P0",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.020607948303222657,
+            "notes": [
+                "ok: PaladinStats unchanged"
+            ]
+        },
+        {
+            "id": "QA-STAT-07",
+            "title": "StatSheet reads each PrimaryStatEntry as BaseValue; two sheets from one profile stay independent",
+            "system": "STAT",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.01226663589477539,
+            "notes": [
+                "ok: 5 primary rows on PaladinStats",
+                "ok: every primary BaseValue matches its authored entry",
+                "ok: second sheet STR unchanged (10) after a point on the first"
+            ]
+        },
+        {
+            "id": "QA-POOL-01",
+            "title": "Spawn returns an active instance at the requested position",
+            "system": "POOL",
+            "priority": "P0",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.019649028778076173,
+            "notes": [
+                "ok: active instance returned",
+                "ok: at (3.00, -2.00)",
+                "ok: instance is not the template"
+            ]
+        },
+        {
+            "id": "QA-POOL-02",
+            "title": "Release deactivates; the next Spawn reuses the same instance",
+            "system": "POOL",
+            "priority": "P0",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.029218196868896486,
+            "notes": [
+                "ok: released instance inactive",
+                "ok: same instance reused and re-activated"
+            ]
+        },
+        {
+            "id": "QA-POOL-03",
+            "title": "Two spawns without release give two distinct instances",
+            "system": "POOL",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.01656818389892578,
+            "notes": [
+                "ok: two distinct instances"
+            ]
+        },
+        {
+            "id": "QA-MAP-01",
+            "title": "Room clear: ON_OPEN_DOOR fires once, when the last spawned enemy dies",
+            "system": "MAP",
+            "priority": "P0",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.017713069915771486,
+            "notes": [
+                "ok: no door event after 2 of 3 deaths",
+                "ok: ON_OPEN_DOOR once at the third death"
+            ]
+        },
+        {
+            "id": "QA-MAP-02",
+            "title": "Room clear counts an extra spawned enemy",
+            "system": "MAP",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.015257835388183594,
+            "notes": [
+                "ok: door stays shut while the extra enemy lives",
+                "ok: door opens after the extra enemy"
+            ]
+        },
+        {
+            "id": "QA-MAP-03",
+            "title": "MapModel.GetRandomRoom deals every room once per cycle",
+            "system": "MAP",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.013580322265625,
+            "notes": [
+                "ok: 8 draws gave 8 distinct rooms",
+                "ok: a new cycle starts after the bag empties"
+            ]
+        },
+        {
+            "id": "QA-MAP-04",
+            "title": "RoomModel.GetSpawnSet stays within weight budget + overflow (20 seeds per room)",
+            "system": "MAP",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.1346597671508789,
+            "notes": [
+                "ok: RoomModel_Roles: every seed spawned something",
+                "ok: RoomModel_Roles: worst total weight 49 <= 55 (budget 50 +10 %)",
+                "ok: RoomModel_T1_SwarmNest: every seed spawned something",
+                "ok: RoomModel_T1_SwarmNest: worst total weight 32 <= 33 (budget 30 +10 %)",
+                "ok: RoomModel_T1_Outpost: every seed spawned something",
+                "ok: RoomModel_T1_Outpost: worst total weight 32 <= 33 (budget 30 +10 %)",
+                "ok: RoomModel_T2_Ambush: every seed spawned something",
+                "ok: RoomModel_T2_Ambush: worst total weight 50 <= 55 (budget 50 +10 %)",
+                "ok: RoomModel_T2_FiringLine: every seed spawned something",
+                "ok: RoomModel_T2_FiringLine: worst total weight 50 <= 55 (budget 50 +10 %)",
+                "ok: RoomModel_T3_HeavySiege: every seed spawned something",
+                "ok: RoomModel_T3_HeavySiege: worst total weight 70 <= 77 (budget 70 +10 %)",
+                "ok: RoomModel_T3_Warband: every seed spawned something",
+                "ok: RoomModel_T3_Warband: worst total weight 68 <= 77 (budget 70 +10 %)",
+                "ok: RoomModel_T4_ChampionGuard: every seed spawned something",
+                "ok: RoomModel_T4_ChampionGuard: worst total weight 86 <= 99 (budget 90 +10 %)"
+            ]
+        },
+        {
+            "id": "QA-MAP-05",
+            "title": "Every room JSON parses with matching tiles / poses / layers counts",
+            "system": "MAP",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.05853462219238281,
+            "notes": [
+                "ok: 21 room files",
+                "rooms: BossRoom_ThroneArena, BuffRoom_PowerShrine, CombatRoom_CentralIsland, CombatRoom_Checkerboard, CombatRoom_Cross, CombatRoom_DiagonalWalls, CombatRoom_EliteGuard, CombatRoom_FourPillars, CombatRoom_GrandArena, CombatRoom_HiddenCorner, CombatRoom_NarrowBridges, CombatRoom_PracticeYard, CombatRoom_RoundArena, CombatRoom_SmallMaze, CombatRoom_Spiral, CombatRoom_TwinCorridors, CombatRoom_TwoHalls, NormalRoom_20, RestRoom_Campfire, ShopRoom_Merchant, StartRoom_Entrance"
+            ]
+        },
+        {
+            "id": "QA-MAP-06",
+            "title": "Combat rooms carry a spawn marker; other room types report theirs",
+            "system": "MAP",
+            "priority": "P2",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.04978609085083008,
+            "notes": [
+                "BuffRoom_PowerShrine: 0 spawn markers (non-combat room; doors must open without enemies — see BUG-096)",
+                "NormalRoom_20: 0 spawn markers (non-combat room; doors must open without enemies — see BUG-096)",
+                "RestRoom_Campfire: 0 spawn markers (non-combat room; doors must open without enemies — see BUG-096)",
+                "ShopRoom_Merchant: 0 spawn markers (non-combat room; doors must open without enemies — see BUG-096)",
+                "StartRoom_Entrance: 0 spawn markers (non-combat room; doors must open without enemies — see BUG-096)"
+            ]
+        },
+        {
+            "id": "QA-MAP-08",
+            "title": "Room clear emits ON_ROOM_CLEARED once, before ON_OPEN_DOOR",
+            "system": "MAP",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.016722679138183595,
+            "notes": [
+                "ok: nothing after 1 of 2 deaths",
+                "ok: ON_ROOM_CLEARED then ON_OPEN_DOOR, once each"
+            ]
+        },
+        {
+            "id": "QA-MAP-09",
+            "title": "A death after the room is cleared emits nothing more",
+            "system": "MAP",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.016074180603027345,
+            "notes": [
+                "ok: the door opened once; later deaths emit nothing",
+                "EnemyCount after the extra deaths: -2",
+                "ok: a new wave in the same cell clears normally after stray deaths"
+            ]
+        },
+        {
+            "id": "QA-MAP-10",
+            "title": "A room that spawned 0 enemies: does its door open? (BUG-096 context)",
+            "system": "MAP",
+            "priority": "P2",
+            "group": "SYSTEMS",
+            "verdict": "OBSERVED",
+            "seconds": 0.016707897186279298,
+            "notes": [
+                "OBSERVED: ON_DONE_SPAWN_ENEMY with 0 enemies never opens the door (a room whose spawn set came back empty stays sealed)"
+            ]
+        },
+        {
+            "id": "QA-PATH-01",
+            "title": "A* finds a path of walkable, adjacent waypoints to the farthest reachable tile",
+            "system": "PATH",
+            "priority": "P0",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.036742210388183597,
+            "notes": [
+                "CombatRoom_GrandArena.json: 668 walkable tiles of 900",
+                "ok: path found, 2 waypoints",
+                "ok: every waypoint walkable and adjacent to the previous",
+                "ok: ends at the target"
+            ]
+        },
+        {
+            "id": "QA-PATH-02",
+            "title": "A* to a wall tile fails cleanly",
+            "system": "PATH",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.01592397689819336,
+            "notes": [
+                "ok: no path to a wall tile"
+            ]
+        },
+        {
+            "id": "QA-PATH-03",
+            "title": "Same query twice gives the same path (search state cleared)",
+            "system": "PATH",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.016135692596435548,
+            "notes": [
+                "ok: identical results"
+            ]
+        },
+        {
+            "id": "QA-PATH-04",
+            "title": "Every node sits on its tile centre and maps back to itself",
+            "system": "PATH",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.024066925048828126,
+            "notes": [
+                "ok: 900 nodes, each centre and its 4 inner corners (±0.45) map back to the node"
+            ]
+        },
+        {
+            "id": "QA-PATH-05",
+            "title": "No diagonal neighbour cuts a wall corner; A* paths keep the rule",
+            "system": "PATH",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.02538299560546875,
+            "notes": [
+                "ok: 2372 diagonal links, none past a wall corner",
+                "ok: A* path of 2 waypoints keeps the corner rule"
+            ]
+        },
+        {
+            "id": "QA-MAP-07",
+            "title": "Room library has a StartRoom, a BossRoom and a room for every required group; every file exists",
+            "system": "MAP",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.01741790771484375,
+            "notes": [
+                "types: StartRoom 1, BossRoom 1, CombatRoom 15, TreasureRoom 1, ShopRoom 1, RestRoom 1",
+                "ok: has a StartRoom",
+                "ok: has a BossRoom",
+                "ok: has a Shop room",
+                "ok: has a support / special room"
+            ]
+        },
+        {
+            "id": "QA-ITEM-01",
+            "title": "DepotItem rolls only items from its table; same seed gives same roll",
+            "system": "ITEM",
+            "priority": "P1",
+            "group": "SYSTEMS",
+            "verdict": "PASS",
+            "seconds": 0.016763687133789064,
+            "notes": [
+                "ok: 106/200 rolls gave an item, all from the table",
+                "ok: seed 42 -> nothing twice"
+            ]
+        }
+    ]
+}
