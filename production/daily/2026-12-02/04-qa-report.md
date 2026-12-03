@@ -205,3 +205,24 @@ folder was clean before and after; no tracked file was deleted (the legacy scene
   4 s). Needs the owner's manual dash with **Mage** and, if it works by hand, a harness check (run Mage first).
 - Remaining FAILs are known: QA-ENT-11 (BUG-133 strength, 0.1 u), QA-ITEM-05 / -08 (stale per-item source,
   A20261202-21), Archer / Mage ranged and WIP abilities.
+
+## 11. Addendum: Mage dash cause found, all classes PASS (run 20261203-1200)
+
+The owner's manual Mage dash works, so QA probed the harness over three runs (`20261203-1059`, `-1111`, `-1146`).
+For Mage, every input matched Paladin and Archer (dash vector (1, 0), `dashPower` 2.5, `MoveSpeed` 3.2, `CanMove`,
+Dynamic body), the animator played `Mage_Dash_dir5`, `Dash()` was called and the hurtbox turned off on
+`AnimationOnAction`, with no knockback, no damage and no leftover summon — yet the velocity was 0 right after.
+
+**Cause (test defect):** the solid `QAProbeTarget` collider, left by the Archer ranged / ability cases at
+(4.32, 3.20), sat 0.6 u to the right of the player after the Mage pick moved it to (3.72, 3.20). The dash ran into it
+and stopped at once. Fixed in QA `28555644`: `CaseDash` parks the target 6 u below the player and logs its position.
+
+| Case | Run `20261203-1200` |
+|---|---|
+| QA-PLY-06.Paladin | **PASS**: enter 0.017 s, exit 0.450 s, 1 entry, 1.2800 u |
+| QA-PLY-06.Archer | **PASS**: enter 0.017 s, exit 0.450 s, 1 entry, 1.4400 u |
+| QA-PLY-06.Mage | **PASS**: enter 0.017 s, exit 0.450 s, 1 entry, 1.2800 u |
+
+Totals: PASS 216 / FAIL 4 / KNOWN 10 / SKIP 7 / OBSERVED 4, new FAIL 0, EditMode 101/101 (QA commit `1a970cf4`).
+**Dash A4 / A5 (BUG-130) is verified at runtime on all three classes**; A20261202-3 can move BUG-130 to FIXED,
+and to Closed once the max-duration guard (A20261202-26) is decided. The diagnostic notes stay in the case.
