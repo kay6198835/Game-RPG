@@ -26,6 +26,78 @@ Migration: open bug-inbox notes marked "Needs owner" are proposed as `decision` 
 
 ## Decided
 
+### DEC-008 — Dash mechanics
+
+| Field | Value |
+|---|---|
+| Raised | 2026-12-02 by owner (source: personal note 2026-12-02 §5–§6; approval item A20261202-8) |
+| Decider | Owner (as GD / Dev) |
+| Options | Recorded as decided in the 2026-12-02 check session (items A2, A3 / N8, A7, R1, R3) |
+| Due | — |
+| Status | Decided |
+| Outcome | Dash power is the constant `DASH_POWER` 2.5 × MoveSpeed (≈ 1.33 u at MoveSpeed 3.2), so Root (MoveSpeed 0) blocks the distance. The dash moves between the OnAction and OffAction animation events and exits only on `AnimationEnd`. R1: death during a dash is applied after the dash ends (≤ 0.4 s late), accepted until the demo. R3: the redundant `IsDash` branch in `PlayerBasicState` stays. A7: no null checks between core components (permanent; a missing component is a setup bug). A2: final `DASH_POWER` value in the stat balance pass — 2026-12-03 |
+| Follow-up | A20261202-14 (character-system GDD dash section), A2 balance pass (Sprint 26) |
+
+### DEC-009 — Room spawn failures and room set
+
+| Field | Value |
+|---|---|
+| Raised | 2026-12-02 by owner (source: personal note 2026-12-02 §6; approval item A20261202-9) |
+| Decider | Owner (as GD) |
+| Options | Recorded as decided (items B1, B2, B3, N7) |
+| Due | — |
+| Status | Decided |
+| Outcome | B1: any spawn failure, or a combat / boss room that spawns 0 enemies, is a data bug — `LogError`, never auto-open the doors (B2 merged into B1). B3: no Puzzle or Secret rooms. N7: bonfires go in upgrade rooms; the Start-room bonfire is for testing only. 2026-12-03 addition (owner Q4): the Buff room must open on entry. Already true — `BuffRoom_PowerShrine` is authored as `RoomType.TreasureRoom` (`roomType: 4` in `Maze_Storage.asset`), which is in `AutoOpenRoomTypes` (`RoomGeneraterController.cs:300-305`); no code change. There is no separate Buff room type — 2026-12-03 |
+| Follow-up | A20261202-4 (BUG-096 re-scope), A20261202-17 (map-system GDD: Buff room = TreasureRoom), QA-MAP-11 manual door check |
+
+### DEC-010 — Demo UI scope
+
+| Field | Value |
+|---|---|
+| Raised | 2026-12-02 by owner (source: personal note 2026-12-02 §6; approval item A20261202-10) |
+| Decider | Owner (as GD / UX) |
+| Options | Recorded as decided (items C3, C6–C10) |
+| Due | — |
+| Status | Decided |
+| Outcome | C8: player input is disabled while any pausing panel is open. C9: gameplay key-rebinding rows are hidden for now. C10: minimap on; skill tree and EXP removed. C3 (between-room upgrade screen) deferred — the bonfire covers stat upgrades. C6 (pickup notification) and C7 (damage numbers) dropped — 2026-12-03 |
+| Follow-up | A20261202-18 (ui-ux-flow doc), Sprint 26 backlog C8–C10 |
+
+### DEC-011 — Items and coin for the demo
+
+| Field | Value |
+|---|---|
+| Raised | 2026-12-02 by owner (source: personal note 2026-12-02 §6; approval item A20261202-11) |
+| Decider | Owner (as GD) |
+| Options | Recorded as decided (items D6–D9, N2, N6, E-2, E-5) |
+| Due | — |
+| Status | Decided |
+| Outcome | D9: coin buys stats at the bonfire; no shop for the demo. N2: all permanent item modifiers share one source until the end of the demo (extends DEC-006). E-2: delete the `ResourceType` field and enum. D8: delete `PlatiumOre 0-5.asset`. N6: owner fixes the coin level-up. D6: dropped items tween from scale 0 to scale 5. D7: `CheckRate()` left as is, checked later. E-5: a hand-placed item without `SetDataItem()` is a setup error, not a bug — 2026-12-03 |
+| Follow-up | A20261202-19 (item-system GDD), QA-ITEM-05 / -08 rewrite (A20261202-21) |
+
+### DEC-012 — Owner test scene inside the QA scene folder
+
+| Field | Value |
+|---|---|
+| Raised | 2026-12-03 by gdpm (source: NOTE-20261203-7; approval item A20261202-24) |
+| Decider | Owner (as Dev) |
+| Options | A: move `QAPlayerFlowRunner.ScenePath` out of `Assets/QA/Scenes/` · B: runner restores tracked files · C: accept a nightly restore · D (owner): delete the legacy tool |
+| Due | — |
+| Status | Decided |
+| Outcome | D: the legacy player-flow probe (`Assets/Script/FastTest/QAProbe/`, 12 files) and its scene `Assets/QA/Scenes/Test/QAPlayerFlow.unity` were deleted — the probe was already ported to `Assets/QA/Runtime/Suites/QAPlayerFlowSuite.cs`. Commit `46c8fcf` on `origin/feature/fix-bug-sprint-25`; headless compile passes — 2026-12-03 |
+| Follow-up | NOTE-20261203-7 resolved once `46c8fcf` reaches `sprint-25`; stale mentions in `qa-automation/cases/case-catalog.md`, `memory/project_state.md`, `production/qa/test-cases/s20-player-flow-manual-pending.md` |
+
+### DEC-013 — Dash abuse rules (cooldown, Root, Stun)
+
+| Field | Value |
+|---|---|
+| Raised | 2026-12-03 by gdpm (source: 02 §4 Q3; approval item A20261202-12) |
+| Decider | Owner (as GD) |
+| Options | (a) dash cooldown yes / no · (b) Root blocks the dash input yes / no · (c) Stun (`IMovement.Lock`) blocks the dash yes / no |
+| Due | — |
+| Status | Decided |
+| Outcome | (a) yes — a dash cooldown is added; its value is set in the stat balance pass (A2). (b) yes — a rooted player cannot start a dash (no i-frames while rooted). (c) yes — a stunned / locked player cannot start a dash — 2026-12-03 |
+| Follow-up | Dev task: cooldown + Root / Stun gate in the dash input path (`PlayerInputHandle.OnDash` / `PlayerBasicState`); A20261202-14 GDD dash section; QA-PLY-10 expectations |
+
 ### DEC-001 — Bug status lifecycle: does "Fixed" need runtime confirmation before "Closed"?
 
 | Field | Value |
