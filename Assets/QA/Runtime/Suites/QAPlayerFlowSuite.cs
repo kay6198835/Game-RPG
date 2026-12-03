@@ -263,36 +263,64 @@ namespace QA.Automation
 
         #region Cases — basic attack
 
-        // Dash (91c42d79, merge 8459e384): Space sets IsDash; PlayerBasicState enters PlayerDashState, which moves the
-        // player on AnimationOnAction toward the mouse direction and goes back to Idle / Move on AnimationEnd.
+        // Dash (DEC-008): Space sets IsDash; PlayerBasicState enters PlayerDashState, which moves the player on
+        // AnimationOnAction toward the aim, stops on AnimationOffAction and leaves only on AnimationEnd.
+        // Sampled every frame from the Space press (A9): the whole dash (~0.4 s) is shorter than the old 0.6 s
+        // entry watch, so measuring only after that watch saw no dash frame and reported 0.
+        private const float DashWindowSeconds = 0.167f;
+        private const float DashExitLimitSeconds = 0.6f;
+        private const float DashSampleSeconds = 1.5f;
+
         private IEnumerator CaseDash()
         {
             yield return WaitIdle();
-            Vector2 start = P.transform.position;
-            Vector2 aim = start + Vector2.right * 3f;
+            Vector2 aim = (Vector2)P.transform.position + Vector2.right * 3f;
             _input.AimAt(aim);
             yield return Frames(2);
-            bool entered = false;
-            _input.KeyDown(Key.Space);
-            yield return WatchFor(0.3f, () => P.StateMachine.CurrentState is PlayerDashState, v => entered |= v);
-            _input.KeyUp();
-            yield return WatchFor(0.3f, () => P.StateMachine.CurrentState is PlayerDashState, v => entered |= v);
-            Check(entered, "Space entered PlayerDashState", $"Space did not enter PlayerDashState: state {P.StateMachine.CurrentState?.GetType().Name}");
-            if (!entered) yield break;
 
-            float farthest = 0f;
-            float towardAim = 0f;
-            float end = Time.time + 1.5f;
-            while (Time.time < end && P.StateMachine.CurrentState is PlayerDashState)
+            Rigidbody2D body = P.RigidbodyPlayer;
+            float moveSpeed = _rig.Stats.GetStatValue(StatType.MoveSpeed);
+            Vector2 start = P.transform.position;
+            float pressTime = Time.time;
+            float enterAt = -1f, exitAt = -1f, farthest = 0f, towardAim = 0f, peakSpeed = 0f;
+            int enters = 0;
+            bool wasDash = false, released = false;
+
+            _input.KeyDown(Key.Space);
+            while (Time.time - pressTime < DashSampleSeconds)
             {
                 yield return null;
+                float t = Time.time - pressTime;
+                if (!released && t >= 0.05f) { _input.KeyUp(); released = true; }
+                bool inDash = P.StateMachine.CurrentState is PlayerDashState;
+                if (inDash && !wasDash) { enters++; if (enterAt < 0f) enterAt = t; }
+                if (!inDash && wasDash && exitAt < 0f) exitAt = t;
+                wasDash = inDash;
                 Vector2 now = P.transform.position;
                 farthest = Mathf.Max(farthest, Vector2.Distance(start, now));
                 towardAim = Mathf.Max(towardAim, Vector2.Dot(now - start, Vector2.right));
+                if (body != null) peakSpeed = Mathf.Max(peakSpeed, body.velocity.magnitude);
+                if (exitAt >= 0f && t > exitAt + 0.2f) break;
             }
-            Check(farthest >= 0.3f, $"dash moved the player {farthest:0.##}", $"dash moved the player only {farthest:0.##} (no AnimationOnAction on the dash clip?)");
-            Check(towardAim >= farthest * 0.7f, $"moved {towardAim:0.##} toward the aim point", $"moved {farthest:0.##} but only {towardAim:0.##} toward the aim point");
-            Note($"speed stat MoveSpeed {_rig.Stats.GetStatValue(StatType.MoveSpeed):0.##}");
+            if (!released) _input.KeyUp();
+
+            Note($"MoveSpeed {moveSpeed:0.##}, DASH_POWER {GameConstants.SettingStats.DASH_POWER:0.##}, peak speed {peakSpeed:0.0000}");
+            Note($"timeline from the press: enter {(enterAt >= 0f ? $"{enterAt:0.000}s" : "never")}, exit {(exitAt >= 0f ? $"{exitAt:0.000}s" : "not within 1.5s")}, entries {enters}");
+            Check(enters >= 1, "Space entered PlayerDashState", $"Space did not enter PlayerDashState within {DashSampleSeconds}s: state {P.StateMachine.CurrentState?.GetType().Name}");
+            if (enters == 0) { _input.ClearAim(); yield break; }
+            Check(enters == 1, "one dash for one press", $"{enters} dash entries for one press");
+            Check(exitAt >= 0f && exitAt <= DashExitLimitSeconds,
+                $"left the dash {exitAt:0.000}s after the press (limit {DashExitLimitSeconds}s)",
+                exitAt < 0f ? $"still in PlayerDashState {DashSampleSeconds}s after the press" : $"left the dash {exitAt:0.000}s after the press (limit {DashExitLimitSeconds}s)");
+
+            float expected = moveSpeed * GameConstants.SettingStats.DASH_POWER * DashWindowSeconds;
+            float tolerance = 0.3f * Mathf.Max(moveSpeed, 0.01f) / 3.2f;
+            Check(Near(farthest, expected, tolerance),
+                $"dash moved the player {farthest:0.0000} (expected {expected:0.0000} ± {tolerance:0.00})",
+                $"dash moved the player {farthest:0.0000}, expected {expected:0.0000} ± {tolerance:0.00}");
+            Check(farthest > 0.0001f && towardAim >= farthest * 0.7f,
+                $"moved {towardAim:0.0000} toward the aim point",
+                $"moved {farthest:0.0000} but only {towardAim:0.0000} toward the aim point");
             _input.ClearAim();
             yield return WaitIdle(true);
         }

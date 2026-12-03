@@ -1,0 +1,11 @@
+[10:38:21] QA weekly run 20261203-1038, project D:/Fork/Game-RPG
+[10:38:23] sprint branch origin/sprint-25 at 41af2f9a79
+[10:38:28] merged origin/sprint-25 into qa/weekly-automation
+[10:38:33] change scan ddd92501b1..origin/sprint-25 -> deep P2 for: none
+[10:38:33] unity -batchmode -nographics -quit -projectPath "D:/Fork/Game-RPG" -logFile "D:\Fork\Game-RPG\qa-automation\reports\20261203-1038\unity-compile.log"
+[10:39:17] unity -batchmode -nographics -projectPath "D:/Fork/Game-RPG" -runTests -testPlatform EditMode -testResults "D:\Fork\Game-RPG\qa-automation\reports\20261203-1038\unit-results.xml" -logFile "D:\Fork\Game-RPG\qa-automation\reports\20261203-1038\unity-unit.log"
+[10:41:22] unity EditMode tests exit 0
+[10:41:23] EditMode tests: 101 case(s)
+[10:41:23] unity -projectPath "D:/Fork/Game-RPG" -executeMethod QA.Automation.Editor.QARunner.RunFromCommandLine -qaOut "D:\Fork\Game-RPG\qa-automation\reports\20261203-1038" -qaMax P1 -logFile "D:\Fork\Game-RPG\qa-automation\reports\20261203-1038\unity-run.log"
+[10:49:40] unity test run exit 1
+[10:49:51] PASS 215 / FAIL 5 / KNOWN 10 / SKIP 7 / OBSERVED 4; new FAIL: 0
