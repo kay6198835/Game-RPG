@@ -2,7 +2,7 @@
 
 > 📜 Change log: [changelog/ui-ux-flow.CHANGELOG.md](changelog/ui-ux-flow.CHANGELOG.md)
 
-> **Demo UI scope — owner decisions 2026-12-02 (DEC-010, A20261202-18), code `b346e8c3` (2026-12-03):**
+> **Demo UI scope — owner decisions 2026-12-02 (DEC-010, A20261202-18), code `3cbb1ebb` (2026-12-03):**
 > - **C8:** gameplay input is disabled while any `pausesGame` panel is open. `UIManager.Refresh()` calls
 >   `UIEvents.SetGamePaused(bool)`; `PlayerInputHandler` disables / re-enables its `Control` map on
 >   `UIEvents.GamePausedChanged` (disabling cancels held actions). Section 9 finding 3 is resolved by this.
@@ -307,7 +307,7 @@ Constraints for anyone adding death UI:
   To show the body for a moment before pausing, open a first panel with `pausesGame` off and open Game Over
   from it.
 - `Update()` still ticks while paused, but gameplay input is off: the `Control` action map is disabled while a
-  `pausesGame` panel is open (C8, `b346e8c3`).
+  `pausesGame` panel is open (C8, `3cbb1ebb`).
 - New panels must be children of the `UIManager` object (its `Awake` binds them) and are opened by
   `GameplayUIController`, not by gameplay code.
 
@@ -388,12 +388,12 @@ Ordered by how much they affect someone actually playing the flow.
    save directly.
 2. ✅ **Resolved 2026-10-05.** *Was:* the HUD on the real map showed placeholder stats (HP "0 / 1", name "?",
    empty hotbar). `RealPlayerDataProvider` now reads the real player (section 8).
-3. ✅ **Resolved 2026-12-03 (C8, `b346e8c3`; Play Mode check pending).** *Was:* **Pausing does not stop player input (needs Play Mode check).** `timeScale = 0` freezes physics and
+3. ✅ **Resolved 2026-12-03 (C8, `3cbb1ebb`; Play Mode check pending).** *Was:* **Pausing does not stop player input (needs Play Mode check).** `timeScale = 0` freezes physics and
    animation, but `BaseEntity.Update()` still ticks `LogicUpdate()`, and the left mouse button is the
    Attack binding. Clicking Pause/Shop/Inventory buttons while paused on the real map can therefore queue
    attacks or state changes that play out on resume. Usual fix: disable the `Control` action map while a
    `pausesGame` panel is open.
-4. ✅ **Resolved 2026-12-03 by hiding the gameplay rows (C9, `b346e8c3`).** *Was:* **Gameplay key rebinding looks live but is not.** Settings lists Move, Dash, Equip, Interact as
+4. ✅ **Resolved 2026-12-03 by hiding the gameplay rows (C9, `3cbb1ebb`).** *Was:* **Gameplay key rebinding looks live but is not.** Settings lists Move, Dash, Equip, Interact as
    rebindable; the new key is only stored in PlayerPrefs (`ApplyBindingOverride` is a TODO). The list also
    omits the real ability keys (1-4), Q (pickup, `ResourceReceiver`) and mouse Attack/Block, so conflict
    detection cannot warn that e.g. Inventory → `1` collides with Primary Ability. Either hide gameplay rows

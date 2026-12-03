@@ -19,7 +19,7 @@ verified-by: Kiet
 >   through the Champion pedestal (`PedestalChampionController.cs:46`).
 > - **Combat / boss rooms (B1):** a spawn failure (no `Tile_Spawn_Enemy` marker, no `RoomModel`, empty spawn
 >   set, no boss prefab) or a spawn of 0 enemies is a **data bug**: `EnemySpawner` logs `LogError` and the doors
->   stay shut — never auto-open, so the content error is visible (B2 merged into B1). Code `b346e8c3`.
+>   stay shut — never auto-open, so the content error is visible (B2 merged into B1). Code `3cbb1ebb`.
 > - **B3:** there are no Puzzle or Secret rooms.
 > - **N7:** bonfires go in upgrade rooms (the only place the stats panel opens, DEC-002); the Start-room
 >   bonfire is for testing only.
@@ -482,7 +482,7 @@ All values in `GameConstants.SettingStats` or `MazeController` Inspector fields.
 - [x] Player teleports to entry door of next room (no visible cross-room travel)
 - [x] Player teleports into the START room on maze load (Bug #13 fixed 2026-09-30)
 - [ ] Shop / Rest / Treasure (Buff) rooms open on entry and the Start room opens through the Champion pedestal — code in place (DEC-009); waiting for the owner's manual door check (QA-MAP-11, BUG-096). *Was (2026-10-09):* "rooms without spawn markers open their doors on load — un-ticked"
-- [ ] A combat / boss room with a failed or 0-enemy spawn logs `LogError` and keeps its doors shut (B1, `b346e8c3`)
+- [ ] A combat / boss room with a failed or 0-enemy spawn logs `LogError` and keeps its doors shut (B1, `3cbb1ebb`)
 - [x] Doors of previous room close on leave and reopen on re-entry — backtrack by design
 - [x] Minimap avatar updates on every transition (Bug #11 fixed 2026-07-02)
 - [ ] Doors cannot be traversed before room is cleared — lock-on-entry not implemented

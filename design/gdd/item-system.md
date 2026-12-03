@@ -10,7 +10,7 @@ verified-by: Kiet (design direction decided 2026-10-20; code facts read from bra
 > 📜 Change log: [changelog/item-system.CHANGELOG.md](changelog/item-system.CHANGELOG.md)
 > Technical page (code map, open issues): [docs/systems/items/README.md](../../docs/systems/items/README.md)
 
-> **Demo decisions — owner 2026-12-02 (DEC-011, A20261202-19), code `b346e8c3` (2026-12-03):**
+> **Demo decisions — owner 2026-12-02 (DEC-011, A20261202-19), code `3cbb1ebb` (2026-12-03):**
 > - **N2 (extends DEC-006):** every permanent item modifier shares **one source — the character's effect
 >   receiver** — until the demo ends; timed statuses keep their own source (`ActiveStatus`). One item cannot
 >   be removed on its own; a timed buff's expiry no longer strips item buffs (BUG-100 FIXED (STATIC)).
