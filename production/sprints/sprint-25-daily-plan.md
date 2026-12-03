@@ -14,7 +14,7 @@
 **SLIPPED (day 4, 2026-12-03 — `/daily-review` of report 2026-12-02).** Must: S25-11 ✅ (BUG-137 Closed,
 RUNTIME), S25-04 ✅ (BUG-130 Closed, RUNTIME `20261203-1200`); S25-03 still untouched (Thu first). Off-plan
 Wed ≈0.3d (stat rename / E-4 / migration); scope check FAIL +33 %. Thu: owner decisions of 2026-12-02
-implemented (`b346e8c3`) and QA cases written (`5d9058f7`) — both off-plan, approved in review.
+implemented (`3cbb1ebb`) and QA cases written (`5d9058f7`) — both off-plan, approved in review.
 
 *Previous verdict:* **SLIPPED (day 3, 2026-12-02 — `/daily-review` of report 2026-12-01).** S25-02 done (QA run
 `20261202-1104` completed). New S1 regression BUG-137 (player hurtbox on layer Enemy since `9f90b230`) is
@@ -88,7 +88,7 @@ COMPILED + STATIC.
 ### Fri 2026-12-04 — Cleanup + buffer
 | Task | Est. | Status | Why now |
 |------|------|--------|---------|
-| S25-08 BUG-096 remainder | 0.15d | 🟡 re-scoped (B1 `LogError` in `b346e8c3`; owner manual door check QA-MAP-11 left) | S1 soft lock in marker-less rooms |
+| S25-08 BUG-096 remainder | 0.15d | 🟡 re-scoped (B1 `LogError` in `3cbb1ebb`; owner manual door check QA-MAP-11 left) | S1 soft lock in marker-less rooms |
 | S25-05 BUG-127 | 0.05d | ⬜ | Ranged basic attack barely reaches |
 | S25-06 One-liners | 0.15d | ⬜ | Carried 7–10 weeks |
 | S25-12 `impactType` asset check | 0.1d | ⬜ | DEC-005 |
@@ -148,7 +148,7 @@ _(appended by `/daily-standup`)_
 - QA: attended re-run `20261203-0907` (no hang, 22 min) and dash harness fix run `20261203-1200` (QA-PLY-06 PASS × 3).
 - Bugs: BUG-137 Closed, BUG-130 Closed (guard A20261202-26 rejected), BUG-100 FIXED (STATIC), BUG-096 re-scoped,
   BUG-133 stays Open (numbers to the balance pass). Decisions DEC-008 … DEC-013 recorded; DEC-007 chosen, in progress.
-- Owner decisions of 2026-12-02 implemented on the feature branch `b346e8c3` (not on `sprint-25` yet): DEC-013 dash
+- Owner decisions of 2026-12-02 implemented in `3cbb1ebb` (merged into `sprint-25` `e0b4dfa5`): DEC-013 dash
   cooldown + Root / Stun gate, B1 `LogError`, C8 / C9 / C10, D6, D8, E-2. Pulled forward from the Sprint 26 backlog by
   the owner (off-plan, ≈0.3d). N6 stays with the owner. Minimap scene check (C10) open.
 - Legacy QAProbe tool deleted (DEC-012, `46c8fcf`); Erika buff art committed (`23a40ce`).

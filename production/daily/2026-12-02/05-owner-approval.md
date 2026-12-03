@@ -72,6 +72,12 @@ C8–C10, DEC-011 D6 / D8 / E-2, B1 `LogError`, A20261202-21 test cases).
 ## Third pass (2026-12-03 afternoon, owner: "do the approved work")
 | Area | Done | Commit |
 |---|---|---|
-| Dev (owner folder, feature branch, not pushed) | DEC-013 dash cooldown + Root / Stun gate; B1 `LogError`; C8 input off while paused; C9 gameplay key rows hidden; C10 skill tree tab / K key / EXP removed; D6 drop scale 0 → 5; D8 `PlatiumOre 0-5` deleted; E-2 `ResourceType` deleted. Headless compile passes. N6 left to the owner; minimap scene check open | `b346e8c3` |
+| Dev (feature branch, pushed; merged into `sprint-25` `e0b4dfa5`) | DEC-013 dash cooldown + Root / Stun gate; B1 `LogError`; C8 input off while paused; C9 gameplay key rows hidden; C10 skill tree tab / K key / EXP removed; D6 drop scale 0 → 5; D8 `PlatiumOre 0-5` deleted; E-2 `ResourceType` deleted. Headless compile passes. N6 left to the owner; minimap scene check open | `3cbb1ebb` |
 | QA (`qa/weekly-automation`, pushed) | QA-PLY-07 / -09 / -10, QA-ITEM-05 / -08 rewritten for N2, QA-ITEM-14 (BUG-100), known-issues cleanup (A20261202-20), runner `-UnityWindowStyle Normal` (A20261202-23) | `5d9058f7` |
 | Docs (this commit) | A20261202-13 … -19, DEC-007 / DEC-013 rows, stale QAProbe mentions | (this commit) |
+
+## Fourth pass (2026-12-03, owner request)
+
+| Item | Decision | Owner note | Applied as |
+|---|---|---|---|
+| Stale commit hash | approved (owner asked) | The dev commit was rebased onto the owner's personal-note commit before the push: `b346e8c3` became `3cbb1ebb`, merged into `sprint-25` as `e0b4dfa5` | Hash replaced in `item-system.md`, `map-system.md`, `ui-ux-flow.md`, `decision-log.md`, `sprint-25-daily-plan.md` and this file |
