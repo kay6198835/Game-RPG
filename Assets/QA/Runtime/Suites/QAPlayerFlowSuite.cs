@@ -299,6 +299,14 @@ namespace QA.Automation
             float enterAt = -1f, exitAt = -1f, farthest = 0f, towardAim = 0f, peakSpeed = 0f;
             int enters = 0, clipSamples = 0;
             bool wasDash = false, released = false;
+            const BindingFlags anyField = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+            PlayerMovement movement = P.GetComponentInChildren<PlayerMovement>(true);
+            FieldInfo effectField = typeof(PlayerMovement).GetField("dashEffectInstance", anyField);
+            FieldInfo rbField = typeof(PlayerMovement).BaseType?.GetField("rb", anyField);
+            effectField?.SetValue(movement, null);
+            Collider2D hurtbox = null;
+            foreach (NegativeReceiverBase<Core> receiver in P.GetComponentsInChildren<NegativeReceiverBase<Core>>(true))
+                if (typeof(NegativeReceiverBase<Core>).GetField("hurtbox", anyField)?.GetValue(receiver) is Collider2D c) { hurtbox = c; break; }
 
             _input.KeyDown(Key.Space);
             while (Time.time - pressTime < DashSampleSeconds)
@@ -314,6 +322,7 @@ namespace QA.Automation
                     AnimatorClipInfo[] clips = P.Anim.GetCurrentAnimatorClipInfo(0);
                     AnimatorStateInfo info = P.Anim.GetCurrentAnimatorStateInfo(0);
                     Note($"animator at {t:0.000}s: clip {(clips.Length > 0 ? clips[0].clip.name : "none")}, normalized {info.normalizedTime:0.00}, in transition {P.Anim.IsInTransition(0)}, velocity {(body != null ? body.velocity.ToString() : "-")}");
+                    Note($"  movement at {t:0.000}s: PlayerMovement.MoveSpeed {movement?.MoveSpeed:0.##}, Dash() called {(effectField?.GetValue(movement) != null)}, hurtbox enabled {(hurtbox != null ? hurtbox.enabled.ToString() : "?")}, movement body is the player body {ReferenceEquals(rbField?.GetValue(movement), body)}");
                 }
                 if (!inDash && wasDash && exitAt < 0f) exitAt = t;
                 wasDash = inDash;
