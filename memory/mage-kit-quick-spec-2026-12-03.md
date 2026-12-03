@@ -12,7 +12,9 @@ BuffDebuffStatsForDuration, SpawnProjectileEffect, SpawnSummonEffect + DamageAre
 (chain, stun, freeze, shatter, knockback, burning ground) are replaced for now.
 
 ## Reference values
-- Mage level 1: MagicDamage (MD) 29.2, Mana 143, ManaRegen 1.88/s, HP 198.
+- Mage at runtime is level 10 (`StatSheet.Level` reads `MageStats.asset` `level: 10`): MagicDamage (MD) 40,
+  Mana 170, ManaRegen 2.6/s, HP 270. (Corrected 2026-12-03: the first draft used level 1 — MD 29.2, Mana 143 —
+  so its "≈" values were low. Coefficients and assets are unchanged.)
 - Enemy level 1 HP / Defense: FastSwarm 44/4, Assassin 62/4, RangedCaster 65/4 (Mana 242), Sniper 72/5,
   Scatter 105/8, TrashMelee 152/11, Brute 187/15, Tank 482/43; Elite (lv 8) 252/19; Boss (lv 30) 1080/112.
 - Hit damage is mitigated by `100 / (100 + Defense)` (EntityNegativeReciver). Status ticks go straight to the
@@ -23,19 +25,20 @@ BuffDebuffStatsForDuration, SpawnProjectileEffect, SpawnSummonEffect + DamageAre
 ## Rules and values
 | Ability (asset) | Delivery | Payloads (Recipient = Target) | Area / targets | Cost / CD |
 |---|---|---|---|---|
-| Fireball | SpawnProjectileEffect → `MageFireball.prefab`, offset 0.7, speed 11, lifetime 0.82 s (≈ 9 u), no pierce | Damage `15 + 0.25 × MD` (≈ 22); Burn (11): HP −5 flat every 1 s × 5 ticks | single target | 0 / 0.6 s |
-| Chain Lightning ("Thunderbolt") | SpawnSummonEffect at aim point → `MageThunderboltArea.prefab` | Damage `30 + 0.4 × MD` (≈ 42); ManaBurn (15): Mana −10 flat every 0.5 s × 6 ticks | r 1.2 / 8 | 15 Mana / 5 s |
-| Frost Nova ("Frozen") | SpawnSummonEffect at aim point → `MageFrozenArea.prefab` | Damage `20 + 0.3 × MD` (≈ 29); Slow (1): MoveSpeed −30% (PercentAdd) 4 s; Exhaust (7): AttackSpeed −20% (PercentAdd) 4 s | r 1.5 / 12 | 20 Mana / 8 s |
-| Meteor | SpawnSummonEffect at aim point → `MageMeteorArea.prefab` | Damage `80 + 2.0 × MD` (≈ 138) | r 3.0 / 16 | 50 Mana / 30 s |
+| Fireball | SpawnProjectileEffect → `MageFireball.prefab`, offset 0.7, speed 11, lifetime 0.82 s (≈ 9 u), no pierce | Damage `15 + 0.25 × MD` (≈ 25); Burn (11): HP −5 flat every 1 s × 5 ticks | single target | 0 / 0.6 s |
+| Chain Lightning ("Thunderbolt") | SpawnSummonEffect at aim point → `MageThunderboltArea.prefab` | Damage `30 + 0.4 × MD` (≈ 46); ManaBurn (15): Mana −10 flat every 0.5 s × 6 ticks | r 1.2 / 8 | 15 Mana / 5 s |
+| Frost Nova ("Frozen") | SpawnSummonEffect at aim point → `MageFrozenArea.prefab` | Damage `20 + 0.3 × MD` (≈ 32); Slow (1): MoveSpeed −30% (PercentAdd) 4 s; Exhaust (7): AttackSpeed −20% (PercentAdd) 4 s | r 1.5 / 12 | 20 Mana / 8 s |
+| Meteor | SpawnSummonEffect at aim point → `MageMeteorArea.prefab` | Damage `80 + 2.0 × MD` (≈ 160) | r 3.0 / 16 | 50 Mana / 30 s |
 
 Owner's first draft (kept for the record): Fireball 10 + 0.1 MD, Burn 5/1 s/5 s; Thunderbolt ? + 0.05 MD,
 r 1, ManaBurn 5/0.5 s/3 s; Frozen ? + 0.1 MD, r 0.5, Slow/Exhaust 10% 5 s; Meteor 2 × MD, r 3. Changed because:
-Fireball is the Mage's free basic damage (≈ 9 s to kill a TrashMelee before, ≈ 6 s now); a 0.05 coefficient
+Fireball is the Mage's free basic damage (≈ 8 s to kill a TrashMelee with the draft numbers, ≈ 5 s now); a 0.05 coefficient
 does not scale; a 30-mana drain is 12% of a RangedCaster pool; 10% slow is not visible; r 0.5 is half a
-character; 2 × MD ≈ 58 is weak for a 30 s ultimate (now one-shots every light enemy, TrashMelee to ≈ 12%).
+character; 2 × MD ≈ 80 is weak for a 30 s ultimate (now ≈ 160: one-shots every light enemy and a TrashMelee,
+152 HP / Defense 11).
 
-Mana budget: the first 30 s has ≈ 199 Mana (143 pool + 56 regen); 1 Meteor + 3 Frozen + 6 Thunderbolt costs
-200. After that ≈ 56 Mana per 30 s, so skills are a choice and Fireball carries base damage. If that feels too
+Mana budget: the first 30 s has ≈ 248 Mana (170 pool + 78 regen); 1 Meteor + 3 Frozen + 6 Thunderbolt costs
+200. After that ≈ 78 Mana per 30 s, so skills are a choice and Fireball carries base damage. If that feels too
 tight, tune Mage ManaRegen rather than the costs.
 
 ## Tuning knobs

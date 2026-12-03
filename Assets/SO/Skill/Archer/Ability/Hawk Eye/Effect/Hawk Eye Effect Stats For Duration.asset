@@ -12,17 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71c343067de33184e9bfce550a8e4826, type: 3}
   m_Name: Hawk Eye Effect Stats For Duration
   m_EditorClassIdentifier: 
-  AbilityName: Hawk Eye Effect Stats For Duration
+  AbilityName: Hawk Eye Haste Effect
   SubConditions: []
   Costs: []
   recipient: 0
-  statusType: 22
+  statusType: 2
   statusStatsEffect: {fileID: 11400000, guid: 813b6c7c0c915cd4e868bbae1d93d26d, type: 2}
   statModifier:
     GetStatsModifiers:
-    - TargetStatType: 105
-      Type: 100
-      Value: 5
+    - TargetStatType: 108
+      Type: 200
       ImpactType: 0
-  syncedStatusType: 22
-  duration: 10
+      Value: 0.2
+    - TargetStatType: 105
+      Type: 200
+      ImpactType: 0
+      Value: 0.3
+  syncedStatusType: 2
+  duration: 8
