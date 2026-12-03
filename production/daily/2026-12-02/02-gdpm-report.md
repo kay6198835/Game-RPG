@@ -169,6 +169,16 @@ buffer 1.0d (≈0.1d left). Effort below is a PM estimate from the diffs.
   - Hurtbox data for item 1 confirmed by QA-STATIC-08; damage landing at runtime (QA-ENT-08) not yet run.
 
 ## 13. QA results (filled in S4)
+
+> **Update 2026-12-03 09:31:** the owner asked for an attended re-run, `20261203-0907` (full, 22 min, no hang).
+> PASS 220 / FAIL 7 / KNOWN 10.
+> - BUG-137 has **RUNTIME PASS** (QA-ENT-08 x10), so A20261202-1 can go to Closed.
+> - Dash BUG-130 still **FAILS at runtime**: QA-PLY-06 x3, the dash moves 0 units. Keep A20261202-3 Open.
+> - BUG-133: the enemy moves 0.08 on a hit, about 0.1 u against 0.3 u in the GDD (partial).
+> - C1 death has RUNTIME PASS (QA-VIT-07).
+> - QA-ITEM-08 FAIL is a test defect (N2 shared source).
+>
+> Details are in `04-qa-report.md` section 9. The tables below are from the night run and are superseded where they differ.
 Source: `04-qa-report.md`, run `20261203-0234` on `sprint-25` @ `baa9c960`, daily mode with deep P2 for 9 systems.
 
 **Run status: PARTIAL.**

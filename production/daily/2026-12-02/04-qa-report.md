@@ -147,3 +147,38 @@ QA-ITEM-07.RealPotion, QA-STATIC-16 / -17, QA-MAP-11) unchanged; the planned one
 | QA-STATIC-03 | Remove the BUG-105 (`attackDamege`) and BUG-121 (`authoredModifiers`) finding entries after their status changes | Both findings are gone; the entries only produce a "says fixed — regression?" remark |
 | QA-STATIC-09 | Map `modifier 0 has value 0` once NOTE-20261203-2 is triaged (or baseline it if by design) | Keeps a known data no-op from failing every run |
 | QA-STATIC-02 / -10 | Keep FAIL | BUG-132 dead tier-50 row, claimed fix not complete |
+
+## 9. Addendum: attended re-run 20261203-0907 (2026-12-03 09:07, owner asked for it)
+
+Run `20261203-0907` on the owner folder (Editor closed, `-NoSprintMerge -UnityTimeoutMin 30`). The sprint HEAD was
+`ddd92501`, and the game code is the same as `baa9c960`. Every group finished in 22 min with no hang. Result: exit 1,
+PASS 220 / FAIL 7 / KNOWN 10 / SKIP 13 / OBSERVED 8, EditMode 101/101. QA commit `de283e8d` was pushed to
+`qa/weekly-automation`. The runner again deleted the 3 tracked files `Assets/QA/Scenes/Test.meta` and
+`Assets/QA/Scenes/Test/QAPlayerFlow.unity` (+ `.meta`). They were restored with `git checkout HEAD`, and the
+owner folder is clean again on `pm/daily-review-2026-12-01` (NOTE-20261203-7 confirmed a second time).
+
+The night hang (NOTE-20261203-6) did not reproduce in daytime. This supports the guess that the minimized or idle
+night Editor stalls, and that game code is not the cause.
+
+### Fix verification update (replaces the NOT RUN rows of section 3)
+
+| Claimed fix | Case | Result |
+|---|---|---|
+| BUG-137 hurtbox layer 6 -> 7 | QA-ENT-08 x10 roles, QA-STATIC-08 | **PASS (RUNTIME)**: all 10 enemy roles hit the player and the player loses HP. This was FAIL in 20261202-1104. Eligible for Closed under DEC-001 |
+| BUG-133 knockback wiring | QA-ENT-11 | **KNOWN (partial)**: the enemy now moves 0.08 in the take-damage state, so the wiring works. Strength is about 0.1 u against 0.3 u in the GDD, and bosses are not immune. Stays Open |
+| Dash A4 / A5 (BUG-130) | QA-PLY-06.Paladin / .Archer / .Mage | **FAIL (RUNTIME)**: "dash moved the player only 0" on all 3 classes, at MoveSpeed 3.2. The symptom is identical to 20261202-1104, where it was KNOWN under BUG-130, so the claimed fix has no runtime effect in the harness. It is not a new regression. Root cause is open: either the game (velocity set on `AnimationOnAction` is cleared, or the dash direction is zero with no mouse aim in batch) or the harness (the A9 timing case is not yet coded). Needs a manual dash check in the Editor (MAN-PLY-08 / MAN-PLY-11) |
+| E-4 recovery rows HP / Mana only | QA-ITEM-07, STATIC scan | PASS |
+| D1 potion HP +24.1 | QA-ITEM-07 (test item) | PASS. The real potion asset is still not in any drop table (QA-ITEM-07.RealPotion is planned) |
+| C1 death clip events | QA-STATIC-13, QA-VIT-07 | **PASS (RUNTIME)**: lethal damage enters PlayerDeathState and emits ON_PLAYER_DEATH |
+| Rename migration | STAT-01..07, ITEM, ENT-13/14/16, ABL Paladin | PASS. QA-ABL-01 Paladin x4 PASS (was FAIL) |
+
+### Remaining FAIL (7)
+
+- **QA-PLY-06 x3**: dash, as above. Real (game or harness), tracked under BUG-130 / NOTE-20261203-3.
+- **QA-ITEM-08**: "0 new source(s) for two pickups". This is a test defect: the case still expects one source per
+  pickup, but owner decision N2 / DEC-006 says all items share one source. The S3a known-issue entry covers
+  QA-ITEM-05 only. QA must rewrite or KNOWN-map QA-ITEM-08 (harness work already listed).
+- **QA-STATIC-02 / -10**: BUG-132 residual (Depot Item 1 dead Rare row), FAIL on purpose.
+- **QA-STATIC-09**: potion Mana row `Value: 0` (NOTE-20261203-2, section 4 Q6).
+
+The flaky-suspect list (25) is the FFPPF pattern caused by the BUG-137 fix and the earlier runs. These cases are not flaky.
