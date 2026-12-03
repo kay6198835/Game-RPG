@@ -12,13 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39d6bd5f01056914cb578b97e53e17f7, type: 3}
   m_Name: Frost Nova
   m_EditorClassIdentifier: 
-  id: 
-  DisplayName: 
+  id: 52564063-1e43-46be-95d1-505d01d25553
+  DisplayName: Frost Nova
   Icon: {fileID: 0}
   ActivationType: 0
-  Cooldown: 1
-  Costs: []
+  Cooldown: 8
+  Costs:
+  - value: 20
+    statType: 101
   MaxHoldTime: 0
   Conditions: []
-  Effects: []
+  Effects:
+  - {fileID: 11400000, guid: 18c8084177aa4e60ad329ae23e5490aa, type: 2}
   <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: f809306eb4102894d95d8b670b09b13e, type: 2}

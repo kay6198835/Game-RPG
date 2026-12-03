@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3551c5d68af9dd4dbd570c6d2682e46, type: 3}
+  m_Name: Mage Frost Nova Spawn Summon Effect
+  m_EditorClassIdentifier:
+  AbilityName: Mage Frost Nova Spawn Summon Effect
+  SubConditions: []
+  Costs: []
+  recipient: 0
+  SubEffects:
+  - {fileID: 11400000, guid: 6d605b3813754adab6e551e592c62c7a, type: 2}
+  - {fileID: 11400000, guid: 7ebf64bd1f2a409fb237efebeda3a54e, type: 2}
+  - {fileID: 11400000, guid: 9da39effa58046dcb40fda1c6f7c56f8, type: 2}
+  Prefab: {fileID: 3832935941256940613, guid: 5a4cf6bbebcc4ca9a15f78dbd37532de, type: 3}
+  SpawnOffset: 0.8
+  Lifetime: 0
