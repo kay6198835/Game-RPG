@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerDeathState : PlayerDisadvantageState
+public class PlayerDeathState : PlayerState
 {
     public PlayerDeathState(Player player, string animBoolName) : base(player, animBoolName)
     {
