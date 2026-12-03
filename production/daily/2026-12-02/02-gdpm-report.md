@@ -174,6 +174,9 @@ buffer 1.0d (≈0.1d left). Effort below is a PM estimate from the diffs.
 > PASS 220 / FAIL 7 / KNOWN 10.
 > - BUG-137 has **RUNTIME PASS** (QA-ENT-08 x10), so A20261202-1 can go to Closed.
 > - Dash BUG-130: QA-PLY-06 x3 "moved 0" was a **test defect** (corrected 10:40: `CaseDash` measured only after the dash had ended; fixed in QA `d0e5d086`, re-run pending). The owner's manual dash works. A20261202-3 waits for the re-run.
+>   **Re-run `20261203-1038`:** Paladin and Archer PASS (1.44 u, exit 0.45 s, one dash per press); **Mage FAIL**
+>   (enters and exits the dash, but peak speed 0, distance 0). Cause unknown; owner manual Mage check needed
+>   (`04` section 10).
 > - BUG-133: the enemy moves 0.08 on a hit, about 0.1 u against 0.3 u in the GDD (partial).
 > - C1 death has RUNTIME PASS (QA-VIT-07).
 > - QA-ITEM-08 FAIL is a test defect (N2 shared source).
