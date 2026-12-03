@@ -22,7 +22,6 @@
 | [BUG-113](bugs/BUG-113.md) | S2 | OPEN | "Max stat" has two meanings — `BaseStatsSO.GetStatValue()` returns `AdjustedValue` (no equipment, no modifiers) while vitals are seeded fr |
 | [BUG-114](bugs/BUG-114.md) | S2 | OPEN | `VitalStatsBase` snapshots all 17 stats once in `Reborn()` — stat buffs / debuffs never reach weapon damage, crit or move speed until the  |
 | [BUG-120](bugs/BUG-120.md) | S2 | PARTIAL | Item stat-modifier effects apply nothing — `StatModifierEffect.Apply()` only resolves the receiver, both concrete menus point at `abstract |
-| [BUG-130](bugs/BUG-130.md) | S2 | OPEN | Dash soft-locks every class — the class animator controllers applied by `SetCharacterData()` have no Dash state, so `PlayerDashState` neve |
 | [BUG-052](bugs/BUG-052.md) | S3 | OPEN | Three live subsystems (`Character/Base/`, `Pathfinding/`, `Poolable/`) are undocumented — missing from CLAUDE.md Repository Layout and bac |
 | [BUG-068](bugs/BUG-068.md) | S3 | OPEN | `AbilityHolder.GetAbility()` dereferences `currentAbility.Definition` with no null check — NRE on any unbound `AbilitySlot` |
 | [BUG-079](bugs/BUG-079.md) | S3 | OPEN | `AbilityInstance` never leaves `AbilityState.Exit` — `Exit()` is an empty method with its only statement commented out |
