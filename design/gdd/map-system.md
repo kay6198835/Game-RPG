@@ -2,13 +2,28 @@
 status: reverse-documented
 source: Assets/Script/Map/
 date: 2026-05-19
-updated: 2026-10-10
+updated: 2026-12-03
 verified-by: Kiet
 ---
 
 # Map & Dungeon System Design
 
 > 📜 Change log: [changelog/map-system.CHANGELOG.md](changelog/map-system.CHANGELOG.md)
+
+> **Door rule by room type — owner decisions 2026-12-02 / -03 (DEC-009, A20261202-17).** This supersedes
+> the "rooms without markers open at once" wording in the banners below.
+>
+> - **Non-combat rooms open on entry by type:** `RoomGeneraterController.AutoOpenRoomTypes` = Shop, Rest,
+>   Treasure (`RoomGeneraterController.cs:300-305`). `BuffRoom_PowerShrine` is authored as a **TreasureRoom**
+>   (`Maze_Storage.asset` `roomType: 4`) — there is no separate Buff room type. The **Start** room opens
+>   through the Champion pedestal (`PedestalChampionController.cs:46`).
+> - **Combat / boss rooms (B1):** a spawn failure (no `Tile_Spawn_Enemy` marker, no `RoomModel`, empty spawn
+>   set, no boss prefab) or a spawn of 0 enemies is a **data bug**: `EnemySpawner` logs `LogError` and the doors
+>   stay shut — never auto-open, so the content error is visible (B2 merged into B1). Code `b346e8c3`.
+> - **B3:** there are no Puzzle or Secret rooms.
+> - **N7:** bonfires go in upgrade rooms (the only place the stats panel opens, DEC-002); the Start-room
+>   bonfire is for testing only.
+> - BUG-096 is re-scoped to the B1 log change plus the owner's manual door check (QA-MAP-11).
 
 > **Re-synced 2026-10-10 against `sprint-18` `617bb2bb` (doc-truth pass) — event rename only.**
 > `221d54be` (merged into `sprint-18` by `42a81260`) renamed `EventID.ON_CLEAR_ENEMY` to **`ON_OPEN_DOOR`**,
@@ -403,7 +418,8 @@ randomIndices = Utility.PickUniqueIndex(totalRooms, mazeSize)
 | Enemy count reaches 0 but no event fires | ✅ **RESOLVED** — `ON_ENEMY_DEATH` is in the enum and `EntityDeathState` emits it; `RoomCell` counts down and emits `ON_CLEAR_ENEMY` at zero | — |
 | Doors of the previous room after transition | ALL set to `CLOSE` on leave; reopened in bulk on re-entry (`IsCleared` branch) | ✓ Acceptable — backtracking through cleared rooms allowed by design (2026-07-02) |
 | Scene starts — player position in start room | ✅ Player spawned by `PlayerManager`, then moved to the start room centre by `OnDoneLoadRoomGrid()` (Bug #13 fixed) | — |
-| Uncleared room with no spawn markers (start / rest / shop / buff) | ❌ Doors stay sealed — `ON_CLEAR_ENEMY` never fires (BUG-096; `40d2c793` reverted by `ac13ee4f`). *Was (2026-10-05):* "✅ Doors open on load" | BUG-096 |
+| Uncleared room with no spawn markers (start / rest / shop / buff) | Shop / Rest / Treasure (incl. the Buff room) open on entry by type; Start opens through the Champion pedestal (DEC-009, 2026-12-03). *Was (2026-10-09):* "❌ Doors stay sealed — `ON_CLEAR_ENEMY` never fires (BUG-096)" | BUG-096 (manual check QA-MAP-11) |
+| Combat / boss room whose spawn fails or yields 0 enemies | `LogError`, doors stay shut — a data bug to fix in the content (B1, DEC-009) | — |
 | Two `MazeController` instances in scene | **[BUG #14]** Duplicate destroys itself but still overwrites `Instance` and re-runs the generator | Add `return` after `Destroy(gameObject)` |
 | Standalone Player build | Room JSON read from the `RoomFile.roomJson` `TextAsset` (`7a41d7c4`, 2026-11-24); an unlinked entry logs an error and the room does not load. *Was:* **[BUG #15]** read from `Application.dataPath` — files absent in build → load failure | Fixed in code — confirm with the first Player build |
 | Player re-enters a cleared room | Doors already open; no enemies → room-clear instant | ✓ Acceptable — no lock triggered if `enemyCount == 0` |
@@ -465,7 +481,8 @@ All values in `GameConstants.SettingStats` or `MazeController` Inspector fields.
 - [x] Walking into an `OPEN` door triggers `ON_PLAYER_ON_DOOR`
 - [x] Player teleports to entry door of next room (no visible cross-room travel)
 - [x] Player teleports into the START room on maze load (Bug #13 fixed 2026-09-30)
-- [ ] Rooms without spawn markers open their doors on load — **un-ticked 2026-10-09**: the fix (`40d2c793`) was reverted by `ac13ee4f` (BUG-096, BUG-099)
+- [ ] Shop / Rest / Treasure (Buff) rooms open on entry and the Start room opens through the Champion pedestal — code in place (DEC-009); waiting for the owner's manual door check (QA-MAP-11, BUG-096). *Was (2026-10-09):* "rooms without spawn markers open their doors on load — un-ticked"
+- [ ] A combat / boss room with a failed or 0-enemy spawn logs `LogError` and keeps its doors shut (B1, `b346e8c3`)
 - [x] Doors of previous room close on leave and reopen on re-entry — backtrack by design
 - [x] Minimap avatar updates on every transition (Bug #11 fixed 2026-07-02)
 - [ ] Doors cannot be traversed before room is cleared — lock-on-entry not implemented

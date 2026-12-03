@@ -10,6 +10,21 @@ verified-by: Kiet (design direction decided 2026-10-20; code facts read from bra
 > 📜 Change log: [changelog/item-system.CHANGELOG.md](changelog/item-system.CHANGELOG.md)
 > Technical page (code map, open issues): [docs/systems/items/README.md](../../docs/systems/items/README.md)
 
+> **Demo decisions — owner 2026-12-02 (DEC-011, A20261202-19), code `b346e8c3` (2026-12-03):**
+> - **N2 (extends DEC-006):** every permanent item modifier shares **one source — the character's effect
+>   receiver** — until the demo ends; timed statuses keep their own source (`ActiveStatus`). One item cannot
+>   be removed on its own; a timed buff's expiry no longer strips item buffs (BUG-100 FIXED (STATIC)).
+> - **D9:** coin buys stats at the bonfire; **no shop** for the demo.
+> - **E-2:** `ItemEffectDefinitionSO.ResourceType` and the `ResourceType` enum are deleted (no reader). Assets
+>   still carrying a `ResourceType:` key lose it on their next save.
+> - **D8:** `PlatiumOre 0-5.asset` deleted (no reference).
+> - **D6:** a dropped item tweens from scale 0 to `ItemSpawner.dropScale` (5).
+> - **D7:** `ItemSpawner.CheckRate()` stays a stub (always `true`); revisit later.
+> - **E-5:** an item placed by hand without `SetDataItem()` is a setup error, not a bug — drops always go
+>   through `ItemSpawner.DropItem` → `SetDataItem(rolled)`.
+> - **N6:** the coin-paid level-up (`StatHandler.TryLevelup()` takes coin but never raises the level) is fixed
+>   by the owner.
+
 > **What this document is.** The item system shipped in `853fe39` / `9f1258c` (2026-09) with no design
 > document (BUG-052). Sections 1–8 describe the system **as built**. Section 9, *Design Direction*,
 > records the owner's decisions of 2026-10-20 that change where the system is going; where 1–8 and 9
@@ -131,7 +146,7 @@ from the walk and from the total.
 | Declared rates sum > 100 | Tail tiers can never be hit; Editor warning |
 | Roll misses | Nothing spawns (guard against `SetDataItem(null)`) |
 | `ItemSpawner.CheckRate()` | Stub, always `true` |
-| Timed buff expires after a permanent stat item | Both use source `this`; expiry strips the item's modifiers too (**BUG-100**) |
+| Timed buff expires after a permanent stat item | Item modifiers share the receiver source; each timed status has its own `ActiveStatus` source, so its expiry removes only its own modifiers (DEC-006, N2; BUG-100 FIXED (STATIC), QA-ITEM-09 / -14). *Was:* both used source `this` and the expiry stripped the item too |
 | Currency item picked up | No effect (Wallet does not exist) |
 | Two interactables in range | Nearest to the **mouse**, not to the player, is chosen |
 
@@ -195,7 +210,7 @@ These are decisions, not yet code. Each one changes sections 1–8 when implemen
 | Q1 | Wallet API and owner: player core component? events for the HUD (`CoinChanged`)? |
 | Q2 | Coin sources: drops only, room clear, enemy kill directly, all three? |
 | Q3 | Upgrade cost curve per primary point (flat, linear, exponential like Elden Ring)? Where is it paid (any time, rest room, shrine NPC)? |
-| Q4 | What does the shop sell if there is no inventory — instant effects, stat points, plugins? `buyPrice` on `ItemSO`? `sellPrice` has no meaning without inventory |
+| Q4 | *Answered 2026-12-02 (D9): no shop for the demo.* What does the shop sell if there is no inventory — instant effects, stat points, plugins? `buyPrice` on `ItemSO`? `sellPrice` has no meaning without inventory |
 | Q5 | What is a "plugin"? A passive modifier distinct from an item? |
 | Q6 | Role of `Merchant.prefab` / `NPC.prefab` (their scripts were never committed) |
 | Q7 | Does `CurrencyEffectDefinition` become the coin pickup once the Wallet exists? |
