@@ -126,6 +126,16 @@ namespace QA.Automation
             foreach (object source in NewSources(before)) _rig.Stats.RemoveModifiersFromSource(source);
         }
 
+        // DEC-006 / DEC-011 N2: permanent item modifiers share one source, the player's effect receiver, until the
+        // demo ends. Removing that source removes every item buff at once; QA uses it to clean up between items.
+        private object ItemSource() => _rig.Player.GetComponentInChildren<PlayerEffectReceiver>(true);
+
+        private void ClearItemSource()
+        {
+            object source = ItemSource();
+            if (source != null) _rig.Stats.RemoveModifiersFromSource(source);
+        }
+
         private static bool OnlyFlat(Stat stat) => stat.Modifiers.All(m => m.Type == ModifierType.Flat);
 
         private IWallet PlayerWallet
@@ -195,8 +205,10 @@ namespace QA.Automation
                 yield break;
             }
 
+            object itemSource = ItemSource();
             foreach (ItemSO data in items)
             {
+                ClearItemSource();
                 HashSet<object> sources = PlayerModifierSources();
                 Dictionary<StatType, float> before = _rig.Stats.GetFullStat();
                 float hp = _rig.Hp, mana = _rig.Mana;
@@ -274,9 +286,11 @@ namespace QA.Automation
                         Check(gained > 0f, $"{data.name}: {flat.Key} +{gained:0.##} (percent modifiers on the stat, exact value not judged)",
                             $"{data.name}: {flat.Key} changed by {gained:0.##}, expected an increase of about {flat.Value:0.##}");
                 }
-                int added = NewSources(sources).Count;
+                List<object> added = NewSources(sources);
                 if (expectedModifiers > 0)
-                    Check(added == 1, $"{data.name}: its modifiers carry one source of their own", $"{data.name}: {added} new modifier source(s), expected 1 (the item cannot be removed as a unit)");
+                    Check(added.Count == 1 && ReferenceEquals(added[0], itemSource),
+                        $"{data.name}: its modifiers join the shared item source (the effect receiver, DEC-011 N2)",
+                        $"{data.name}: {added.Count} new modifier source(s){(added.Count == 1 ? $" ({added[0]?.GetType().Name})" : "")}, expected only the effect receiver (N2)");
                 if (vitals.TryGetValue(VitalStatType.HP, out float hpGain))
                     Check(Near(_rig.Hp, Mathf.Min(hp + hpGain, _rig.MaxHp), 0.05f), $"{data.name}: HP {hp:0.##} -> {_rig.Hp:0.##}", $"{data.name}: HP {hp:0.##} -> {_rig.Hp:0.##}, expected +{hpGain:0.##}");
                 if (vitals.TryGetValue(VitalStatType.Mana, out float manaGain))
@@ -291,6 +305,7 @@ namespace QA.Automation
                     Fail($"{data.name}: the item has no effect to give (see QA-STATIC-09)");
 
                 RemoveNewSources(sources);
+                ClearItemSource();
                 _rig.Vital.ReloadComponent();
             }
         }
@@ -373,7 +388,8 @@ namespace QA.Automation
             _rig.Vital.ReloadComponent();
         }
 
-        // QA-ITEM-08: two pickups of the same stat item stack, and each pickup can be removed on its own.
+        // QA-ITEM-08: two pickups of the same stat item stack under the one shared item source (DEC-011 N2); removing
+        // that source takes both away together. Per-pickup removal is out of scope until the demo ends.
         private IEnumerator CaseItemStack()
         {
             bool ready = false;
@@ -383,11 +399,13 @@ namespace QA.Automation
             const float bonus = 4f;
             ModifierMaxStatsEffect effect = MakeMaxStatsEffect(stat, bonus);
             ItemSO item = effect != null ? MakeItem("QA Armour Shard", effect) : null;
-            if (item == null)
+            object itemSource = ItemSource();
+            if (item == null || itemSource == null)
             {
-                Fail("QA cannot build a stat item: StatModifierEffect.statModifierGroup or an ItemSO backing field was renamed");
+                Fail(item == null ? "QA cannot build a stat item: StatModifierEffect.statModifierGroup or an ItemSO backing field was renamed" : "the player has no PlayerEffectReceiver");
                 yield break;
             }
+            ClearItemSource();
             HashSet<object> sources = PlayerModifierSources();
             float before = _rig.Stats.GetStatValue(stat);
             bool flatOnly = OnlyFlat(_rig.Stats.GetStat(stat));
@@ -398,22 +416,76 @@ namespace QA.Automation
             {
                 Fail($"Interact threw: {e1 ?? e2}");
                 RemoveNewSources(sources);
+                ClearItemSource();
                 yield break;
             }
             float twice = _rig.Stats.GetStatValue(stat);
             Check(flatOnly ? Near(twice, before + 2f * bonus, 0.01f) : twice > before,
                 $"two pickups: {stat} {before:0.##} -> {twice:0.##} (+{2f * bonus:0.##})", $"two pickups: {stat} {before:0.##} -> {twice:0.##}, expected {before + 2f * bonus:0.##}");
             List<object> added = NewSources(sources);
-            Check(added.Count == 2, "each pickup has its own source", $"{added.Count} new source(s) for two pickups");
-            if (added.Count >= 1)
-            {
-                _rig.Stats.RemoveModifiersFromSource(added[0]);
-                float one = _rig.Stats.GetStatValue(stat);
-                Check(flatOnly ? Near(one, before + bonus, 0.01f) : one > before && one < twice,
-                    $"removing one pickup's source keeps the other: {stat} {one:0.##}", $"after removing one source {stat} is {one:0.##}, expected {before + bonus:0.##}");
-            }
+            Check(added.Count == 1 && ReferenceEquals(added[0], itemSource),
+                "both pickups share the item source (the effect receiver, DEC-011 N2)",
+                $"{added.Count} new source(s) for two pickups, expected only the effect receiver (N2)");
+            ClearItemSource();
             RemoveNewSources(sources);
-            Check(Near(_rig.Stats.GetStatValue(stat), before, 0.01f), "removing both restores the stat", $"{stat} {_rig.Stats.GetStatValue(stat):0.##}, was {before:0.##}");
+            Check(Near(_rig.Stats.GetStatValue(stat), before, 0.01f), "removing the item source removes both pickups and restores the stat", $"{stat} {_rig.Stats.GetStatValue(stat):0.##}, was {before:0.##}");
+        }
+
+        // QA-ITEM-14 (BUG-100): two overlapping timed buffs on the same stat plus an item buff. Each timed status is
+        // its own source, so the first expiry leaves the second buff and the item buff; the second leaves the item.
+        private IEnumerator CaseOverlappingTimedBuffs()
+        {
+            bool ready = false;
+            yield return ItemCaseReady(ok => ready = ok);
+            if (!ready) yield break;
+            PlayerEffectReceiver receiver = _rig.Player.GetComponentInChildren<PlayerEffectReceiver>(true);
+            const StatType stat = StatType.STR;
+            const float itemBonus = 5f, shortBonus = 3f, longBonus = 2f;
+            ModifierMaxStatsEffect effect = MakeMaxStatsEffect(stat, itemBonus);
+            ItemSO item = effect != null ? MakeItem("QA Strength Charm", effect) : null;
+            StatModifierGroup shortBuff = MakeGroup(new StatModifier(stat, shortBonus, ModifierType.Flat, StatImpactType.Recovery), null);
+            StatModifierGroup longBuff = MakeGroup(new StatModifier(stat, longBonus, ModifierType.Flat, StatImpactType.Recovery), null);
+            if (receiver == null || item == null || shortBuff == null || longBuff == null)
+            {
+                Fail(receiver == null ? "the player has no PlayerEffectReceiver" : "QA cannot build the item or a timed buff group (field renamed?)");
+                yield break;
+            }
+            ClearItemSource();
+            HashSet<object> sources = PlayerModifierSources();
+            float before = _rig.Stats.GetStatValue(stat);
+            bool flatOnly = OnlyFlat(_rig.Stats.GetStat(stat));
+            Collect(SpawnDrop(item, ParkPosition), out string error);
+            yield return Frames(1);
+            if (error != null)
+            {
+                Fail($"Interact threw {error}");
+                ClearItemSource();
+                yield break;
+            }
+            float withItem = _rig.Stats.GetStatValue(stat);
+            AbilityContext ctx = new() { Caster = new QAEffectCaster(_rig.Player.transform) };
+            const float shortDuration = 0.5f, longDuration = 1.5f;
+            receiver.AdjustMaxForDuration(shortBuff, shortDuration, ctx);
+            receiver.AdjustMaxForDuration(longBuff, longDuration, ctx);
+            yield return Frames(2);
+            float all = _rig.Stats.GetStatValue(stat);
+            yield return Wait(shortDuration + 0.3f);
+            float afterShort = _rig.Stats.GetStatValue(stat);
+            yield return Wait(longDuration - shortDuration + 0.3f);
+            float afterLong = _rig.Stats.GetStatValue(stat);
+            Note($"{stat}: base {before:0.##}, +item {withItem:0.##}, +both timed {all:0.##}, after the short buff {afterShort:0.##}, after the long buff {afterLong:0.##}");
+
+            Check(flatOnly ? Near(all, withItem + shortBonus + longBonus, 0.01f) : all > withItem,
+                $"item + two timed buffs: {stat} {all:0.##}", $"item + two timed buffs: {stat} {all:0.##}, expected {withItem + shortBonus + longBonus:0.##}");
+            Check(flatOnly ? Near(afterShort, withItem + longBonus, 0.01f) : afterShort > withItem && afterShort < all,
+                $"short buff expired, long buff and item remain: {stat} {afterShort:0.##}",
+                $"after the short buff expired {stat} is {afterShort:0.##}, expected {withItem + longBonus:0.##} (one expiry stripped other modifiers — BUG-100)");
+            Check(Near(afterLong, withItem, 0.01f),
+                $"long buff expired, item buff remains: {stat} {afterLong:0.##}",
+                $"after both expired {stat} is {afterLong:0.##}, expected {withItem:0.##} (BUG-100)");
+            ClearItemSource();
+            RemoveNewSources(sources);
+            Check(Near(_rig.Stats.GetStatValue(stat), before, 0.01f), "stat restored after cleanup", $"{stat} {_rig.Stats.GetStatValue(stat):0.##}, was {before:0.##}");
         }
 
         // QA-ITEM-09: on the PLAYER, a permanent item buff survives the expiry of a timed buff on the same stat

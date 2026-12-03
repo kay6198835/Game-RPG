@@ -84,11 +84,12 @@ namespace QA.Automation
             yield return Case("QA-ITEM-05", "ITEM", QAPriority.P0, "Every item in the drop table gives exactly its authored effects", CaseItemEffectsExact());
             yield return Case("QA-ITEM-06", "ITEM", QAPriority.P1, "A coin item adds exactly its coinAmount on every pickup and nothing else", CaseItemCoin());
             yield return Case("QA-ITEM-07", "ITEM", QAPriority.P1, "An HP / Mana recovery item heals exactly its value, never above max", CaseItemRecovery());
-            yield return Case("QA-ITEM-08", "ITEM", QAPriority.P1, "Two pickups of the same stat item stack; each can be removed on its own", CaseItemStack());
+            yield return Case("QA-ITEM-08", "ITEM", QAPriority.P1, "Two pickups of the same stat item stack under the shared item source (N2)", CaseItemStack());
             yield return Case("QA-ITEM-09", "ITEM", QAPriority.P1, "Player: a permanent item buff survives the expiry of a timed buff on the same stat", CaseItemBuffSurvivesTimedBuff());
             yield return Case("QA-ITEM-10", "ITEM", QAPriority.P2, "An item with an empty effect slot or no effect is still collected, no exception", CaseItemBrokenData());
             yield return Case("QA-ITEM-11", "ITEM", QAPriority.P1, "A reused pooled drop shows and gives only the new item", CaseItemPoolReuse());
             yield return Case("QA-ITEM-12", "ITEM", QAPriority.P1, "Two items in reach: each Q collects one new item, never the released one again", CaseItemTwoInReach());
+            yield return Case("QA-ITEM-14", "ITEM", QAPriority.P1, "BUG-100: two overlapping timed buffs + an item buff — each expiry removes only its own buff", CaseOverlappingTimedBuffs());
             SetItemSpawner(false);
 
             // Last: these move the player next to the enemy and let the AI hit it.

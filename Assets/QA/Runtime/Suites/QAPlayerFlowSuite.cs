@@ -79,6 +79,8 @@ namespace QA.Automation
                 yield return Case($"QA-PLY-05.{c}", "PLY", QAPriority.P0, $"{c}: Confirm applies the class", Guard(CaseConfirm(data)));
                 yield return Case($"QA-UI-01.{c}", "UI", QAPriority.P1, $"{c}: hotbar shows every bound ability", Guard(CaseHotbar(data)));
                 yield return Case($"QA-PLY-06.{c}", "PLY", QAPriority.P1, $"{c}: Space dashes toward the aim and returns to Idle / Move", Guard(CaseDash()));
+                yield return Case($"QA-PLY-07.{c}", "PLY", QAPriority.P1, $"{c}: spamming Space dashes at most once per cooldown and never sticks", Guard(CaseDashSpam()));
+                yield return Case($"QA-PLY-10.{c}", "PLY", QAPriority.P1, $"{c}: Stun (movement lock) and Root (MoveSpeed 0) block the dash", Guard(CaseDashBlocked()));
 
                 Weapon weapon = _rig.WeaponHolder != null ? _rig.WeaponHolder.Weapon : null;
                 if (weapon == null)
@@ -108,6 +110,8 @@ namespace QA.Automation
             }
 
             yield return Case("QA-STAT-10", "STAT", QAPriority.P0, "Class stat assets unchanged after a full player run (BUG-115)", CaseAssetsClean());
+            // Last: the player stays dead afterwards (no recovery path, BUG-087).
+            yield return Case("QA-PLY-09", "PLY", QAPriority.P2, "Lethal hit mid-dash: death follows within the dash (R1, <= 0.4 s)", Guard(CaseDeathMidDash()));
         }
 
         private IEnumerator Guard(IEnumerator body)
@@ -357,6 +361,118 @@ namespace QA.Automation
                 $"moved {farthest:0.0000} but only {towardAim:0.0000} toward the aim point");
             _input.ClearAim();
             yield return WaitIdle(true);
+        }
+
+        // DEC-013 (a): a dash cooldown. Read by reflection so the suite still compiles on a branch without it.
+        private static float DashCooldown()
+        {
+            FieldInfo field = typeof(GameConstants.SettingStats).GetField("DASH_COOLDOWN", BindingFlags.Static | BindingFlags.Public);
+            return field != null ? (float)field.GetValue(null) : -1f;
+        }
+
+        // Taps Space at the given times (seconds from the start) and records every PlayerDashState entry and exit.
+        private IEnumerator TapDash(float[] taps, float sampleSeconds, List<float> enters, List<float> exits)
+        {
+            float start = Time.time;
+            int next = 0;
+            bool holding = false, wasDash = false;
+            float downAt = 0f;
+            while (Time.time - start < sampleSeconds)
+            {
+                float t = Time.time - start;
+                if (holding && t - downAt >= 0.05f) { _input.KeyUp(); holding = false; }
+                else if (!holding && next < taps.Length && t >= taps[next]) { _input.KeyDown(Key.Space); holding = true; downAt = t; next++; }
+                yield return null;
+                bool inDash = P.StateMachine.CurrentState is PlayerDashState;
+                if (inDash && !wasDash) enters.Add(Time.time - start);
+                if (!inDash && wasDash) exits.Add(Time.time - start);
+                wasDash = inDash;
+            }
+            if (holding) _input.KeyUp();
+        }
+
+        private IEnumerator CaseDashSpam()
+        {
+            float cooldown = DashCooldown();
+            if (cooldown < 0f) { Fail("GameConstants.SettingStats.DASH_COOLDOWN not found — DEC-013 cooldown not merged"); yield break; }
+            yield return WaitIdle();
+            target.MoveTo((Vector2)P.transform.position + Vector2.down * 6f);
+            yield return Wait(cooldown + 0.1f);
+
+            float[] taps = new float[11];
+            for (int i = 0; i < taps.Length; i++) taps[i] = i * 0.1f;
+            List<float> enters = new(), exits = new();
+            yield return TapDash(taps, 2f, enters, exits);
+
+            Note($"DASH_COOLDOWN {cooldown:0.###}s; 11 taps 0.1 s apart; entries at {string.Join(", ", enters.Select(e => e.ToString("0.000")))}; exits at {string.Join(", ", exits.Select(e => e.ToString("0.000")))}");
+            Check(enters.Count >= 1, $"{enters.Count} dash(es) for 11 taps", "no dash for 11 taps");
+            float minGap = float.MaxValue;
+            for (int i = 1; i < enters.Count; i++) minGap = Mathf.Min(minGap, enters[i] - enters[i - 1]);
+            const float frame = 1f / 60f;
+            Check(enters.Count < 2 || minGap >= cooldown - frame,
+                enters.Count < 2 ? "only one dash, cooldown gap not tested" : $"shortest gap between dashes {minGap:0.000}s >= cooldown {cooldown:0.###}s",
+                $"two dashes {minGap:0.000}s apart, cooldown is {cooldown:0.###}s");
+            Check(enters.Count >= 2, "spamming dashes again after the cooldown", $"only {enters.Count} dash in 1 s of spam (cooldown {cooldown:0.###}s)");
+            Check(exits.Count == enters.Count && !(P.StateMachine.CurrentState is PlayerDashState),
+                "every dash left PlayerDashState",
+                $"{enters.Count} entries, {exits.Count} exits, state now {P.StateMachine.CurrentState?.GetType().Name}");
+            yield return WaitIdle(true);
+        }
+
+        private IEnumerator CaseDashBlocked()
+        {
+            float cooldown = Mathf.Max(DashCooldown(), 0f);
+            yield return WaitIdle();
+            target.MoveTo((Vector2)P.transform.position + Vector2.down * 6f);
+            PlayerMovement movement = P.GetComponentInChildren<PlayerMovement>(true);
+            if (movement == null) { Fail("player has no PlayerMovement"); yield break; }
+
+            yield return Wait(cooldown + 0.1f);
+            object stun = new();
+            movement.Lock(stun);
+            List<float> enters = new(), exits = new();
+            yield return TapDash(new[] { 0f }, 0.6f, enters, exits);
+            movement.Unlock(stun);
+            Check(enters.Count == 0, "Stun (movement lock): Space does not dash", $"Stun: dashed {enters.Count} time(s)");
+            yield return WaitIdle(true);
+
+            yield return Wait(cooldown + 0.1f);
+            object root = new();
+            float speed = _rig.Stats.GetStatValue(StatType.MoveSpeed);
+            _rig.Stats.AddModifiersFromSource(root, new List<StatModifier> { new(StatType.MoveSpeed, speed + 1f, ModifierType.Flat, StatImpactType.Reduction) });
+            yield return Frames(2);
+            float rooted = _rig.Stats.GetStatValue(StatType.MoveSpeed);
+            Note($"MoveSpeed {speed:0.##} -> {rooted:0.##} under the root modifier");
+            enters.Clear(); exits.Clear();
+            yield return TapDash(new[] { 0f }, 0.6f, enters, exits);
+            _rig.Stats.RemoveModifiersFromSource(root);
+            yield return Frames(2);
+            Check(rooted <= 0f, "root modifier brought MoveSpeed to 0", $"root modifier left MoveSpeed {rooted:0.##} — test setup, not a dash result");
+            Check(enters.Count == 0, "Root (MoveSpeed 0): Space does not dash", $"Root: dashed {enters.Count} time(s)");
+            Check(Near(_rig.Stats.GetStatValue(StatType.MoveSpeed), speed), "MoveSpeed restored after the root", $"MoveSpeed {_rig.Stats.GetStatValue(StatType.MoveSpeed):0.##}, was {speed:0.##}");
+            yield return WaitIdle(true);
+        }
+
+        // R1 (DEC-008): the dash does not check IsDeath; death is applied when the dash ends (<= 0.4 s).
+        private IEnumerator CaseDeathMidDash()
+        {
+            yield return WaitIdle();
+            yield return Wait(Mathf.Max(DashCooldown(), 0f) + 0.1f);
+            if (_rig.Hurtbox == null) { Fail("player has no hurtbox"); yield break; }
+            _input.KeyDown(Key.Space);
+            bool entered = false;
+            yield return WaitUntil(() => P.StateMachine.CurrentState is PlayerDashState, 0.5f, ok => entered = ok);
+            _input.KeyUp();
+            if (!entered) { Fail($"Space did not enter PlayerDashState: state {P.StateMachine.CurrentState?.GetType().Name}"); yield break; }
+
+            float hitAt = Time.time;
+            _rig.Hurtbox.TakeDamage(_rig.MaxHp * 100f, (Vector2)P.transform.position + Vector2.left);
+            bool died = false;
+            yield return WaitUntil(() => P.StateMachine.CurrentState is PlayerDeathState, 1.5f, ok => died = ok);
+            float delay = Time.time - hitAt;
+            Note($"HP after the hit {_rig.Hp:0.##}; state {P.StateMachine.CurrentState?.GetType().Name} after {delay:0.000}s");
+            Check(died, "lethal hit mid-dash ends in PlayerDeathState", $"no PlayerDeathState 1.5 s after a lethal hit mid-dash (HP {_rig.Hp:0.##})");
+            if (died) Check(delay <= 0.45f, $"death applied {delay:0.000}s after the hit (R1 limit 0.4 s + 1 frame)", $"death applied {delay:0.000}s after the hit, R1 limit 0.4 s");
         }
 
         private IEnumerator CaseMeleeDamage()
