@@ -12,13 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39d6bd5f01056914cb578b97e53e17f7, type: 3}
   m_Name: Fireball
   m_EditorClassIdentifier: 
-  id: 
-  DisplayName: 
+  id: 8f01edc6-e535-4da2-a191-d22cea8c89aa
+  DisplayName: Fireball
   Icon: {fileID: 0}
   ActivationType: 0
-  Cooldown: 1
+  Cooldown: 0.6
   Costs: []
   MaxHoldTime: 0
   Conditions: []
-  Effects: []
+  Effects:
+  - {fileID: 11400000, guid: 412db5b995084e93a877d7115e9e3993, type: 2}
   <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: 9639b7b73eefac545a316013f3be2d15, type: 2}

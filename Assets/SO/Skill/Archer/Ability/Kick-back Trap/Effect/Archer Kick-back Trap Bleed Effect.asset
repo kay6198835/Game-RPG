@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b98fd5a8dcd82b469f4a02cd1a9991f, type: 3}
+  m_Name: Archer Kick-back Trap Bleed Effect
+  m_EditorClassIdentifier:
+  AbilityName: Archer Kick-back Trap Bleed Effect
+  SubConditions: []
+  Costs: []
+  recipient: 1
+  statusType: 21
+  statusStatsEffect: {fileID: 11400000, guid: 813b6c7c0c915cd4e868bbae1d93d26d, type: 2}
+  statModifier:
+    GetStatsModifiers:
+    - TargetStatType: 100
+      Type: 100
+      ImpactType: 1
+      Value: 8
+  syncedStatusType: 21
+  perTime: 1
+  timeCount: 5
