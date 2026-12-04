@@ -93,19 +93,19 @@ COMPILED + STATIC.
 
 ### Fri 2026-12-04 — Cleanup + buffer
 
-> Friday scope (02 §4 Q4 of 2026-12-03) is **not decided yet** by the owner. Recommended: only the first three
-> rows, everything else to Sprint 26. Rows below the line keep their old plan until the owner decides.
+> Friday scope decided by the owner 2026-12-04 (02 §4 Q4 = A): **only the first three rows**. Every other row
+> moves to Sprint 26 (✂️ below).
 
 | Task | Est. | Status | Why now |
 |------|------|--------|---------|
 | BUG-139 add `CanDash` at `PlayerBasicState.cs:78` (DEC-008 R3 amended, option B) | 0.02d | ⬜ | S2: DEC-013 dash rules have no effect in play |
 | S25-03 remainder: DEC-004 despawn on `ON_PLAYER_DEATH` (`PlayerManager.Enable()` has no caller), BUG-065 slide check | 0.1d | ⬜ | Must, 20th carry for BUG-065 |
 | Attended QA run (Editor closed, screen unlocked, QA-branch runner, `-Deep PLY,VIT,ABL,ENT,ITEM -NoSprintMerge`) after the two rows above (A20261203-25, owner Q7 = B) | 0.1d | ⬜ | 9 claimed fixes NOT RUN; DEC-001 closures need RUNTIME |
-| S25-08 BUG-096 remainder | 0.15d | 🟡 re-scoped (B1 `LogError` in `3cbb1ebb`; owner manual door check QA-MAP-11 left) | S1 soft lock in marker-less rooms |
-| S25-05 BUG-127 | 0.05d | ⬜ | Ranged basic attack barely reaches |
-| S25-06 One-liners | 0.15d | ⬜ | Carried 7–10 weeks |
-| S25-12 `impactType` asset check | 0.1d | ⬜ | DEC-005 |
-| S25-13 QA suite knockback cases + ITEM-05 / -08 rewrite | 0.25d | 🟡 ITEM-05 / -08 rewritten, QA-ITEM-14 (BUG-100), QA-PLY-07 / -09 / -10 added (`5d9058f7`); knockback cases QA-ENT-18 / QA-VIT-17 left | BUG-133 has no player-side runtime check; DEC-006 |
+| S25-08 BUG-096 remainder | 0.15d | ✂️ → Sprint 26 (BUG-096 FIXED (STATIC); only the QA-MAP-11 manual door walk left) | S1 soft lock in marker-less rooms |
+| S25-05 BUG-127 | 0.05d | ✂️ → Sprint 26 | Ranged basic attack barely reaches |
+| S25-06 One-liners | 0.15d | ✂️ → Sprint 26 | Carried 7–10 weeks |
+| S25-12 `impactType` asset check | 0.1d | ✂️ → Sprint 26 | DEC-005 |
+| S25-13 QA suite knockback cases + ITEM-05 / -08 rewrite | 0.25d | ✂️ → Sprint 26 (knockback cases left); ITEM-05 / -08 rewritten, QA-ITEM-14 (BUG-100), QA-PLY-07 / -09 / -10 added (`5d9058f7`); knockback cases QA-ENT-18 / QA-VIT-17 left | BUG-133 has no player-side runtime check; DEC-006 |
 | Buffer | 1d | — | Off-plan work |
 
 ### Sat 2026-12-05 — Weekly playtest
@@ -176,7 +176,7 @@ _(appended by `/daily-standup`)_
 - QA `20261204-0227` PARTIAL: STATIC + SYSTEMS 43 cases (37 PASS / 1 FAIL carried / 4 KNOWN / 1 OBS), EditMode 101/101;
   gameplay groups NOT RUN (night hang). Runner auto-commit of owner work undone.
 - Bugs: BUG-139 (S2, dash `:78`), BUG-140 (S4, `OnValidate` log); BUG-086, BUG-122, BUG-096 → FIXED (STATIC); BUG-065 stays Open.
-- Decisions: DEC-007 closed, DEC-008 R3 amended (B), DEC-014 B, DEC-015 B, DEC-016 B. Q4 (Friday scope) open.
+- Decisions: DEC-007 closed, DEC-008 R3 amended (B), DEC-014 B, DEC-015 B, DEC-016 B. Q4 = A (owner, 2026-12-04): Friday = BUG-139 fix + S25-03 remainder + attended QA run only; S25-05 / -06 / -08 / -12 / -13 → Sprint 26.
 - Sprint 26 backlog: S25-07, S25-05 / -06 / -09, Hawk Eye per-direction sheets + Volley direction check, BUG-140,
   DEC-015 code (`RecoveryReductionPerTimeForDuration.OnValidate` keeps `StatusType`), stale comment
   `PlayerDisadvantageState.cs:20` (A20261203-20), pm-daily S3b merge of the QA branch (DEC-016, owner skill edit).
