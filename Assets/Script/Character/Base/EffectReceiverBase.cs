@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-public class EffectReceiverBase<TCore> : CoreComponentBase<TCore>, IEffectReceiver where TCore : CoreBase
+public class EffectReceiverBase<TCore> : CoreComponentBase<TCore>, IEffectReceiver, IStatusFeed where TCore : CoreBase
 {
     protected IVitalComponent<TCore> vital;
     protected IStatService statHandler;
@@ -119,6 +119,7 @@ public class EffectReceiverBase<TCore> : CoreComponentBase<TCore>, IEffectReceiv
             if (_statuses[i].Source == source && _statuses[i].Effect == request.Effect)
             {
                 _statuses[i].EndTime = Time.time + _statuses[i].Duration;
+                NotifyStatus(StatusChangeKind.Refreshed, _statuses[i]);
                 return;
             }
         }
@@ -126,6 +127,7 @@ public class EffectReceiverBase<TCore> : CoreComponentBase<TCore>, IEffectReceiv
         // 4. New status
         var status = new ActiveStatus
         {
+            Id = ++_nextStatusId,
             Source = source,
             Effect = request.Effect,
             Type = request.StatusType,
@@ -140,6 +142,7 @@ public class EffectReceiverBase<TCore> : CoreComponentBase<TCore>, IEffectReceiv
         };
         if (status.MaxModifiers != null) statHandler?.AddModifiersFromSource(status, status.MaxModifiers.GetStatsModifiers);
         _statuses.Add(status);
+        NotifyStatus(StatusChangeKind.Added, status);
     }
 
     protected virtual void Update()
@@ -170,16 +173,51 @@ public class EffectReceiverBase<TCore> : CoreComponentBase<TCore>, IEffectReceiv
 
     private void RemoveStatusAt(int index)
     {
+        var removed = _statuses[index];
         if (_statuses[index].MaxModifiers != null) statHandler?.RemoveModifiersFromSource(_statuses[index]);
         _statuses.RemoveAt(index);
+        if (!_clearingStatuses) NotifyStatus(StatusChangeKind.Removed, removed);
     }
 
     /// <summary>Ends every status now, each removed by its own source (never ClearModifiers, which would
     /// also drop the weapon's). Called on death (Update) and respawn (ReloadComponent).</summary>
     public void ClearAllStatuses()
     {
-        for (int i = _statuses.Count - 1; i >= 0; i--) RemoveStatusAt(i);
+        bool hadStatuses = _statuses.Count > 0;
+        _clearingStatuses = true;
+        try
+        {
+            for (int i = _statuses.Count - 1; i >= 0; i--) RemoveStatusAt(i);
+        }
+        finally
+        {
+            _clearingStatuses = false;
+        }
+        if (hadStatuses) NotifyStatus(StatusChangeKind.Cleared, default);
     }
+
+    #region Status feed for UI (read-only DTO, design/ux/status-effect-icons.md 9.1)
+    private int _nextStatusId;
+    private bool _clearingStatuses;
+
+    /// <summary>Fired after the status list changed. A full clear fires Cleared once (data = default).</summary>
+    public event Action<StatusChangeKind, StatusIconData> StatusesChanged;
+
+    /// <summary>Copies the live statuses into buffer (cleared first), in insertion order. Returns the count.</summary>
+    public int CopyStatuses(List<StatusIconData> buffer)
+    {
+        buffer.Clear();
+        for (int i = 0; i < _statuses.Count; i++) buffer.Add(ToIconData(_statuses[i]));
+        return buffer.Count;
+    }
+
+    private void NotifyStatus(StatusChangeKind kind, ActiveStatus status)
+    {
+        StatusesChanged?.Invoke(kind, status == null ? default : ToIconData(status));
+    }
+
+    private static StatusIconData ToIconData(ActiveStatus s) => new(s.Id, s.Icon, s.Type, s.EndTime, s.Duration);
+    #endregion
 
     // Legacy entry points, kept so existing callers (QA cases) still compile and behave as before:
     // no effect asset and no key → an independent status every call. Duration is in seconds.

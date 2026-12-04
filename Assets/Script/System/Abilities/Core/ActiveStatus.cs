@@ -29,6 +29,7 @@ public struct StatusRequest
 /// <summary>One live status on a receiver. It is also the modifier source on the StatSheet.</summary>
 public class ActiveStatus
 {
+    public int Id;                           // unique per receiver, for UI diffing (StatusIconData.Id)
     public object Source;                    // AbilityInstance, or new object() when there is none
     public ScriptableObject Effect;          // effect asset
     public StatusType Type;

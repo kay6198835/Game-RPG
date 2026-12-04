@@ -106,7 +106,7 @@ namespace UIFlow.EditorTools
 
             // ── Góc trên-trái: level, tên, máu, mana, exp
             GameObject status = Node("StatusTopLeft", hud.transform);
-            Place(status, TopLeft, TopLeft, new Vector2(30, -30), new Vector2(600, 170));
+            Place(status, TopLeft, TopLeft, new Vector2(30, -30), new Vector2(600, 220));
             Image levelBadge = Img(status.transform, "LevelBadge", new Color(0.1f, 0.1f, 0.15f, 0.9f), UIResources.knob);
             Place(levelBadge.gameObject, TopLeft, TopLeft, Vector2.zero, new Vector2(120, 120));
             TextMeshProUGUI level = Txt(levelBadge.transform, "Level", "1", 48, TextAlignmentOptions.Center, AccentColor);
@@ -116,6 +116,8 @@ namespace UIFlow.EditorTools
             StatBar hp = Bar(status.transform, "HPBar", new Vector2(140, -48), new Vector2(440, 30), new Color(0.85f, 0.2f, 0.22f), true);
             StatBar mana = Bar(status.transform, "ManaBar", new Vector2(140, -86), new Vector2(440, 22), new Color(0.25f, 0.45f, 0.95f), true);
             StatBar exp = Bar(status.transform, "ExpBar", new Vector2(140, -116), new Vector2(440, 10), new Color(0.6f, 0.85f, 0.3f), false);
+            // Status icons: 8 px under the mana bar (bottom -108), left-aligned with the bars. ExpBar is hidden at runtime (DEC-010).
+            BuildPlayerStatusStrip(status.transform, new Vector2(140, -116));
 
             // ── Góc trên-phải: minimap (khung giữ chỗ)
             Image minimap = Img(hud.transform, "Minimap", new Color(0f, 0f, 0f, 0.55f), Rounded);

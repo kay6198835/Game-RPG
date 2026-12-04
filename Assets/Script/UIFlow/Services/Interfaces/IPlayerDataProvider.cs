@@ -20,6 +20,12 @@ namespace UIFlow
         /// <summary>Danh sách ô hotbar đổi (ví dụ Player thật vừa xuất hiện) → HUD dựng lại hotbar.</summary>
         event Action HotbarChanged;
 
+        /// <summary>The player's status list changed (status icon strip). Cleared also fires on bind / unbind.</summary>
+        event Action<StatusChangeKind, StatusIconData> StatusesChanged;
+
+        /// <summary>Copies the player's live statuses into buffer (cleared first). 0 when no player is bound.</summary>
+        int GetStatuses(List<StatusIconData> buffer);
+
         void Respawn();
 
         IReadOnlyList<SkillSlotData> GetHotbar();

@@ -42,10 +42,22 @@ namespace UIFlow
         private AbilityHolder _abilityHolder;
         private StatPointSession _statSession;
         private bool _deathReported;
+        private IStatusFeed _statusFeed;
 
         public event Action<PlayerStatsData> StatsChanged;
         public event Action PlayerDied;
         public event Action HotbarChanged;
+        public event Action<StatusChangeKind, StatusIconData> StatusesChanged;
+
+        public int GetStatuses(List<StatusIconData> buffer)
+        {
+            if (_statusFeed == null)
+            {
+                buffer.Clear();
+                return 0;
+            }
+            return _statusFeed.CopyStatuses(buffer);
+        }
 
         public int SkillPoints => 0;
 
@@ -181,6 +193,9 @@ namespace UIFlow
             _deathReported = false;
             _vital.CurrentStatsChanged += OnVitalChanged;
             if (_abilityHolder != null) _abilityHolder.AbilityCooldownStarted += OnCooldownStarted;
+            _statusFeed = root.GetComponentInChildren<IStatusFeed>();
+            if (_statusFeed != null) _statusFeed.StatusesChanged += OnStatusesChanged;
+            OnStatusesChanged(StatusChangeKind.Cleared, default);
 
             BuildHotbar(root.GetComponentInChildren<CoreBase>());
             HotbarChanged?.Invoke();
@@ -191,10 +206,27 @@ namespace UIFlow
         {
             if (_vital != null) _vital.CurrentStatsChanged -= OnVitalChanged;
             if (_abilityHolder != null) _abilityHolder.AbilityCooldownStarted -= OnCooldownStarted;
+            bool hadStatusFeed = _statusFeed != null;
+            if (_statusFeed != null) _statusFeed.StatusesChanged -= OnStatusesChanged;
+            _statusFeed = null;
+            if (hadStatusFeed) OnStatusesChanged(StatusChangeKind.Cleared, default);
             _vital = null;
             _statService = null;
             _abilityHolder = null;
             _statSession = null;
+        }
+
+        // Raised from inside the receiver's Update / ApplyStatus: a UI exception must not break the gameplay loop.
+        private void OnStatusesChanged(StatusChangeKind kind, StatusIconData data)
+        {
+            try
+            {
+                StatusesChanged?.Invoke(kind, data);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+            }
         }
 
         // HUD chỉ hiện HP / Mana; các vital khác (Coin) không cần vẽ lại.
