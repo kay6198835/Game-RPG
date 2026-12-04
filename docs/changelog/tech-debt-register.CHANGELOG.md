@@ -7,6 +7,9 @@ Built 2026-10-05 from `git log --follow` and the per-document trail in `docs/CHA
 Where neither source states a reason, the entry says so instead of guessing. From 2026-10-05 on,
 append entries by hand (template in `docs/systems/README.md`).
 
+## 2026-12-04 — daily-review A20261203-12: TD-055 added
+- New row TD-055: `StatModifier` public mutable fields and mutable `GetStatsModifiers` list on shared SOs (NOTE-20261203-2 item 3, STATIC at `7d936f26`). Owner accepted it as tech debt until the demo (02 §4 Q5 = A, 2026-12-04).
+
 ## 2026-12-02 — daily-review A20261201-20: six rows re-verified
 - TD-025, TD-032, TD-040, TD-044 → CLOSED; TD-006 re-scoped to `SpawnCharacter.cs` only (S / Low / 4); TD-014 re-scoped to PlayMode tests (EditMode: 101 `[Test]`), unblocked. Evidence NOTE-20261201-4, re-checked against `Assets/` (STATIC). Owner approval 2026-12-02.
 

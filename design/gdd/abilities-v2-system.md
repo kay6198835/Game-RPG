@@ -176,7 +176,7 @@ or a **Payload** (`PayloadEffectBase` — damage, stat, heal, drain: *what happe
 | **AB-E10** | WITHDRAWN | *Withdrawn by the owner 2026-11-28: nothing is passed through `AbilityContext`; each effect asset keeps its own `statusType` (needed by the auto-fill, AB-E13).* *Was (2026-11-25, CONFIRMED `[PLANNED]`):* The ability's `StatusType` reaches its effects **at runtime through `AbilityContext`**, on-hit `SubEffects` included. Effect assets store no `StatusType`. Today: read from the effect asset |
 | **AB-E11** | WITHDRAWN | *Withdrawn by the owner 2026-11-28: the direction is the `impactType` of each modifier row (AB-E12); no validation of `StatusType = None`, consistent with AB-E13 (a misfit is a game-design error); items have no `StatusType` (item effects are plain stat changes, owner 2026-11-28).* *Was (2026-11-25, CONFIRMED `[PLANNED]`):* A stat effect's `StatImpactType` comes from the status: buff (even value) → Recovery, debuff (odd value) → Reduction. An ability with `StatusType = None` that contains a stat effect fails validation. Item effects (`ModifierCurrentStatsEffect`, `ModifierMaxStatsEffect`) carry their own `StatusType` under the same rule. Today: `StatModifier.impactType` is authored per row (serialized again 2026-11-26, AB-E12); the Editor re-stamps it from `statusType` only when `statusType` changes (`StatsEffectBase.SyncModifiersFromStatusType`: every row's `impactType` is overwritten, a hand-set one included; `None` empties the list). That is the whole support (owner, 2026-11-26): no further validation is planned — a row whose `impactType` contradicts its `statusType`, set by hand afterwards, is a game design error, not a code bug. Same for a wrong class / `statusType` pair: `RecoveryReductionStatsEffect` (current HP / Mana) given a Duration status such as ArcaneSurge gets non-vital rows that `AdjustCurrentStats` skips — the effect does nothing (Avatar of Light `Recovery Stat Effect`, Blessing `Paladin Recovery Reduction Stats Effect`; owner 2026-11-26: created and wired wrong, to be fixed in the assets) |
 | **AB-E12** | CONFIRMED | **`StatModifier.value` is a magnitude, `impactType` is the direction** (owner, 2026-11-26, session item A1). `value` is authored in **0.1 … 999** (`[Range]`; the clamp — sign dropped, a 0 row becomes 0.1 — runs only on the `WithSource` path, i.e. when modifiers are added to a `StatSheet`; the constructor and the current-stat path (`AdjustCurrentStats`) read the authored value as it is, so a 0 row there is a no-op; above 999 is test data only, clamped without warning). *Corrected 2026-12-03 (A20261202-15): was "the constructor drops the sign and clamps".* `impactType` is a serialized field on every row — skills, items and equipment alike. **Every reader of `Value` checks `ImpactType` itself**: Reduction → `−Value`, Recovery → `+Value` (`StatSheet.ApplyModifiers`, `EffectReceiverBase.AdjustCurrentStats`, QA). **Current HP / Mana** (`AdjustCurrentStats`, owner code `8377ebaf`): each vital row in turn → `Utility.ModifierStatsCalculate(row, current value)` gives the amount (Flat = `Value`; PercentAdd / PercentMult = `current × Value`), `ImpactType` gives the direction. So a percent row is a percent of the **current** value at that moment — at 0 Mana a percent ManaSurge gives 0, two 50 % HP Reductions remove 75 % (the second reads the lowered HP), and a percent Reduction alone never reaches 0. **⚠️ Design must know — percent Reductions are not blocked:** `PercentMult` Reduction `v` multiplies by `(1 − v)`, so `v = 1` zeroes the stat and `v > 1` makes it negative (two of them multiply back to positive); the `PercentAdd` sum enters as `(1 + ΣRecovery − ΣReduction)`, so Reductions summing above 1 + the Recoveries drive the stat below 0. A Max HP pushed to ≤ 0 clamps current HP to ≤ 0 and **kills** (`VitalStatsBase.OnMaxStatChanged` → `CheckDeath`). Keep a percent Reduction in 0.1 … 1 and mind stacking; no floor / cap in code yet (SD-05). *Was (2026-11-25, temporary):* values always positive, one conversion before `AddModifiersFromSource`, `StatSheet` read the sign of `Value`; *working tree 2026-11-26 (`85899a52`):* `ImpactType` read from the sign of `value` — both replaced by this rule |
-| **AB-E13** | CONFIRMED | **Status config = reference data + an Inspector helper; no matching, no validation** (owner, 2026-11-25; revised 2026-11-28). `Status Status Config.asset` is never read at runtime. In the Editor, `StatsEffectBase.OnValidate` assigns the config (`AutoAssignStatusStatsEffect`) and, **only when `statusType` changes**, rebuilds the modifier rows from it (`SyncModifiersFromStatusType`): a stat of the new status keeps its row's value and type, every row's `impactType` is re-stamped (buff → Recovery, debuff → Reduction), rows whose stat is not in the config are dropped, new rows start at 0.1 Flat; `None` empties the list. **Exception (owner Q2, 2026-12-03): instant vital effects carry no status.** `RecoveryReductionStatsEffect` (skills) and `ModifierCurrentStatsEffect` (items) act on current HP / Mana only: their `OnValidate` clears `statusType` / `statusStatsEffect` and converts any non-vital row to HP in the Editor, so the auto-fill never runs for them. `VitalStatType` also lists Coin, which has no current value — a Coin row there is a no-op. Nothing checks that the rows, the effect class or the impact fit the status. Game design picks and trims the rows by hand from `design/balance/status-debuff-stat-combos.md`; a row set that does not fit (Burn / Poison left mixed in one effect, an instant effect on a Duration status, a hand edit overwritten by a later `statusType` change) is a game-design error (owner, 2026-11-26: "the system only supports up to there"). *Was (2026-11-25, `[PLANNED]`): "no auto-fill" — the helper was to be switched off; the owner kept it (2026-11-26), so the rule now describes the code.* |
+| **AB-E13** | CONFIRMED | **Status config = reference data + an Inspector helper; no matching, no validation** (owner, 2026-11-25; revised 2026-11-28). `Status Status Config.asset` is never read at runtime. In the Editor, `StatsEffectBase.OnValidate` assigns the config (`AutoAssignStatusStatsEffect`) and, **only when `statusType` changes**, rebuilds the modifier rows from it (`SyncModifiersFromStatusType`): a stat of the new status keeps its row's value and type, every row's `impactType` is re-stamped (buff → Recovery, debuff → Reduction), rows whose stat is not in the config are dropped, new rows start at 0.1 Flat; `None` empties the list. **Exception (owner Q2, 2026-12-03): instant vital effects carry no status.** `RecoveryReductionStatsEffect` (skills) and `ModifierCurrentStatsEffect` (items) act on current HP / Mana only: their `OnValidate` clears `statusType` / `statusStatsEffect` and converts any non-vital row to HP in the Editor, so the auto-fill never runs for them. **Per-time vital effects may carry a status (DEC-015 = B, owner 2026-12-04):** `RecoveryReductionPerTimeForDuration` (Burn, ManaBurn, Bleed, Regeneration) keeps its `StatusType` — these are statuses in the kit specs and the HUD status icons read it; its rows stay vital-only. *Code today (`071a405f`, `RecoveryReductionPerTimeForDuration.cs:22-23`) still forces None — Dev change pending (Sprint 26 backlog).* `VitalStatType` also lists Coin, which has no current value — a Coin row there is a no-op. Nothing checks that the rows, the effect class or the impact fit the status. Game design picks and trims the rows by hand from `design/balance/status-debuff-stat-combos.md`; a row set that does not fit (Burn / Poison left mixed in one effect, an instant effect on a Duration status, a hand edit overwritten by a later `statusType` change) is a game-design error (owner, 2026-11-26: "the system only supports up to there"). *Was (2026-11-25, `[PLANNED]`): "no auto-fill" — the helper was to be switched off; the owner kept it (2026-11-26), so the rule now describes the code.* |
 | **AB-E14** | CONFIRMED `[PLANNED]` | **One effect = one kind of operation** — instant vital (`RecoveryReductionStatsEffect`), vital per tick (`RecoveryReductionPerTimeForDuration` → new `IEffectReceiver.AdjustCurrentPerTimeForDuration`), stat for a duration (`BuffDebuffStatsForDuration`). A mixed status is **two effects in one ability**: Burn = tick `[HP]` + duration `[HPRegen]`; Poison = tick `[HP]` + duration `[PhysicalDamage]`. Today: the tick effect calls `AdjustMaxPerTimeForDuration`, whose body is empty |
 | **AB-E15** | CONFIRMED | **Delivery and Payload** (owner, 2026-11-26). `AbilityDefinition.Effects` holds **Delivery** effects only (spawn, area, wave, self). A Delivery's `SubEffects` holds **Payload** effects only. **A Delivery never holds another Delivery:** a chain (projectile → explosion) is written as its own Delivery with its own spawn logic. *Today (2026-11-26, STATIC):* the two base classes exist and every effect derives from one; the lists are still typed `AbilityEffectDefinition`, so the Inspector does not refuse a wrong placement — typing them is still to decide |
 | **AB-E16** | CONFIRMED | `SubEffects` exists **only on a Delivery** (`DeliveryEffectBase`). A Payload has no `SubEffects` field, so nothing can be nested under it. *Implemented 2026-11-26 (STATIC):* field moved from `AbilityEffectDefinition` with the same name — the 8 spawn effect assets keep their lists; no Payload asset had a non-empty list |
@@ -197,7 +197,7 @@ or a **Payload** (`PayloadEffectBase` — damage, stat, heal, drain: *what happe
 | `DamageEffect` *(new 2026-11-25, Payload)* | gate only | **The only ability effect that deals hit damage.** `baseDamage + coefficient × caster scalingStat` (AB-S7) through `IEffectReceiver.ApplyDamage` → the hurtbox pipeline (Defense, dead check, TakeDamage state, knockback). A SubEffect of a Delivery; it always damages `ctx.Target` (AB-E5, 2026-12-02). With no target it does nothing, silently (2026-11-26) | New (STATIC, not run in Unity). *Code still has* `Recipient` (default `Target`) and a warning when set to `Caster` — both go away with the AB-E5 field move (pending, not scheduled) |
 | `BuffDebuffStatsForDuration` | gate only | Adds the stat modifiers of its `StatModifierGroup` to the recipient for `duration` seconds as one status (AB-E22): same skill + same asset refreshes the time, another key stacks | *2026-11-28 (STATIC):* `IEffectReceiver.ApplyStatus`, registry on the receiver. *Was:* each application had its own pooled `SourceEffect` source (never released, NOTE-20261113-10) |
 | `RecoveryReductionStatsEffect` | gate only | Applies the group's **vital** rows (current HP / Mana) once, through `IEffectReceiver.AdjustCurrentStats`; non-vital rows are converted to HP in the Editor (`OnValidate`), and the effect carries no `StatusType` (AB-E13 exception, owner Q2 2026-12-03) | *2026-11-25 (STATIC, `sprint-24`):* runs, but every row loads as Recovery (`impactType` not serialized, AB-E11) — a Reduction heals. *Was (2026-11-13):* no-op, BUG-117 |
-| `RecoveryReductionPerTimeForDuration` | gate only | Applies vital rows every `perTime` seconds, `timeCount` times, as one status (AB-E14, AB-E22) | *2026-11-28 (STATIC):* `ApplyStatus` with tick rows — ticks run. *2026-11-25 (STATIC, `sprint-24`):* calls `AdjustMaxPerTimeForDuration`, whose body is empty — **does nothing**. *Was (2026-11-13):* throws `NotImplementedException` (BUG-118) |
+| `RecoveryReductionPerTimeForDuration` | gate only | Applies vital rows every `perTime` seconds, `timeCount` times, as one status (AB-E14, AB-E22); may carry a `StatusType` (DEC-015, AB-E13) — first used by Burn, ManaBurn, Bleed, Regeneration (2026-12-03 kits) | *2026-11-28 (STATIC):* `ApplyStatus` with tick rows — ticks run. *2026-11-25 (STATIC, `sprint-24`):* calls `AdjustMaxPerTimeForDuration`, whose body is empty — **does nothing**. *Was (2026-11-13):* throws `NotImplementedException` (BUG-118) |
 
 ### 8. Spawn contract
 
@@ -280,71 +280,78 @@ changes a stat is defined in [`stat-system.md`](stat-system.md).
 
 ---
 
-## Ability Catalogue (as authored on `origin/sprint-22`)
+## Ability Catalogue (as authored on `sprint-25`, 2026-12-03)
 
 `statType` 100 = HP, 101 = Mana. Layer `Enemy` = mask 64, `Obstracles` = mask 1024.
 
 > **2026-11-25 (`sprint-24`, STATIC):** every `baseDamage` below now lives on a `DamageEffect` asset in the
 > spawn effect's `SubEffects` (`<Ability> Damage Effect.asset`, same folder, `Recipient = Target`). Numbers are
 > unchanged: projectiles `coefficient 0`; Consecrate, Rain Arrows (GDD), Chain Lightning, Meteor
-> `MagicDamage × 1`; the old Rain Arrow `baseDamage 10` (was `damagePerArrow`), so its "30 (not used)" is gone.
+> `MagicDamage × 1`; the old Rain Arrow `baseDamage 10` (was `damagePerArrow`), so its "30 (not used)" is go> **2026-12-04 (daily-review A20261203-15):** the three class kits were authored on 2026-12-03 (`e6177483`
+> Mage, `a68c0873` Archer, `f9b5ad78` + `b99ac826` Paladin), owner-approved, built only from existing effect
+> classes. Values below are the as-built kits; balance references are level 10 (PD 42, MD 40, Mana 170,
+> ManaRegen 2.6/s). Hit damage is mitigated by `100 / (100 + Defense)`; per-time ticks are flat true damage; a
+> status re-applied by the same cast refreshes, never stacks. Tuning knobs and rationale: the Dev-side quick
+> specs `memory/{mage,archer,paladin}-kit-quick-spec-2026-12-03.md`. Not yet runtime-verified (QA
+> `20261204-0227` did not reach the gameplay groups).
 
 ### Paladin — `Assets/SO/Player/Paladin/Paladin.asset` `[IMPLEMENTED]`
 
-| Slot (key) | Ability | Type | `MaxHoldTime` | Cooldown | Cost | Effects, in order |
-|---|---|---|---|---|---|---|
-| Primary (`1`) | Blessed Slash | Hold | 0 | 1 s | 5 Mana | [0] `SpawnProjectileEffect` — prefab `Slash-VFX-GO`, `baseDamage` 30, `SpawnOffset` 0.8, `Lifetime` 8 s; prefab `speed` 15, targets `Enemy`, blocked by `Obstracles`, `pierceCount` 0 |
-| Secondary (`2`) | Consecrate | Active | 0 | 1 s | 15 Mana | [0] `SpawnSummonEffect` — telegraph `RuneCircle`, payload `Lightning`, `baseDamage` 30 (+ MagicDamage), `Lifetime` 0; `Lightning`: `radius` 2, targets `Enemy`, `maxTargets` 4 |
-| Utility (`3`) | Blessing | Active | 0 | 1 s | 10 Mana | [0] `BuffDebuffStatsForDuration` on Caster — PhysicalDamage `PercentAdd` 2 (+200 %), STR `Flat` +20, `duration` 3 s · [1] `RecoveryReductionStatsEffect` — nothing authored, no-op (BUG-117) |
-| Ultimate (`4`) | Avatar of Light | Active | 0 | 1 s | 40 HP + 50 Mana | [0] `RecoveryReductionStatsEffect` ("Recovery Stat Effect") — nothing authored, no-op (BUG-117) · [1] `BuffDebuffStatsForDuration` ("Gain For Time Effect") on Caster — MagicDamage `Flat` +100000, `duration` 20 s |
+| Slot (key) | Ability | Cost / CD | Delivery | Payloads |
+|---|---|---|---|---|
+| Primary (`1`) | Blessed Slash | 5 Mana / 3 s | `SpawnProjectileEffect` slash, lifetime 0.4 s (≈ 6 u) | Damage `20 + 0.6 × PD` (≈ 45); lifesteal: caster HP +10 flat per hit (`Recipient = Caster`) |
+| Secondary (`2`) | Consecrate | 20 Mana / 6 s | `SpawnSummonEffect` → `Lightning.prefab`, r 2 / max 4 | Damage `25 + 0.8 × MD` (≈ 57); **Weaken** (3) PD −20 % (PercentAdd) 4 s |
+| Utility (`3`) | Blessing | 20 Mana / 12 s | Self | **Might** (4) PD +20 %; **Haste** (2) AttackSpeed +20 %, MoveSpeed +10 %; both 8 s; no heal |
+| Ultimate (`4`) | Avatar of Light | 60 Mana / 45 s (no HP cost) | Self | instant HP +100; **IronSkin** (8) Defense +50 %; **Blur** (12) Evasion +15, MoveSpeed +10 %; **Regeneration** (14) HP +8 every 1 s × 10; 10 s |
 
-An unreferenced asset sits in the Blessed Slash folder
-(`Effect/Paladin Recovery Reduction Stats Effect.asset`, old format, HP 30); no ability lists it.
+### Archer — `Assets/SO/Player/Archer/Archer.asset` `[IMPLEMENTED]`
 
-### Archer — `Assets/SO/Player/Archer/Archer.asset`
+| Slot (key) | Ability | Cost / CD | Delivery | Payloads |
+|---|---|---|---|---|
+| Primary (`1`) | Hawk Eye | 20 Mana / 18 s | `SelfApplyEffect` | **Haste** (2) 8 s: MoveSpeed +20 %, AttackSpeed +30 % (PercentAdd) |
+| Secondary (`2`) | Kick-back Trap | 15 Mana / 8 s (was 5 HP) | `SpawnSummonEffect` at the aim point → `Trap.prefab`, triggers on the enemy that steps in, trap lifetime 15 s | **Bleed** (21) HP −8 flat every 1 s × 5; **Slow** (1) MoveSpeed −40 % 3 s |
+| Utility (`3`) | Volley | 25 Mana / 10 s | `SpawnSummonEffect` at the aim point → `CircleSummon.prefab` → `DamagesInManyPos` (26 waves per direction, each enemy hit at most once per wave) | Damage `4 + 0.1 × PD` (≈ 8.2) per wave; **Slow** (1) MoveSpeed −25 % 1.5 s, refreshed per wave |
+| Ultimate (`4`) | Piercing Shot (`Piercing Shot Ability.asset`, `Slot: 3`) | 30 Mana / 12 s | `SpawnProjectileEffect` → `Piercing Shot.prefab`, speed 18, lifetime 0.6 s (≈ 11 u), offset 0.8 | Damage `60 + 1.5 × PD` (≈ 123); **ArmorBreak** (5) Defense −30 % 6 s |
 
-| Slot (key) | Bound asset | Type | Cooldown | Cost | Effects |
-|---|---|---|---|---|---|
-| Primary (`1`) | `Hawk Eye` | Active | 1 s | none | **none** (shell) |
-| Secondary (`2`) | `Kick-back Trap` | Active | 1 s | none | **none** (shell) |
-| Utility (`3`) | `Volley` | Active | 1 s | none | **none** (shell) |
-| Ultimate (`4`) | `Rain Arrows` | Active | 1 s | 15 Mana | [0] `SpawnSummonEffect` — telegraph `RuneCircle`, payload `RainArrows`, effect `baseDamage` 30 (**not used**), `Lifetime` 0; `RainArrows`: `damagePerArrow` 10, `arrowRadius` 0.3, targets `Enemy`, `maxTargetsPerPoint` 3 (BUG-109 open) |
+Piercing Shot replaces Rain Arrows on key 4 (DEC-007, closed 2026-12-04). `Rain Arrows.asset` is unbound but
+kept (it still points at the rain delivery and uses the Paladin Consecrate override by mistake).
 
-### Mage — `Assets/SO/Player/Mage/Mage.asset`
+### Mage — `Assets/SO/Player/Mage/Mage.asset` `[IMPLEMENTED]`
 
-| Slot (key) | Bound asset | Type | Cooldown | Cost | Effects |
-|---|---|---|---|---|---|
-| Primary (`1`) | `Fireball` | Active | 1 s | none | **none** (shell) |
-| Secondary (`2`) | `Chain Lightning` | Active | 1 s | none | **none** (shell) |
-| Utility (`3`) | `Frost Nova` | Active | 1 s | none | **none** (shell) |
-| Ultimate (`4`) | `Meteor` | Active | 1 s | none | **none** (shell) |
+| Slot (key) | Ability (asset) | Cost / CD | Delivery | Payloads |
+|---|---|---|---|---|
+| Primary (`1`) | Fireball | 0 / 0.6 s | `SpawnProjectileEffect` → `MageFireball.prefab`, speed 11, lifetime 0.82 s (≈ 9 u), offset 0.7, no pierce | Damage `15 + 0.25 × MD` (≈ 25); **Burn** (11) HP −5 flat every 1 s × 5 |
+| Secondary (`2`) | Thunderbolt (`Chain Lightning`) | 15 Mana / 5 s | `SpawnSummonEffect` at the aim point → `MageThunderboltArea.prefab`, r 1.2 / max 8 | Damage `30 + 0.4 × MD` (≈ 46); **ManaBurn** (15) Mana −10 flat every 0.5 s × 6 |
+| Utility (`3`) | Frozen (`Frost Nova`) | 20 Mana / 8 s | `SpawnSummonEffect` at the aim point → `MageFrozenArea.prefab`, r 1.5 / max 12 | Damage `20 + 0.3 × MD` (≈ 32); **Slow** (1) MoveSpeed −30 % 4 s; **Exhaust** (7) AttackSpeed −20 % 4 s |
+| Ultimate (`4`) | Meteor | 50 Mana / 30 s | `SpawnSummonEffect` at the aim point → `MageMeteorArea.prefab`, r 3.0 / max 16 | Damage `80 + 2.0 × MD` (≈ 160) |
 
-A **shell** has an animator override but no cost and no effect: the press passes the gate, the cast
-animation plays, nothing happens in the world, and a 1 s cooldown starts.
+The three Mage area prefabs are placeholder copies of `Lightning.prefab` (lightning visuals for all three).
+
+### Known gaps of the as-built kits (accepted, owner 2026-12-03 "test first")
+
+- No code reads **AttackSpeed** (Haste, Exhaust), player **Defense** (IronSkin, ArmorBreak on the player side) or
+  **Evasion** (Blur); those halves take effect when the features land.
+- `ProjectileBody` does not read `pierceCount` (EC-13): Piercing Shot stops at the first enemy.
+- Statuses have no UI / VFX yet; Burn / Bleed / Regeneration ticks are flat and do not scale.
+- The Mage kit has no hard control (stun, freeze, chain); the Kick-back Trap affects only the enemy that steps in.
+- Blessed Slash lifesteal relies on `Recipient = Caster` inside a hit delivery; AB-E5 / OQ-19 must keep a
+  "hit the target, act on the caster" path.
 
 ### Authored but bound to no character
 
-| Asset | Type | `MaxHoldTime` | Cooldown | Cost | Effect |
-|---|---|---|---|---|---|
-| `Archer/…/Hawk Eye (GDD)` | Hold | 1.2 s | 2 s | 8 Mana | `SpawnProjectileEffect` — `Slash-VFX-GO`, `baseDamage` 84, `Lifetime` 0.73 s |
-| `Archer/…/Rain Arrows (GDD)` | Active | 0 | 35 s | 50 Mana | `SpawnSummonEffect` — `RuneCircle` + `Lightning`, `baseDamage` 63 |
-| `Archer/…/Piercing Shot` | Active | 0 | 1 s | none | none (shell) |
-| `Mage/…/Fireball (GDD)` | Active | 0 | 0.6 s | none | `SpawnProjectileEffect` — `Slash-VFX-GO`, `baseDamage` 56, `SpawnOffset` 0.7, `Lifetime` 0.6 s |
-| `Mage/…/Chain Lightning (GDD)` | Active | 0 | 4 s | 22 Mana | `SpawnSummonEffect` — `RuneCircle` + `Lightning`, `baseDamage` 25 |
-| `Mage/…/Meteor (GDD)` | Active | 0 | 40 s | 80 Mana | `SpawnSummonEffect` — `RuneCircle` + `Lightning`, `baseDamage` 110 |
-| ~~`ShootSpirit/SpiritBomd`, `ShootSpirit/MainEffect/ShootSpirit`~~ | — | — | — | — | Deleted 2026-11-16 (BUG-073, BUG-090) |
+`Rain Arrows.asset` (above) and the `(GDD)` variants (`Hawk Eye (GDD)`, `Rain Arrows (GDD)`,
+`Fireball (GDD)`, `Chain Lightning (GDD)`, `Meteor (GDD)`) are bound to nothing; the `(GDD)` folders are
+scheduled for cleanup (A20261201-22). ~~`ShootSpirit/SpiritBomd`, `ShootSpirit/MainEffect/ShootSpirit`~~ were
+deleted 2026-11-16 (BUG-073, BUG-090).
 
-**AB-K1 (CONFIRMED).** The Archer and Mage slots are **intentionally empty in this phase**: skills and
-effects have not been attached to those classes yet (owner decision 2026-11-13, OQ-10). The class
-data binds the shells; the `(GDD)` variants that carry the numbers of
-`class-abilities-archer-mage.md` are bound to nothing. QA tests the shell behaviour only (AC-46)
-and does not test Archer / Mage ability effects until they are attached (bug-inbox NOTE-20261113-8).
+**AB-K1 (RETIRED 2026-12-04).** *Was:* the Archer and Mage slots are intentionally empty shells (owner
+decision 2026-11-13, OQ-10). All three classes now carry authored kits; QA judges every class (A20261203-22).
 
-**AB-K2 (CONFIRMED).** The Paladin values are **temporary test values**, kept as they are during
-the test phase (owner decision 2026-11-13, OQ-11): every cooldown is the default 1 s (the Ultimate
-included), Avatar of Light adds +100000 MagicDamage for 20 s, Blessing adds +200 % PhysicalDamage. *2026-12-03: the re-save in `8ee8ebb6` changed the Paladin assets (Blessing recovery HP +0.1; Avatar of Light recovery 2 × HP +0.1 and "Gain For Time" Blur, Evasion / MoveSpeed +0.1 for 20 s). These are placeholders: every Paladin value is set in the stat balance pass (owner Q1, 2026-12-03); the table rows above describe the pre-re-save data until then.*
-QA uses them to check that the mechanics work (section C), not to judge balance. The scaling stat
-and coefficient of AB-S7 are also still to be authored per ability.
+**AB-K2 (RETIRED 2026-12-04).** *Was:* the Paladin values are temporary test values (+100000 MagicDamage,
++200 % PhysicalDamage, 1 s cooldowns; OQ-11). Replaced by the tuned Paladin kit above. The AB-S7 scaling stat
+and coefficient are now authored per ability (see the Payloads columns).
+
+ty.
 
 ### Enemies
 
@@ -378,7 +385,7 @@ No enemy has an ability bound (AB-N2).
 | EC-20 | *Removed 2026-12-02 (daily-review A20261201-5): a Payload has no `Recipient` and is never an ability-level effect (AB-E5, AB-E15). Was: "Stat effect with `Recipient = Target` used as an ability-level effect — does nothing".* | — | AB-E5 |
 | EC-21 | Class re-picked at the Champion pedestal | All four instances rebuilt; cooldowns reset to 0 | AB-D5 |
 | EC-22 | Cooldown running while the player spends time attacking | **Design** — the cooldown keeps counting; **today** — it pauses for that time | AB-CD4 (`[PLANNED]`), AB-CD3 |
-| EC-23 | Cast a shell ability (Archer 1-3, Mage 1-4) | Animation and 1 s cooldown; no world effect (intended for this phase) | AB-K1 |
+| EC-23 | ~~Cast a shell ability (Archer 1-3, Mage 1-4)~~ — **retired 2026-12-04**: no shell is bound any more (AB-K1 retired) | — | AB-K1 |
 
 ---
 
@@ -513,7 +520,7 @@ Report it against the rule, once.
 | AC-43 | Given Blessed Slash is held, when the mouse is moved to a new direction and the key is released, then the slash flies in the direction aimed **at release** | AB-G8 | **Fails**: it flies in the direction aimed at the press (NOTE-20261113-13) |
 | AC-44 | Given a cast is in progress and the cost is already paid (after the Start phase), when the player takes a non-lethal hit before the Do phase, then the cast stops, no effect is applied, the cost stays spent and the ability **is on cooldown for its full `Cooldown`** (1 s for Consecrate). Given the hit lands before the Start phase, the cast stops, nothing was spent and the ability is **not** on cooldown — it can be pressed again at once. The same holds for an enemy hit while casting | AB-L7 | **Fails**: the cast completes (this replaces AC-13, which describes the build). Enemy half not testable (AB-N2) |
 | AC-45 | Given a `Hold` ability with `MaxHoldTime` = 1.2 s: held 0.6 s then released → the effects receive `HoldTime` = 0.6, `HoldRatio` = 0.5; held 3 s then released → `HoldTime` = 1.2, `HoldRatio` = 1.0, and the ability did not fire by itself at 1.2 s | AB-H4, AB-H5 | **Fails / not testable**: both values are always 0 (BUG-083) and no bound ability has `MaxHoldTime > 0`. The "did not fire by itself" half passes |
-| AC-46 | Given an Archer (keys `1`-`3`) or a Mage (keys `1`-`4`), when the key is pressed, then the cast animation plays, HP and Mana are unchanged, nothing is spawned, and the slot is on cooldown for 1 s | AB-K1 | Passes — intended for this phase |
+| AC-46 | Given an Archer (keys `1`-`3`) or a Mage (keys `1`-`4`), when the key is pressed, then the cast animation plays, HP and Mana are unchanged, nothing is spawned, and the slot is on cooldown for 1 s | AB-K1 | **Retired 2026-12-04** — all classes carry authored kits; replaced by the per-ability checks of the kit specs (QA-ABL-01 … -05) |
 | AC-47 | `[PLANNED]` Given an enemy that casts a damaging ability at the player, then the player loses HP and no other enemy does | AB-N7 | **Not testable**: no enemy has an ability (AB-N2); every prefab targets `Enemy` |
 | AC-48 | Every spawned ability object is gone from the scene (returned to the pool) after one of: it hit something, its `Lifetime` ran out, or its animation finished. After casting Consecrate 10 times and waiting 10 s, no `RuneCircle` or `Lightning` instance is active | AB-S8 | To be run — not verified statically. Rain Arrows is expected to fail (BUG-109 item 2) |
 

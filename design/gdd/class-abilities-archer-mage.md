@@ -9,10 +9,33 @@ verified-by: pending owner approval
 
 > **Status**: Approved by owner 2026-11-02 (Q1, Q2, Q3, Q5 decided as recommended) · **[PLANNED]** — temporary ability assets exist for 5 of 8 abilities (see the task log); no new behaviour is implemented in code yet
 > **Author**: Kay (owner) + Claude (design-system skill, systems math)
-> **Last Updated**: 2026-11-02
+> **Last Updated**: 2026-12-04 (as-built kits banner, daily-review A20261203-16)
 > **Last Verified**: 2026-11-02 (branch `sprint-21`, HEAD `5f70bfd9`)
 > **Implements Pillar**: Fast, committed, rhythmic combat; skills are earned and spent at the right moment (`game-concept.md` › Core Fantasy)
 > **Creative Director Review (CD-GDD-ALIGN)**: NOT ASSESSED 2026-11-02 — skipped, `review_mode: lean`
+
+> **As built 2026-12-03 (daily-review A20261203-16, 2026-12-04).** The Archer and Mage kits (and the Paladin
+> kit) were authored on 2026-12-03 from existing effect classes only (`e6177483` Mage, `a68c0873` Archer,
+> `f9b5ad78` + `b99ac826` Paladin), owner-approved. The as-built rows (cost, cooldown, delivery, payloads) are
+> the source of truth in [`abilities-v2-system.md` › Ability Catalogue](abilities-v2-system.md); this document
+> keeps the design intent. Deviations from the design below: no chain, stun, freeze, shatter, knockback or
+> burning ground (no code yet); Mage areas use placeholder lightning VFX; AttackSpeed / player Defense / Evasion
+> and `pierceCount` are not read by code yet.
+>
+> | Design name (this GDD) | Asset (`Assets/SO/Skill/<Class>/Ability/`) | As-built summary |
+> |---|---|---|
+> | A1 Hawk Eye | `Hawk Eye` | self Haste 8 s (MoveSpeed +20 %, AttackSpeed +30 %), 20 Mana / 18 s |
+> | A2 Kick-back Trap | `Kick-back Trap` | trap at aim point, Bleed 8 × 5 + Slow 40 % 3 s, 15 Mana / 8 s |
+> | A3 Volley | `Volley` | rain of arrows, `4 + 0.1 × PD` per wave + Slow 25 %, 25 Mana / 10 s |
+> | A4 Piercing Shot (replaces Rain Arrows, DEC-007) | `Piercing Shot` (`Piercing Shot Ability.asset`) | `60 + 1.5 × PD` + ArmorBreak −30 % 6 s, 30 Mana / 12 s |
+> | M1 Fireball | `Fireball` | `15 + 0.25 × MD` + Burn 5 × 5, 0 / 0.6 s |
+> | M2 Thunderbolt | `Chain Lightning` | area r 1.2, `30 + 0.4 × MD` + ManaBurn 10 × 6, 15 Mana / 5 s |
+> | M3 Frozen | `Frost Nova` | area r 1.5, `20 + 0.3 × MD` + Slow 30 % / Exhaust 20 % 4 s, 20 Mana / 8 s |
+> | M4 Meteor | `Meteor` | area r 3.0, `80 + 2.0 × MD`, 50 Mana / 30 s |
+>
+> **Paladin** (not designed in this document): melee, self-sustain frontline — Blessed Slash (lifesteal),
+> Consecrate (Weaken), Blessing (Might + Haste), Avatar of Light (heal, IronSkin, Blur, Regeneration); rows in
+> the Abilities v2 catalogue.
 
 ## Summary
 
@@ -56,10 +79,10 @@ different sprite.
 these abilities (`Assets/SO/Skill/{Archer,Mage}/Ability/*`, all with 8-direction × 3-state animator
 overrides). This GDD keeps those names and their slot bindings from `Archer.asset` / `Mage.asset`:
 
-| Class | Primary (`1`) | Secondary (`2`) | Utility (`3`) | Ultimate (`4`) | Unbound shell |
+| Class | Primary (`1`) | Secondary (`2`) | Utility (`3`) | Ultimate (`4`) | Unbound |
 |---|---|---|---|---|---|
-| Archer | Hawk Eye | Kick-back Trap | Volley | Rain Arrows | Piercing Shot (see Open Questions) |
-| Mage | Fireball | Chain Lightning | Frost Nova | Meteor | — |
+| Archer | Hawk Eye | Kick-back Trap | Volley | Piercing Shot (since 2026-12-03, DEC-007) | Rain Arrows |
+| Mage | Fireball | Chain Lightning (Thunderbolt) | Frost Nova (Frozen) | Meteor | — |
 
 ---
 
@@ -505,10 +528,10 @@ Boss — PaladinBasic 254 / 181, Archer 362 / 215, Mage 285 / 162. Other rows un
 
 | System | Direction | Hard / soft | Interface | GDD |
 |---|---|---|---|---|
-| Abilities v2 (composition) | this depends on it | Hard | Ability definition: activation type, cooldown, costs, max hold time, effect list, animator override; phase timeline | **None — undesigned** (systems index row 25) |
+| Abilities v2 (composition) | this depends on it | Hard | Ability definition: activation type, cooldown, costs, max hold time, effect list, animator override; phase timeline | `abilities-v2-system.md` |
 | Stat System | this depends on it | Hard | Reads `PhysicalDamage`, `MagicDamage`, `Mana`, `ManaRegen`, `MoveSpeed` | `stat-system.md` |
 | Damage & Health | this depends on it | Hard | `TakeDamage(float, Vector2)`; mitigation rule; **True** damage needs a bypass path | `character-system.md` |
-| Status effects (slow/root/freeze/stun/knockback/burn) | this depends on it | Hard | Apply / refresh / expire per *States and Transitions* | **None** — defined provisionally here |
+| Status effects (slow/root/freeze/stun/knockback/burn) | this depends on it | Hard | Apply / refresh / expire per *States and Transitions*; as built: the status registry in `EffectReceiverBase` (B6) | `abilities-v2-system.md` (B6, AB-E13 / AB-E14) |
 | Input System | this depends on it | Hard | Keys `1`–`4` press/hold/release, cursor, Dash | in `character-system.md` |
 | Animation System | this depends on it | Hard | 8-dir × 3-state clips per ability (authored for all 8) | `animation-system.md` |
 | Enemy AI | depends on this | Hard | Must honour the status effects above | in `character-system.md` |
