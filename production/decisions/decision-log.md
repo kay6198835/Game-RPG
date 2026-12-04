@@ -12,17 +12,7 @@ Migration: open bug-inbox notes marked "Needs owner" are proposed as `decision` 
 
 ## Open
 
-### DEC-007 — 4th Archer skill
-
-| Field | Value |
-|---|---|
-| Raised | 2026-12-01 by owner (source: personal note 2026-12-01 §7; approval item A20261201-12) |
-| Decider | Owner (as GD) |
-| Options | A: Barbed Arrow (projectile + Bleed tick, existing effect types) · B: Disengage Shot (back-dash + Blind arrow, movement inside an ability) · C: Mark & Execute (HuntersMark, bonus damage on a marked target, needs a new condition) |
-| Due | 2026-12-08 |
-| Status | Decided by the owner 2026-12-03 — the 4th skill is chosen and in implementation (S25-F1); its name is recorded from the next dev report. *Was:* Open — carried 2026-12-02 |
-| Outcome | — |
-| Follow-up | `class-abilities-archer-mage.md`, Abilities v2 AB-K1 table (A20261201-22) |
+_None._
 
 ## Decided
 
@@ -35,7 +25,7 @@ Migration: open bug-inbox notes marked "Needs owner" are proposed as `decision` 
 | Options | Recorded as decided in the 2026-12-02 check session (items A2, A3 / N8, A7, R1, R3) |
 | Due | — |
 | Status | Decided |
-| Outcome | Dash power is the constant `DASH_POWER` 2.5 × MoveSpeed (≈ 1.33 u at MoveSpeed 3.2), so Root (MoveSpeed 0) blocks the distance. The dash moves between the OnAction and OffAction animation events and exits only on `AnimationEnd`. R1: death during a dash is applied after the dash ends (≤ 0.4 s late), accepted until the demo. R3: the redundant `IsDash` branch in `PlayerBasicState` stays. A7: no null checks between core components (permanent; a missing component is a setup bug). A2: final `DASH_POWER` value in the stat balance pass — 2026-12-03 |
+| Outcome | Dash power is the constant `DASH_POWER` 2.5 × MoveSpeed (≈ 1.33 u at MoveSpeed 3.2), so Root (MoveSpeed 0) blocks the distance. The dash moves between the OnAction and OffAction animation events and exits only on `AnimationEnd`. R1: death during a dash is applied after the dash ends (≤ 0.4 s late), accepted until the demo. R3: the redundant `IsDash` branch in `PlayerBasicState` stays — **amended 2026-12-04** (A20261203-2, option B): since DEC-013 that branch (`PlayerBasicState.cs:78`) must also check `playerMovement.CanDash`, so both dash entry points obey the cooldown / Root / lock rules (BUG-139). A7: no null checks between core components (permanent; a missing component is a setup bug). A2: final `DASH_POWER` value in the stat balance pass — 2026-12-03 |
 | Follow-up | A20261202-14 (character-system GDD dash section), A2 balance pass (Sprint 26) |
 
 ### DEC-009 — Room spawn failures and room set
@@ -97,6 +87,54 @@ Migration: open bug-inbox notes marked "Needs owner" are proposed as `decision` 
 | Status | Decided |
 | Outcome | (a) yes — a dash cooldown is added; its value is set in the stat balance pass (A2). (b) yes — a rooted player cannot start a dash (no i-frames while rooted). (c) yes — a stunned / locked player cannot start a dash — 2026-12-03 |
 | Follow-up | Done 2026-12-03: `PlayerMovement.CanDash` (no lock, MoveSpeed > 0, cooldown) gates `PlayerBasicState`; `DASH_COOLDOWN` 0.5 s placeholder (`3cbb1ebb`, merged into `sprint-25` `e0b4dfa5`); GDD dash section (A20261202-14); QA-PLY-07 / -10 (`5d9058f7`) |
+
+### DEC-007 — 4th Archer skill
+
+| Field | Value |
+|---|---|
+| Raised | 2026-12-01 by owner (source: personal note 2026-12-01 §7; approval item A20261201-12) |
+| Decider | Owner (as GD) |
+| Options | A: Barbed Arrow (projectile + Bleed tick, existing effect types) · B: Disengage Shot (back-dash + Blind arrow, movement inside an ability) · C: Mark & Execute (HuntersMark, bonus damage on a marked target, needs a new condition) |
+| Due | 2026-12-08 |
+| Status | Decided |
+| Outcome | None of A / B / C. The Archer binds four abilities: Hawk Eye, Kick-back Trap, Volley and **Piercing Shot** on key 4 (`Slot: 3`), which replaces Rain Arrows (`a68c0873`). The 4th-skill task is dropped from S25-F1 — 2026-12-04 (approval item A20261203-5) |
+| Follow-up | `class-abilities-archer-mage.md` (A20261203-16), Abilities v2 catalogue + AB-K1 / `(GDD)` folder cleanup (A20261203-15, carried A20261201-22) |
+
+### DEC-014 — Stun producer for the DEC-013 (c) dash rule
+
+| Field | Value |
+|---|---|
+| Raised | 2026-12-04 by gdpm (source: NOTE-20261204-2; 02 §4 Q2 of 2026-12-03; approval item A20261203-3) |
+| Decider | Owner (as GD) |
+| Options | A: add `Lock` / `Unlock` on a Stun status in `EffectReceiverBase` now (≈0.1d, Sprint 26) · B: record DEC-013 (c) as not applicable until a Stun ability exists |
+| Due | — |
+| Status | Decided |
+| Outcome | B: no demo kit authors Stun and nothing calls `IMovement.Lock()`, so DEC-013 (c) is not applicable until the first Stun ability is built; the producer is built with that ability. QA tests Root and a direct `IMovement.Lock()` only — 2026-12-04 |
+| Follow-up | `character-system.md` dash section Stun note (A20261203-18); NOTE-20261204-2 resolved by this decision |
+
+### DEC-015 — `StatusType` on per-time vital effects
+
+| Field | Value |
+|---|---|
+| Raised | 2026-12-04 by owner (source: personal note 2026-12-03 §7; 02 §4 Q3; approval item A20261203-4) |
+| Decider | Owner (as GD / Dev) |
+| Options | A: keep `OnValidate` forcing `StatusType.None` · B: allow a `StatusType` on per-time effects (`RecoveryReductionPerTimeForDuration`: Burn, ManaBurn, Bleed, Regeneration); instant effects stay None · C: allow on all stat effects |
+| Due | — |
+| Status | Decided |
+| Outcome | B: per-time vital effects may carry a `StatusType` (they are statuses in the kit specs and the HUD status icons need one); instant effects keep None (AB-E13) — 2026-12-04 |
+| Follow-up | Dev: remove the forced None in `RecoveryReductionPerTimeForDuration.OnValidate` (`:22-23`) and restore the status on the authored assets (Sprint 26 backlog); GDD AB-E13 (A20261203-17) |
+
+### DEC-016 — Which runner copy the night QA run uses
+
+| Field | Value |
+|---|---|
+| Raised | 2026-12-04 by qa (source: NOTE-20261204-5; 04 §7 of 2026-12-03; approval item A20261203-24) |
+| Decider | Owner (as PM / Dev) |
+| Options | A: always run the QA-branch copy of `run-weekly.ps1` · B: merge the QA branch into the owner branch before each run · C: keep the owner-branch copy |
+| Due | — |
+| Status | Decided |
+| Outcome | B: the QA branch (`qa/weekly-automation`) is merged into the owner's working branch before each run, so the runner and `Assets/QA` fixes the QA stage made reach the copy that runs — 2026-12-04 |
+| Follow-up | `/pm-daily` S3b: merge `origin/qa/weekly-automation` into the owner branch before the run (skill edit, owner — `.claude/skills/pm-daily/SKILL.md`); then re-test the visible-window change `5d9058f7` against NOTE-20261203-6; NOTE-20261204-3 (local-only QA merge, push rejected) to the QA backlog |
 
 ### DEC-001 — Bug status lifecycle: does "Fixed" need runtime confirmation before "Closed"?
 

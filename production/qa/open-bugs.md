@@ -8,18 +8,16 @@
 |---|---|---|---|
 | [BUG-087](bugs/BUG-087.md) | S1 | PARTIAL | `ON_PLAYER_DEATH` has zero subscribers and no `GameManager` exists — player death is a permanent hard lock with no recovery path |
 | [BUG-092](bugs/BUG-092.md) | S1 | PARTIAL | `RecoveryReductionPerTimeForDuration` does not compile — `perTime` was deleted but is still used |
-| [BUG-096](bugs/BUG-096.md) | S1 | OPEN | Rooms with no `Tile_Spawn_Enemy` marker never open their doors — the player is locked in (fix `40d2c79` reverted by `ac13ee4`) |
 | [BUG-108](bugs/BUG-108.md) | S1 | PARTIAL | `CharacterData` dropped its `[FormerlySerializedAs]` attributes — the five `Enemy - Knight*` `EntityData` assets still store `statsSO` / ` |
-| [BUG-122](bugs/BUG-122.md) | S1 | PARTIAL | `PlayerDeathState` emits `ON_PLAYER_DEATH` only on `StatusAnimation.EndRangeTrigger`, but every Paladin Die clip carries only `AnimationOnAc |
 | [BUG-065](bugs/BUG-065.md) | S2 | OPEN | `PlayerDeathState` no longer stops `PlayerMovement` — CLAUDE.md's BUG-044 "FIXED" claim is stale against current source |
 | [BUG-072](bugs/BUG-072.md) | S2 | OPEN | Summon-type ability damage (`SpawnSummonEffect.SummonExecute`) has no target resolution — uses `Services.NegativeReceiver`, which is null  |
 | [BUG-083](bugs/BUG-083.md) | S2 | OPEN | `AbilityContext.HoldTime` / `.HoldRatio` are always `0f` — every charge-scaling effect is dead on arrival |
-| [BUG-086](bugs/BUG-086.md) | S2 | OPEN | `PlayerDeathState.LogicUpdate()` re-emits `ON_PLAYER_DEATH` every frame — the event fires unbounded, not once |
 | [BUG-095](bugs/BUG-095.md) | S2 | PARTIAL | `Arrow.prefab` has no projectile script or collider — ranged attacks spawn inert sprites that never move, hit or despawn |
 | [BUG-110](bugs/BUG-110.md) | S2 | OPEN | Player weapon drop / floor pickup never updates `WeaponHolderBase.weapon` and never injects the picked-up weapon — a dropped weapon keeps  |
 | [BUG-113](bugs/BUG-113.md) | S2 | OPEN | "Max stat" has two meanings — `BaseStatsSO.GetStatValue()` returns `AdjustedValue` (no equipment, no modifiers) while vitals are seeded fr |
 | [BUG-114](bugs/BUG-114.md) | S2 | OPEN | `VitalStatsBase` snapshots all 17 stats once in `Reborn()` — stat buffs / debuffs never reach weapon damage, crit or move speed until the  |
 | [BUG-120](bugs/BUG-120.md) | S2 | PARTIAL | Item stat-modifier effects apply nothing — `StatModifierEffect.Apply()` only resolves the receiver, both concrete menus point at `abstract |
+| [BUG-139](bugs/BUG-139.md) | S2 | OPEN | Second dash branch in `PlayerBasicState.LogicUpdate()` skips `CanDash`, so dash cooldown / Root / lock never block the dash |
 | [BUG-052](bugs/BUG-052.md) | S3 | OPEN | Three live subsystems (`Character/Base/`, `Pathfinding/`, `Poolable/`) are undocumented — missing from CLAUDE.md Repository Layout and bac |
 | [BUG-068](bugs/BUG-068.md) | S3 | OPEN | `AbilityHolder.GetAbility()` dereferences `currentAbility.Definition` with no null check — NRE on any unbound `AbilitySlot` |
 | [BUG-079](bugs/BUG-079.md) | S3 | OPEN | `AbilityInstance` never leaves `AbilityState.Exit` — `Exit()` is an empty method with its only statement commented out |
@@ -40,3 +38,4 @@
 | [BUG-132](bugs/BUG-132.md) | S4 | OPEN | Droppable item `Test.asset` has an empty `ItemName` and no `ItemSprite` — it drops as an invisible, nameless object that still gives STR + |
 | [BUG-133](bugs/BUG-133.md) | S4 | OPEN | New hit knockback pushes the victim toward the attacker — `CharacterInputBase.OnTakeDamage()` passes `hitDirectionVector` (attacker minus  |
 | [BUG-134](bugs/BUG-134.md) | S4 | OPEN | `EntityMoveState` wander timer is a field that `Enter()` never resets and a hard-coded `10` — authored `MoveDurationTime` is computed but  |
+| [BUG-140](bugs/BUG-140.md) | S4 | OPEN | Stat-effect `OnValidate` converts non-vital rows to HP but logs the wrong text, names the wrong class and never saves the change |
