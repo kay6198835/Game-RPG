@@ -19,8 +19,6 @@ public class RecoveryReductionPerTimeForDuration : StatsEffectBase
                 Debug.LogWarning($"[{name}] ModifierCurrentStatsEffect has a modifier for {modifier.TargetStatType}, which is not a VitalStatType. This modifier will be ignored.", this);
             }
         }
-        statusType = StatusType.None;
-        statusStatsEffect = null;
     }
     protected override void ApplyImpact(IEffectReceiver effectReceiver, StatModifierGroup statModifierGroup, AbilityContext context)
     {

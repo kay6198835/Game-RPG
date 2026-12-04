@@ -15,6 +15,7 @@ public struct StatusRequest
     public ScriptableObject Effect;
     public StatusType StatusType;
     /// <summary>Held on the StatSheet for the whole duration (buff / debuff). Null = none.</summary>
+    public Sprite Icon;
     public StatModifierGroup MaxModifiers;
     /// <summary>Applied to the current vitals every TickInterval (DoT / HoT). Null = no tick.</summary>
     public StatModifierGroup TickModifiers;
@@ -31,6 +32,7 @@ public class ActiveStatus
     public object Source;                    // AbilityInstance, or new object() when there is none
     public ScriptableObject Effect;          // effect asset
     public StatusType Type;
+    public Sprite Icon;  // held on the StatSheet for the whole duration (buff / debuff)
     public StatModifierGroup MaxModifiers;
     public StatModifierGroup TickModifiers;
     public float Duration;

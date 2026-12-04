@@ -9,6 +9,7 @@ public class StatusStatsEffect : ScriptableObject
 [Serializable]
 public class StatusStats{
     public StatusType statusType;
+    public Sprite Icon;
     public List<StatType> statType;
 }
 

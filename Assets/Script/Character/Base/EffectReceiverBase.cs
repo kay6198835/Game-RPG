@@ -102,6 +102,7 @@ public class EffectReceiverBase<TCore> : CoreComponentBase<TCore>, IEffectReceiv
     // One list, one Update. The ActiveStatus itself is the modifier source, so removing it never touches
     // another source (weapon, item, another status).
     private readonly List<ActiveStatus> _statuses = new();
+    public IReadOnlyList<ActiveStatus> ActiveStatuses => _statuses;
 
     public void ApplyStatus(StatusRequest request)
     {
@@ -128,6 +129,7 @@ public class EffectReceiverBase<TCore> : CoreComponentBase<TCore>, IEffectReceiv
             Source = source,
             Effect = request.Effect,
             Type = request.StatusType,
+            Icon = request.Icon,
             MaxModifiers = request.MaxModifiers,
             TickModifiers = request.TickModifiers,
             Duration = request.Duration,
@@ -168,8 +170,7 @@ public class EffectReceiverBase<TCore> : CoreComponentBase<TCore>, IEffectReceiv
 
     private void RemoveStatusAt(int index)
     {
-        ActiveStatus s = _statuses[index];
-        if (s.MaxModifiers != null) statHandler?.RemoveModifiersFromSource(s);
+        if (_statuses[index].MaxModifiers != null) statHandler?.RemoveModifiersFromSource(_statuses[index]);
         _statuses.RemoveAt(index);
     }
 

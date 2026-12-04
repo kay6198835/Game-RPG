@@ -11,13 +11,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4b98fd5a8dcd82b469f4a02cd1a9991f, type: 3}
   m_Name: Mage Chain Lightning Mana Burn Effect
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   AbilityName: Mage Chain Lightning Mana Burn Effect
   SubConditions: []
   Costs: []
   recipient: 1
-  statusType: 15
-  statusStatsEffect: {fileID: 11400000, guid: 813b6c7c0c915cd4e868bbae1d93d26d, type: 2}
+  statusType: 0
+  statusStatsEffect: {fileID: 0}
   statModifier:
     GetStatsModifiers:
     - TargetStatType: 101

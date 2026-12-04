@@ -4,6 +4,7 @@ using UnityEngine;
 public abstract class StatsEffectBase : PayloadEffectBase
 {
     [field: SerializeField] protected StatusType statusType;
+    [field: SerializeField] protected Sprite statusIcon;
     [field: SerializeField] protected StatusStatsEffect statusStatsEffect;
     [field: SerializeField] protected StatModifierGroup statModifier;
 
@@ -94,6 +95,7 @@ public abstract class StatsEffectBase : PayloadEffectBase
         }
 
         statModifier = new StatModifierGroup(rebuilt);
+        statusIcon = entry.Icon;
         UnityEditor.EditorUtility.SetDirty(this);
     }
 #endif
