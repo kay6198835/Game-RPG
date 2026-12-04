@@ -4,6 +4,10 @@ Change log for [`design/gdd/abilities-v2-system.md`](../abilities-v2-system.md).
 this file records **when** it changed, **what** changed (**from → to**) and **why**. Newest first.
 Append entries by hand (template in `docs/systems/README.md`).
 
+## 2026-12-04 — daily-review A20261203-15 / -17: as-built kits, AB-K1 / AB-K2 retired, AB-E13 per-time exception
+- Ability Catalogue "as authored on `origin/sprint-22`" (Paladin test values, Archer / Mage shells) → the three as-built kits of 2026-12-03 (`e6177483`, `a68c0873`, `f9b5ad78`, `b99ac826`) with cost, cooldown, delivery and payloads; known gaps listed (AttackSpeed, player Defense, Evasion, `pierceCount` unread). AB-K1, AB-K2, EC-23 and AC-46 retired; the `(GDD)` assets listed for cleanup (A20261201-22). Archer key 4 = Piercing Shot (DEC-007 closed).
+- AB-E13: per-time vital effects may carry a `StatusType` (DEC-015 = B); the `RecoveryReductionPerTimeForDuration` row notes it. Code still forces None (Dev change pending). Owner approval 2026-12-04.
+
 ## 2026-12-02 — AB-E17 wording aligned with AB-E5
 - AB-E17: "Its Payloads use `Recipient = Target` like any other" → "Its Payloads apply to `ctx.Target` — at that moment the caster — like any other Payload (AB-E5)". No behaviour change. Owner request 2026-12-02.
 

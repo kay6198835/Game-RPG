@@ -17,7 +17,7 @@ verified-by: Kiet (design direction decided 2026-10-20; code facts read from bra
 > - **D9:** coin buys stats at the bonfire; **no shop** for the demo.
 > - **E-2:** `ItemEffectDefinitionSO.ResourceType` and the `ResourceType` enum are deleted (no reader). Assets
 >   still carrying a `ResourceType:` key lose it on their next save.
-> - **D8:** `PlatiumOre 0-5.asset` deleted (no reference).
+> - **D8:** `PlatiumOre 0-5.asset` deleted (no reference — guid sweep of the deleted metas: 0 hits, 2026-12-04).
 > - **D6:** a dropped item tweens from scale 0 to `ItemSpawner.dropScale` (5).
 > - **D7:** `ItemSpawner.CheckRate()` stays a stub (always `true`); revisit later.
 > - **E-5:** an item placed by hand without `SetDataItem()` is a setup error, not a bug — drops always go

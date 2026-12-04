@@ -23,7 +23,8 @@ verified-by: Kiet
 > - **B3:** there are no Puzzle or Secret rooms.
 > - **N7:** bonfires go in upgrade rooms (the only place the stats panel opens, DEC-002); the Start-room
 >   bonfire is for testing only.
-> - BUG-096 is re-scoped to the B1 log change plus the owner's manual door check (QA-MAP-11).
+> - BUG-096 (re-scoped to the B1 log change) is **FIXED (STATIC) in `3cbb1ebb`** (daily-review 2026-12-04,
+>   A20261203-9); it closes after the owner's manual door check (QA-MAP-11).
 
 > **Re-synced 2026-10-10 against `sprint-18` `617bb2bb` (doc-truth pass) — event rename only.**
 > `221d54be` (merged into `sprint-18` by `42a81260`) renamed `EventID.ON_CLEAR_ENEMY` to **`ON_OPEN_DOOR`**,

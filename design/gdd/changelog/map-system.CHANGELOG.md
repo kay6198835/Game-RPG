@@ -7,6 +7,9 @@ Built 2026-10-05 from `git log --follow` and the per-document trail in `docs/CHA
 Where neither source states a reason, the entry says so instead of guessing. From 2026-10-05 on,
 append entries by hand (template in `docs/systems/README.md`).
 
+## 2026-12-04 — daily-review A20261203-21: BUG-096 FIXED (STATIC)
+- Door-rule banner: "BUG-096 is re-scoped to the B1 log change plus the owner's manual door check" → BUG-096 FIXED (STATIC) in `3cbb1ebb`, closes after QA-MAP-11. Owner approval 2026-12-04.
+
 ## 2026-11-28 — Bug #15 fixed in code (doc-sync --auto)
 - **Commit:** `7a41d7c4` (2026-11-24, `sprint-24`); docs re-synced on `pm/doc-sync-2026-11-28`.
 - **Changed:** Room Loading paragraph, Edge Cases "Standalone Player build" row, Acceptance Criteria Bug #15 line.

@@ -98,7 +98,12 @@ when to use a skill.
   2026-12-03: no max-duration fallback).
 - Death is checked before Dash in `PlayerBasicState`, but the dash itself does not check `IsDeath`: a lethal hit
   mid-dash is applied when the dash ends, at most ≈ 0.4 s later (R1, accepted risk).
-- Root (MoveSpeed 0) and Stun (any `IMovement.Lock`) block the dash input (DEC-013 b / c).
+- Root (MoveSpeed 0) and Stun (any `IMovement.Lock`) block the dash input (DEC-013 b / c). **Both dash entry
+  points** in `PlayerBasicState` must test `PlayerMovement.CanDash`: the first branch (`:37`, `3cbb1ebb`) and the
+  second `else if (IsDash)` branch at the end of the input chain (`:78`, kept under DEC-008 R3, amended
+  2026-12-04). *Code today: `:78` has no `CanDash` test, so the rules have no effect in play — BUG-139 (S2).*
+- **Stun (DEC-014, 2026-12-04):** no ability authors a Stun and nothing calls `IMovement.Lock()` yet, so the Stun
+  half of DEC-013 (c) is not applicable until the first Stun ability exists; that ability brings the producer.
 - A dash cooldown (`DASH_COOLDOWN`) starts when the dash is entered (DEC-013 a).
 - `Exit()` re-enables the hurtbox and stops the body.
 
@@ -214,7 +219,7 @@ pushDisplacement = 0  when the victim is a boss, or when the hit is lethal
 | Enemy loses target mid-chase | ✅ **RESOLVED** — `EntityMoveState.LogicUpdate()` now opens with `if (!entityInput.TargetTransform)` and falls back to a 10s timeout → `IdleState` (`EntityMoveState.cs:24-33`) | Guard at top of `LogicUpdate()` — done |
 | Player health ≤ 0 | **[PARTIAL]** `NegativeReciver.TakeDamage()` guards at zero and emits `ON_PLAYER_DEATH` (the event now exists in `EventID`). Still missing: it writes its own `currentHealth`, never `PlayerData.currentHealth`; `PlayerDeathState.LogicUpdate()` is commented out and the state is never constructed in `Player.Awake()` (BUG-044); no `GameManager` exists, so `PlayerData.Reborn()` has no caller | Write through to `PlayerData`; construct and restore `PlayerDeathState`; add a `GameManager` that calls `Reborn()` and reloads `StartScene` |
 | Entity health ≤ 0 | ✅ **RESOLVED (re-synced 2026-10-09)** — damage now routes `EntityNegativeReciver` → `EntityVitalStats` (one current-HP store, BUG-053 FIXED), and `EntityBasicState` reads it. *Was:* ✅ transition implemented (`EntityBasicState.cs:30-34`) but **unreachable**: it reads `entity.Data.StatsSO.Health`, which nothing decrements. Damage lands on `EntityNegativeReciver.currentHealth` instead — two disconnected stores, so enemies cannot die (TD-036) | One health store, owned by `EntityStatsSO` and written through the Core hub |
-| `EntityDeathState` called | ✅ **RESOLVED** — extends `EntityBasicState`, constructed in `Entity.LoadState()`, emits `ON_ENEMY_DEATH` on `EndRangeTrigger` (`EntityDeathState.cs:1,13-19`) | — |
+| `EntityDeathState` called | ✅ **RESOLVED (re-synced 2026-12-04, `071a405f`)** — `EntityDeathState : EntityState`, constructed in `Entity.LoadState()`; emits `ON_ENEMY_DEATH` **once**, on the death clip's `OnActivate` (`AnimationOnAction`), then clears `Status`; no `StopMove` in `Enter()` (the previous state's exit stops the body). `PlayerDeathState : PlayerState` likewise emits `ON_PLAYER_DEATH` once on `AnimationOnAction` (BUG-086 / BUG-122 FIXED (STATIC)). *Was:* extends `EntityBasicState`, emits on `EndRangeTrigger` | — |
 | `EntityStatsSO.ModifiersAmor` read | ✅ **RESOLVED (re-synced 2026-10-09)** — `EntityStatsSO.cs` was deleted (`b0512f4`); entities use `EnemyStatSO : BaseStatsSO` (NEW-2 FIXED). *Was:* **[BUG — still open, 12 weeks]** getter is `get => ModifiersAmor;` and the setter also reads and writes itself → `StackOverflowException`, which is uncatchable and kills the Editor rather than logging. Latent only because armour is not applied in the damage formula yet (`EntityStatsSO.cs:45-56`, TD-011) | Fix getter/setter to use the lowercase `modifiersAmor` field |
 | Skill used without weapon | `AbilityHolder` may invoke skill while `WeaponHolder.Weapon == null` — unchecked | `PlayerBasicState` should gate skill check on `WeaponHolder.Weapon != null` |
 | Enemy attack at edge of chase range | Possible: entity attacks at range 10f then exits attack but re-enters immediately | `rangeCheckAttack` must be ≤ chase range; gate checked each frame |

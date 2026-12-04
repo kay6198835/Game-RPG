@@ -7,6 +7,10 @@ Built 2026-10-05 from `git log --follow` and the per-document trail in `docs/CHA
 Where neither source states a reason, the entry says so instead of guessing. From 2026-10-05 on,
 append entries by hand (template in `docs/systems/README.md`).
 
+## 2026-12-04 — daily-review A20261203-18: dash entry points, Stun note, death states
+- Dash section: both dash entry points must test `CanDash` (DEC-008 R3 amended); the `:78` branch has no test today (BUG-139). Stun block not applicable until a Stun ability exists (DEC-014 = B).
+- Edge case "`EntityDeathState` called": `EntityBasicState` / `EndRangeTrigger` → `EntityState`, emit once on `OnActivate`, `Status` cleared; `PlayerDeathState` emits once on `AnimationOnAction` (`071a405f`). Owner approval 2026-12-04.
+
 ## 2026-12-02 — daily-review A20261201-6: hit knockback rule
 - Damage Rule gains a Knockback subsection: owned by the shared hurtbox (`NegativeReceiverBase.OnDamaged`), player and enemies; push = victim − attacker (away); hurt animation faces the attacker (separate vector); 0.3 u over 0.1 s tuning knob; bosses not pushed; no push on a lethal hit. State tables, Formulas, Edge Cases, Tuning Knobs and AC updated. Owner approval 2026-12-02. Code: BUG-133 open, push not effective yet.
 

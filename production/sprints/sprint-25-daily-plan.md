@@ -11,7 +11,13 @@
 
 ## Status Verdict
 
-**SLIPPED (day 4, 2026-12-03 — `/daily-review` of report 2026-12-02).** Must: S25-11 ✅ (BUG-137 Closed,
+**SLIPPED (day 5, 2026-12-04 — `/daily-review` of report 2026-12-03).** Last sprint day. Must: S25-03 🟡 (death
+re-entry fixed in `071a405f`, BUG-086 / BUG-122 FIXED (STATIC); DEC-004 despawn not wired, BUG-065 slide and
+BUG-087 restart without evidence). S25-F1 ✅ but over cap (≈1.1d / 0.75d: Mage, Archer, Paladin kits). New S2
+BUG-139 (dash `:78` skips `CanDash`). QA `20261204-0227` PARTIAL (night hang after SYSTEMS, NOTE-20261203-6).
+Scope check FAIL (+40 % items, ≈+52 % effort). Evidence: COMPILED + STATIC + partial RUNTIME (STATIC / SYSTEMS).
+
+*Previous verdict:* **SLIPPED (day 4, 2026-12-03 — `/daily-review` of report 2026-12-02).** Must: S25-11 ✅ (BUG-137 Closed,
 RUNTIME), S25-04 ✅ (BUG-130 Closed, RUNTIME `20261203-1200`); S25-03 still untouched (Thu first). Off-plan
 Wed ≈0.3d (stat rename / E-4 / migration); scope check FAIL +33 %. Thu: owner decisions of 2026-12-02
 implemented (`3cbb1ebb`) and QA cases written (`5d9058f7`) — both off-plan, approved in review.
@@ -28,8 +34,8 @@ COMPILED + STATIC.
 |--------|------|------|-----------|
 | Must Have (incl. Sat playtest 0.1d, + S25-11 0.05d) | 0.7d | ~0.35d (S25-02 ✅, S25-11 ✅, S25-04 ✅) | ~0.35d (S25-03, playtest) |
 | Should Have (+ S25-10, S25-12, S25-13) | 1.15d | ~0.3d (S25-10 🟡 wiring, S25-13 ✅ ITEM rewrite + dash cases) | ~0.85d |
-| Feature story S25-F1 (capped) | 0.75d | ~0.5d (Archer kit WIP, `e4c73b45`) | ≤0.25d |
-| Off-plan | — | ~0.4d (Tue: BUG-133, BUG-132, repo cleanup) | — |
+| Feature story S25-F1 (capped) | 0.75d | ≈1.1d (Mage / Archer / Paladin kits, `e6177483`, `a68c0873`, `f9b5ad78`, `b99ac826`) — over cap, stopped (owner Q6 = A) | 0 |
+| Off-plan | — | ≈1.0d (Tue ≈0.4d BUG-133 / BUG-132 / cleanup; Wed ≈0.3d stat rename; Thu ≈0.32d `3cbb1ebb`, `071a405f`, art) | — |
 | Buffer | 1.0d | 0.5d used by S25-10 / -11 / -12 / -13 + off-plan | ~0.1d |
 
 ---
@@ -81,13 +87,20 @@ COMPILED + STATIC.
 ### Thu 2026-12-03 — Owner feature + restart design
 | Task | Est. | Status | Why now |
 |------|------|--------|---------|
-| S25-03 BUG-122 remainder + BUG-086 + BUG-065 | 0.2d | ⬜ (**first**, carried from Tue / Wed) | Must, untouched for 3 days |
-| S25-F1 Ability animation / trap / spawn-effect work, own commits | ≤0.75d | 🟡 (Archer 4th skill chosen, DEC-007, in progress) | Declared feature; only after the Must items above |
+| S25-03 BUG-122 remainder + BUG-086 + BUG-065 | 0.2d | 🟡 (`071a405f`: death states emit once, no re-entry — BUG-086 / BUG-122 FIXED (STATIC); DEC-004 despawn and BUG-065 left) | Must, untouched for 3 days |
+| S25-F1 Ability animation / trap / spawn-effect work, own commits | ≤0.75d | ✅ over cap (≈1.1d): Mage, Archer, Paladin kits; DEC-007 closed (Piercing Shot on key 4); Hawk Eye per-direction sheets and Volley direction check → Sprint 26 (owner Q6 = A) | Declared feature; only after the Must items above |
 | S25-07 BUG-087 design note | 0.3d | ⬜ | Death reaches Game Over after S25-03; restart path undefined for 10 sprints |
 
 ### Fri 2026-12-04 — Cleanup + buffer
+
+> Friday scope (02 §4 Q4 of 2026-12-03) is **not decided yet** by the owner. Recommended: only the first three
+> rows, everything else to Sprint 26. Rows below the line keep their old plan until the owner decides.
+
 | Task | Est. | Status | Why now |
 |------|------|--------|---------|
+| BUG-139 add `CanDash` at `PlayerBasicState.cs:78` (DEC-008 R3 amended, option B) | 0.02d | ⬜ | S2: DEC-013 dash rules have no effect in play |
+| S25-03 remainder: DEC-004 despawn on `ON_PLAYER_DEATH` (`PlayerManager.Enable()` has no caller), BUG-065 slide check | 0.1d | ⬜ | Must, 20th carry for BUG-065 |
+| Attended QA run (Editor closed, screen unlocked, QA-branch runner, `-Deep PLY,VIT,ABL,ENT,ITEM -NoSprintMerge`) after the two rows above (A20261203-25, owner Q7 = B) | 0.1d | ⬜ | 9 claimed fixes NOT RUN; DEC-001 closures need RUNTIME |
 | S25-08 BUG-096 remainder | 0.15d | 🟡 re-scoped (B1 `LogError` in `3cbb1ebb`; owner manual door check QA-MAP-11 left) | S1 soft lock in marker-less rooms |
 | S25-05 BUG-127 | 0.05d | ⬜ | Ranged basic attack barely reaches |
 | S25-06 One-liners | 0.15d | ⬜ | Carried 7–10 weeks |
@@ -110,7 +123,8 @@ COMPILED + STATIC.
 - Automated runner SKIPS while the Unity Editor is open (2026-11-28) — close it before the run.
 - Large mixed asset + code commits — keep S25-F1 asset commits free of `.cs` (breached by `e4c73b45`, 2026-12-01).
 - Needs-owner notes resolved 2026-12-02 (DEC-002 … DEC-006). Open decision: DEC-007 (4th Archer skill).
-- Mage / Archer abilities are owner-accepted WIP until the owner reports the 4 abilities done (QA does not report them).
+- ~~Mage / Archer abilities are owner-accepted WIP~~ — hold ended 2026-12-04 (A20261203-22): QA reports all classes.
+- Night QA runs hang after SYSTEMS (NOTE-20261203-6, 3 nights of 3); runtime evidence comes from attended runs until fixed. DEC-016 = B: merge the QA branch into the owner branch before each run.
 - `gh` unavailable — draft PR not opened.
 
 ---
@@ -155,3 +169,15 @@ _(appended by `/daily-standup`)_
 - Sprint 26 backlog: A2 stat balance pass (dash power / cooldown, knockback 0.3 u + boss immunity, Paladin values,
   potion Mana row), N6 coin level-up, QA-ENT-18 / QA-VIT-17.
 - Verdict: SLIPPED — Must ≈0.35d / 0.7d on day 4; S25-03 first on Thu.
+
+### 2026-12-04 (Fri) — daily-review of report 2026-12-03
+- Thu work (personal note 2026-12-03): Mage / Archer / Paladin kits (S25-F1, over cap), `3cbb1ebb` owner decisions,
+  `071a405f` death states (S25-03 part), Erika buff art, status icon art, Volley dir6 timing (`7e858948`).
+- QA `20261204-0227` PARTIAL: STATIC + SYSTEMS 43 cases (37 PASS / 1 FAIL carried / 4 KNOWN / 1 OBS), EditMode 101/101;
+  gameplay groups NOT RUN (night hang). Runner auto-commit of owner work undone.
+- Bugs: BUG-139 (S2, dash `:78`), BUG-140 (S4, `OnValidate` log); BUG-086, BUG-122, BUG-096 → FIXED (STATIC); BUG-065 stays Open.
+- Decisions: DEC-007 closed, DEC-008 R3 amended (B), DEC-014 B, DEC-015 B, DEC-016 B. Q4 (Friday scope) open.
+- Sprint 26 backlog: S25-07, S25-05 / -06 / -09, Hawk Eye per-direction sheets + Volley direction check, BUG-140,
+  DEC-015 code (`RecoveryReductionPerTimeForDuration.OnValidate` keeps `StatusType`), stale comment
+  `PlayerDisadvantageState.cs:20` (A20261203-20), pm-daily S3b merge of the QA branch (DEC-016, owner skill edit).
+- Verdict: SLIPPED — S25-03 partial on the last sprint day; playtest 32nd carry.
