@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71c343067de33184e9bfce550a8e4826, type: 3}
+  m_Name: Paladin Blessing Rapid Fire Effect
+  m_EditorClassIdentifier: 
+  AbilityName: Paladin Blessing Rapid Fire Effect
+  SubConditions: []
+  Costs: []
+  recipient: 1
+  statusType: 22
+  statusIcon: {fileID: 21300000, guid: 303ac56984ee83042b469f9decdc8b3b, type: 3}
+  statusStatsEffect: {fileID: 11400000, guid: 813b6c7c0c915cd4e868bbae1d93d26d, type: 2}
+  statModifier:
+    GetStatsModifiers:
+    - TargetStatType: 105
+      Type: 200
+      ImpactType: 0
+      Value: 0.2
+  syncedStatusType: 22
+  duration: 8

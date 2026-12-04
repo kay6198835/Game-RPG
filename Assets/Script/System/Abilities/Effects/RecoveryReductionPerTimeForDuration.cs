@@ -32,6 +32,7 @@ public class RecoveryReductionPerTimeForDuration : StatsEffectBase
             TickInterval = perTime,
             Duration = perTime * timeCount,
             Context = context,
+            Icon = statusIcon,
         });
     }
 }

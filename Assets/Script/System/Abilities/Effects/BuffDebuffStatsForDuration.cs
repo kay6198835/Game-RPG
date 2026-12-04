@@ -15,6 +15,7 @@ public class BuffDebuffStatsForDuration : StatsEffectBase
             MaxModifiers = statModifierGroup,
             Duration = duration,
             Context = context,
+            Icon = statusIcon,
         });
     }
 }

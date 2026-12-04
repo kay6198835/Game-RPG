@@ -17,6 +17,7 @@ MonoBehaviour:
   Costs: []
   recipient: 1
   statusType: 12
+  statusIcon: {fileID: 21300000, guid: d43ced80f872a5948ab944646c4a5f23, type: 3}
   statusStatsEffect: {fileID: 11400000, guid: 813b6c7c0c915cd4e868bbae1d93d26d, type: 2}
   statModifier:
     GetStatsModifiers:
@@ -24,9 +25,5 @@ MonoBehaviour:
       Type: 100
       ImpactType: 0
       Value: 15
-    - TargetStatType: 108
-      Type: 200
-      ImpactType: 0
-      Value: 0.1
   syncedStatusType: 12
   duration: 10
