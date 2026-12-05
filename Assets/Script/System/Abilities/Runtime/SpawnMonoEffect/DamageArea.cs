@@ -28,6 +28,5 @@ public class DamageArea : SpawnSummonBase
             _context.Target = _buffer[i];
             base.Execute();
         }
-
     }
 }
