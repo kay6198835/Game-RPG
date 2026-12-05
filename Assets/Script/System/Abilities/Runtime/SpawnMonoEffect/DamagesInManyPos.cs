@@ -8,7 +8,6 @@ public class DamagesInManyPos : SpawnSummonBase
     [SerializeField, Tooltip("Runtime: set bởi SetDir(). Editor: chọn dir để xem gizmo")]
     private int dirIndex;
     private List<ImpactWave> waves;          // mỗi phần tử ứng với 1 frame impact
-    public float arrowRadius = 0.3f;
     public LayerMask enemyMask;
     [SerializeField] private int maxTargetsPerPoint = 16;
 
@@ -55,7 +54,7 @@ public class DamagesInManyPos : SpawnSummonBase
     {
 
         var wave = waves[waveIndex];
-        float radius = wave.radius > 0f ? wave.radius : arrowRadius;
+        float radius = wave.radius > 0f ? wave.radius : 0.3f;
         _hitThisWave.Clear();
         foreach (var p in wave.points)
         {
@@ -70,7 +69,7 @@ public class DamagesInManyPos : SpawnSummonBase
                 // callback and every on-hit SubEffect. Now set-then-invoke like DamageArea; the damage is the
                 // ability's DamageEffect (GDD AB-S7, AB-S11).
                 _context.Target = col;
-                _callback?.Invoke(_context);
+                base.Execute();
             }
         }
     }
@@ -87,7 +86,7 @@ public class DamagesInManyPos : SpawnSummonBase
             var color = w.gizmoColor;
             if (color.a <= 0f) color.a = 1f;
             Gizmos.color = color;
-            float radius = w.radius > 0f ? w.radius : arrowRadius;
+            float radius = w.radius > 0f ? w.radius : 0.3f;
             foreach (var p in w.points)
                 Gizmos.DrawWireSphere(transform.position + (Vector3)p, radius);
         }

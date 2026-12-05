@@ -26,9 +26,8 @@ public class DamageLine : SpawnSummonBase
         spawnRotation = Quaternion.Euler(0, 0, Vector2.SignedAngle(Vector2.left, dir));
 
         Vector2 nearEdgeLocal = new Vector2(lineAreaCollider.offset.x + lineAreaCollider.size.x * 0.5f, lineAreaCollider.offset.y);
-        Vector2 caster = _context.Caster.Transform.position;
         transform.rotation = spawnRotation;
-        transform.position = caster - (Vector2)(spawnRotation * nearEdgeLocal);
+        transform.position = transform.position - (spawnRotation * nearEdgeLocal);
     }
 
     public override void Execute()

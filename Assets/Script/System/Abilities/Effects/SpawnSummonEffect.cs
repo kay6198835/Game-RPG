@@ -4,7 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Game/Abilities/Effects/Spawn Summon Effect")]
 public class SpawnSummonEffect : SpawnEffectBase
 {
-    SpawnPositionType PositionType = SpawnPositionType.Origin;
+    [SerializeField] protected SpawnPositionType PositionType = SpawnPositionType.Origin;
     protected override float Angle(AbilityContext context)
     {
         return 0;
@@ -33,9 +33,9 @@ public class SpawnSummonEffect : SpawnEffectBase
             case SpawnPositionType.Target:
                 return context.TargetPoint;
             case SpawnPositionType.Caster:
-                return context.Origin;
+                return context.Caster.Transform.position;
             default:
-                return context.Origin;
+                return Vector2.zero;
         }
     }
 }
