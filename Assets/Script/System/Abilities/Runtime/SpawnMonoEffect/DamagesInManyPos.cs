@@ -38,6 +38,7 @@ public class DamagesInManyPos : SpawnSummonBase
         dirIndex = index;
         waves = dirsImpactWave[index].waves;
         animator.SetFloat("Dir", index);
+        animator.Update(0f);
     }
 
     // Gọi từ Animation Event (clip RainArrows_dir N), Int = index của wave

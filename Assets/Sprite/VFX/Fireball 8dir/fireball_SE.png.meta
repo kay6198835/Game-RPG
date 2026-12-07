@@ -1,0 +1,906 @@
+fileFormatVersion: 2
+guid: dd1c9854471ba004bb44bfc1c1eda2d9
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fireball_SE_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 540
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56cb00b514430e0d9ff212bbeefd7a48
+      internalID: -1277119168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_1
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 540
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44a812318a54186357170c1358a5f30e
+      internalID: -1214640362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_2
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 540
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33bd858aa7be4bb498daaa9a0f6316bd
+      internalID: 613049397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_3
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 540
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c02b96d3c82261495cb0a2208d0d2ef2
+      internalID: -913163029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_4
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 540
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df54ee54a16b36926af28b0d25c180ad
+      internalID: -1691961932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_5
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 540
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 599dd97776884ed3b58de6d4ad0b6b78
+      internalID: -967433310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 432
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5e4a5d2926f6d1fc4ffd82a0bee867c
+      internalID: -585992259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_7
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 432
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1b997d4fea80d42cd7c8d698a00129b
+      internalID: 1107134775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_8
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 432
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5eff41f81966ecb7dd7b5d7c53b2989c
+      internalID: -339852844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_9
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 432
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3743a63a841bb72ab48db672bc5ed224
+      internalID: -1384652771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_10
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 432
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9294e8b9c5319ff7a62f6dd72e52cec
+      internalID: -1144322124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_11
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 432
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2e30095bd253a977d7648a624988fdf
+      internalID: -914954081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 324
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cca966290a407265e8ef93edf2ec6a8b
+      internalID: 297921847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_13
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 324
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01de4c208678195b78516a7fd18f5920
+      internalID: -823962867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_14
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 324
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 284231ae2e0294f1ea9b88dc957efaee
+      internalID: -270511363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_15
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 324
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5136ef2623e26185e26383eba13885d5
+      internalID: 1053807831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_16
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 324
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e42bd68fb6416f24edc872af3dbbfafa
+      internalID: -1322685992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_17
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 324
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f9901542d6123b396b9a28c1025792d
+      internalID: -84753165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 216
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1778a2528c580008cc6130bad8bc4acb
+      internalID: 752249198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_19
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 216
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 879168f45768be6e0b1324ffa8a21d4d
+      internalID: -1512091679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_20
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 216
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 344544a5203933bb27e674d7cb4cff47
+      internalID: 1979592119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_21
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 216
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e09646fd5b243ade313c2de5dd71b498
+      internalID: 2074471513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_22
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 216
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 372ee792611fc30971e3646f79536be8
+      internalID: 1027005180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_23
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 216
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e6f537aeca370f49eba7118e8002b7b
+      internalID: 1333713594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 108
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0155e02af150ea9da3d64a55a8704d33
+      internalID: 1234769756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_25
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 108
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31d450a85f2a1a2c81c5e620ba8f9ad1
+      internalID: -181607164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_26
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 108
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98db9f5eb0d8c02e2ff71fde9ca2b0e4
+      internalID: 1947554518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_27
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 108
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69f9a19d9f0423ff2fdf9c07d71935a7
+      internalID: -1177698205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_28
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 108
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a92a1859ae653ba5dad31e67cffb2aa9
+      internalID: 1182948872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_29
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 108
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cafc61ed7e6b3e6092c747c81cd9b303
+      internalID: 906477973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8724ff4dedc2c888557954f45bc45770
+      internalID: 2140180213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_31
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 0
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d46c54d0d52c2db1dfe93299278f454a
+      internalID: -1823813833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_32
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 0
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 994182af2d0cdbc51fa0e5b0d2be8e29
+      internalID: 1079174838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_33
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 0
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4231060e601ce96057c5f21d124e05ff
+      internalID: 1944822360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_34
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 0
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffd7b43f304113b8d25fe2c6b6604cee
+      internalID: -762920334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireball_SE_35
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 0
+        width: 92
+        height: 108
+      alignment: 9
+      pivot: {x: 0.6848, y: 0.2778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71803e7acce9aaccc001b8d5b995c00c
+      internalID: -84552081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      fireball_SE_0: -1277119168
+      fireball_SE_1: -1214640362
+      fireball_SE_10: -1144322124
+      fireball_SE_11: -914954081
+      fireball_SE_12: 297921847
+      fireball_SE_13: -823962867
+      fireball_SE_14: -270511363
+      fireball_SE_15: 1053807831
+      fireball_SE_16: -1322685992
+      fireball_SE_17: -84753165
+      fireball_SE_18: 752249198
+      fireball_SE_19: -1512091679
+      fireball_SE_2: 613049397
+      fireball_SE_20: 1979592119
+      fireball_SE_21: 2074471513
+      fireball_SE_22: 1027005180
+      fireball_SE_23: 1333713594
+      fireball_SE_24: 1234769756
+      fireball_SE_25: -181607164
+      fireball_SE_26: 1947554518
+      fireball_SE_27: -1177698205
+      fireball_SE_28: 1182948872
+      fireball_SE_29: 906477973
+      fireball_SE_3: -913163029
+      fireball_SE_30: 2140180213
+      fireball_SE_31: -1823813833
+      fireball_SE_32: 1079174838
+      fireball_SE_33: 1944822360
+      fireball_SE_34: -762920334
+      fireball_SE_35: -84552081
+      fireball_SE_4: -1691961932
+      fireball_SE_5: -967433310
+      fireball_SE_6: -585992259
+      fireball_SE_7: 1107134775
+      fireball_SE_8: -339852844
+      fireball_SE_9: -1384652771
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

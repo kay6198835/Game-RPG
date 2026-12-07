@@ -27,6 +27,6 @@ public class SpawnProjectileEffect : SpawnEffectBase
 
     protected override Vector2 SpawnPos(AbilityContext context)
     {
-        return (Vector2)context.Origin + dir * SpawnOffset;
+        return (Vector2)context.Caster.Transform.position + dir * SpawnOffset;
     }
 }

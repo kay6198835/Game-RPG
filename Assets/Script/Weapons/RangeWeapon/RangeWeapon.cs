@@ -38,7 +38,7 @@ public class RangeWeapon : Weapon, IProjectilePayload
     public override void OnAttackEnter(IWeaponHolder user)
     {
         base.OnAttackEnter(user);
-        firePoint = (Vector2)holder.OwnerTransform.position + aim.AimDirection.normalized * spawnOffset;
+        firePoint = (Vector2)holder.Transform.position + aim.AimDirection.normalized * spawnOffset;
     }
 
     public override void OnActivate(float finalDamage)
