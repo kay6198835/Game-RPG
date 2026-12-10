@@ -540,11 +540,11 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.01
+  near clip plane: -9
   far clip plane: 999.6
   field of view: 68
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 7.18
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -32549,6 +32549,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   droppedItemPrefab: {fileID: 6889720325275861569, guid: a9827711a6eafb54387f661d36faefcb, type: 3}
   depotItem: {fileID: 11400000, guid: 55891235cb8966541bd505bc4bc91a92, type: 2}
+  dropScale: 5
 --- !u!1 &2004232070
 GameObject:
   m_ObjectHideFlags: 0
