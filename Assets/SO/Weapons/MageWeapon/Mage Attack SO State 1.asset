@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nameState: 
   attackRange: 10
-  attackDamage: 35
+  attackDamage: 5
   attackRate: 1
   directionAttackAnimatorOV: {fileID: 22100000, guid: 752e970fe3a75a643b9280d0ddfb3137, type: 2}
   <ProjectilePrefab>k__BackingField: {fileID: 7718158654528199060, guid: 62567837cc5e22d073805eded20c8ed8, type: 3}
@@ -22,8 +22,8 @@ MonoBehaviour:
   <SpreadAngle>k__BackingField: 0
   <RecoveryTime>k__BackingField: 0.3
   <ProjectileConfig>k__BackingField:
-    speed: 1
-    lifetime: 4
+    speed: 12
+    lifetime: 0.85
     targetMask:
       serializedVersion: 2
       m_Bits: 64

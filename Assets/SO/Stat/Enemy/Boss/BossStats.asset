@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ddbf4281c7bbc0409c19795f09a2ec5, type: 3}
   m_Name: BossStats
   m_EditorClassIdentifier: 
-  level: 30
+  level: 12
   primaryStats:
   - <Type>k__BackingField: 0
     baseValue: 25
@@ -26,13 +26,11 @@ MonoBehaviour:
     baseValue: 10
   derivedStats:
   - targetStat: 100
-    baseConstant: 250
-    perLevel: 15
+    baseConstant: 1000
+    perLevel: 70
     contributions:
-    - sourceStat: 0
-      coefficient: 8
     - sourceStat: 3
-      coefficient: 6
+      coefficient: 25
   - targetStat: 101
     baseConstant: 100
     perLevel: 5
@@ -42,13 +40,13 @@ MonoBehaviour:
     - sourceStat: 3
       coefficient: 2
   - targetStat: 102
-    baseConstant: 10
-    perLevel: 2.6
+    baseConstant: 5
+    perLevel: 1.5
     contributions:
     - sourceStat: 0
-      coefficient: 4
+      coefficient: 0.6
     - sourceStat: 1
-      coefficient: 1
+      coefficient: 0.2
   - targetStat: 103
     baseConstant: 10
     perLevel: 2
@@ -58,13 +56,13 @@ MonoBehaviour:
     - sourceStat: 4
       coefficient: 0.5
   - targetStat: 104
-    baseConstant: 10
-    perLevel: 1
+    baseConstant: 5
+    perLevel: 0.5
     contributions:
     - sourceStat: 0
-      coefficient: 0.5
+      coefficient: 0.2
     - sourceStat: 3
-      coefficient: 2
+      coefficient: 0.5
   - targetStat: 105
     baseConstant: 0.6
     perLevel: 0

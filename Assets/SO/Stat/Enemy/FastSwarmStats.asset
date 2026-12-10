@@ -44,9 +44,9 @@ MonoBehaviour:
     perLevel: 0.7
     contributions:
     - sourceStat: 0
-      coefficient: 1.5
+      coefficient: 0.8
     - sourceStat: 1
-      coefficient: 0.6
+      coefficient: 0.25
   - targetStat: 103
     baseConstant: 0
     perLevel: 0.2
@@ -82,7 +82,7 @@ MonoBehaviour:
     perLevel: 0
     contributions: []
   - targetStat: 108
-    baseConstant: 4.5
+    baseConstant: 3.6
     perLevel: 0
     contributions:
     - sourceStat: 1

@@ -12,21 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ddbf4281c7bbc0409c19795f09a2ec5, type: 3}
   m_Name: ArcherStats
   m_EditorClassIdentifier: 
-  level: 10
+  level: 1
   primaryStats:
   - <Type>k__BackingField: 0
-    baseValue: 10
+    baseValue: 8
   - <Type>k__BackingField: 1
-    baseValue: 10
+    baseValue: 16
   - <Type>k__BackingField: 2
-    baseValue: 10
+    baseValue: 6
   - <Type>k__BackingField: 3
-    baseValue: 10
+    baseValue: 8
   - <Type>k__BackingField: 4
-    baseValue: 10
+    baseValue: 12
   derivedStats:
   - targetStat: 100
-    baseConstant: 50
+    baseConstant: 100
     perLevel: 8
     contributions:
     - sourceStat: 0
@@ -34,7 +34,7 @@ MonoBehaviour:
     - sourceStat: 3
       coefficient: 12
   - targetStat: 101
-    baseConstant: 30
+    baseConstant: 60
     perLevel: 3
     contributions:
     - sourceStat: 2
