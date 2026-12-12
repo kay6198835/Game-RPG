@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 252a17c32f8cb8e408a37bd310fa064c, type: 3}
+  m_Name: Item_Common_KeenEye
+  m_EditorClassIdentifier: 
+  <ItemSprite>k__BackingField: {fileID: -5431784959651976976, guid: 02ad04bd8af738b44944e0203101294a, type: 3}
+  <ItemName>k__BackingField: 'Keen Eye'
+  <effects>k__BackingField:
+  - {fileID: 11400000, guid: b688d368e0a442f284656fe169d8241c, type: 2}
+  Description: 'Permanent: +1.5% CritChance. Drawback: -0.5% Evasion.'
+  id: 1e691e37-8a39-4fbe-a148-ecdf0409aaeb

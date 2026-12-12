@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 252a17c32f8cb8e408a37bd310fa064c, type: 3}
+  m_Name: Item_Potion_HP_Rare
+  m_EditorClassIdentifier:
+  <ItemSprite>k__BackingField: {fileID: -926094941, guid: eece56a3361814a4f908e3fba9b4ad80, type: 3}
+  <ItemName>k__BackingField: Health Potion
+  <effects>k__BackingField:
+  - {fileID: 11400000, guid: 1806b4bf9efb42bc8f77eacd91685012, type: 2}
+  <AnimationClip>k__BackingField: {fileID: 7400000, guid: a12f3257273e4515963bcaf7534ac735, type: 2}
+  Description: Restores 50 HP.
+  id: a0e076c4-1362-4c96-bc50-54a99cb76482

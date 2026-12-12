@@ -101,7 +101,7 @@ public class DepotItemEditor : Editor
         if (excluded.Count > 0)
         {
             EditorGUILayout.HelpBox(
-                "Tier bị loại vì listItems không có item nào thuộc tier đó: " + string.Join(", ", excluded) +
+                "Tier bị loại vì list item của tier đó đang trống: " + string.Join(", ", excluded) +
                 ".\nTỷ lệ rơi thực tế đã trừ đi phần này.",
                 MessageType.Warning);
         }
@@ -110,23 +110,26 @@ public class DepotItemEditor : Editor
         {
             EditorGUILayout.HelpBox(
                 "Không có tier nào roll được — kho này sẽ không bao giờ rơi đồ. " +
-                "Cần khai TierRate > 0 và có ít nhất một item thuộc tier đó trong listItems.",
+                "Cần khai TierRate > 0 và có ít nhất một item trong list của tier đó.",
                 MessageType.Warning);
         }
 
-        // Đếm item theo từng tier để designer thấy ngay bảng nào đang trống.
-        var perTier = new Dictionary<RarityTierItem, int>();
-        foreach (var slot in depot.listItems)
-        {
-            if (slot == null || slot.DepotItem == null) continue;
-            perTier.TryGetValue(slot.RarityTier, out int c);
-            perTier[slot.RarityTier] = c + 1;
-        }
-
+        // Đếm item theo từng tier để designer thấy ngay list nào đang trống.
+        var emptyTiers = new List<string>();
         foreach (RarityTierItem tier in System.Enum.GetValues(typeof(RarityTierItem)))
         {
-            perTier.TryGetValue(tier, out int count);
-            EditorGUILayout.LabelField($"    {tier}: {count} item");
+            int count = depot.CountItemsOfTier(tier);
+            int nullSlots = depot.GetItemsOfTier(tier).Count - count;
+            string suffix = nullSlots > 0 ? $"  ({nullSlots} ô trống)" : "";
+            EditorGUILayout.LabelField($"    {tier}: {count} item{suffix}");
+            if (count == 0) emptyTiers.Add(tier.ToString());
+        }
+
+        if (emptyTiers.Count > 0)
+        {
+            EditorGUILayout.HelpBox(
+                "Tier chưa có item: " + string.Join(", ", emptyTiers) + ".",
+                MessageType.Info);
         }
     }
 

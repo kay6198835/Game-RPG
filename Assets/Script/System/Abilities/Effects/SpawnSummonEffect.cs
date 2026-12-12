@@ -7,17 +7,10 @@ public class SpawnSummonEffect : SpawnEffectBase
 
     [SerializeField] protected SpawnPositionType PositionType = SpawnPositionType.Origin;
     [SerializeField] protected SpawnRotationType RotationType = SpawnRotationType.Summon;
-    // protected override float Angle(AbilityContext context)
-    // {
-    //     return 0;
-    // }
+
     public override bool TryCast(AbilityContext context)
     {
         if (!base.TryCast(context)) return false;
-        // PENDING (owner fixes later), 2026-11-26: the Casting phase is the power build-up phase, not the spawn.
-        // Calling Apply here spawned the summon a second time (TryCast in Casting + Apply in Do) → every hit and
-        // SubEffect ran twice (Rain Arrows, Consecrate). Apply is the only spawn until the Casting flow is redesigned.
-        // base.Apply(context);
         return true;
     }
 

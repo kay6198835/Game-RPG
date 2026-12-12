@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 252a17c32f8cb8e408a37bd310fa064c, type: 3}
+  m_Name: Item_Potion_Mana_Rare
+  m_EditorClassIdentifier:
+  <ItemSprite>k__BackingField: {fileID: 26668654, guid: 9b79206832f82af41a3965cb87ae5961, type: 3}
+  <ItemName>k__BackingField: Mana Potion
+  <effects>k__BackingField:
+  - {fileID: 11400000, guid: 953d0bca666c4e08877bf0bd09073828, type: 2}
+  <AnimationClip>k__BackingField: {fileID: 7400000, guid: e2d7fa706cf74a1196d1400600a26040, type: 2}
+  Description: Restores 30 Mana.
+  id: 2040e7d8-ae50-4927-88fd-5d9a6be13b7b

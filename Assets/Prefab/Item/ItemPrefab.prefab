@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5867643666578821144}
   - component: {fileID: 7062753464190411431}
   - component: {fileID: 6889720325275861569}
+  - component: {fileID: 6933916872146809981}
   m_Layer: 11
   m_Name: ItemPrefab
   m_TagString: Untagged
@@ -173,3 +174,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ItemSprite: {fileID: 0}
   NameItem: 
+  animator: {fileID: 0}
+  baseIdleClip: {fileID: 7400000, guid: 1837d4e1b7474a843b48681366fdc457, type: 2}
+--- !u!95 &6933916872146809981
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5867643666578821150}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f66e2f7040717904990d00ffc33a8f03, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

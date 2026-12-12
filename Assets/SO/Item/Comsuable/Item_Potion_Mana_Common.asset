@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 252a17c32f8cb8e408a37bd310fa064c, type: 3}
+  m_Name: Item_Potion_Mana_Common
+  m_EditorClassIdentifier:
+  <ItemSprite>k__BackingField: {fileID: -1080604972, guid: d2768d30ca74ee34885b23a830af0592, type: 3}
+  <ItemName>k__BackingField: Minor Mana Potion
+  <effects>k__BackingField:
+  - {fileID: 11400000, guid: 172ea4c683904e21a8c6d50c474428f7, type: 2}
+  <AnimationClip>k__BackingField: {fileID: 7400000, guid: 33faec83081243c798b6adf686ec5e4e, type: 2}
+  Description: Restores 15 Mana.
+  id: de978a34-b2bd-42cb-9406-826ed25b5fc9

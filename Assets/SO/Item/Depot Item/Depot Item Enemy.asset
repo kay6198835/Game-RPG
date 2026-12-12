@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6de5f18084651034f9df47422419fe6f, type: 3}
+  m_Name: Depot Item Enemy
+  m_EditorClassIdentifier: 
+  commonItems:
+  - {fileID: 11400000, guid: efdae7681ef64ccabf795e68b3593707, type: 2}
+  - {fileID: 11400000, guid: b7c271d218894a369210828e2fe2044e, type: 2}
+  - {fileID: 11400000, guid: 68b19eb9cd5640969df17ef9a6f11206, type: 2}
+  rareItems:
+  - {fileID: 11400000, guid: 9511aa44eaa9407495ed394d97c10ec3, type: 2}
+  - {fileID: 11400000, guid: e2ac301704844eb287095bc0a8168fcb, type: 2}
+  - {fileID: 11400000, guid: b3f99cee06304b738a17c6bf6374626c, type: 2}
+  epicItems:
+  - {fileID: 11400000, guid: 4e9e4eb5d3204b7ab13a7f27f43ad67f, type: 2}
+  - {fileID: 11400000, guid: 2fb12e9995c348ca8d373bd60dc5f099, type: 2}
+  - {fileID: 11400000, guid: b717fdcde003469c9ebc51abc58095c8, type: 2}
+  legendaryItems: []
+  listTierValidItems:
+  - <TierRate>k__BackingField: 60
+    <RarityTier>k__BackingField: 0
+  - <TierRate>k__BackingField: 20
+    <RarityTier>k__BackingField: 50
+  - <TierRate>k__BackingField: 5
+    <RarityTier>k__BackingField: 80
+  - <TierRate>k__BackingField: 15
+    <RarityTier>k__BackingField: 95
+  rateDepotDropItem: 85

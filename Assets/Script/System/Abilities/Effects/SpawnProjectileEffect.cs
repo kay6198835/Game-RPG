@@ -19,7 +19,6 @@ public class SpawnProjectileEffect : SpawnEffectBase
         return Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
     }
 
-    // NEED CHECK: 2026-11-25 — no damage here any more. Damage is a DamageEffect in SubEffects (GDD AB-S11).
     protected override void Execute(AbilityContext currentContext)
     {
         ApplyOnHitEffects(currentContext);

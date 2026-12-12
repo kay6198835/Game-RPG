@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 252a17c32f8cb8e408a37bd310fa064c, type: 3}
+  m_Name: Item_Potion_HPMana_Elite
+  m_EditorClassIdentifier:
+  <ItemSprite>k__BackingField: {fileID: -1991910493, guid: cec7e50521ceb64479bf7e245d31e0a5, type: 3}
+  <ItemName>k__BackingField: Greater Rejuvenation Potion
+  <effects>k__BackingField:
+  - {fileID: 11400000, guid: 81f14bbcce884efd8369000d530983be, type: 2}
+  <AnimationClip>k__BackingField: {fileID: 7400000, guid: 0b86fef4e26b414a9706467e7f56b695, type: 2}
+  Description: Restores 80 HP and 50 Mana.
+  id: ceb7c56b-d103-4c3a-9780-4d5c091071f8

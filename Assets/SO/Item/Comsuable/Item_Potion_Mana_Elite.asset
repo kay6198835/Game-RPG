@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 252a17c32f8cb8e408a37bd310fa064c, type: 3}
+  m_Name: Item_Potion_Mana_Elite
+  m_EditorClassIdentifier:
+  <ItemSprite>k__BackingField: {fileID: -1427948023, guid: 6a84f373b7a32a745a4bcff22ee19aac, type: 3}
+  <ItemName>k__BackingField: Greater Mana Potion
+  <effects>k__BackingField:
+  - {fileID: 11400000, guid: e0b1b8aa42534b5f8d82de164cc44cd2, type: 2}
+  <AnimationClip>k__BackingField: {fileID: 7400000, guid: c593c730d61341e28039b5e1746273f2, type: 2}
+  Description: Restores 60 Mana.
+  id: c7d985cb-8e9a-47c0-ac88-a5be4f4430df

@@ -6,7 +6,7 @@ using UnityEngine;
 // Mirrors QA-ITEM-01 (QASystemsSuite): DepotItem rolls only items of its table, by absolute tier rate.
 public class DepotItemTests
 {
-    private const string DepotItemPath = "Assets/SO/Item/Depot Item 1.asset";
+    private const string DepotItemPath = "Assets/SO/Item/Depot Item Enemy.asset";
 
     private readonly List<Object> _created = new List<Object>();
     private Random.State _randomState;
@@ -52,7 +52,13 @@ public class DepotItemTests
     {
         DepotItem depot = ScriptableObject.CreateInstance<DepotItem>();
         _created.Add(depot);
-        depot.listItems = items;
+        var byTier = new Dictionary<RarityTierItem, List<ItemSO>>();
+        foreach (RarityTierItem t in System.Enum.GetValues(typeof(RarityTierItem))) byTier[t] = new List<ItemSO>();
+        foreach (DepotItemSlot s in items) byTier[s.RarityTier].Add(s.DepotItem);
+        TestSupport.SetField(depot, "commonItems", byTier[RarityTierItem.Common]);
+        TestSupport.SetField(depot, "rareItems", byTier[RarityTierItem.Rare]);
+        TestSupport.SetField(depot, "epicItems", byTier[RarityTierItem.Epic]);
+        TestSupport.SetField(depot, "legendaryItems", byTier[RarityTierItem.Legendary]);
         TestSupport.SetField(depot, "listTierValidItems", rates);
         depot.InvalidateCache();
         return depot;

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 252a17c32f8cb8e408a37bd310fa064c, type: 3}
+  m_Name: Item_Epic_CataclysmRune
+  m_EditorClassIdentifier: 
+  <ItemSprite>k__BackingField: {fileID: -5431784959651976976, guid: 02ad04bd8af738b44944e0203101294a, type: 3}
+  <ItemName>k__BackingField: 'Cataclysm Rune'
+  <effects>k__BackingField:
+  - {fileID: 11400000, guid: 8089e764f7c34707b45829b91a7442aa, type: 2}
+  - {fileID: 11400000, guid: 3f25ce6d2ba04beeb26462225d45436c, type: 2}
+  Description: 'Permanent: +8 MagicDamage. Price on pickup: lose 25% current Mana.'
+  id: 4e16e151-4f94-4c26-9cbe-7a198518902a

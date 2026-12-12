@@ -28,13 +28,14 @@ public class PedestalChampionController : InteractiveObjectsRoom
                 dataChampition.name +
                 ", người sẽ hướng dẫn bạn trong hành trình này. Hãy chuẩn bị cho những thử thách và phiêu lưu phía trước!"
             };
-            //UIEvents.RequestDialogue(new DialogueLine[] { dialogueLine }, ConfirmSetCharacterData);
-            UIEvents.OnOpenConfirmPanel(new ConfirnData
-            {
-                confirmText = "Xác nhận",
-                cancelText = "Hủy",
-                callback = SetCharacterData
-            });
+            // //UIEvents.RequestDialogue(new DialogueLine[] { dialogueLine }, ConfirmSetCharacterData);
+            // UIEvents.OnOpenConfirmPanel(new ConfirnData
+            // {
+            //     confirmText = "Xác nhận",
+            //     cancelText = "Hủy",
+            //     callback = SetCharacterData
+            // });
+            SetCharacterData();
             return true;
         }
         return false;

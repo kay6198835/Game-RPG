@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 252a17c32f8cb8e408a37bd310fa064c, type: 3}
+  m_Name: Item_Potion_HPMana_Common
+  m_EditorClassIdentifier:
+  <ItemSprite>k__BackingField: {fileID: 460125015, guid: f1489e361f40a49429fc889ea5d55a87, type: 3}
+  <ItemName>k__BackingField: Minor Rejuvenation Potion
+  <effects>k__BackingField:
+  - {fileID: 11400000, guid: 2711f9e92b974c4d99b698c3e5887428, type: 2}
+  <AnimationClip>k__BackingField: {fileID: 7400000, guid: 634e00206a1a46759ed1a76b7e2549d9, type: 2}
+  Description: Restores 20 HP and 10 Mana.
+  id: 1c2659d8-e88e-4594-9036-b67d33d6b589

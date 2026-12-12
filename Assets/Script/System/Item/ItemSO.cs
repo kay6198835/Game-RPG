@@ -7,6 +7,7 @@ public class ItemSO : ScriptableObject
     [field: SerializeField] public Sprite ItemSprite { get; private set; }
     [field: SerializeField] public string ItemName { get; private set; }
     [field: SerializeField] public List<ItemEffectDefinitionSO> effects { get; private set; } = new List<ItemEffectDefinitionSO>();
+    [field: SerializeField] public AnimationClip  AnimationClip { get; private set; }
     [field: SerializeField, TextArea(2, 5)] public string Description;
     public IReadOnlyList<ItemEffectDefinitionSO> Effects => effects;
     [SerializeField] private string id;

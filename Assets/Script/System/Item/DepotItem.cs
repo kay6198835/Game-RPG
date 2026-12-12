@@ -1,20 +1,26 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
-
 [CreateAssetMenu(menuName = "Item SO/Item Depot")]
 public class DepotItem : ScriptableObject
 {
-    [SerializeField] public List<DepotItemSlot> listItems = new List<DepotItemSlot>();
+    [Header("Item theo tier")]
+    [SerializeField] private List<ItemSO> commonItems = new List<ItemSO>();
+    [SerializeField] private List<ItemSO> rareItems = new List<ItemSO>();
+    [SerializeField] private List<ItemSO> epicItems = new List<ItemSO>();
+    [SerializeField] private List<ItemSO> legendaryItems = new List<ItemSO>();
 
+    [Header("Tỷ lệ rơi")]
     [Tooltip("Mỗi TierRate là % tuyệt đối cho một lần roll. Tổng các dòng = tỷ lệ rơi đồ của kho này. " +
              "VD Common 50 + Epic 10 + Rare 5 → 65% rơi đồ, 35% không rơi gì.")]
     [SerializeField] private List<DropRateItemSlot> listTierValidItems = new List<DropRateItemSlot>();
 
-    [Tooltip("Chỉ đọc. Tổng TierRate SAU KHI đã loại các tier không có item nào trong listItems.")]
+    [Tooltip("Chỉ đọc. Tổng TierRate SAU KHI đã loại các tier có list item trống.")]
     [SerializeField] private float rateDepotDropItem;
 
+    private static readonly List<ItemSO> EmptyList = new List<ItemSO>();
+
     private readonly List<DropRateItemSlot> _rollableTiers = new List<DropRateItemSlot>();
+    private readonly List<DepotItemSlot> _allSlots = new List<DepotItemSlot>();
     private float _totalDropRate;
     private bool _cacheBuilt;
 
@@ -52,6 +58,28 @@ public class DepotItem : ScriptableObject
     /// <summary>Bảng tier designer khai, chưa lọc. Dùng cho editor tool để so với RollableTiers.</summary>
     public IReadOnlyList<DropRateItemSlot> DeclaredTiers => listTierValidItems;
 
+    /// <summary>Toàn bộ item của 4 tier dạng (item, tier), gồm cả ô trống. Chỉ cho editor tool / QA / test.</summary>
+    public IReadOnlyList<DepotItemSlot> listItems
+    {
+        get
+        {
+            if (!_cacheBuilt) BuildCache();
+            return _allSlots;
+        }
+    }
+
+    public IReadOnlyList<ItemSO> GetItemsOfTier(RarityTierItem rarityTier)
+    {
+        switch (rarityTier)
+        {
+            case RarityTierItem.Common: return commonItems ?? EmptyList;
+            case RarityTierItem.Rare: return rareItems ?? EmptyList;
+            case RarityTierItem.Epic: return epicItems ?? EmptyList;
+            case RarityTierItem.Legendary: return legendaryItems ?? EmptyList;
+            default: return EmptyList;
+        }
+    }
+
     private void BuildCache()
     {
         _rollableTiers.Clear();
@@ -66,16 +94,27 @@ public class DepotItem : ScriptableObject
             _totalDropRate += tier.TierRate;
         }
 
+        _allSlots.Clear();
+        foreach (RarityTierItem tier in System.Enum.GetValues(typeof(RarityTierItem)))
+        {
+            foreach (var item in GetItemsOfTier(tier))
+                _allSlots.Add(new DepotItemSlot(item, tier));
+        }
+
         _cacheBuilt = true;
     }
 
-    public bool HasItemOfTier(RarityTierItem rarityTier)
+    public bool HasItemOfTier(RarityTierItem rarityTier) => CountItemsOfTier(rarityTier) > 0;
+
+    public int CountItemsOfTier(RarityTierItem rarityTier)
     {
-        foreach (var slot in listItems)
+        int count = 0;
+        var items = GetItemsOfTier(rarityTier);
+        for (int i = 0; i < items.Count; i++)
         {
-            if (slot != null && slot.RarityTier == rarityTier && slot.DepotItem != null) return true;
+            if (items[i] != null) count++;
         }
-        return false;
+        return count;
     }
 
     /// <summary>
@@ -110,19 +149,20 @@ public class DepotItem : ScriptableObject
 
     public ItemSO GetRandomItem() => TryRollItem(out ItemSO item) ? item : null;
 
-    // Reservoir sampling: chọn đều trong tier bằng một lượt duyệt, không cấp phát list tạm.
+    // Reservoir sampling: chọn đều trong tier, bỏ qua ô trống, không cấp phát list tạm.
     // Đường này chạy mỗi lần quái chết nên phải zero-alloc (.claude/rules/gameplay-code.md).
     public ItemSO GetRandomItemByRarity(RarityTierItem rarityTier)
     {
         ItemSO chosen = null;
         int seen = 0;
+        var items = GetItemsOfTier(rarityTier);
 
-        foreach (var slot in listItems)
+        for (int i = 0; i < items.Count; i++)
         {
-            if (slot == null || slot.RarityTier != rarityTier || slot.DepotItem == null) continue;
+            if (items[i] == null) continue;
 
             seen++;
-            if (Random.Range(0, seen) == 0) chosen = slot.DepotItem;
+            if (Random.Range(0, seen) == 0) chosen = items[i];
         }
 
         return chosen;
@@ -130,9 +170,10 @@ public class DepotItem : ScriptableObject
 
     public ItemSO GetItemByRarity(RarityTierItem rarityTier)
     {
-        foreach (var itemSlot in listItems)
+        var items = GetItemsOfTier(rarityTier);
+        for (int i = 0; i < items.Count; i++)
         {
-            if (itemSlot != null && itemSlot.RarityTier == rarityTier) return itemSlot.DepotItem;
+            if (items[i] != null) return items[i];
         }
         return null;
     }
@@ -153,7 +194,7 @@ public class DepotItem : ScriptableObject
             {
                 Debug.LogWarning(
                     $"[{nameof(DepotItem)}] {name}: tier {tier.RarityTier} khai TierRate {tier.TierRate} " +
-                    $"nhưng listItems không có item nào thuộc tier này — tier bị loại khỏi tổng và khỏi vòng roll.",
+                    $"nhưng list {tier.RarityTier} không có item nào — tier bị loại khỏi tổng và khỏi vòng roll.",
                     this);
             }
         }
@@ -169,14 +210,19 @@ public class DepotItem : ScriptableObject
     }
 }
 
-[System.Serializable]
+/// <summary>Cặp (item, tier) chỉ để đọc — dựng từ 4 list tier của DepotItem, không serialize.</summary>
 public class DepotItemSlot
 {
-    [field: SerializeField, FormerlySerializedAs("<depotItem>k__BackingField")]
     public ItemSO DepotItem { get; private set; }
-
-    [field: SerializeField, FormerlySerializedAs("<rarityTier>k__BackingField")]
     public RarityTierItem RarityTier { get; private set; }
+
+    public DepotItemSlot() { }
+
+    public DepotItemSlot(ItemSO item, RarityTierItem rarityTier)
+    {
+        DepotItem = item;
+        RarityTier = rarityTier;
+    }
 }
 
 [System.Serializable]
@@ -194,9 +240,7 @@ public class DropRateItemSlot
     }
 }
 
-// Các giá trị số dưới đây chỉ còn là nhãn — giữ nguyên vì asset đã serialize theo chúng.
-// Trước đây chúng là ngưỡng cộng dồn của GetRandomRarity(); cơ chế đó đã bị thay bằng
-// TierRate khai tường minh trong DepotItem.listTierValidItems.
+
 [System.Serializable]
 public enum RarityTierItem
 {

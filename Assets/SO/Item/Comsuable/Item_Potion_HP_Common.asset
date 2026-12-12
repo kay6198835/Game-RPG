@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 252a17c32f8cb8e408a37bd310fa064c, type: 3}
+  m_Name: Item_Potion_HP_Common
+  m_EditorClassIdentifier:
+  <ItemSprite>k__BackingField: {fileID: -180907980, guid: 636f5f3feb38f3143bfc91a39356eb0f, type: 3}
+  <ItemName>k__BackingField: Minor Health Potion
+  <effects>k__BackingField:
+  - {fileID: 11400000, guid: 7adadf9c9d784cf38dad06b2eaee636b, type: 2}
+  <AnimationClip>k__BackingField: {fileID: 7400000, guid: 96583af5f40143f596fbd9ccca3ab43b, type: 2}
+  Description: Restores 25 HP.
+  id: 0e45aa2f-cf62-4496-93ad-e82d650067ee
