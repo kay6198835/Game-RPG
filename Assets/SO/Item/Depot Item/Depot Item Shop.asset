@@ -57,5 +57,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 53354091a5a3448b879357cc2bee444f, type: 2}
   - {fileID: 11400000, guid: cc6eda4cd41a48d4bdb49d7043d0621e, type: 2}
   - {fileID: 11400000, guid: 96a7b66480da4fe4aab5673faa6364f0, type: 2}
-  listTierValidItems: []
-  rateDepotDropItem: 0
+  listTierValidItems:
+  - <TierRate>k__BackingField: 60
+    <RarityTier>k__BackingField: 0
+  - <TierRate>k__BackingField: 20
+    <RarityTier>k__BackingField: 50
+  - <TierRate>k__BackingField: 15
+    <RarityTier>k__BackingField: 80
+  - <TierRate>k__BackingField: 5
+    <RarityTier>k__BackingField: 95
+  rateDepotDropItem: 100
