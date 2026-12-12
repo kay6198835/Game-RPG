@@ -4,11 +4,13 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Game/Abilities/Effects/Spawn Summon Effect")]
 public class SpawnSummonEffect : SpawnEffectBase
 {
+
     [SerializeField] protected SpawnPositionType PositionType = SpawnPositionType.Origin;
-    protected override float Angle(AbilityContext context)
-    {
-        return 0;
-    }
+    [SerializeField] protected SpawnRotationType RotationType = SpawnRotationType.Summon;
+    // protected override float Angle(AbilityContext context)
+    // {
+    //     return 0;
+    // }
     public override bool TryCast(AbilityContext context)
     {
         if (!base.TryCast(context)) return false;
@@ -38,11 +40,46 @@ public class SpawnSummonEffect : SpawnEffectBase
                 return Vector2.zero;
         }
     }
+    protected override float Angle(AbilityContext context)
+    {
+        Vector2 dir = new Vector2(context.Forward.x, context.Forward.y);
+        switch (RotationType)
+        {
+
+            case SpawnRotationType.Direction:
+                if (dir.sqrMagnitude < 0.01f)
+                    dir = Vector2.right;
+                dir.Normalize();
+                float currentRotation = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+                currentRotation = Mathf.Repeat(currentRotation, 360f);
+
+                var dirIndex = Mathf.RoundToInt(currentRotation / 45f) % 8;
+                var angleDirIndex = currentRotation - dirIndex * 45f;
+                return angleDirIndex;
+            case SpawnRotationType.Projectile:
+                if (dir.sqrMagnitude < 0.01f)
+                    dir = Vector2.right;
+                dir.Normalize();
+                return Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+
+            case SpawnRotationType.Summon:
+                return 0;
+
+            default:
+                return 0;
+        }
+    }
 }
 [SerializeField]
 public enum SpawnPositionType
 {
-    Origin,
-    Target,
-    Caster,
+    Origin, // player's position when cast
+    Target, // mouse point when cast
+    Caster, // abilityHolder's position when cast
+}
+public enum SpawnRotationType
+{
+    Projectile, // rotation to target point
+    Summon, // rotation 0
+    Direction, // rotation to direction vector, with small angle offset
 }

@@ -7,6 +7,7 @@ public class PlayerBasicState : PlayerState
     protected WeaponHolder weaponHolder;
     protected Interactor interactor;
     protected AbilityHolder abilityHolder;
+    protected IRegenResource<Core> regenResource;
     protected PlayerInputHandler inputHandler;
     protected PlayerMovement playerMovement;
     protected VitalStatsComponent vitalStats;
@@ -20,6 +21,7 @@ public class PlayerBasicState : PlayerState
         player.Core.GetCoreComponent(out weaponHolder);
         player.Core.GetCoreComponent(out interactor);
         player.Core.GetCoreComponent(out abilityHolder);
+        player.Core.TryGetCapability(out regenResource);
         player.Core.GetCoreComponent(out inputHandler);
         player.Core.GetCoreComponent(out playerMovement);
         player.Core.GetCoreComponent(out vitalStats);
@@ -40,6 +42,7 @@ public class PlayerBasicState : PlayerState
             return;
         }
         abilityHolder.Processing();
+        regenResource.Regenning();
         if (inputHandler.IsEquip_Unequip)
         {
             if (weaponHolder.FindInteraction())
@@ -101,5 +104,6 @@ public class PlayerBasicState : PlayerState
         playerMovement = null;
         vitalStats = null;
         resourceReceiver = null;
+        regenResource = null;
     }
 }

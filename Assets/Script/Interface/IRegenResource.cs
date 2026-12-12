@@ -5,4 +5,5 @@ public interface IRegenResource
 
 public interface IRegenResource<TCore> : IRegenResource where TCore : ICore
 {
+    
 }

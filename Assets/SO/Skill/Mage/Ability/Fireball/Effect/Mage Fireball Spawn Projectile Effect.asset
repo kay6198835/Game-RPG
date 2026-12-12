@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2bff5defe3cd80a48a60df64120a7161, type: 3}
+  m_Script: {fileID: 11500000, guid: e3551c5d68af9dd4dbd570c6d2682e46, type: 3}
   m_Name: Mage Fireball Spawn Projectile Effect
   m_EditorClassIdentifier: 
   AbilityName: Mage Fireball Spawn Projectile Effect
@@ -22,3 +22,5 @@ MonoBehaviour:
   Prefab: {fileID: 8040334978920546612, guid: dd7934d7908e4b04eadd442c7648cb48, type: 3}
   SpawnOffset: 0.7
   Lifetime: 0.9
+  PositionType: 2
+  RotationType: 0
