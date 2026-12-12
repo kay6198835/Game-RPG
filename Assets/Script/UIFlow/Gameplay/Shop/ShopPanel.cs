@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using VContainer;
 
 namespace UIFlow
 {
@@ -12,75 +13,69 @@ namespace UIFlow
     public class ShopPanel : UIPanel
     {
         [SerializeField] private Transform buyContainer;
-        [SerializeField] private Transform sellContainer;
-        [SerializeField] private ShopItemRow rowTemplate;
         [SerializeField] private TMP_Text goldText;
         [SerializeField] private TMP_Text messageText;
         [SerializeField] private ItemTooltip tooltip;
         [SerializeField] private Button closeButton;
+        [SerializeField] private ShopItemRow itemShopPrefab;
+        [SerializeField] private IShopSource shopController;
 
-        private readonly List<ShopItemRow> _rows = new();
+        private List<ShopItemRow> _rows = new();
 
         protected override void Awake()
         {
             base.Awake();
-            rowTemplate.gameObject.SetActive(false);
             closeButton.onClick.AddListener(CloseSelf);
         }
 
         protected override void OnShown()
         {
-            messageText.text = "Rê chuột lên món đồ để so sánh.";
-            UIServices.Inventory.Changed += Rebuild;
-            Rebuild();
+
+            //UIServices.Inventory.Changed += Rebuild;
         }
 
         protected override void OnHidden()
         {
-            UIServices.Inventory.Changed -= Rebuild;
+            //UIServices.Inventory.Changed -= Rebuild;
             tooltip.Hide();
         }
 
         private void Rebuild()
         {
-            foreach (ShopItemRow row in _rows) Destroy(row.gameObject);
-            _rows.Clear();
-
-            IInventoryProvider inventory = UIServices.Inventory;
-            goldText.text = $"<color=#FFD54A>{inventory.Gold}</color> vàng";
-
-            foreach (ItemData item in inventory.GetShopStock())
+            if (shopController == null) return;
+            for (int i = 0; i < shopController.ItemShopList.Count; i++)
             {
-                ItemData captured = item;
-                AddRow(buyContainer, item, item.buyPrice, "Mua", () =>
+                ItemData itemData = new ItemData
                 {
-                    inventory.Buy(captured, out string message);
-                    messageText.text = message;
-                });
-            }
-
-            for (int i = 0; i < inventory.Items.Count; i++)
-            {
-                ItemData item = inventory.Items[i];
-                if (item == null) continue;
-                int index = i;
-                AddRow(sellContainer, item, item.sellPrice, "Bán", () =>
-                {
-                    tooltip.Hide();   // Món vừa bán biến mất → ẩn tooltip của nó
-                    inventory.Sell(index, out string message);
-                    messageText.text = message;
-                });
+                    displayName = shopController.ItemShopList[i].name,
+                    description = shopController.ItemShopList[i].Description,
+                    icon = shopController.ItemShopList[i].ItemSprite,
+                    rarity = shopController.ItemShopList[i].Rarity,
+                    buyPrice = shopController.ItemShopList[i].Value,
+                };
+                _rows[i].Bind(itemData
+                    // , label, onAction,
+                    //     hovered => tooltip.Show(hovered, UIServices.Inventory.GetEquipped(hovered.slotType),
+                    //      showSellPrice: container == sellContainer),
+                    //     tooltip.Hide
+                    );
             }
         }
 
-        private void AddRow(Transform container, ItemData item, int price, string label, System.Action onAction)
+        public void SetShop(IShopSource shopController)
         {
-            ShopItemRow row = Instantiate(rowTemplate, container);
-            row.gameObject.SetActive(true);
-            row.Bind(item, price, label, onAction,
-                hovered => tooltip.Show(hovered, UIServices.Inventory.GetEquipped(hovered.slotType), showSellPrice: container == sellContainer),
-                tooltip.Hide);
-            _rows.Add(row);
+            if (shopController.ItemShopList.Count == 0)
+            {
+                this.shopController = shopController;
+                this.shopController.SetupShop();
+                for (int i = 0; i < shopController.ItemShopList.Count; i++)
+                {
+                    ShopItemRow row = Instantiate(itemShopPrefab.gameObject, Vector3.zero, Quaternion.identity, buyContainer).GetComponent<ShopItemRow>();
+                    _rows.Add(row);
+                }
+                Rebuild();
+            }
+
         }
     }
 }

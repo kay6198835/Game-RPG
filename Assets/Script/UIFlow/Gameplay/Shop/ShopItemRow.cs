@@ -14,25 +14,39 @@ namespace UIFlow
         [SerializeField] private TMP_Text priceText;
         [SerializeField] private Button actionButton;
 
-        private ItemData _item;
         private Action<ItemData> _onHover;
         private Action _onExit;
 
-        public void Bind(ItemData item, int price, string actionLabel, Action onAction, Action<ItemData> onHover, Action onExit)
+        public void Bind(ItemData item)
         {
-            _item = item;
-            _onHover = onHover;
-            _onExit = onExit;
+            // _onHover = onHover;
+            // _onExit = onExit;
             icon.sprite = item.icon;
             icon.color = item.icon != null ? Color.white : item.iconColor;
             nameText.text = $"<color=#{ColorUtility.ToHtmlStringRGB(ItemTooltip.RarityColor(item.rarity))}>{item.displayName}</color>";
-            priceText.text = $"<color=#FFD54A>{price}</color>";
-            actionButton.GetComponentInChildren<TMP_Text>().text = actionLabel;
+            priceText.text = $"<color=#FFD54A>{item.buyPrice}</color>";
+            // actionButton.GetComponentInChildren<TMP_Text>().text = actionLabel;
             actionButton.onClick.RemoveAllListeners();
-            actionButton.onClick.AddListener(() => onAction());
+            // actionButton.onClick.AddListener(() => onAction());
         }
 
-        public void OnPointerEnter(PointerEventData eventData) => _onHover?.Invoke(_item);
+        public void SetItemData()
+        {
+
+        }
+
+        public void Clear()
+        {
+            _onHover = null;
+            _onExit = null;
+            icon.sprite = null;
+            icon.color = Color.white;
+            nameText.text = "";
+            priceText.text = "";
+            actionButton.onClick.RemoveAllListeners();
+        }
+
+        public void OnPointerEnter(PointerEventData eventData) => _onHover?.Invoke(null);
 
         public void OnPointerExit(PointerEventData eventData) => _onExit?.Invoke();
     }

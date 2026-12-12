@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEditor;
+using UIFlow;
 using UnityEngine;
 
 namespace QA.Automation.Editor
@@ -495,7 +496,7 @@ namespace QA.Automation.Editor
                         findings.Add($"{where}: tier {tier.RarityTier} has rate {tier.TierRate:0.##}% but no item (that share of rolls drops nothing)");
                 }
                 if (declared > 100.001f) findings.Add($"{where}: declared tier rates sum to {declared:0.##}% (> 100; the last tiers can never be rolled)");
-                foreach (RarityTierItem tier in depot.listItems.Where(s => s != null && s.DepotItem != null).Select(s => s.RarityTier).Distinct())
+                foreach (ItemRarity tier in depot.listItems.Where(s => s != null && s.DepotItem != null).Select(s => s.RarityTier).Distinct())
                 {
                     if (!depot.DeclaredTiers.Any(t => t != null && t.RarityTier == tier && t.TierRate > 0f))
                         findings.Add($"{where}: items of tier {tier} have no tier rate (they can never drop)");

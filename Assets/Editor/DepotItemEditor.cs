@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
+using UIFlow;
 using UnityEditor;
 using UnityEngine;
 
@@ -19,9 +20,9 @@ public class DepotItemEditor : Editor
     private bool _hasResult;
     private int _resultSamples;
     private int _noDropCount;
-    private readonly Dictionary<RarityTierItem, int> _tierCounts = new Dictionary<RarityTierItem, int>();
+    private readonly Dictionary<ItemRarity, int> _tierCounts = new Dictionary<ItemRarity, int>();
     private readonly Dictionary<ItemSO, int> _itemCounts = new Dictionary<ItemSO, int>();
-    private readonly Dictionary<ItemSO, RarityTierItem> _itemTier = new Dictionary<ItemSO, RarityTierItem>();
+    private readonly Dictionary<ItemSO, ItemRarity> _itemTier = new Dictionary<ItemSO, ItemRarity>();
 
     public override void OnInspectorGUI()
     {
@@ -116,7 +117,7 @@ public class DepotItemEditor : Editor
 
         // Đếm item theo từng tier để designer thấy ngay list nào đang trống.
         var emptyTiers = new List<string>();
-        foreach (RarityTierItem tier in System.Enum.GetValues(typeof(RarityTierItem)))
+        foreach (ItemRarity tier in DepotItem.SupportedTiers)
         {
             int count = depot.CountItemsOfTier(tier);
             int nullSlots = depot.GetItemsOfTier(tier).Count - count;
@@ -167,7 +168,7 @@ public class DepotItemEditor : Editor
 
         for (int i = 0; i < _sampleCount; i++)
         {
-            if (!depot.TryRollItem(out ItemSO item, out RarityTierItem tier))
+            if (!depot.TryRollItem(out ItemSO item, out ItemRarity tier))
             {
                 _noDropCount++;
                 continue;
@@ -229,7 +230,7 @@ public class DepotItemEditor : Editor
 
         foreach (var pair in _itemCounts)
         {
-            RarityTierItem tier = _itemTier[pair.Key];
+            ItemRarity tier = _itemTier[pair.Key];
             _tierCounts.TryGetValue(tier, out int tierTotal);
 
             float shareOfTier = tierTotal > 0 ? 100f * pair.Value / tierTotal : 0f;

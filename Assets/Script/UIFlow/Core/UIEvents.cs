@@ -17,7 +17,7 @@ namespace UIFlow
         /// <summary>Mở hộp thoại NPC. Callback onFinished chạy khi hộp thoại đóng.</summary>
         public static event Action<IReadOnlyList<DialogueLine>, Action> DialogueRequested;
         public static event Action<ConfirnData> OpenConfirnPanel;
-        public static event Action ShopRequested;
+        public static event Action<IShopSource> ShopRequested;
         public static event Action StatRequested;
 
         /// <summary>Thông báo tự ẩn góc màn hình.</summary>
@@ -47,7 +47,7 @@ namespace UIFlow
         public static void RequestDialogue(IReadOnlyList<DialogueLine> lines, Action onFinished = null)
             => DialogueRequested?.Invoke(lines, onFinished);
 
-        public static void RequestShop() => ShopRequested?.Invoke();
+        public static void RequestShop(IShopSource shop) => ShopRequested?.Invoke(shop);
 
         public static void RequestStats() => StatRequested?.Invoke();
         public static void Notify(string message) => NotificationRequested?.Invoke(message);

@@ -9,7 +9,7 @@ namespace UIFlow
 {
     public enum ItemSlotType { Weapon, Armor, Helmet, Accessory, Consumable, Material }
 
-    public enum ItemRarity { Common, Uncommon, Rare, Epic, Legendary }
+    public enum ItemRarity { Common, Rare, Epic, Legendary }
 
     public enum ServerStatus { Online, Busy, Full, Maintenance }
 
@@ -37,7 +37,7 @@ namespace UIFlow
         public ItemSlotType slotType;
         public ItemRarity rarity;
         public List<StatLine> stats = new();
-        public int buyPrice;
+        public float buyPrice;
         public int sellPrice;
         public int stackCount = 1;
 

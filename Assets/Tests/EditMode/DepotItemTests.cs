@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
+using UIFlow;
 using UnityEngine;
 
 // Mirrors QA-ITEM-01 (QASystemsSuite): DepotItem rolls only items of its table, by absolute tier rate.
@@ -33,7 +34,7 @@ public class DepotItemTests
         return item;
     }
 
-    private static DepotItemSlot Slot(ItemSO item, RarityTierItem tier)
+    private static DepotItemSlot Slot(ItemSO item, ItemRarity tier)
     {
         var slot = new DepotItemSlot();
         TestSupport.SetProperty(slot, "DepotItem", item);
@@ -41,7 +42,7 @@ public class DepotItemTests
         return slot;
     }
 
-    private static DropRateItemSlot Rate(RarityTierItem tier, float rate)
+    private static DropRateItemSlot Rate(ItemRarity tier, float rate)
     {
         var slot = new DropRateItemSlot(tier);
         TestSupport.SetProperty(slot, "TierRate", rate);
@@ -52,13 +53,13 @@ public class DepotItemTests
     {
         DepotItem depot = ScriptableObject.CreateInstance<DepotItem>();
         _created.Add(depot);
-        var byTier = new Dictionary<RarityTierItem, List<ItemSO>>();
-        foreach (RarityTierItem t in System.Enum.GetValues(typeof(RarityTierItem))) byTier[t] = new List<ItemSO>();
+        var byTier = new Dictionary<ItemRarity, List<ItemSO>>();
+        foreach (ItemRarity t in DepotItem.SupportedTiers) byTier[t] = new List<ItemSO>();
         foreach (DepotItemSlot s in items) byTier[s.RarityTier].Add(s.DepotItem);
-        TestSupport.SetField(depot, "commonItems", byTier[RarityTierItem.Common]);
-        TestSupport.SetField(depot, "rareItems", byTier[RarityTierItem.Rare]);
-        TestSupport.SetField(depot, "epicItems", byTier[RarityTierItem.Epic]);
-        TestSupport.SetField(depot, "legendaryItems", byTier[RarityTierItem.Legendary]);
+        TestSupport.SetField(depot, "commonItems", byTier[ItemRarity.Common]);
+        TestSupport.SetField(depot, "rareItems", byTier[ItemRarity.Rare]);
+        TestSupport.SetField(depot, "epicItems", byTier[ItemRarity.Epic]);
+        TestSupport.SetField(depot, "legendaryItems", byTier[ItemRarity.Legendary]);
         TestSupport.SetField(depot, "listTierValidItems", rates);
         depot.InvalidateCache();
         return depot;
@@ -79,8 +80,8 @@ public class DepotItemTests
     {
         ItemSO ore = NewItem("Ore");
         DepotItem depot = NewDepot(
-            new List<DepotItemSlot> { Slot(ore, RarityTierItem.Common) },
-            new List<DropRateItemSlot> { Rate(RarityTierItem.Common, 100f) });
+            new List<DepotItemSlot> { Slot(ore, ItemRarity.Common) },
+            new List<DropRateItemSlot> { Rate(ItemRarity.Common, 100f) });
 
         for (int i = 0; i < 200; i++)
         {
@@ -93,8 +94,8 @@ public class DepotItemTests
     public void TryRollItem_TierWithZeroRate_NeverDrops()
     {
         DepotItem depot = NewDepot(
-            new List<DepotItemSlot> { Slot(NewItem("Ore"), RarityTierItem.Common) },
-            new List<DropRateItemSlot> { Rate(RarityTierItem.Common, 0f) });
+            new List<DepotItemSlot> { Slot(NewItem("Ore"), ItemRarity.Common) },
+            new List<DropRateItemSlot> { Rate(ItemRarity.Common, 0f) });
 
         for (int i = 0; i < 200; i++) Assert.IsFalse(depot.TryRollItem(out _), $"roll {i} dropped an item");
     }
@@ -103,13 +104,13 @@ public class DepotItemTests
     public void TierWithoutAnyItem_IsExcludedFromTheDropRate()
     {
         DepotItem depot = NewDepot(
-            new List<DepotItemSlot> { Slot(NewItem("Ore"), RarityTierItem.Common) },
-            new List<DropRateItemSlot> { Rate(RarityTierItem.Common, 40f), Rate(RarityTierItem.Epic, 60f) });
+            new List<DepotItemSlot> { Slot(NewItem("Ore"), ItemRarity.Common) },
+            new List<DropRateItemSlot> { Rate(ItemRarity.Common, 40f), Rate(ItemRarity.Epic, 60f) });
 
         Assert.AreEqual(40f, depot.TotalDropRate, 0.0001f);
         Assert.AreEqual(1, depot.RollableTiers.Count);
-        Assert.IsTrue(depot.HasItemOfTier(RarityTierItem.Common));
-        Assert.IsFalse(depot.HasItemOfTier(RarityTierItem.Epic));
+        Assert.IsTrue(depot.HasItemOfTier(ItemRarity.Common));
+        Assert.IsFalse(depot.HasItemOfTier(ItemRarity.Epic));
     }
 
     [Test]
@@ -118,15 +119,15 @@ public class DepotItemTests
         ItemSO common = NewItem("Common");
         ItemSO rare = NewItem("Rare");
         DepotItem depot = NewDepot(
-            new List<DepotItemSlot> { Slot(common, RarityTierItem.Common), Slot(rare, RarityTierItem.Rare) },
-            new List<DropRateItemSlot> { Rate(RarityTierItem.Common, 50f), Rate(RarityTierItem.Rare, 50f) });
+            new List<DepotItemSlot> { Slot(common, ItemRarity.Common), Slot(rare, ItemRarity.Rare) },
+            new List<DropRateItemSlot> { Rate(ItemRarity.Common, 50f), Rate(ItemRarity.Rare, 50f) });
         int commons = 0, rares = 0;
 
         for (int i = 0; i < 200; i++)
         {
-            if (!depot.TryRollItem(out ItemSO item, out RarityTierItem tier)) continue;
-            Assert.AreSame(tier == RarityTierItem.Common ? common : rare, item, $"roll {i}: tier {tier} returned {item.name}");
-            if (tier == RarityTierItem.Common) commons++; else rares++;
+            if (!depot.TryRollItem(out ItemSO item, out ItemRarity tier)) continue;
+            Assert.AreSame(tier == ItemRarity.Common ? common : rare, item, $"roll {i}: tier {tier} returned {item.name}");
+            if (tier == ItemRarity.Common) commons++; else rares++;
         }
 
         Assert.Greater(commons, 0, "the Common tier never rolled in 200 tries");
@@ -138,8 +139,8 @@ public class DepotItemTests
     public void TryRollItem_ThirtyPercentTier_DropsAboutThirtyPercentOfRolls()
     {
         DepotItem depot = NewDepot(
-            new List<DepotItemSlot> { Slot(NewItem("Ore"), RarityTierItem.Common) },
-            new List<DropRateItemSlot> { Rate(RarityTierItem.Common, 30f) });
+            new List<DepotItemSlot> { Slot(NewItem("Ore"), ItemRarity.Common) },
+            new List<DropRateItemSlot> { Rate(ItemRarity.Common, 30f) });
         int drops = 0;
 
         for (int i = 0; i < 2000; i++)
@@ -154,11 +155,11 @@ public class DepotItemTests
         DepotItem depot = NewDepot(
             new List<DepotItemSlot>
             {
-                Slot(NewItem("A"), RarityTierItem.Common),
-                Slot(NewItem("B"), RarityTierItem.Common),
-                Slot(NewItem("C"), RarityTierItem.Common),
+                Slot(NewItem("A"), ItemRarity.Common),
+                Slot(NewItem("B"), ItemRarity.Common),
+                Slot(NewItem("C"), ItemRarity.Common),
             },
-            new List<DropRateItemSlot> { Rate(RarityTierItem.Common, 100f) });
+            new List<DropRateItemSlot> { Rate(ItemRarity.Common, 100f) });
 
         Random.InitState(42);
         depot.TryRollItem(out ItemSO first);

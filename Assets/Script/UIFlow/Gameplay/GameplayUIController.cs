@@ -113,7 +113,11 @@ namespace UIFlow
             dialoguePanel.Play(lines, onFinished);
         }
 
-        private void OnShopRequested() => uiManager.Open(shopPanel);
+        private void OnShopRequested(IShopSource shop)
+        {
+            shopPanel.SetShop(shop);
+            uiManager.Open(shopPanel);
+        }
         private void OnStatsRequested() => uiManager.Open(statsPanel);
         private void OnInteractiveNotification(InteractData data) => hud.InteractiveNotifications.Switch(data);
         private void OnNotification(string message) => hud.Notifications.Show(message);

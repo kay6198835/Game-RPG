@@ -109,7 +109,6 @@ namespace UIFlow
 
         public static Color RarityColor(ItemRarity rarity) => rarity switch
         {
-            ItemRarity.Uncommon => new Color(0.4f, 0.9f, 0.4f),
             ItemRarity.Rare => new Color(0.35f, 0.6f, 1f),
             ItemRarity.Epic => new Color(0.75f, 0.4f, 1f),
             ItemRarity.Legendary => new Color(1f, 0.6f, 0.15f),
@@ -118,7 +117,6 @@ namespace UIFlow
 
         private static string RarityName(ItemRarity rarity) => rarity switch
         {
-            ItemRarity.Uncommon => "Khá",
             ItemRarity.Rare => "Hiếm",
             ItemRarity.Epic => "Sử thi",
             ItemRarity.Legendary => "Huyền thoại",
