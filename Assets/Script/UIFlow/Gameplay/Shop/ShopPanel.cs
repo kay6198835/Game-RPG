@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -31,17 +32,13 @@ namespace UIFlow
             rerollButton.onClick.AddListener(OnRefresh);
         }
 
-        protected override void OnShown()
-        {
-
-            //UIServices.Inventory.Changed += Rebuild;
-        }
-
         protected override void OnHidden()
         {
             CloseSelf();
-            //UIServices.Inventory.Changed -= Rebuild;
-            //viewDetail.Hide();
+            foreach (var item in _rows)
+            {
+                item.ClearData();
+            }
         }
 
         private void Rebuild()
@@ -59,11 +56,8 @@ namespace UIFlow
                     buyPrice = shopController.ItemShopList[index].Value,
                 };
                 _rows[index].Bind(itemData
-                       // , label, onAction,
                        , hovered => viewDetail.Show(itemData)
                        , () => OnBuyItem(index)
-                    //      showSellPrice: container == sellContainer),
-                    //     tooltip.Hide
                     );
             }
         }
@@ -78,30 +72,40 @@ namespace UIFlow
         {
             shopController.BuyItem(index);
             OnHidden();
-        }
 
+        }
 
         public void SetShop(IShopSource shopController)
         {
-
             this.shopController = shopController;
-            if (shopController.ItemShopList.Count == 0)
+            this.shopController.SetShop();
+            if (_rows == null || _rows.Count == 0)
             {
-                this.shopController.SetShop();
                 for (int i = 0; i < shopController.ItemShopList.Count; i++)
                 {
                     ShopItemRow row = Instantiate(itemShopPrefab.gameObject, Vector3.zero, Quaternion.identity, buyContainer).GetComponent<ShopItemRow>();
                     _rows.Add(row);
                 }
+            }
+            if (shopController.ItemShopList.Count > 0)
+            {
                 Rebuild();
+            }
+            else
+            {
+                SetShopSold();
             }
             goldText.text = shopController.CoinCurrent.ToString();
             rerollCostText.text = shopController.RerollCost.ToString();
         }
 
-        public void OnRollIteom()
+        public void SetShopSold()
         {
-
+            foreach (var item in _rows)
+            {
+                item.gameObject.SetActive(false);
+            }
+            viewDetail.ClearData();
         }
     }
 }

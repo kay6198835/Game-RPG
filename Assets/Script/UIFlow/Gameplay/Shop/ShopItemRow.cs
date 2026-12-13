@@ -35,12 +35,7 @@ namespace UIFlow
             actionButton.onClick.AddListener(() => onBuy());
         }
 
-        public void SetItemData()
-        {
-
-        }
-
-        public void Clear()
+        public void ClearData()
         {
             _onHover = null;
             _onExit = null;

@@ -20,8 +20,17 @@ public class ShopController : InteractiveObjectsRoom, IShopSource
     protected override void Awake()
     {
         base.Awake();
+        SetShop();
+    }
 
-        EventManager.Emit(EventID.ON_OPEN_DOOR);
+    void OnEnable()
+    {
+        EventManager.Resgister(EventID.ON_OPEN_DOOR, RefreshShop);
+    }
+
+    void OnDisable()
+    {
+        EventManager.UnResgister(EventID.ON_OPEN_DOOR, RefreshShop);
     }
 
     public void RefreshShop(object obj)
@@ -81,7 +90,7 @@ public class ShopController : InteractiveObjectsRoom, IShopSource
         SpawnItemShopRequest request = new SpawnItemShopRequest
         {
             item = ItemShopList[index],
-            position = transform.position
+            position = transform.position + Vector3.down * 3 
         };
         {
             if (request.item == null)
@@ -96,10 +105,14 @@ public class ShopController : InteractiveObjectsRoom, IShopSource
 
     public void SetShop()
     {
-        if (ItemShopList == null || ItemShopList.Count == 0 || isBuild == false)
+        if (isBuild == false)
         {
             LoadShopItems();
             isBuild = true;
+        }
+        else if (isSold)
+        {
+            itemShopList.Clear();
         }
     }
 
@@ -110,7 +123,6 @@ public class ShopController : InteractiveObjectsRoom, IShopSource
         GetItemFromShop(itemIndex);
         isSold = true;
     }
-
 }
 
 public class SpawnItemShopRequest

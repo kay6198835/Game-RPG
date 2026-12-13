@@ -21,6 +21,15 @@ namespace UIFlow
             priceText.text = item.buyPrice.ToString();
             descriptionText.text = item.description;
         }
+
+        public void ClearData()
+        {
+            imageItem.sprite = null;
+            nameText.text = "";
+            rarityText.text = "";
+            priceText.text = "";
+            descriptionText.text = "";
+        }
         public static Color RarityColor(ItemRarity rarity) => rarity switch
         {
             ItemRarity.Rare => new Color(0.35f, 0.6f, 1f),
