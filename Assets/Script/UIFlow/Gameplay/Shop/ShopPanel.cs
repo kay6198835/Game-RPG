@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using VContainer;
 
 namespace UIFlow
 {
@@ -14,18 +13,22 @@ namespace UIFlow
     {
         [SerializeField] private Transform buyContainer;
         [SerializeField] private TMP_Text goldText;
+        [SerializeField] private TMP_Text rerollCostText;
         [SerializeField] private TMP_Text messageText;
-        [SerializeField] private ItemTooltip tooltip;
+        [SerializeField] private ItemViewDetail viewDetail;
         [SerializeField] private Button closeButton;
+        [SerializeField] private Button rerollButton;
         [SerializeField] private ShopItemRow itemShopPrefab;
-        [SerializeField] private IShopSource shopController;
+        private IShopSource shopController;
 
         private List<ShopItemRow> _rows = new();
 
         protected override void Awake()
         {
             base.Awake();
+            viewDetail = GetComponentInChildren<ItemViewDetail>();
             closeButton.onClick.AddListener(CloseSelf);
+            rerollButton.onClick.AddListener(OnRefresh);
         }
 
         protected override void OnShown()
@@ -36,8 +39,9 @@ namespace UIFlow
 
         protected override void OnHidden()
         {
+            CloseSelf();
             //UIServices.Inventory.Changed -= Rebuild;
-            tooltip.Hide();
+            //viewDetail.Hide();
         }
 
         private void Rebuild()
@@ -45,29 +49,45 @@ namespace UIFlow
             if (shopController == null) return;
             for (int i = 0; i < shopController.ItemShopList.Count; i++)
             {
+                int index = i;
                 ItemData itemData = new ItemData
                 {
-                    displayName = shopController.ItemShopList[i].name,
-                    description = shopController.ItemShopList[i].Description,
-                    icon = shopController.ItemShopList[i].ItemSprite,
-                    rarity = shopController.ItemShopList[i].Rarity,
-                    buyPrice = shopController.ItemShopList[i].Value,
+                    displayName = shopController.ItemShopList[index].ItemName,
+                    description = shopController.ItemShopList[index].Description,
+                    icon = shopController.ItemShopList[index].ItemSprite,
+                    rarity = shopController.ItemShopList[index].Rarity,
+                    buyPrice = shopController.ItemShopList[index].Value,
                 };
-                _rows[i].Bind(itemData
-                    // , label, onAction,
-                    //     hovered => tooltip.Show(hovered, UIServices.Inventory.GetEquipped(hovered.slotType),
+                _rows[index].Bind(itemData
+                       // , label, onAction,
+                       , hovered => viewDetail.Show(itemData)
+                       , () => OnBuyItem(index)
                     //      showSellPrice: container == sellContainer),
                     //     tooltip.Hide
                     );
             }
         }
 
+        public void OnRefresh()
+        {
+            shopController.Reroll();
+            Rebuild();
+        }
+
+        public void OnBuyItem(int index)
+        {
+            shopController.BuyItem(index);
+            OnHidden();
+        }
+
+
         public void SetShop(IShopSource shopController)
         {
+
+            this.shopController = shopController;
             if (shopController.ItemShopList.Count == 0)
             {
-                this.shopController = shopController;
-                this.shopController.SetupShop();
+                this.shopController.SetShop();
                 for (int i = 0; i < shopController.ItemShopList.Count; i++)
                 {
                     ShopItemRow row = Instantiate(itemShopPrefab.gameObject, Vector3.zero, Quaternion.identity, buyContainer).GetComponent<ShopItemRow>();
@@ -75,6 +95,12 @@ namespace UIFlow
                 }
                 Rebuild();
             }
+            goldText.text = shopController.CoinCurrent.ToString();
+            rerollCostText.text = shopController.RerollCost.ToString();
+        }
+
+        public void OnRollIteom()
+        {
 
         }
     }

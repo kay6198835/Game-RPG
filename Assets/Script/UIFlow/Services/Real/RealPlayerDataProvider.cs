@@ -39,6 +39,7 @@ namespace UIFlow
         private readonly List<StatRowData> _statRows = new();
         private IVitalComponent _vital;
         private IStatService _statService;
+        private IWallet _wallet;
         private AbilityHolder _abilityHolder;
         private StatPointSession _statSession;
         private bool _deathReported;
@@ -180,6 +181,7 @@ namespace UIFlow
             _vital = root.GetComponentInChildren<IVitalComponent>();
             _statService = root.GetComponentInChildren<IStatService>();
             _abilityHolder = root.GetComponentInChildren<AbilityHolder>();
+            _wallet = root.GetComponentInChildren<IWallet>();
             if (_vital == null || _statService == null)
             {
                 Debug.LogWarning("[RealPlayerDataProvider] Player thiếu IVitalComponent hoặc IStatService — HUD không có dữ liệu.");

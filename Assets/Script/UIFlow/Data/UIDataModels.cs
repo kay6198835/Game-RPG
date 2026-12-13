@@ -37,7 +37,7 @@ namespace UIFlow
         public ItemSlotType slotType;
         public ItemRarity rarity;
         public List<StatLine> stats = new();
-        public float buyPrice;
+        public int buyPrice;
         public int sellPrice;
         public int stackCount = 1;
 

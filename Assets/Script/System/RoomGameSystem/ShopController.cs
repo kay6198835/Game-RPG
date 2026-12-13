@@ -8,23 +8,59 @@ public class ShopController : InteractiveObjectsRoom, IShopSource
     [SerializeField] public List<ItemShopSO> itemShopList = new List<ItemShopSO>();
 
     [SerializeField, Range(1, 5)] int maxItemInShop = 3;
-
+    [SerializeField] bool isSold;
+    [SerializeField] bool isBuild;
     public IReadOnlyList<ItemShopSO> ItemShopList => itemShopList;
+    private IWallet wallet;
+    private int currentRerollCost = 5;
+    public int CoinCurrent => wallet.GetCurrentCoin();
 
+    public int RerollCost => currentRerollCost;
 
-    public void OpenShop()
+    protected override void Awake()
     {
+        base.Awake();
 
-        if (ItemShopList == null || ItemShopList.Count == 0)
-        {
-            LoadShopItems();
-        }
+        EventManager.Emit(EventID.ON_OPEN_DOOR);
     }
 
-    public void RefreshShop()
+    public void RefreshShop(object obj)
     {
+        isSold = false;
+        isBuild = false;
+    }
+
+
+    public override bool Interact(Interact interactor)
+    {
+        if (base.Interact(interactor))                    // base gán character = người chơi
+        {
+            character.Core.TryGetCapability(out wallet);  // tìm IWallet trong Core của người chơi
+            UIEvents.RequestShop(this);
+            return true;
+        }
+        return false;
+    }
+
+    public bool TryRefreshShop()
+    {
+        return RerollCost <= CoinCurrent;
+    }
+
+    public void Reroll()
+    {
+        if (!TryRefreshShop()) return;
+        RenewCostRoll();
         itemShopList.Clear();
         LoadShopItems();
+    }
+
+    public void RenewCostRoll()
+    {
+        if (currentRerollCost == 0)
+        {
+            currentRerollCost = (int)0.3f * currentRerollCost;
+        }
     }
 
     public void LoadShopItems()
@@ -58,24 +94,21 @@ public class ShopController : InteractiveObjectsRoom, IShopSource
         this.itemShopList.Clear();
     }
 
-    public override bool Interact(Interact interactor)
+    public void SetShop()
     {
-        if (base.Interact(interactor))
+        if (ItemShopList == null || ItemShopList.Count == 0 || isBuild == false)
         {
-            UIEvents.RequestShop(this);
-            return true;
+            LoadShopItems();
+            isBuild = true;
         }
-        return false;
     }
 
-    public void SetupShop()
+    public void BuyItem(int itemIndex)
     {
-        OpenShop();
-    }
-
-    public void BuyItem(ItemShopSO item)
-    {
-        throw new System.NotImplementedException();
+        if (wallet == null) return;
+        if (!wallet.TryPayCoin(itemShopList[itemIndex].Value)) return;
+        GetItemFromShop(itemIndex);
+        isSold = true;
     }
 
 }

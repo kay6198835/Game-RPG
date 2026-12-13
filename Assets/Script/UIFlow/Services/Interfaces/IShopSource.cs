@@ -9,12 +9,14 @@ namespace UIFlow
     /// </summary>
     public interface IShopSource
     {
-        void RefreshShop();  // Cập nhật danh sách bán hàng (ví dụ: sau khi mua xong, hoặc merchant thay đổi hàng hóa)
-        /// <summary>Danh sách các món hàng đang bán. Mỗi item có thể bán nhiều lần.</summary>
         IReadOnlyList<ItemShopSO> ItemShopList { get; }
 
         /// <summary>Người chơi mua một món hàng. Panel gọi, source xử lý logic gameplay.</summary>
-        void BuyItem(ItemShopSO item);
-        void SetupShop();
+        void BuyItem(int index);
+        //void SetupShop();
+        void SetShop();
+        void Reroll();
+        int CoinCurrent { get; }
+        int RerollCost { get; }
     }
 }

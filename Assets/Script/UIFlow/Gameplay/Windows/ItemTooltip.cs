@@ -31,39 +31,13 @@ namespace UIFlow
             Hide();
         }
 
-        public void Show(ItemData item, ItemData equipped, bool showSellPrice)
+        public void Show(ItemData item)
         {
             if (item == null) { Hide(); return; }
 
             titleText.text = $"<color=#{ColorUtility.ToHtmlStringRGB(RarityColor(item.rarity))}>{item.displayName}</color>";
             _builder.Clear();
             _builder.Append($"<color=#AAA>{SlotName(item.slotType)} · {RarityName(item.rarity)}</color>\n\n");
-
-            bool compare = item.IsEquipment && equipped != null && equipped != item;
-            foreach (StatLine line in item.stats)
-            {
-                _builder.Append($"{line.statName}: {Format(line.value)}");
-                if (compare) AppendDiff(line.value - equipped.GetStat(line.statName));
-                _builder.Append('\n');
-            }
-
-            if (compare)
-            {
-                // Chỉ số món đang mặc có mà món này không có → món này mất chỉ số đó.
-                foreach (StatLine line in equipped.stats)
-                {
-                    if (!HasStat(item.stats, line.statName)) _builder.Append($"<color=#888>{line.statName}: 0</color>").Append(DiffText(-line.value)).Append('\n');
-                }
-                _builder.Append($"\n<color=#888>So với đang mặc: {equipped.displayName}</color>\n");
-            }
-            else if (item.IsEquipment && equipped == null)
-            {
-                _builder.Append("\n<color=#888>Chưa mặc gì ở vị trí này</color>\n");
-            }
-
-            if (!string.IsNullOrEmpty(item.description)) _builder.Append($"\n<i>{item.description}</i>\n");
-            _builder.Append(showSellPrice ? $"\n<color=#FFD54A>Bán: {item.sellPrice} vàng</color>" : $"\n<color=#FFD54A>Giá: {item.buyPrice} vàng</color>");
-            if (item.IsEquipment) _builder.Append("\n<color=#888>Chuột phải: mặc vào</color>");
 
             bodyText.text = _builder.ToString();
             _group.alpha = 1f;

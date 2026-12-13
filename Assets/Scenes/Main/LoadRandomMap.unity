@@ -32603,10 +32603,6 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8694060803999738852, guid: b064901d62dd548459e6392b56e3c884, type: 3}
-      propertyPath: _listTiles.Array.size
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 8694060803999738852, guid: b064901d62dd548459e6392b56e3c884, type: 3}
       propertyPath: listTiles.Array.data[0]
       value: 
       objectReference: {fileID: 11400000, guid: 2fd047b8785a94043801c2483aade714, type: 2}
@@ -32622,10 +32618,6 @@ PrefabInstance:
       propertyPath: listTiles.Array.data[3]
       value: 
       objectReference: {fileID: 11400000, guid: 1111a9f56e3b77d40a2b21cb6a137402, type: 2}
-    - target: {fileID: 8694060803999738852, guid: b064901d62dd548459e6392b56e3c884, type: 3}
-      propertyPath: _listTiles.Array.data[9]
-      value: 
-      objectReference: {fileID: 11400000, guid: bb99215c9b7783744a04c60c160d3f05, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 1352031842017109656, guid: b064901d62dd548459e6392b56e3c884, type: 3}
@@ -32860,7 +32852,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   droppedItemPrefab: {fileID: 6889720325275861569, guid: a9827711a6eafb54387f661d36faefcb, type: 3}
   depotItem: {fileID: 11400000, guid: 55891235cb8966541bd505bc4bc91a92, type: 2}
-  dropScale: 5
+  dropScale: 0.5
 --- !u!1 &2004232070
 GameObject:
   m_ObjectHideFlags: 0

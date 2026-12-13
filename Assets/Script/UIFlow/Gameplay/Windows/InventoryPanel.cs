@@ -127,7 +127,7 @@ namespace UIFlow
         public void ShowTooltip(InventorySlot slot)
         {
             if (_dragging != null || slot.Item == null) { tooltip.Hide(); return; }
-            tooltip.Show(slot.Item, UIServices.Inventory.GetEquipped(slot.Item.slotType), showSellPrice: true);
+            tooltip.Show(slot.Item);
         }
 
         public void HideTooltip() => tooltip.Hide();
