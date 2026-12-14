@@ -22,33 +22,36 @@ public class ShopController : InteractiveObjectsRoom, IShopSource
         base.Awake();
         SetShop();
     }
-
-    void OnEnable()
+    protected override void Setup()
     {
-        EventManager.Resgister(EventID.ON_OPEN_DOOR, RefreshShop);
+        base.Setup();
+        SetShop();
     }
 
-    void OnDisable()
+    protected override void Cleanup()
     {
-        EventManager.UnResgister(EventID.ON_OPEN_DOOR, RefreshShop);
+        base.Cleanup();
+        RefreshShop();
     }
 
-    public void RefreshShop(object obj)
+    public void SetShop()
+    {
+        if (isBuild == false)
+        {
+            LoadShopItems();
+            isBuild = true;
+        }
+        else if (isSold)
+        {
+            itemShopList.Clear();
+        }
+    }
+
+    public void RefreshShop()
     {
         isSold = false;
         isBuild = false;
-    }
-
-
-    public override bool Interact(Interact interactor)
-    {
-        if (base.Interact(interactor))                    // base gán character = người chơi
-        {
-            character.Core.TryGetCapability(out wallet);  // tìm IWallet trong Core của người chơi
-            UIEvents.RequestShop(this);
-            return true;
-        }
-        return false;
+        currentRerollCost = 0;
     }
 
     public bool TryRefreshShop()
@@ -90,7 +93,7 @@ public class ShopController : InteractiveObjectsRoom, IShopSource
         SpawnItemShopRequest request = new SpawnItemShopRequest
         {
             item = ItemShopList[index],
-            position = transform.position + Vector3.down * 3 
+            position = transform.position + Vector3.down * 3
         };
         {
             if (request.item == null)
@@ -103,19 +106,6 @@ public class ShopController : InteractiveObjectsRoom, IShopSource
         this.itemShopList.Clear();
     }
 
-    public void SetShop()
-    {
-        if (isBuild == false)
-        {
-            LoadShopItems();
-            isBuild = true;
-        }
-        else if (isSold)
-        {
-            itemShopList.Clear();
-        }
-    }
-
     public void BuyItem(int itemIndex)
     {
         if (wallet == null) return;
@@ -123,10 +113,28 @@ public class ShopController : InteractiveObjectsRoom, IShopSource
         GetItemFromShop(itemIndex);
         isSold = true;
     }
+
+    protected override void OnInteract()
+    {
+        character.Core.TryGetCapability(out wallet);
+        UIEvents.RequestShop(this);
+    }
+
+    protected override void SetInteractData()
+    {
+        interactData = new InteractData
+        {
+            textMessage = "Press " + interactData.keyCode + " to buy item",
+            keyCode = KeyCode.E
+        };
+    }
+
 }
 
 public class SpawnItemShopRequest
 {
     public ItemShopSO item;
     public Vector3 position;
+    public Vector3 scale;
+    public Vector3 offsetVector;
 }

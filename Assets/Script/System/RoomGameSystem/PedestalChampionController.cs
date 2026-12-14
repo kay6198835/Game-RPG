@@ -10,41 +10,22 @@ public class PedestalChampionController : InteractiveObjectsRoom
     protected override void Awake()
     {
         base.Awake();
-        interactData = new InteractData
-        {
-            textMessage = "Press " + KeyCode.E.ToString() + " to conversation class",
-            keyCode = KeyCode.E
-        };
+
     }
 
-    public override bool Interact(Interact interactor)
-    {
-        if (base.Interact(interactor))
-        {
-            DialogueLine dialogueLine = new DialogueLine
-            {
-                speaker = dataChampition.name,
-                text = "Chào mừng bạn đến với thế giới của chúng tôi! Ta là " +
-                dataChampition.name +
-                ", người sẽ hướng dẫn bạn trong hành trình này. Hãy chuẩn bị cho những thử thách và phiêu lưu phía trước!"
-            };
-            // //UIEvents.RequestDialogue(new DialogueLine[] { dialogueLine }, ConfirmSetCharacterData);
-            // UIEvents.OnOpenConfirmPanel(new ConfirnData
-            // {
-            //     confirmText = "Xác nhận",
-            //     cancelText = "Hủy",
-            //     callback = SetCharacterData
-            // });
-            SetCharacterData();
-            return true;
-        }
-        return false;
-    }
-
-    void SetCharacterData()
+    protected override void OnInteract()
     {
         character.SetCharacterData(dataChampition);
         EventManager.Emit(EventID.ON_OPEN_DOOR);
+    }
+
+    protected override void SetInteractData()
+    {
+        interactData = new InteractData
+        {
+            textMessage = "Press " + interactData.keyCode + " to conversation class",
+            keyCode = KeyCode.E
+        };
     }
 
     void Start()

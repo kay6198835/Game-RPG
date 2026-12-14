@@ -11,13 +11,18 @@ public class BonfireController : InteractiveObjectsRoom
         interactData.textMessage = "Press " + interactData.keyCode.ToString() + " to open stats";
 
     }
-    public override bool Interact(Interact interactor)
+
+    protected override void OnInteract()
     {
-        if (base.Interact(interactor))
+        UIEvents.RequestStats();
+    }
+
+    protected override void SetInteractData()
+    {
+        interactData = new InteractData
         {
-            UIEvents.RequestStats();
-            return true;
-        }
-        return false;
+            textMessage = "Press " + interactData.keyCode + " to upgrade stats",
+            keyCode = KeyCode.E
+        };
     }
 }

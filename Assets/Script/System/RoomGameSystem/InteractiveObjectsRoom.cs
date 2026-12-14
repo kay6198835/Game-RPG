@@ -1,7 +1,7 @@
 using UnityEngine;
 using UIFlow;
 [RequireComponent(typeof(CircleCollider2D))]
-public class InteractiveObjectsRoom : InteractiveObjects
+public abstract class InteractiveObjectsRoom : InteractiveObjects
 {
     [SerializeField] protected CircleCollider2D circleCollider;
     protected ICharacter character;
@@ -11,14 +11,26 @@ public class InteractiveObjectsRoom : InteractiveObjects
     public override bool Interact(Interact interactor)
     {
         character = interactor.GetComponentInParent<ICharacter>();
-        return character != null;
+        if (character != null)
+        {
+            OnInteract();
+            return true;
+        }
+        return false;
     }
+    protected virtual void OnEnable() => Setup();
+    protected virtual void OnDisable() => Cleanup();
+    protected virtual void Setup() { }
+    protected virtual void Cleanup() { character = null; }
+    protected abstract void OnInteract();
+    protected abstract void SetInteractData();
 
     protected override void Awake()
     {
         base.Awake();
         circleCollider = GetComponent<CircleCollider2D>();
         layerMask = LayerMask.GetMask("Player");
+        SetInteractData();
     }
 
     private bool IsInLayerMask(int layer) => (layerMask.value & (1 << layer)) != 0;
