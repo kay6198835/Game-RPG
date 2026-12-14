@@ -25,12 +25,6 @@ public class RoomGeneraterController : MonoBehaviour
     [SerializeField] PathfindingGrid pathfindingGrid;
     // Child object of Room: pathfinding grid + enemy spawning for the room being loaded.
     [SerializeField] private EnemyManager _enemyManager;
-    // Every run has at least one room from each group (e.g. a shop, a support / special room).
-    [SerializeField] private List<RequiredRoomGroup> _requiredRoomGroups = new List<RequiredRoomGroup>
-    {
-        new RequiredRoomGroup { label = "Shop", roomTypes = new List<RoomType> { RoomType.ShopRoom } },
-        new RequiredRoomGroup { label = "Support / special", roomTypes = new List<RoomType> { RoomType.TreasureRoom, RoomType.RestRoom, RoomType.PuzzleRoom, RoomType.SecretRoom } },
-    };
     IPlayerService _playerService;
     [Inject]
     public void Construct(IPlayerService playerService)
@@ -62,7 +56,7 @@ public class RoomGeneraterController : MonoBehaviour
 
     // Start / end rooms are chosen by RoomType (StartRoom / BossRoom), never by their position in the
     // library, so adding, deleting or re-sorting rooms cannot move them. Every other cell gets a distinct
-    // random room of any other type, with at least one room from each _requiredRoomGroups entry.
+    // random room of any other type.
     private bool BuildMazeRooms(int cellCount, int startIndex, int endIndex)
     {
         List<RoomFile> library = _fullDungeonRoomSO.room;
@@ -79,13 +73,7 @@ public class RoomGeneraterController : MonoBehaviour
         }
 
         Shuffle(middleRooms);
-        List<RoomFile> picked = PickRequiredRooms(middleRooms, middleCount);
-        foreach (RoomFile room in middleRooms)
-        {
-            if (picked.Count >= middleCount) break;
-            if (!picked.Contains(room)) picked.Add(room);
-        }
-        Shuffle(picked);
+        List<RoomFile> picked = middleRooms.GetRange(0, middleCount);
 
         _mazeRooms.Clear();
         int next = 0;
@@ -96,32 +84,6 @@ public class RoomGeneraterController : MonoBehaviour
             else _mazeRooms.Add(picked[next++]);
         }
         return true;
-    }
-
-    // One random room per required group, taken from the (already shuffled) middle pool. A group with no
-    // matching room in the library is reported and skipped; groups beyond the free cells are dropped.
-    private List<RoomFile> PickRequiredRooms(List<RoomFile> middleRooms, int middleCount)
-    {
-        List<RoomFile> picked = new List<RoomFile>();
-        foreach (RequiredRoomGroup group in _requiredRoomGroups)
-        {
-            if (group == null || group.roomTypes == null || group.roomTypes.Count == 0) continue;
-            if (picked.Exists(r => group.roomTypes.Contains(r.roomType))) continue;
-
-            RoomFile room = middleRooms.Find(r => group.roomTypes.Contains(r.roomType) && !picked.Contains(r));
-            if (room == null)
-            {
-                Debug.LogWarning($"[{nameof(RoomGeneraterController)}] Required group '{group.label}' has no room in {_fullDungeonRoomSO.name}; skipped.");
-                continue;
-            }
-            if (picked.Count >= middleCount)
-            {
-                Debug.LogWarning($"[{nameof(RoomGeneraterController)}] Maze has only {middleCount} free cells; required group '{group.label}' dropped.");
-                continue;
-            }
-            picked.Add(room);
-        }
-        return picked;
     }
 
     private static void Shuffle(List<RoomFile> rooms)
@@ -201,6 +163,13 @@ public class RoomGeneraterController : MonoBehaviour
             {
                 spawnPositions.Add((Vector2Int)worldPose);
             }
+            // Room-object markers are never drawn: the object is spawned once, on the first visit only.
+            if (_levelManager.TryGetSpawnPrefab(tilemap, out GameObject roomObjectPrefab))
+            {
+                if (!nextRoomCell.IsCleared)
+                    _levelManager.SpawnRoomObject(roomObjectPrefab, _genmap[layerIdx].GetCellCenterWorld(worldPose));
+                continue;
+            }
             _genmap[layerIdx].SetTile(worldPose, _listTiles.Find(t => t.name == tilemap).tile);
         }
         nextRoomCell.SetDoorPoints(this.DoorPoints);
@@ -208,21 +177,28 @@ public class RoomGeneraterController : MonoBehaviour
         {
             SwapTileMap(GameConstants.TileName.ROOM, nextRoomCell);
             pathfindingGrid.BuildGrid(Data, nextRoomCell.transform.position);
-            RoomType roomType = _mazeRooms[index].roomType;
-            if (AutoOpenRoomTypes.Contains(roomType))
-                EventManager.Emit(EventID.ON_OPEN_DOOR);
-            else if (_enemyManager == null)
-                Debug.LogError($"[{nameof(RoomGeneraterController)}] No EnemyManager; room {_mazeRooms[index].roomName} spawns nothing.");
-            else if (roomType == RoomType.BossRoom)
-                _enemyManager.SpawnBoss(spawnPositions);
-            else
-                _enemyManager.SpawnRoom(spawnPositions);
+            SpawnRoomEnemies(index);
         }
         else
         {
             // on colider door
             nextRoomCell.OpenDoors();
         }
+    }
+
+    // A room without enemy markers spawns nothing: its room object emits ON_OPEN_DOOR on interact.
+    private void SpawnRoomEnemies(int index)
+    {
+        if (spawnPositions.Count == 0) return;
+        if (_enemyManager == null)
+        {
+            Debug.LogError($"[{nameof(RoomGeneraterController)}] No EnemyManager; room {_mazeRooms[index].roomName} spawns nothing.");
+            return;
+        }
+        if (_mazeRooms[index].roomType == RoomType.BossRoom)
+            _enemyManager.SpawnBoss(spawnPositions);
+        else
+            _enemyManager.SpawnRoom(spawnPositions);
     }
 
     private void SwapTileMap(string tileMapName, RoomCell roomCell)
@@ -247,6 +223,7 @@ public class RoomGeneraterController : MonoBehaviour
 
     public void ClearRoom(RoomCell _current)
     {
+        _levelManager.DespawnRoomObjects();
         _current.ClearRoom(Data, IndexLevelDataDoor, DoorPoints);
         for (int i = 0; i < Data.tiles.Count; i++)
         {
@@ -291,16 +268,4 @@ public class RoomGeneraterController : MonoBehaviour
             indexToLayer.Clear();
         }
     }
-    [System.Serializable]
-    private class RequiredRoomGroup
-    {
-        public string label;
-        public List<RoomType> roomTypes = new List<RoomType>();
-    }
-    private static readonly HashSet<RoomType> AutoOpenRoomTypes = new HashSet<RoomType>
-    {
-        RoomType.ShopRoom,
-        RoomType.RestRoom,
-        RoomType.TreasureRoom,
-    };
 }

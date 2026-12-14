@@ -8,5 +8,6 @@ public class TileSO : ScriptableObject
 {
     public TileBase tile;
     public string id;
+    // Set for spawn-marker tiles: at runtime LevelManager spawns this prefab from the pool instead of drawing the tile.
+    public GameObject spawnPrefab;
 }
-

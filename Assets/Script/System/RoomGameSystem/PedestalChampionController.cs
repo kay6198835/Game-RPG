@@ -16,7 +16,6 @@ public class PedestalChampionController : InteractiveObjectsRoom
     protected override void OnInteract()
     {
         character.SetCharacterData(dataChampition);
-        EventManager.Emit(EventID.ON_OPEN_DOOR);
     }
 
     protected override void SetInteractData()

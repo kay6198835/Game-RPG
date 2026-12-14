@@ -1,14 +1,59 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using VContainer;
 
-// Runtime room data for the in-game map flow: the tile catalogue and the tilemaps rooms are drawn on.
-// Lives under Room/Grid; RoomGeneraterController owns it by reference (no DI).
+// Runtime room data for the in-game map flow: the tile catalogue, the tilemaps rooms are drawn on, and the
+// room objects (bonfire, shop, monuments) spawned from the pool at TileSO.spawnPrefab markers.
+// Lives under Room/Grid; RoomGeneraterController owns it by reference.
 // Room authoring (Save / Load / Edit / Delete / Import) is LevelEditorTool, kept out of this flow.
 public class LevelManager : MonoBehaviour
 {
     [SerializeField] private List<Tilemap> genmap = new List<Tilemap>();
     [SerializeField] private List<TileSO> _listTiles;
+
+    private IObjectPoolService _pool;
+    private Dictionary<string, GameObject> _spawnPrefabs;
+    private readonly List<GameObject> _roomObjects = new List<GameObject>();
+
+    [Inject]
+    public void Construct(IObjectPoolService pool)
+    {
+        _pool = pool;
+    }
+
+    public bool TryGetSpawnPrefab(string tileName, out GameObject prefab)
+    {
+        if (_spawnPrefabs == null)
+        {
+            _spawnPrefabs = new Dictionary<string, GameObject>();
+            foreach (TileSO tile in _listTiles)
+            {
+                if (tile != null && tile.spawnPrefab != null) _spawnPrefabs[tile.name] = tile.spawnPrefab;
+            }
+        }
+        return _spawnPrefabs.TryGetValue(tileName, out prefab);
+    }
+
+    public void SpawnRoomObject(GameObject prefab, Vector3 worldPosition)
+    {
+        if (_pool == null)
+        {
+            Debug.LogError($"[{nameof(LevelManager)}] No IObjectPoolService injected; cannot spawn {prefab.name}.");
+            return;
+        }
+        GameObject roomObject = _pool.Spawn(prefab, worldPosition, Quaternion.identity);
+        if (roomObject != null) _roomObjects.Add(roomObject);
+    }
+
+    public void DespawnRoomObjects()
+    {
+        foreach (GameObject roomObject in _roomObjects)
+        {
+            if (roomObject != null) _pool.Despawn(roomObject);
+        }
+        _roomObjects.Clear();
+    }
 
     /// <summary>
     /// Wrapper: seal tất cả Tile_Door có hướng không nằm trong <paramref name="directions"/>.

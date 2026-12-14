@@ -14,6 +14,8 @@ public abstract class InteractiveObjectsRoom : InteractiveObjects
         if (character != null)
         {
             OnInteract();
+            // Rooms without enemies open their doors through their room object.
+            EventManager.Emit(EventID.ON_OPEN_DOOR);
             return true;
         }
         return false;

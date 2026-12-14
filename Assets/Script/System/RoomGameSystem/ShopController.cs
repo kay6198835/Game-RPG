@@ -49,6 +49,7 @@ public class ShopController : InteractiveObjectsRoom, IShopSource
 
     public void RefreshShop()
     {
+        itemShopList.Clear();
         isSold = false;
         isBuild = false;
         currentRerollCost = 0;
