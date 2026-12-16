@@ -83,7 +83,7 @@ namespace UIFlow.EditorTools
             ConfirnPanel confirn = BuildConfirn(canvas.transform);
             StatsPanel stats = PlaceStatsPanel(canvas.transform);
 
-            // Nút mở bảng chỉ số trên HUD — đúng chỗ nút "Open Stats UI" của UI cũ (góc trên-phải; minimap giữ chỗ ở đó đang tắt).
+            // Nút mở bảng chỉ số trên HUD — đúng chỗ nút "Open Stats UI" của UI cũ (góc trên-phải; minimap nằm ngay dưới).
             Button statsButton = Btn(hud.transform, "StatsButton", "Chỉ số [C]", 26, AccentColor);
             Place(statsButton.gameObject, TopRight, TopRight, new Vector2(-30, -30), new Vector2(220, 64));
             settings.transform.SetAsLastSibling();
@@ -119,14 +119,14 @@ namespace UIFlow.EditorTools
             // Status icons: 8 px under the mana bar (bottom -108), left-aligned with the bars. ExpBar is hidden at runtime (DEC-010).
             BuildPlayerStatusStrip(status.transform, new Vector2(140, -116));
 
-            // ── Góc trên-phải: minimap (khung giữ chỗ)
+            // ── Góc trên-phải, dưới nút Chỉ số: minimap. MinimapCamera (LoadRandomMap) ghi vào MinimapRT, HUD chỉ hiển thị.
             Image minimap = Img(hud.transform, "Minimap", new Color(0f, 0f, 0f, 0.55f), Rounded);
-            Place(minimap.gameObject, TopRight, TopRight, new Vector2(-30, -30), new Vector2(280, 280));
-            TextMeshProUGUI minimapLabel = Txt(minimap.transform, "Label", "MINIMAP\n<size=60%>TODO: nối logic thật\n(MapGridController)</size>", 26, TextAlignmentOptions.Center, MutedColor);
-            Stretch(minimapLabel.gameObject, 10, 10, 10, 10);
-            // LoadRandomMap đã có minimap thật (MapGridController, trong Canvas của chính scene đó) → khung giữ chỗ
-            // này tắt sẵn để không che nó. Bật lại khi HUD tự vẽ minimap.
-            minimap.gameObject.SetActive(false);
+            Place(minimap.gameObject, TopRight, TopRight, new Vector2(-30, -104), new Vector2(220, 220));
+            GameObject minimapView = Node("View", minimap.transform);
+            Stretch(minimapView, 6, 6, 6, 6);
+            RawImage minimapImage = minimapView.AddComponent<RawImage>();
+            minimapImage.raycastTarget = false;
+            minimapImage.texture = AssetDatabase.LoadAssetAtPath<RenderTexture>(MinimapTexturePath);
 
             // ── Bên phải: theo dõi nhiệm vụ
             Image questFrame = Img(hud.transform, "QuestTracker", new Color(0f, 0f, 0f, 0.35f), Rounded);

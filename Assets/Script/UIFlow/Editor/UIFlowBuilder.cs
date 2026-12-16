@@ -28,6 +28,7 @@ namespace UIFlow.EditorTools
         public const string HealthBarPrefabPath = "Assets/Prefab/UIFlow/WorldHealthBar.prefab";
         public const string DamageNumberPrefabPath = "Assets/Prefab/UIFlow/DamageNumber.prefab";
         public const string StatsPanelPrefabPath = "Assets/Prefab/UIFlow/StatsPanel.prefab";
+        public const string MinimapTexturePath = "Assets/UI/Minimap/MinimapRT.renderTexture";
 
         [MenuItem("Tools/UI Flow/Build All")]
         public static void BuildAllMenu()

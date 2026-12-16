@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UIElements;
 
 [ExecuteInEditMode]
 [RequireComponent(typeof(SpriteRenderer))]
@@ -8,8 +7,12 @@ public class MapCell : BaseCell
     private float CELL_SCALE = GameConstants.SettingStats.GAME_SCALE;
     private float PADDING_SCALE = GameConstants.SettingStats.LENGTH_CELL * 2;
     [SerializeField] private GameObject _top, _left, _right, _bottom;
-    [SerializeField] public Transform StartDoorPosition { get; private set; }
-    [SerializeField] public bool IsVisited { get; private set; } = false;
+    [SerializeField] private Color _visitedColor = new Color(0.55f, 0.55f, 0.6f, 1f);
+    [SerializeField] private Color _currentColor = Color.white;
+    [SerializeField] private Color _bossColor = new Color(0.85f, 0.25f, 0.25f, 1f);
+    public Transform StartDoorPosition { get; private set; }
+    public bool IsVisited { get; private set; } = false;
+    public bool IsBossRoom { get; private set; } = false;
     protected override void Setting()
     {
         if (_cellData == null) return;
@@ -35,5 +38,13 @@ public class MapCell : BaseCell
         if (IsVisited) return;
         IsVisited = true;
         this.gameObject.SetActive(IsVisited);
+    }
+
+    public void MarkBossRoom() => IsBossRoom = true;
+
+    public void SetCurrent(bool isCurrent)
+    {
+        if (isCurrent) _spriteRenderer.color = _currentColor;
+        else _spriteRenderer.color = IsBossRoom ? _bossColor : _visitedColor;
     }
 }

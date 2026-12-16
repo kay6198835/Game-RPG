@@ -14,6 +14,10 @@ public class MapGridController : BaseGrid<MapCell>
             int _startIndex = CaculateIndex(position);
             _current = GetValue(_startIndex);
         }
+        {
+            Cell end = MazeController.Instance.GetCellEnd();
+            GetValue(CaculateIndex(new Vector2(end.Column, end.Row))).MarkBossRoom();
+        }
     }
     public void OnEnable()
     {
@@ -30,6 +34,7 @@ public class MapGridController : BaseGrid<MapCell>
     public void OnLoadMap(object obj = null)
     {
         _current.VisitRoom();
+        _current.SetCurrent(true);
         Avatar.transform.position = _current.transform.position;
         Avatar.transform.localScale = Vector3.zero;
         Avatar.transform.DOScale(Vector3.one, 0.3f).SetEase(Ease.OutBack);
@@ -39,6 +44,8 @@ public class MapGridController : BaseGrid<MapCell>
     {
         _next = GetNext((Vector2)obj);
         _next.VisitRoom();
+        _current.SetCurrent(false);
+        _next.SetCurrent(true);
         Avatar.transform.DOMove(_next.transform.position, 0.3f).SetEase(Ease.InOutQuad);
         _current = _next;
         _next = null;
