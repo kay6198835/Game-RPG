@@ -16,5 +16,5 @@ public interface IVitalComponent
 
 public interface IVitalComponent<T> : IVitalComponent where T : CoreBase
 {
-
+    void ResetVital();
 }

@@ -112,4 +112,15 @@ public abstract class VitalStatsBase<TCore> : CoreComponentBase<TCore>, IVitalCo
             input?.OnDeath(input.AimPoint);
         }
     }
+
+    public void ResetVital()
+    {
+        foreach (VitalStatType vitalStatType in Enum.GetValues(typeof(VitalStatType)))
+        {
+            StatType statType = (StatType)(int)vitalStatType;
+            if (!Enum.IsDefined(typeof(StatType), statType)) continue;
+            currentStats[vitalStatType] = statHandler.GetStatValue(statType);
+            UpdateStatField(vitalStatType);
+        }
+    }
 }
