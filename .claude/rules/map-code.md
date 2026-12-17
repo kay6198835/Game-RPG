@@ -27,9 +27,10 @@ globs: ["Assets/Script/Map/**/*.cs"]
 - `MazeController.Awake()` is missing `return` after `Destroy(gameObject)`, so a duplicate
   instance still overwrites `Instance` and re-runs the generator (`MazeController.cs:17-20`,
   Bug #14 / TD-026). `EnemyManager.Awake()` has the correct shape to copy.
-- Room JSON loads through `File.ReadAllText(Application.dataPath + filePath)` — Editor-only;
-  `Assets/Data/Json/` is not packaged into a Player build
-  (`RoomGeneraterController.cs:63`, Bug #15 / TD-022).
+- ✅ *Fixed 2026-12-17 (Bug #15 / TD-022):* room JSON is read through `RoomFile.ReadJson()`, which
+  uses the `RoomFile.json` TextAsset. Never read room JSON with `File.ReadAllText(Application.dataPath…)`
+  at runtime — `Assets/Data/Json/` is not packaged into a Player build. A new room needs its TextAsset
+  linked (`LevelManager` save/import do it).
 - `RoomType` is never read at runtime; start and end rooms are forced by list position
   `room[0]` / `room[last]`, so reordering `Maze_Storage.asset` breaks selection silently
   (`RoomGeneraterController.cs:47-48`, Bug #16 / TD-025).

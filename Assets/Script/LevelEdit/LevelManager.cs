@@ -72,9 +72,11 @@ public class LevelManager : MonoBehaviour
         string json = JsonUtility.ToJson(levelData, true);
         File.WriteAllText(Application.dataPath + path, json);
 
-        dungeonRoomSO.room.Add(new RoomFile { roomName = roomName, filePath = path, roomType = roomType });
+        var roomFile = new RoomFile { roomName = roomName, filePath = path, roomType = roomType };
+        dungeonRoomSO.room.Add(roomFile);
 
 #if UNITY_EDITOR
+        roomFile.json = ImportRoomTextAsset(path);
         UnityEditor.EditorUtility.SetDirty(dungeonRoomSO);
         UnityEditor.AssetDatabase.SaveAssets();
 #endif
@@ -94,6 +96,7 @@ public class LevelManager : MonoBehaviour
 
         string[] jsonFiles = Directory.GetFiles(roomFolder, "*.json", SearchOption.TopDirectoryOnly);
         int importedCount = 0;
+        int linkedCount = 0;
 
         foreach (string file in jsonFiles)
         {
@@ -103,8 +106,14 @@ public class LevelManager : MonoBehaviour
                 relativePath = "/" + relativePath;
             }
 
-            if (dungeonRoomSO.room.Exists(r => r.filePath == relativePath))
+            RoomFile existing = dungeonRoomSO.room.Find(r => r.filePath == relativePath);
+            if (existing != null)
             {
+                if (existing.json == null)
+                {
+                    existing.json = ImportRoomTextAsset(relativePath);
+                    linkedCount++;
+                }
                 continue;
             }
 
@@ -115,25 +124,33 @@ public class LevelManager : MonoBehaviour
             {
                 roomName = roomName,
                 filePath = relativePath,
-                roomType = roomType
+                roomType = roomType,
+                json = ImportRoomTextAsset(relativePath)
             });
 
             importedCount++;
         }
 
-        if (importedCount > 0)
+        if (importedCount > 0 || linkedCount > 0)
         {
             UnityEditor.EditorUtility.SetDirty(dungeonRoomSO);
             UnityEditor.AssetDatabase.SaveAssets();
         }
 
-        Debug.Log($"Imported {importedCount} room json files into {dungeonRoomSO.name}");
+        Debug.Log($"Imported {importedCount} room json files into {dungeonRoomSO.name}, linked {linkedCount} TextAssets to existing entries");
 #else
         Debug.LogWarning("ImportRoomJsonFiles is only supported in the Unity Editor.");
 #endif
     }
 
 #if UNITY_EDITOR
+    private static TextAsset ImportRoomTextAsset(string relativePath)
+    {
+        string assetPath = "Assets" + relativePath;
+        UnityEditor.AssetDatabase.ImportAsset(assetPath);
+        return UnityEditor.AssetDatabase.LoadAssetAtPath<TextAsset>(assetPath);
+    }
+
     private RoomType InferRoomTypeFromName(string roomName)
     {
         foreach (RoomType type in System.Enum.GetValues(typeof(RoomType)))
@@ -150,7 +167,8 @@ public class LevelManager : MonoBehaviour
 
     public void LoadLevel()
     {
-        string json = File.ReadAllText(Application.dataPath + dungeonRoomSO.room[this.index].filePath);
+        string json = dungeonRoomSO.room[this.index].ReadJson();
+        if (json == null) return;
         LevelData data = JsonUtility.FromJson<LevelData>(json);
 
         foreach (Tilemap tm in tilemap) tm.ClearAllTiles();
@@ -204,6 +222,9 @@ public class LevelManager : MonoBehaviour
         string filePath = dungeonRoomSO.room[index].filePath;
         string json = JsonUtility.ToJson(levelData, true);
         File.WriteAllText(Application.dataPath + filePath, json);
+#if UNITY_EDITOR
+        UnityEditor.AssetDatabase.ImportAsset("Assets" + filePath);
+#endif
 
         Debug.Log($"Updated: {dungeonRoomSO.room[index].roomName}");
     }
@@ -266,17 +287,9 @@ public class LevelManager : MonoBehaviour
 
     public void LoadRoom(int index, Vector3 positionLoadMap)
     {
-        string filePath = "";
-        index = index == null ? 0 : index;
-        if (index == 0)
-        {
-            filePath = dungeonRoomSO.room[index].filePath;
-        }
-        else
-        {
-            filePath = listRooms[index].filePath;
-        }
-        string json = File.ReadAllText(Application.dataPath + filePath);
+        RoomFile roomFile = index == 0 ? dungeonRoomSO.room[index] : listRooms[index];
+        string json = roomFile.ReadJson();
+        if (json == null) return;
         LevelData data = JsonUtility.FromJson<LevelData>(json);
 
         foreach (Tilemap gm in genmap) gm.ClearAllTiles();

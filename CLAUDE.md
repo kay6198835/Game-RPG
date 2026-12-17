@@ -551,7 +551,7 @@
           RoomGridController.cs                 # Room grid event hub — listens to SIX events. ✅ Registered in GameLifetimeScope (2026-10-05);
                                                 # `[Inject] Construct(PlayerManager)`; OnDoneLoadRoomGrid() teleports the player — Bug #13 FIXED
           RoomGeneraterController.cs            # Tilemap loader; parses Tile_Spawn_Enemy markers; builds the PathfindingGrid.
-                                                # ⚠️ still loads JSON via File.ReadAllText(Application.dataPath…) (Bug #15). Resolved through VContainer;
+                                                # ✅ reads room JSON through `RoomFile.json` (TextAsset) since 2026-12-17 — Bug #15 FIXED. Resolved through VContainer;
                                                 # ✅ takes `LevelManager` by `[Inject] Construct(IPlayerService, LevelManager)` since 2026-10-05
           Door/ DoorController.cs
         Legacy/ Door.cs, Room.cs                # Superseded — do not use
@@ -959,7 +959,7 @@
     → ⚠️ the fastMovement teleport line is COMMENTED OUT (Bug #13, RoomGridController.cs:82)
 
   RoomGeneraterController.LoadRoom(index, roomCell):
-    → read JSON via File.ReadAllText(Application.dataPath + filePath)   ⚠️ Editor-only (Bug #15)
+    → read JSON via RoomFile.ReadJson() → TextAsset `json`   ✅ build-safe (Bug #15 FIXED 2026-12-17)
     → clear tilemaps
     → for each tile:
         DOOR tile && !IsCleared  → keep if the direction is in roomCell.ListDirectionDoors,
@@ -1092,7 +1092,7 @@
   | 12 | ARCH | ✅ **FIXED 2026-10-02 (`0bc36406`, found 2026-10-05)** — `LevelManager.Instance` and its Awake() guard deleted; `LevelManager` is registered in `GameLifetimeScope` and `RoomGeneraterController.Construct(IPlayerService, LevelManager)` receives it by injection. `grep "LevelManager.Instance" Assets` = 0. Closes TD-023 *(was: ⚠️ OPEN — bare `public static Instance`, reached through by `RoomGeneraterController.Setting()`)* | [LevelManager.cs](Assets/Script/LevelEdit/LevelManager.cs) |
   | 13 | LOGIC | ✅ **FIXED 2026-09-30 (`9154763f`, found 2026-10-05)** — `RoomGridController.OnDoneLoadRoomGrid()` loads the start room then calls `_playerManager.SetPlayerPosition(_current.transform.position)`. `PlayerManager` is injected (`[Inject] Construct(PlayerManager)`). Also fixed alongside: the minimap start cell now uses (Column, Row) instead of (Row, Column) *(was: ⚠️ OPEN — teleport line commented out, no caller)* | [RoomGridController.cs:91](Assets/Script/Map/Room/RoomGridController.cs#L91) |
   | 14 | LOGIC | ⚠️ OPEN | `MazeController.Awake()` missing `return` after `Destroy(gameObject)` — a duplicate still overwrites `Instance` and re-runs the generator. `EnemyManager.Awake()` has the correct shape to copy | [MazeController.cs:17](Assets/Script/Map/Maze/MazeController.cs#L17) |
-  | 15 | BUILD | ⚠️ OPEN | Room JSON via `File.ReadAllText(Application.dataPath + filePath)` — Editor-only; `Assets/Data/Json/` is not packaged into a Player build | [RoomGeneraterController.cs:69](Assets/Script/Map/Room/RoomGeneraterController.cs#L69) |
+  | 15 | BUILD | ✅ **FIXED 2026-12-17** — `RoomFile` (`DungeonRoomSO.cs`) carries a `TextAsset json`; `RoomFile.ReadJson()` returns `json.text`, falling back to the `filePath` disk read in the Editor only (with a warning). All 20 entries in `Maze_Storage.asset` are linked by GUID. `LevelManager` save/import assign the TextAsset automatically; run *Import Room Json Files* to backfill a hand-added entry. Not yet verified in a player build *(was: ⚠️ OPEN — `File.ReadAllText(Application.dataPath + filePath)`, Editor-only; `Assets/Data/Json/` is not packaged into a Player build)* | [RoomGeneraterController.cs:69](Assets/Script/Map/Room/RoomGeneraterController.cs#L69) |
   | 16 | LOGIC | ⚠️ OPEN | `RoomType` never read at runtime — start/end rooms forced by list position `room[0]`/`room[last]`; reordering `Maze_Storage.asset` breaks selection silently | [RoomGeneraterController.cs:47](Assets/Script/Map/Room/RoomGeneraterController.cs#L47) |
   | 17 | ARCH | ⚠️ OPEN | Dead code that reads as live gating: `DoorController.OpenDoor()` / `CheckCanBeOpened()` and `RoomCell.UpdateStatusDoor()` are no-ops. The real mechanism is `OpenDoors()` / `CloseDoor()` | [DoorController.cs:29](Assets/Script/Map/Room/Door/DoorController.cs#L29) |
   | BUG-042 | LOGIC | ✅ FIXED | `EntityCore.TakeDamage()` threw `NotImplementedException` — method removed; entities route health through the stat/vitals split | [EntityCore.cs](Assets/Script/Character/Entity/Core/EntityCore.cs) |
@@ -1180,7 +1180,7 @@
   11. ~~**Fix AnimationPlayerController**~~ ✅ Done (Bug #9).
   12. ~~**Combo attack**~~ ✅ Done — `WeaponStats.AttackStages` + `Weapon.OnAttackEnter()`.
   13. ~~**Fix start-room teleport**~~ ✅ Done 2026-10-05 (Bug #13) — `OnDoneLoadRoomGrid()` → `PlayerManager.SetPlayerPosition()`.
-  14. **Build-safe room JSON loading** ⚠️ (Bug #15) — replace `File.ReadAllText(Application.dataPath…)` with `TextAsset` refs or StreamingAssets.
+  14. ~~**Build-safe room JSON loading**~~ ✅ Done 2026-12-17 (Bug #15) — `RoomFile.json` TextAsset refs; confirm once in a player build.
   15. **Enemy spawn system** ⚠️ — GDD + ADR-0002/0003 exist. ✅ BUG-033 fixed; ✅ unblocked now that BUG-053 is closed. **Open:** BUG-ES-2 (two parallel spawn drivers), `overflowPercent` declared but never read, and the `retry > 4` fallback in `SetListCandidate()` that breaks ADR-0003's budget guarantee.
   16. ~~**Enemy targeting**~~ ✅ Done (NEW-1) — `EntityFindTarget` performs FOV + range + obstacle checks.
   17. ~~**Enemy damage/death chain**~~ ✅ Done (BUG-042/043/046/053, NEW-2) — one `INegativeReceiver` per side, Defense applied, health bar updated. ⚠️ Residual: BUG-066 key guard, BUG-043 `EntityAttack` duplicate.

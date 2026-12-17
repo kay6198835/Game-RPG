@@ -1,7 +1,6 @@
 
 using Unity.VisualScripting;
 using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using VContainer;
@@ -66,11 +65,10 @@ public class RoomGeneraterController : MonoBehaviour
 
     public void LoadRoom(int index, RoomCell nextRoomCell)
     {
-        string filePath = "";
-        filePath = _dungeonRoomSO.room[index].filePath;
-        string json = File.ReadAllText(Application.dataPath + filePath);
         if (!nextRoomCell.IsCleared)
         {
+            string json = _dungeonRoomSO.room[index].ReadJson();
+            if (json == null) return;
             Data = JsonUtility.FromJson<LevelData>(json);
         }
         else

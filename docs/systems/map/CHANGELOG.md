@@ -2,6 +2,12 @@
 
 Newest first. Entries before 2026-10-05 reconstructed from `CLAUDE.md` history, `docs/CHANGELOG-DOCS.md` and `git log`.
 
+## 2026-12-17 — Build-safe room JSON loading
+- **Changed:** `DungeonRoomSO.cs` (`RoomFile`), `RoomGeneraterController.LoadRoom()`, `LevelManager` (save / import / update / load), `Maze_Storage.asset`
+- **From → To:** `File.ReadAllText(Application.dataPath + filePath)` → `RoomFile.ReadJson()` reading a serialized `TextAsset json`; the disk read stays as an Editor-only fallback that logs a warning. All 20 `Maze_Storage` entries linked by GUID.
+- **Why:** `Assets/Data/Json/` is not packaged into a Player build, so no room could load outside the Editor.
+- **Bugs:** closes Bug #15 / TD-022. Not yet verified in a player build.
+
 ## 2026-10-04 / 10-05 — New room set; no-spawn rooms open at once
 - **Commits:** `213fa5a6`, `8b778fd5`, `f9262495`, `d09671fd`, `d3400ee7`, `40d2c793`, `ac13ee4f`, `a8820666`
 - **Changed:** `Assets/Data/Json/Room/`, `Maze_Storage.asset`, `RoomGeneraterController.LoadRoom()`

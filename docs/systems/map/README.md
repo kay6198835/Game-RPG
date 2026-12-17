@@ -42,7 +42,7 @@ RoomGridController [ON_LOAD_MAZE_DONE] → OnDoneLoadRoomGrid()
   → LoadRoom(start) → PlayerManager.SetPlayerPosition(start room position)
 
 RoomGeneraterController.LoadRoom(index, cell):
-  read JSON (File.ReadAllText(Application.dataPath…), Bug #15) → clear tilemaps
+  read JSON (RoomFile.ReadJson() → TextAsset, Bug #15 fixed) → clear tilemaps
   per tile: door tiles kept only for maze directions; spawn tiles → spawnPositions
   if !cleared && spawnPositions.Count == 0 → build grid, delete door tiles (doors open now)
   elif !cleared → SwapTileMap + Emit(ON_GET_SPAWN_POSITIONS) + build grid
@@ -65,7 +65,7 @@ Dependencies are injected: `RoomGeneraterController.Construct(IPlayerService, Le
 | Bug | Summary |
 |-----|---------|
 | #14 | `MazeController.Awake()` missing `return` after `Destroy` |
-| #15 | Room JSON via `File.ReadAllText(Application.dataPath…)` — Editor-only |
+| #15 | ✅ FIXED 2026-12-17 — room JSON read from `RoomFile.json` TextAsset (was `File.ReadAllText(Application.dataPath…)`, Editor-only) |
 | #16 | `RoomType` never read; start/end by list position |
 | #17 | Dead door-gating code (`DoorController.OpenDoor()` etc.) |
 | TD-027 | `BaseGrid.GetNext()` no bounds check |
