@@ -255,6 +255,7 @@ public class PlayerInputHandler : CharacterInputBase<Core>
     }
     private void OnMove(InputAction.CallbackContext context)
     {
+        mouseVector = mainCamera.ScreenToWorldPoint(Input.mousePosition);
         moveVector = context.ReadValue<Vector2>();
         AngleCalculateKeyboard(moveVector);
     }

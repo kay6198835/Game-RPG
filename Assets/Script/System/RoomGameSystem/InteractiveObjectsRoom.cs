@@ -14,7 +14,6 @@ public abstract class InteractiveObjectsRoom : InteractiveObjects
         if (character != null)
         {
             OnInteract();
-            // Rooms without enemies open their doors through their room object.
             EventManager.Emit(EventID.ON_OPEN_DOOR);
             return true;
         }
@@ -25,7 +24,7 @@ public abstract class InteractiveObjectsRoom : InteractiveObjects
     protected virtual void Setup() { }
     protected virtual void Cleanup() { character = null; }
     protected abstract void OnInteract();
-    protected abstract void SetInteractData();
+    protected virtual void SetInteractData() { interactData.keyCode = KeyCode.G; }
 
     protected override void Awake()
     {

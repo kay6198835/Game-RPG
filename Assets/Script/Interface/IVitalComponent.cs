@@ -12,9 +12,10 @@ public interface IVitalComponent
     float GetCurrentStatValue(VitalStatType vitalStatType);
     void Recovery(VitalStatType vitalStatType, float amount);
     void Reduction(VitalStatType vitalStatType, float amount);
+    void ResetVital();
 }
 
-public interface IVitalComponent<T> : IVitalComponent where T : CoreBase
+public interface IVitalComponent<T> : IVitalComponent where T : ICore
 {
-    void ResetVital();
+    
 }

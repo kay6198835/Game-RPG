@@ -21,7 +21,7 @@ public interface IStatService
 /// <summary>
 /// Inner view for core components of the SAME character, resolved with Core.TryGetCapability.
 /// </summary>
-public interface IStatService<TCore> : IStatService where TCore : CoreBase
+public interface IStatService<TCore> : IStatService where TCore : ICore
 {
     /// <summary>Subscribes to max-stat changes; survives the runtime clone being rebuilt.</summary>
     void ResignStatsChange(Action<StatType> action);

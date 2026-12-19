@@ -48,8 +48,7 @@ public class RangeWeapon : Weapon, IProjectilePayload
 
         ProjectileConfig config = stage.ProjectileConfig;
 
-        Vector2 forward = aim.AimDirection.normalized;
-        float baseAngle = Mathf.Atan2(forward.y, forward.x) * Mathf.Rad2Deg;
+        float baseAngle = Mathf.Atan2(dirAttackt.y, dirAttackt.x) * Mathf.Rad2Deg;
         float step = stage.ProjectileCount > 1
             ? stage.SpreadAngle / (stage.ProjectileCount - 1)
             : 0f;

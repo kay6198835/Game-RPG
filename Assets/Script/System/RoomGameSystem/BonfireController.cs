@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class BonfireController : InteractiveObjectsRoom
 {
-    private IVitalComponent<CoreBase> vital;
+    private IVitalComponent vital;
     protected override void Awake()
     {
         base.Awake();
@@ -21,10 +21,10 @@ public class BonfireController : InteractiveObjectsRoom
 
     protected override void SetInteractData()
     {
+        base.SetInteractData();
         interactData = new InteractData
         {
             textMessage = "Press " + interactData.keyCode + " to upgrade stats",
-            keyCode = KeyCode.E
         };
     }
 }

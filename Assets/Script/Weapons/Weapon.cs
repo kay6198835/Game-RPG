@@ -16,10 +16,10 @@ public abstract class Weapon : InteractiveObjects
     protected IWeaponHolder holder;
     // Read through the holder every time: the holder may resolve its input after Equid() ran.
     protected IAimProvider aim => holder?.Aim;
-
     public int CurrentStageIndex { get; protected set; }
     public WeaponStats Stats => stats;
     public AttackSO CurrentStage => currentStage;
+    protected Vector2 dirAttackt;
 
     protected override void Awake()
     {
@@ -60,6 +60,7 @@ public abstract class Weapon : InteractiveObjects
         // Wrapping is what makes a zero index mean "the chain just completed", which is the whole
         // of CanChain(). A bare ++ leaves the index non-zero forever, so the combo never ends.
         CurrentStageIndex = (CurrentStageIndex + 1) % stats.StageCount;
+        dirAttackt = aim.AimDirection;
     }
 
     /// <summary>The hit frame. Melee resolves a hitbox here, ranged spawns projectiles.</summary>

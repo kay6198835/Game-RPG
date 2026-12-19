@@ -20,10 +20,10 @@ public class PedestalChampionController : InteractiveObjectsRoom
 
     protected override void SetInteractData()
     {
+        base.SetInteractData();
         interactData = new InteractData
         {
             textMessage = "Press " + interactData.keyCode + " to conversation class",
-            keyCode = KeyCode.E
         };
     }
 

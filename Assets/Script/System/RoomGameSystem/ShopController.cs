@@ -12,7 +12,7 @@ public class ShopController : InteractiveObjectsRoom, IShopSource
     [SerializeField] bool isBuild;
     public IReadOnlyList<ItemShopSO> ItemShopList => itemShopList;
     private IWallet wallet;
-    private IVitalComponent<CoreBase> vital;
+    IVitalComponent vital;
     private int currentRerollCost = 5;
     public int CoinCurrent => wallet.GetCurrentCoin();
 
@@ -118,18 +118,18 @@ public class ShopController : InteractiveObjectsRoom, IShopSource
 
     protected override void OnInteract()
     {
-        character.Core.TryGetCapability(out wallet);
         character.Core.TryGetCapability(out vital);
+        character.Core.TryGetCapability(out wallet);
         UIEvents.RequestShop(this);
         vital.ResetVital();
     }
 
     protected override void SetInteractData()
     {
+        base.SetInteractData();
         interactData = new InteractData
         {
             textMessage = "Press " + interactData.keyCode + " to buy item",
-            keyCode = KeyCode.E
         };
     }
 
