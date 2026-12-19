@@ -10,16 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 39d6bd5f01056914cb578b97e53e17f7, type: 3}
-  m_Name: Fireball
+  m_Name: Volley
   m_EditorClassIdentifier: 
-  id: 8f01edc6-e535-4da2-a191-d22cea8c89aa
-  DisplayName: Fireball
-  Icon: {fileID: 21300000, guid: ab51468c9eade4e40a55d2bc84cce73e, type: 3}
+  id: 281df2ab-ed1a-4cc4-b0fb-753aa1f29946
+  DisplayName: Volley
+  Icon: {fileID: 21300000, guid: 2d33179768646fa40aca836f68b45952, type: 3}
   ActivationType: 0
-  Cooldown: 0.6
-  Costs: []
+  Cooldown: 0.5
+  Costs:
+  - value: 0
+    statType: 101
   MaxHoldTime: 0
   Conditions: []
   Effects:
-  - {fileID: 11400000, guid: 412db5b995084e93a877d7115e9e3993, type: 2}
-  <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: 9639b7b73eefac545a316013f3be2d15, type: 2}
+  - {fileID: 11400000, guid: 8226fc17de967c64a89b73228d79b89a, type: 2}
+  <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: 8b72a884ef9dc164ab6ae244f8a1beeb, type: 2}

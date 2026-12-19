@@ -10,18 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 39d6bd5f01056914cb578b97e53e17f7, type: 3}
-  m_Name: Hawk Eye
+  m_Name: Meteor
   m_EditorClassIdentifier: 
-  id: 5fa7b93d-eb1d-4ba9-a41c-66dc962ba155
-  DisplayName: Hawk Eye
-  Icon: {fileID: 21300000, guid: 5a9c957d2a2dd6043a40df49fbb04cb0, type: 3}
+  id: 990ca958-40ec-451b-9a73-0b5ec45bed66
+  DisplayName: Meteor
+  Icon: {fileID: 21300000, guid: 17626987edf7a7c479236e47897cfa99, type: 3}
   ActivationType: 0
-  Cooldown: 18
+  Cooldown: 0.5
   Costs:
-  - value: 20
+  - value: 0
     statType: 101
   MaxHoldTime: 0
   Conditions: []
   Effects:
-  - {fileID: 11400000, guid: f4bb83a3b9bbe584eb88ab77ef5bff17, type: 2}
-  <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: ee2ce73bf36ac834cbe606a59e737bcd, type: 2}
+  - {fileID: 11400000, guid: c646b08e40d24193b19eb9d63e6a1686, type: 2}
+  <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: 44ba8533ad231c84282b51973f825d30, type: 2}

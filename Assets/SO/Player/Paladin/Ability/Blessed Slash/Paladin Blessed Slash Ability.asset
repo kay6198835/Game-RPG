@@ -10,18 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 39d6bd5f01056914cb578b97e53e17f7, type: 3}
-  m_Name: Volley
+  m_Name: Paladin Blessed Slash Ability
   m_EditorClassIdentifier: 
-  id: 281df2ab-ed1a-4cc4-b0fb-753aa1f29946
-  DisplayName: Volley
-  Icon: {fileID: 21300000, guid: 2d33179768646fa40aca836f68b45952, type: 3}
-  ActivationType: 0
-  Cooldown: 10
+  id: 942fc0e0-9134-4ccb-8e0a-456a6b44dc5d
+  DisplayName: Paladin Blessed Slash Ability
+  Icon: {fileID: 21300000, guid: 785301935a4ffdc40856de040084961b, type: 3}
+  ActivationType: 1
+  Cooldown: 0.5
   Costs:
-  - value: 25
+  - value: 0
     statType: 101
   MaxHoldTime: 0
   Conditions: []
   Effects:
-  - {fileID: 11400000, guid: 8226fc17de967c64a89b73228d79b89a, type: 2}
-  <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: 8b72a884ef9dc164ab6ae244f8a1beeb, type: 2}
+  - {fileID: 11400000, guid: 376e7f80b02d7be4895237dbc74f8d4e, type: 2}
+  <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: 9428df7c367903548af11fc7419fc914, type: 2}

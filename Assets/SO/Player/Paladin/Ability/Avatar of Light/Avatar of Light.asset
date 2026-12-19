@@ -10,18 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 39d6bd5f01056914cb578b97e53e17f7, type: 3}
-  m_Name: Chain Lightning
+  m_Name: Avatar of Light
   m_EditorClassIdentifier: 
-  id: 5ee32957-4659-4b69-a499-bd7e9a41ddde
-  DisplayName: Chain Lightning
-  Icon: {fileID: 21300000, guid: fa1a48cf48649494892fa28b4335d66b, type: 3}
+  id: 6c8a5924-546c-4842-8d96-a1520b323105
+  DisplayName: Avatar of Light
+  Icon: {fileID: 21300000, guid: 8304bf70b3cf14349bbfe70397fc2a0f, type: 3}
   ActivationType: 0
-  Cooldown: 5
+  Cooldown: 0.5
   Costs:
-  - value: 15
+  - value: 0
     statType: 101
   MaxHoldTime: 0
   Conditions: []
   Effects:
-  - {fileID: 11400000, guid: 5b5cc81d3866454d94285e4a837f958d, type: 2}
-  <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: 1d2c8cf507f3df746b377e4d2494719d, type: 2}
+  - {fileID: 11400000, guid: 79c0448c389243f589143d76486f099f, type: 2}
+  <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: 95cb8120b2c98f847b88b684ca748cf0, type: 2}

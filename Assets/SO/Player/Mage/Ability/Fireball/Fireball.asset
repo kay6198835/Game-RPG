@@ -10,18 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 39d6bd5f01056914cb578b97e53e17f7, type: 3}
-  m_Name: Consecrate
+  m_Name: Fireball
   m_EditorClassIdentifier: 
-  id: a3634b79-c182-4215-933e-581c4d76dde8
-  DisplayName: Consecrate
-  Icon: {fileID: 21300000, guid: 79d27d5025cda30449a4771ad6690bf9, type: 3}
+  id: 8f01edc6-e535-4da2-a191-d22cea8c89aa
+  DisplayName: Fireball
+  Icon: {fileID: 21300000, guid: ab51468c9eade4e40a55d2bc84cce73e, type: 3}
   ActivationType: 0
-  Cooldown: 6
-  Costs:
-  - value: 20
-    statType: 101
+  Cooldown: 0.5
+  Costs: []
   MaxHoldTime: 0
   Conditions: []
   Effects:
-  - {fileID: 11400000, guid: 76d5856358712314aa01cab60fcb824b, type: 2}
-  <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: ab6558e2a1025744299072883a85f875, type: 2}
+  - {fileID: 11400000, guid: 412db5b995084e93a877d7115e9e3993, type: 2}
+  <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: 9639b7b73eefac545a316013f3be2d15, type: 2}

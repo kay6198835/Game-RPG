@@ -10,18 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 39d6bd5f01056914cb578b97e53e17f7, type: 3}
-  m_Name: Kick-back Trap
+  m_Name: Rain Arrows
   m_EditorClassIdentifier: 
-  id: 15dde20d-6044-4781-828e-2d1a11af6298
-  DisplayName: Kick-back Trap
-  Icon: {fileID: 21300000, guid: ceefe32bb3a70ac4aa806efb822527e2, type: 3}
+  id: 0b54c6db-05f5-4069-b962-4d7cc553fbc5
+  DisplayName: Rain Arrows
+  Icon: {fileID: 0}
   ActivationType: 0
-  Cooldown: 8
+  Cooldown: 0.5
   Costs:
-  - value: 15
+  - value: 0
     statType: 101
   MaxHoldTime: 0
   Conditions: []
   Effects:
-  - {fileID: 11400000, guid: 088821e58b838f643915718b07a93908, type: 2}
-  <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: 0cfd19efcd6109246bdbbd9bc7fca8ab, type: 2}
+  - {fileID: 11400000, guid: 8226fc17de967c64a89b73228d79b89a, type: 2}
+  <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: ab6558e2a1025744299072883a85f875, type: 2}
