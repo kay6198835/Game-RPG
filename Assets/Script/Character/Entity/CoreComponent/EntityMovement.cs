@@ -44,6 +44,13 @@ public class EntityMovement : MovementBase<EntityCore>
         grid = EnemyManager.Instance.Grid;
         allDirection = (Vector2[])GameConstants.Direction.Vector.ALL.Clone();
     }
+
+    public override void ReloadComponent()
+    {
+        base.ReloadComponent();
+        StopMove();
+    }
+
     // public void CheckMove()
     // {
     //     if (entityInput.IsLockTarget)
