@@ -34,6 +34,9 @@ namespace UIFlow
         [TextArea] public string description;
         public Sprite icon;                 // null → UI tô màu iconColor thay thế
         public Color iconColor = Color.white;
+        public List<Sprite> classIcons = new();   // Icon các class dùng được món này
+        public List<string> buffLines = new();    // Dòng hiệu ứng có lợi, đã định dạng sẵn ("Sát thương vật lý +10%")
+        public List<string> debuffLines = new();  // Dòng hiệu ứng bất lợi
         public ItemSlotType slotType;
         public ItemRarity rarity;
         public List<StatLine> stats = new();
@@ -46,6 +49,9 @@ namespace UIFlow
         public ItemData Clone()
         {
             ItemData copy = (ItemData)MemberwiseClone();
+            copy.classIcons = new List<Sprite>(classIcons);
+            copy.buffLines = new List<string>(buffLines);
+            copy.debuffLines = new List<string>(debuffLines);
             copy.stats = new List<StatLine>();
             foreach (StatLine line in stats) copy.stats.Add(new StatLine(line.statName, line.value));
             return copy;

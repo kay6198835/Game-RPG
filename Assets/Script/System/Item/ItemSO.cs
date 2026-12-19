@@ -11,6 +11,9 @@ public class ItemSO : ScriptableObject
     [field: SerializeField] public List<ItemEffectDefinitionSO> effects { get; private set; } = new List<ItemEffectDefinitionSO>();
     [field: SerializeField] public AnimationClip  AnimationClip { get; private set; }
     [field: SerializeField, TextArea(2, 5)] public string Description;
+    [Tooltip("Icon các class dùng được món này. Khung chi tiết trong Shop hiện tối đa 3.")]
+    [SerializeField] private List<Sprite> classIcons = new List<Sprite>();
+    public IReadOnlyList<Sprite> ClassIcons => classIcons;
     public IReadOnlyList<ItemEffectDefinitionSO> Effects => effects;
     [SerializeField] protected string id;
     public string Id => id;

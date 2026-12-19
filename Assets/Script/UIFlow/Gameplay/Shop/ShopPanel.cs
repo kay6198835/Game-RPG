@@ -55,12 +55,46 @@ namespace UIFlow
                     rarity = shopController.ItemShopList[index].Rarity,
                     buyPrice = shopController.ItemShopList[index].Value,
                 };
+                FillDetail(shopController.ItemShopList[index], itemData);
                 _rows[index].Bind(itemData
                        , hovered => viewDetail.Show(itemData)
                        , () => OnBuyItem(index)
                     );
             }
         }
+
+        /// <summary>
+        /// Dịch dữ liệu gameplay của món hàng sang phần UI khung chi tiết cần: icon class và các dòng buff/debuff.
+        /// Modifier Recovery = buff, Reduction = debuff.
+        /// </summary>
+        private static void FillDetail(ItemSO source, ItemData target)
+        {
+            foreach (Sprite classIcon in source.ClassIcons)
+            {
+                if (classIcon != null) target.classIcons.Add(classIcon);
+            }
+
+            foreach (ItemEffectDefinitionSO effect in source.Effects)
+            {
+                if (effect is not StatModifierEffect statEffect || statEffect.StatModifierGroup?.GetStatsModifiers == null) continue;
+                bool currentOnly = statEffect is ModifierCurrentStatsEffect;   // Hồi/trừ giá trị hiện tại, không đổi chỉ số tối đa
+                foreach (StatModifier modifier in statEffect.StatModifierGroup.GetStatsModifiers)
+                {
+                    if (modifier == null) continue;
+                    bool isBuff = modifier.ImpactType == StatImpactType.Recovery;
+                    string statName = GameConstants.StatTypeName.TryGetValue(modifier.TargetStatType, out string label)
+                        ? label : modifier.TargetStatType.ToString();
+                    if (currentOnly) statName += " (hiện tại)";
+                    string amount = modifier.Type == ModifierType.Flat
+                        ? FormatNumber(modifier.Value)
+                        : FormatNumber(modifier.Value * 100f) + "%";
+                    (isBuff ? target.buffLines : target.debuffLines).Add($"{statName} {(isBuff ? "+" : "-")}{amount}");
+                }
+            }
+        }
+
+        private static string FormatNumber(float value) =>
+            Mathf.Approximately(value, Mathf.Round(value)) ? value.ToString("0") : value.ToString("0.#");
 
         public void OnRefresh()
         {
