@@ -28,6 +28,9 @@ namespace UIFlow
 
         public override string Title => "Túi đồ";
 
+        // Hidden from the demo (owner, 2026-12-21): the page and its tab button stay hidden.
+        public override bool IsAvailable => false;
+
         private void Awake()
         {
             slotTemplate.gameObject.SetActive(false);

@@ -25,7 +25,6 @@ namespace UIFlow.EditorTools
         public const string GameplayUIPath = "Assets/Scenes/Main/GameplayUI.unity";
         public const string GameplayRealPath = "Assets/Scenes/Main/LoadRandomMap.unity";
         public const string ConfigPath = "Assets/SO/UIFlow/UIDebugConfig.asset";
-        public const string HealthBarPrefabPath = "Assets/Prefab/UIFlow/WorldHealthBar.prefab";
         public const string DamageNumberPrefabPath = "Assets/Prefab/UIFlow/DamageNumber.prefab";
         public const string StatsPanelPrefabPath = "Assets/Prefab/UIFlow/StatsPanel.prefab";
         public const string MinimapTexturePath = "Assets/UI/Minimap/MinimapRT.renderTexture";
@@ -50,7 +49,6 @@ namespace UIFlow.EditorTools
         public static void BuildAll()
         {
             UIDebugConfig config = EnsureConfig();
-            BuildHealthBarPrefab();
             DamageNumber damageNumberPrefab = BuildDamageNumberPrefab();
 
             BuildMainGamePlay(config);

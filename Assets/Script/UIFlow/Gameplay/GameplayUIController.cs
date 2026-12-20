@@ -15,9 +15,7 @@ namespace UIFlow
     public class GameplayUIController : MonoBehaviour
     {
         // Thứ tự trang trong TabWindow — phải khớp với mảng pages trong Inspector.
-        private const int InventoryTab = 0;
         private const int CharacterTab = 1;
-        private const int QuestTab = 3;
 
         [SerializeField] private UIManager uiManager;
         [SerializeField] private HUDPanel hud;
@@ -74,9 +72,8 @@ namespace UIFlow
             bool free = uiManager.IsAtRoot || uiManager.Top == tabWindow || uiManager.Top == statsPanel;
             if (!free) return;
 
-            if (UIInput.WasPressed(KeyBindings.Inventory)) ToggleTab(InventoryTab);
-            // else if (UIInput.WasPressed(KeyBindings.Character)) ToggleStats();
-            else if (UIInput.WasPressed(KeyBindings.QuestLog)) ToggleTab(QuestTab);
+            // Inventory and Quest tabs are hidden from the demo, so I opens the Character tab.
+            if (UIInput.WasPressed(KeyBindings.Inventory)) ToggleTab(CharacterTab);
         }
 
         /// <summary>Mở cửa sổ ở tab chỉ định; bấm lại đúng phím của tab đang mở thì đóng.</summary>
@@ -107,11 +104,8 @@ namespace UIFlow
             uiManager.Open(statsPanel);
         }
 
-        private void OnDialogueRequested(IReadOnlyList<DialogueLine> lines, Action onFinished)
-        {
-            uiManager.Open(dialoguePanel);
-            dialoguePanel.Play(lines, onFinished);
-        }
+        // Dialogue is hidden from the demo: finish at once so callers waiting on onFinished still continue.
+        private void OnDialogueRequested(IReadOnlyList<DialogueLine> lines, Action onFinished) => onFinished?.Invoke();
 
         private void OnShopRequested(IShopSource shop)
         {

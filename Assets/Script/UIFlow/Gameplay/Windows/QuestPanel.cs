@@ -20,6 +20,9 @@ namespace UIFlow
 
         public override string Title => "Nhiệm vụ";
 
+        // Hidden from the demo (owner, 2026-12-21): no quest data; the page and its tab button stay hidden.
+        public override bool IsAvailable => false;
+
         private void Awake()
         {
             questButtonTemplate.gameObject.SetActive(false);

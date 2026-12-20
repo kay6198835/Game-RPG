@@ -12,7 +12,6 @@ namespace UIFlow
     {
         [SerializeField] private StatBar hpBar;
         [SerializeField] private StatBar manaBar;
-        [SerializeField] private StatBar expBar;
         [SerializeField] private TMP_Text nameText;
         [SerializeField] private TMP_Text levelText;
         [SerializeField] private SkillHotbar hotbar;
@@ -47,8 +46,6 @@ namespace UIFlow
         {
             hpBar.SetValue(stats.currentHP, stats.maxHP);
             manaBar.SetValue(stats.currentMana, stats.maxMana);
-            // DEC-010 C10: EXP removed from the demo.
-            expBar.gameObject.SetActive(false);
             nameText.text = $"{stats.characterName}  <size=75%><color=#BBB>{stats.className}</color></size>";
             levelText.text = stats.level.ToString();
         }

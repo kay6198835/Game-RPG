@@ -14,28 +14,6 @@ namespace UIFlow.EditorTools
     {
         // ═════════════════════════ Prefab world-space ═════════════════════════
 
-        private static WorldHealthBar BuildHealthBarPrefab()
-        {
-            GameObject root = new("WorldHealthBar", typeof(RectTransform), typeof(Canvas), typeof(CanvasGroup));
-            Canvas canvas = root.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.WorldSpace;   // Canvas là vật trong thế giới, đi theo quái
-            canvas.sortingOrder = 50;                     // Vẽ trên sprite quái (sortingOrder 0)
-            RectTransform rect = Rect(root);
-            rect.sizeDelta = new Vector2(120, 16);
-            rect.localScale = Vector3.one * 0.01f;         // 120 px × 0.01 = 1.2 unit: vừa bằng thân quái
-
-            Image background = Img(root.transform, "Background", new Color(0f, 0f, 0f, 0.7f), White);
-            Stretch(background.gameObject);
-            Image trail = Filled(root.transform, "Trail", new Color(1f, 0.85f, 0.6f), Image.FillMethod.Horizontal);
-            Stretch(trail.gameObject, 2, 2, 2, 2);
-            Image fill = Filled(root.transform, "Fill", new Color(0.9f, 0.2f, 0.2f), Image.FillMethod.Horizontal);
-            Stretch(fill.gameObject, 2, 2, 2, 2);
-
-            WorldHealthBar bar = root.AddComponent<WorldHealthBar>();
-            Wire(bar, ("fill", fill), ("trail", trail));
-            return SavePrefab(root, HealthBarPrefabPath).GetComponent<WorldHealthBar>();
-        }
-
         private static DamageNumber BuildDamageNumberPrefab()
         {
             GameObject root = new("DamageNumber");
@@ -86,6 +64,7 @@ namespace UIFlow.EditorTools
             // Nút mở bảng chỉ số trên HUD — đúng chỗ nút "Open Stats UI" của UI cũ (góc trên-phải; minimap nằm ngay dưới).
             Button statsButton = Btn(hud.transform, "StatsButton", "Chỉ số [C]", 26, AccentColor);
             Place(statsButton.gameObject, TopRight, TopRight, new Vector2(-30, -30), new Vector2(220, 64));
+            statsButton.gameObject.SetActive(false);   // Stats open only at a bonfire (DEC-002).
             settings.transform.SetAsLastSibling();
 
             Wire(manager, ("rootPanel", hud), ("escapeFallbackPanel", pause), ("controlsTimeScale", true));
@@ -94,6 +73,7 @@ namespace UIFlow.EditorTools
                  ("statsPanel", stats), ("openStatsButton", statsButton));
 
             GameObject numbers = new("DamageNumbers");
+            numbers.SetActive(false);   // Hidden from the demo (2026-12-21).
             DamageNumberSpawner spawner = numbers.AddComponent<DamageNumberSpawner>();
             Wire(spawner, ("prefab", AssetDatabase.LoadAssetAtPath<DamageNumber>(DamageNumberPrefabPath)));
 
@@ -104,7 +84,7 @@ namespace UIFlow.EditorTools
         {
             HUDPanel hud = Panel<HUDPanel>(canvas, "HUDPanel", new Color(0, 0, 0, 0), closeOnEscape: false, hidePrevious: false);
 
-            // ── Góc trên-trái: level, tên, máu, mana, exp
+            // ── Góc trên-trái: level, tên, máu, mana
             GameObject status = Node("StatusTopLeft", hud.transform);
             Place(status, TopLeft, TopLeft, new Vector2(30, -30), new Vector2(600, 220));
             Image levelBadge = Img(status.transform, "LevelBadge", new Color(0.1f, 0.1f, 0.15f, 0.9f), UIResources.knob);
@@ -115,8 +95,7 @@ namespace UIFlow.EditorTools
             Place(characterName.gameObject, TopLeft, TopLeft, new Vector2(140, 0), new Vector2(440, 42));
             StatBar hp = Bar(status.transform, "HPBar", new Vector2(140, -48), new Vector2(440, 30), new Color(0.85f, 0.2f, 0.22f), true);
             StatBar mana = Bar(status.transform, "ManaBar", new Vector2(140, -86), new Vector2(440, 22), new Color(0.25f, 0.45f, 0.95f), true);
-            StatBar exp = Bar(status.transform, "ExpBar", new Vector2(140, -116), new Vector2(440, 10), new Color(0.6f, 0.85f, 0.3f), false);
-            // Status icons: 8 px under the mana bar (bottom -108), left-aligned with the bars. ExpBar is hidden at runtime (DEC-010).
+            // Status icons: 8 px under the mana bar (bottom -108), left-aligned with the bars.
             BuildPlayerStatusStrip(status.transform, new Vector2(140, -116));
 
             // ── Góc trên-phải, dưới nút Chỉ số: minimap. MinimapCamera (LoadRandomMap) ghi vào MinimapRT, HUD chỉ hiển thị.
@@ -127,6 +106,7 @@ namespace UIFlow.EditorTools
             RawImage minimapImage = minimapView.AddComponent<RawImage>();
             minimapImage.raycastTarget = false;
             minimapImage.texture = AssetDatabase.LoadAssetAtPath<RenderTexture>(MinimapTexturePath);
+            minimap.gameObject.SetActive(false);   // LoadRandomMap already draws its own minimap.
 
             // ── Bên phải: theo dõi nhiệm vụ
             Image questFrame = Img(hud.transform, "QuestTracker", new Color(0f, 0f, 0f, 0.35f), Rounded);
@@ -137,6 +117,7 @@ namespace UIFlow.EditorTools
             Stretch(questBody.gameObject, 20, 20, 60, 12);
             QuestTracker tracker = questFrame.gameObject.AddComponent<QuestTracker>();
             Wire(tracker, ("bodyText", questBody));
+            questFrame.gameObject.SetActive(false);   // No quest data in the demo.
 
             // ── Dưới-giữa: hotbar kỹ năng
             GameObject hotbarObject = Node("SkillHotbar", hud.transform);
@@ -172,8 +153,9 @@ namespace UIFlow.EditorTools
 
             TextMeshProUGUI hints = Txt(hud.transform, "Hints", "I túi đồ · K kỹ năng · J nhiệm vụ · Q/E đổi tab · Esc tạm dừng", 20, TextAlignmentOptions.Left, MutedColor);
             Place(hints.gameObject, BottomLeft, BottomLeft, new Vector2(30, 20), new Vector2(900, 36));
+            hints.gameObject.SetActive(false);
 
-            Wire(hud, ("hpBar", hp), ("manaBar", mana), ("expBar", exp), ("nameText", characterName), ("levelText", level),
+            Wire(hud, ("hpBar", hp), ("manaBar", mana), ("nameText", characterName), ("levelText", level),
                  ("hotbar", hotbar), ("notifications", notifications));
             return hud;
         }
@@ -205,7 +187,7 @@ namespace UIFlow.EditorTools
             GameObject tabs = Node("Tabs", window);
             Place(tabs, TopLeft, TopLeft, new Vector2(30, -24), new Vector2(1200, 64));
             HLayout(tabs, 12, null, TextAnchor.MiddleLeft);
-            string[] titles = { "Túi đồ [I]", "Nhân vật", "Kỹ năng [K]", "Nhiệm vụ [J]" };
+            string[] titles = { "Túi đồ", "Nhân vật [I]", "Nhiệm vụ" };
             Button[] tabButtons = new Button[titles.Length];
             for (int i = 0; i < titles.Length; i++)
             {
@@ -223,14 +205,13 @@ namespace UIFlow.EditorTools
 
             InventoryPanel inventory = BuildInventoryPage(window, tooltip, dragIcon);
             CharacterPanel character = BuildCharacterPage(window);
-            SkillTreePanel skills = BuildSkillPage(window);
             QuestPanel quests = BuildQuestPage(window);
 
             // Tooltip + icon kéo nằm trên cùng để luôn vẽ đè lên các trang.
             dragIcon.transform.SetAsLastSibling();
             tooltip.transform.SetAsLastSibling();
 
-            Wire(panel, ("tabButtons", tabButtons), ("pages", new Object[] { inventory, character, skills, quests }), ("closeButton", close));
+            Wire(panel, ("tabButtons", tabButtons), ("pages", new Object[] { inventory, character, quests }), ("closeButton", close));
             return panel;
         }
 
@@ -292,46 +273,42 @@ namespace UIFlow.EditorTools
             return inventory;
         }
 
+        /// <summary>
+        /// Tab Nhân vật (chỉ xem): dải thông tin trên cùng, cột trái chỉ số chính (5 dòng cao, giá trị căn phải),
+        /// cột phải chỉ số phụ rộng (lưới 2 cột ô 470 đủ chỗ cho tên dài). Dùng chung khung với StatsPanel rồi chỉnh kích thước.
+        /// </summary>
         private static CharacterPanel BuildCharacterPage(Transform window)
         {
             GameObject page = PageRoot(window, "CharacterPage");
-            TextMeshProUGUI header = Txt(page.transform, "Header", "", 32, TextAlignmentOptions.TopLeft);
-            Place(header.gameObject, TopLeft, TopLeft, Vector2.zero, new Vector2(700, 180));
-            TextMeshProUGUI stats = Txt(page.transform, "Stats", "", 26, TextAlignmentOptions.TopLeft);
-            Place(stats.gameObject, TopLeft, TopLeft, new Vector2(0, -200), new Vector2(700, 520));
+            Image headerFrame = Img(page.transform, "HeaderFrame", new Color(0f, 0f, 0f, 0.25f), Rounded);
+            Place(headerFrame.gameObject, TopLeft, TopLeft, Vector2.zero, new Vector2(1460, 110));
+            TextMeshProUGUI header = Txt(headerFrame.transform, "Header", "", 30, TextAlignmentOptions.MidlineRight);
+            Stretch(header.gameObject, 24, 24, 10, 10);
+            TextMeshProUGUI nameText = Txt(headerFrame.transform, "NameText", "", 42, TextAlignmentOptions.MidlineLeft);
+            nameText.fontStyle = FontStyles.Bold;
+            Place(nameText.gameObject, MiddleLeft, MiddleLeft, new Vector2(24, 18), new Vector2(700, 52));
+            TextMeshProUGUI levelText = Txt(headerFrame.transform, "LevelText", "", 26, TextAlignmentOptions.MidlineLeft, AccentColor);
+            Place(levelText.gameObject, MiddleLeft, MiddleLeft, new Vector2(24, -26), new Vector2(700, 36));
+
+            StatRowView primaryView = BuildPrimaryColumn(page.transform, new Vector2(0, -130), out Transform primaryBody);
+            ((RectTransform)primaryBody.parent).sizeDelta = new Vector2(440, 610);
+            primaryBody.parent.Find("Label").GetComponent<RectTransform>().sizeDelta = new Vector2(400, 44);
+            LayoutElement primaryRow = primaryView.GetComponent<LayoutElement>();
+            primaryRow.minHeight = primaryRow.preferredHeight = 90;
+            Place(primaryView.transform.Find("Value").gameObject, MiddleRight, MiddleRight, new Vector2(-110, 0), new Vector2(120, 70));
+            Place(primaryView.transform.Find("Bonus").gameObject, MiddleRight, MiddleRight, new Vector2(-12, 0), new Vector2(96, 70));
+
+            StatRowView derivedView = BuildDerivedColumn(page.transform, new Vector2(0, -130), out Transform derivedBody);
+            ((RectTransform)derivedBody.parent).sizeDelta = new Vector2(1000, 610);
+            derivedBody.parent.Find("Label").GetComponent<RectTransform>().sizeDelta = new Vector2(940, 44);
+            GridLayoutGroup grid = derivedBody.GetComponent<GridLayoutGroup>();
+            grid.cellSize = new Vector2(470, 60);
+            grid.spacing = new Vector2(16, 10);
+
             CharacterPanel character = page.AddComponent<CharacterPanel>();
-            Wire(character, ("headerText", header), ("statsText", stats));
+            Wire(character, ("nameText", nameText), ("levelText", levelText), ("headerText", header), ("primaryContainer", primaryBody), ("derivedContainer", derivedBody),
+                 ("primaryRowTemplate", primaryView), ("derivedRowTemplate", derivedView));
             return character;
-        }
-
-        private static SkillTreePanel BuildSkillPage(Transform window)
-        {
-            GameObject page = PageRoot(window, "SkillPage");
-            TextMeshProUGUI points = Txt(page.transform, "Points", "", 28, TextAlignmentOptions.Left);
-            Place(points.gameObject, TopLeft, TopLeft, Vector2.zero, new Vector2(900, 44));
-
-            GameObject tiers = Node("Tiers", page.transform);
-            Place(tiers, TopLeft, TopLeft, new Vector2(0, -60), new Vector2(900, 620));
-            VLayout(tiers, 40, null, TextAnchor.UpperCenter);
-            GameObject row = Node("RowTemplate", tiers.transform);
-            HLayout(row, 30);
-            Size(Rect(row), preferredHeight: 110);
-            Button node = Btn(row.transform, "NodeTemplate", "Kỹ năng", 24);
-            Size(node, 250, 104);
-            node.transform.SetParent(tiers.transform, false);   // Mẫu nút nằm ngoài hàng mẫu để không bị nhân đôi
-            node.transform.SetAsFirstSibling();
-
-            Image detailFrame = Img(page.transform, "Detail", new Color(0, 0, 0, 0.25f), Rounded);
-            Place(detailFrame.gameObject, TopRight, TopRight, new Vector2(0, -60), new Vector2(480, 620));
-            TextMeshProUGUI detail = Txt(detailFrame.transform, "Text", "", 24, TextAlignmentOptions.TopLeft);
-            Stretch(detail.gameObject, 20, 20, 20, 120);
-            Button unlock = Btn(detailFrame.transform, "UnlockButton", "Học", 28, AccentColor);
-            Place(unlock.gameObject, BottomCenter, BottomCenter, new Vector2(0, 24), new Vector2(260, 70));
-
-            SkillTreePanel skills = page.AddComponent<SkillTreePanel>();
-            Wire(skills, ("tierContainer", tiers.transform), ("rowTemplate", row), ("nodeTemplate", node), ("pointsText", points),
-                 ("detailText", detail), ("unlockButton", unlock));
-            return skills;
         }
 
         private static QuestPanel BuildQuestPage(Transform window)
@@ -461,13 +438,49 @@ namespace UIFlow.EditorTools
             // Dựng dưới một canvas tạm để RectTransform / layout tính đúng kích thước rồi mới lưu prefab.
             Canvas temp = ScreenCanvas("TempCanvas", 0);
             StatsPanel panel = Panel<StatsPanel>(temp.transform, "StatsPanel", DimColor, pausesGame: true);
-            RectTransform window = Window(panel.transform, "Window", new Vector2(1400, 860), "Chỉ số nhân vật");
+            RectTransform window = Window(panel.transform, "Window", new Vector2(1400, 940), "Chỉ số nhân vật");
             Button close = Btn(window, "CloseButton", "X", 30, new Color(0.7f, 0.25f, 0.25f, 0.8f));
             Place(close.gameObject, TopRight, TopRight, new Vector2(-24, -24), new Vector2(64, 60));
 
-            // ── Body trái: chỉ số chính (STR…LUK) có nút −/+
-            Image primaryFrame = Img(window, "PrimaryStats", new Color(0f, 0f, 0f, 0.25f), Rounded);
-            Place(primaryFrame.gameObject, TopLeft, TopLeft, new Vector2(40, -100), new Vector2(560, 600));
+            StatRowView primaryView = BuildPrimaryColumn(window, new Vector2(40, -100), out Transform primaryBody);
+            StatRowView derivedView = BuildDerivedColumn(window, new Vector2(-40, -100), out Transform derivedBody);
+
+            // ── Footer: điểm còn lại + Revert / Restore / Update của UI cũ
+            TextMeshProUGUI points = Txt(window, "Points", "", 30, TextAlignmentOptions.MidlineLeft);
+            Place(points.gameObject, BottomLeft, BottomLeft, new Vector2(48, 50), new Vector2(520, 70));
+            GameObject footer = Node("Footer", window);
+            Place(footer, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-40, 46), new Vector2(780, 80));
+            HLayout(footer, 20, null, TextAnchor.MiddleRight);
+            Button revert = Btn(footer.transform, "RevertButton", "Hoàn tác", 28);
+            Size(revert, 240, 76);
+            Button respec = Btn(footer.transform, "RespecButton", "Reset điểm", 28, new Color(0.7f, 0.25f, 0.25f, 0.8f));
+            Size(respec, 240, 76);
+            Button accept = Btn(footer.transform, "AcceptButton", "Xác nhận", 28, AccentColor);
+            Size(accept, 240, 76);
+
+            // ── Hàng trên footer: vàng hiện có, giá nâng cấp, nút Nâng cấp (chỉ dựng UI, chưa nối logic)
+            TextMeshProUGUI gold = Txt(window, "Gold", "Vàng hiện có: <color=#F5B333><b>0</b></color>", 30, TextAlignmentOptions.MidlineLeft);
+            Place(gold.gameObject, BottomLeft, BottomLeft, new Vector2(48, 140), new Vector2(520, 76));
+            TextMeshProUGUI upgradeCost = Txt(window, "UpgradeCost", "Giá nâng cấp: <color=#F5B333><b>0</b></color>", 30, TextAlignmentOptions.MidlineRight);
+            Place(upgradeCost.gameObject, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-300, 140), new Vector2(520, 76));
+            Button upgrade = Btn(window, "UpgradeButton", "Nâng cấp", 28, AccentColor);
+            Place(upgrade.gameObject, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-40, 140), new Vector2(240, 76));
+
+            Wire(panel, ("pointsText", points), ("primaryContainer", primaryBody), ("derivedContainer", derivedBody),
+                 ("primaryRowTemplate", primaryView), ("derivedRowTemplate", derivedView),
+                 ("acceptButton", accept), ("revertButton", revert), ("respecButton", respec), ("closeButton", close));
+
+            SetLayerRecursive(panel.gameObject);
+            panel.transform.SetParent(null, false);
+            Object.DestroyImmediate(temp.gameObject);
+            return SavePrefab(panel.gameObject, StatsPanelPrefabPath).GetComponent<StatsPanel>();
+        }
+
+        /// <summary>Khung "Chỉ số chính" (STR…LUK, dòng có −/+) — dùng chung cho StatsPanel và tab Nhân vật.</summary>
+        private static StatRowView BuildPrimaryColumn(Transform parent, Vector2 position, out Transform body)
+        {
+            Image primaryFrame = Img(parent, "PrimaryStats", new Color(0f, 0f, 0f, 0.25f), Rounded);
+            Place(primaryFrame.gameObject, TopLeft, TopLeft, position, new Vector2(560, 600));
             TextMeshProUGUI primaryLabel = Txt(primaryFrame.transform, "Label", "Chỉ số chính", 30, TextAlignmentOptions.Left, MutedColor);
             Place(primaryLabel.gameObject, TopLeft, TopLeft, new Vector2(24, -16), new Vector2(500, 44));
             GameObject primaryBody = Node("Body", primaryFrame.transform);
@@ -489,10 +502,15 @@ namespace UIFlow.EditorTools
             StatRowView primaryView = primaryRow.gameObject.AddComponent<StatRowView>();
             Wire(primaryView, ("nameText", primaryName), ("valueText", primaryValue), ("bonusText", primaryBonus),
                  ("decreaseButton", decrease), ("increaseButton", increase));
+            body = primaryBody.transform;
+            return primaryView;
+        }
 
-            // ── Body phải: chỉ số phụ, lưới 2 cột như Derived_Stats cũ
-            Image derivedFrame = Img(window, "DerivedStats", new Color(0f, 0f, 0f, 0.25f), Rounded);
-            Place(derivedFrame.gameObject, TopRight, TopRight, new Vector2(-40, -100), new Vector2(740, 600));
+        /// <summary>Khung "Chỉ số phụ" (lưới 2 cột) — dùng chung cho StatsPanel và tab Nhân vật.</summary>
+        private static StatRowView BuildDerivedColumn(Transform parent, Vector2 position, out Transform body)
+        {
+            Image derivedFrame = Img(parent, "DerivedStats", new Color(0f, 0f, 0f, 0.25f), Rounded);
+            Place(derivedFrame.gameObject, TopRight, TopRight, position, new Vector2(740, 600));
             TextMeshProUGUI derivedLabel = Txt(derivedFrame.transform, "Label", "Chỉ số phụ", 30, TextAlignmentOptions.Left, MutedColor);
             Place(derivedLabel.gameObject, TopLeft, TopLeft, new Vector2(24, -16), new Vector2(680, 44));
             GameObject derivedBody = Node("Body", derivedFrame.transform);
@@ -512,28 +530,8 @@ namespace UIFlow.EditorTools
             Place(derivedBonus.gameObject, MiddleRight, MiddleRight, new Vector2(-12, 0), new Vector2(70, 60));
             StatRowView derivedView = derivedRow.gameObject.AddComponent<StatRowView>();
             Wire(derivedView, ("nameText", derivedName), ("valueText", derivedValue), ("bonusText", derivedBonus));
-
-            // ── Footer: điểm còn lại + Revert / Restore / Update của UI cũ
-            TextMeshProUGUI points = Txt(window, "Points", "", 30, TextAlignmentOptions.MidlineLeft);
-            Place(points.gameObject, BottomLeft, BottomLeft, new Vector2(48, 50), new Vector2(520, 70));
-            GameObject footer = Node("Footer", window);
-            Place(footer, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-40, 46), new Vector2(780, 80));
-            HLayout(footer, 20, null, TextAnchor.MiddleRight);
-            Button revert = Btn(footer.transform, "RevertButton", "Hoàn tác", 28);
-            Size(revert, 240, 76);
-            Button respec = Btn(footer.transform, "RespecButton", "Reset điểm", 28, new Color(0.7f, 0.25f, 0.25f, 0.8f));
-            Size(respec, 240, 76);
-            Button accept = Btn(footer.transform, "AcceptButton", "Xác nhận", 28, AccentColor);
-            Size(accept, 240, 76);
-
-            Wire(panel, ("pointsText", points), ("primaryContainer", primaryBody.transform), ("derivedContainer", derivedBody.transform),
-                 ("primaryRowTemplate", primaryView), ("derivedRowTemplate", derivedView),
-                 ("acceptButton", accept), ("revertButton", revert), ("respecButton", respec), ("closeButton", close));
-
-            SetLayerRecursive(panel.gameObject);
-            panel.transform.SetParent(null, false);
-            Object.DestroyImmediate(temp.gameObject);
-            return SavePrefab(panel.gameObject, StatsPanelPrefabPath).GetComponent<StatsPanel>();
+            body = derivedBody.transform;
+            return derivedView;
         }
 
         /// <summary>Hộp xác nhận (ví dụ chọn Champion ở phòng đầu). Trước đây dựng tay trong Editor (221d54b).</summary>

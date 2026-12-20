@@ -1,18 +1,32 @@
-using System.Text;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 namespace UIFlow
 {
-    /// <summary>Trang Nhân vật: tên, class, level, exp và toàn bộ chỉ số (chỉ xem — cộng điểm ở StatsPanel, phím C).</summary>
+    /// <summary>
+    /// Trang Nhân vật (chỉ xem): dải trên cùng tên class + cấp (trái) và HP / Mana (phải), cột trái chỉ số chính, cột phải chỉ số phụ.
+    /// Bố cục và dòng chỉ số dùng lại của StatsPanel (StatRowView), nhưng không có nút −/+ — cộng điểm ở bonfire.
+    /// </summary>
     public class CharacterPanel : TabPage
     {
+        [SerializeField] private TMP_Text nameText;
+        [SerializeField] private TMP_Text levelText;
         [SerializeField] private TMP_Text headerText;
-        [SerializeField] private TMP_Text statsText;
+        [SerializeField] private Transform primaryContainer;
+        [SerializeField] private Transform derivedContainer;
+        [SerializeField] private StatRowView primaryRowTemplate;
+        [SerializeField] private StatRowView derivedRowTemplate;
 
-        private readonly StringBuilder _builder = new();
+        private readonly Dictionary<StatType, StatRowView> _rows = new();
 
         public override string Title => "Nhân vật";
+
+        private void Awake()
+        {
+            primaryRowTemplate.gameObject.SetActive(false);
+            derivedRowTemplate.gameObject.SetActive(false);
+        }
 
         private void OnEnable() => UIServices.Player.StatsChanged += Refresh;
 
@@ -22,16 +36,27 @@ namespace UIFlow
 
         private void Refresh(PlayerStatsData stats)
         {
-            headerText.text = $"<size=130%><b>{stats.characterName}</b></size>\n{stats.className} · Cấp {stats.level}";
+            nameText.text = stats.className;
+            levelText.text = $"Cấp {stats.level}";
+            headerText.text = $"HP {Mathf.CeilToInt(stats.currentHP)} / {Mathf.CeilToInt(stats.maxHP)}" +
+                              $"    Mana {Mathf.CeilToInt(stats.currentMana)} / {Mathf.CeilToInt(stats.maxMana)}";
 
-            _builder.Clear();
-            _builder.Append($"HP: {Mathf.CeilToInt(stats.currentHP)} / {Mathf.CeilToInt(stats.maxHP)}\n");
-            _builder.Append($"Mana: {Mathf.CeilToInt(stats.currentMana)} / {Mathf.CeilToInt(stats.maxMana)}\n\n");
-            foreach (StatLine line in stats.attributes)
+            foreach (StatRowData row in UIServices.Player.GetStatRows())
             {
-                _builder.Append($"{line.statName}<pos=60%>{line.value:0.#}\n");   // <pos> căn cột giá trị thẳng hàng
+                GetOrCreateRow(row).Bind(row, false, false);
             }
-            statsText.text = _builder.ToString();
+        }
+
+        private StatRowView GetOrCreateRow(StatRowData row)
+        {
+            if (_rows.TryGetValue(row.statType, out StatRowView view)) return view;
+
+            StatRowView template = row.isPrimary ? primaryRowTemplate : derivedRowTemplate;
+            view = Instantiate(template, row.isPrimary ? primaryContainer : derivedContainer);
+            view.gameObject.SetActive(true);
+            view.Init(row.statType, null);
+            _rows[row.statType] = view;
+            return view;
         }
     }
 }

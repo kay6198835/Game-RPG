@@ -26,8 +26,9 @@ namespace UIFlow
 
         protected override void OnShown()
         {
-            // Chưa chọn save (ví dụ bấm Play thẳng ở LoadRandomMap) thì không có gì để lưu.
-            saveButton.interactable = UIServices.Save.SelectedSlot >= 0;
+            // Demo: nothing is saved between runs and Settings is cut, so only Resume / Main Menu remain.
+            saveButton.gameObject.SetActive(false);
+            settingsButton.gameObject.SetActive(false);
         }
 
         private void Save()

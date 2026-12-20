@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
@@ -10,6 +11,16 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private float maxPadding;
     [SerializeField] private Vector2 positionRandom;
     private IObjectPoolService objectPoolManager;
+
+    // Runtime wave state of the current room; never serialized. _spawnOrder holds every enemy of the room in
+    // the random order RoomModel picked them; each wave takes the next slice of it.
+    private readonly List<EnemyModal> _spawnOrder = new List<EnemyModal>();
+    private int _cursor;
+    private int _waveCount;
+    private int _wavesSpawned;
+    private Coroutine _nextWave;
+    private WaitForSeconds _waveDelay;
+
     [Inject]
     public void Construct(IObjectPoolService objectPoolManager)
     {
@@ -17,26 +28,28 @@ public class EnemySpawner : MonoBehaviour
     }
     void Awake()
     {
-
+        _waveDelay = new WaitForSeconds(GameConstants.SettingStats.WAVE_DELAY);
     }
     public void OnEnable()
     {
         EventManager.Resgister(EventID.ON_SPAWN_EXTRA_ENEMY, SpawnExtraEnemy);
         EventManager.Resgister(EventID.ON_ENEMY_DEATH, ReleaseEnemy);
+        EventManager.Resgister(EventID.ON_CHECK_WAVE, OnCheckWave);
+        EventManager.Resgister(EventID.ON_PLAYER_DEATH, ResetWaves);
     }
     public void OnDisable()
     {
         EventManager.UnResgister(EventID.ON_SPAWN_EXTRA_ENEMY, SpawnExtraEnemy);
         EventManager.UnResgister(EventID.ON_ENEMY_DEATH, ReleaseEnemy);
-    }
-    public void Spawn()
-    {
-
+        EventManager.UnResgister(EventID.ON_CHECK_WAVE, OnCheckWave);
+        EventManager.UnResgister(EventID.ON_PLAYER_DEATH, ResetWaves);
+        ResetWaves();
     }
 
     // Called by EnemyManager when RoomGeneraterController loads an uncleared combat room.
     public void SpawnRoom(List<Vector2Int> positions)
     {
+        ResetWaves();
         spawnPosition = positions;
         if (spawnPosition == null || spawnPosition.Count == 0)
         {
@@ -56,6 +69,7 @@ public class EnemySpawner : MonoBehaviour
     // Does not draw from the MapModel shuffle-bag.
     public void SpawnBoss(List<Vector2Int> positions)
     {
+        ResetWaves();
         EnemyModal boss = mapModel != null ? mapModel.EnemyModalBoss : null;
         if (boss == null || boss.Prefab == null)
         {
@@ -83,7 +97,7 @@ public class EnemySpawner : MonoBehaviour
             Debug.LogWarning("GetRoomSpawnSet: roomModel is null");
             return new List<EnemySpawnEntry>();
         }
-        return roomModel.GetSpawnSet();
+        return roomModel.GetSpawnSet(_spawnOrder);
     }
 
     public void ReleaseEnemy(object obj = null)
@@ -91,9 +105,9 @@ public class EnemySpawner : MonoBehaviour
         objectPoolManager.Despawn((GameObject)obj);
     }
 
+    // Loads the room's whole spawn list once (RoomModel's random pick order) and spawns the first wave.
     public void SpawnRoomEnemies(in List<Vector2Int> spawnPosition)
     {
-        int enemyCount = 0;
         List<EnemySpawnEntry> set = GetRoomSpawnSet();
         if (set == null || set.Count == 0)
         {
@@ -105,22 +119,72 @@ public class EnemySpawner : MonoBehaviour
             Debug.LogError($"[{nameof(EnemySpawner)}] SpawnRoomEnemies: spawnPosition is empty — doors stay shut");
             return;
         }
-        foreach (var entry in set)
+        _spawnOrder.RemoveAll(e => e == null || e.Prefab == null);
+        if (_spawnOrder.Count == 0)
         {
-            if (entry.enemy == null || entry.enemy.Prefab == null) continue;
-            for (int i = 0; i < entry.count; i++)
-            {
-                positionRandom = Vector2Int.RoundToInt(spawnPosition[Random.Range(0, spawnPosition.Count)]);
-
-                GameObject enemy = objectPoolManager.Spawn(entry.enemy.Prefab, positionRandom + Utility.RandomPaddingDistace(-maxPadding, maxPadding), Quaternion.identity);
-                ApplyData(enemy, entry.enemy.Data);
-                enemyCount++;
-            }
-        }
-        if (enemyCount == 0)
             Debug.LogError($"[{nameof(EnemySpawner)}] SpawnRoomEnemies: room {roomModel.name} spawned 0 enemies (no entry has a prefab) — doors stay shut");
-        Debug.Log($"[{nameof(EnemySpawner)}] Spawned {enemyCount} enemies in room {roomModel.name}.");
-        EventManager.Emit(EventID.ON_DONE_SPAWN_ENEMY, enemyCount);
+            return;
+        }
+        _waveCount = Mathf.Clamp(roomModel.WaveCount, 1, _spawnOrder.Count);
+        Debug.Log($"[{nameof(EnemySpawner)}] Room {roomModel.name}: {_spawnOrder.Count} enemies in {_waveCount} wave(s).");
+        SpawnWave();
+    }
+
+    // Enemies of the next wave: what is left divided by the waves left, rounded up, so the first waves
+    // take the remainder (7 in 3 waves = 3, 2, 2).
+    public static int WaveSize(int enemiesLeft, int wavesLeft)
+    {
+        if (enemiesLeft <= 0) return 0;
+        if (wavesLeft <= 1) return enemiesLeft;
+        return (enemiesLeft + wavesLeft - 1) / wavesLeft;
+    }
+
+    private void SpawnWave()
+    {
+        int take = WaveSize(_spawnOrder.Count - _cursor, _waveCount - _wavesSpawned);
+        for (int i = 0; i < take; i++)
+        {
+            EnemyModal enemyModal = _spawnOrder[_cursor + i];
+            positionRandom = spawnPosition[Random.Range(0, spawnPosition.Count)];
+            GameObject enemy = objectPoolManager.Spawn(enemyModal.Prefab, positionRandom + Utility.RandomPaddingDistace(-maxPadding, maxPadding), Quaternion.identity);
+            ApplyData(enemy, enemyModal.Data);
+        }
+        _cursor += take;
+        _wavesSpawned++;
+        Debug.Log($"[{nameof(EnemySpawner)}] Spawned wave {_wavesSpawned}/{_waveCount}: {take} enemies in room {roomModel.name}.");
+        EventManager.Emit(EventID.ON_DONE_SPAWN_ENEMY, take);
+    }
+
+    // RoomCell asks when its alive count reaches 0. Filling Remaining keeps the doors shut; the next wave
+    // spawns after WAVE_DELAY. A second ask during the delay (an extra enemy died) starts no second wave.
+    private void OnCheckWave(object obj = null)
+    {
+        if (obj is not WaveCheckRequest request) return;
+        int remaining = _waveCount - _wavesSpawned;
+        if (remaining <= 0) return;
+        request.Remaining = remaining;
+        if (_nextWave == null) _nextWave = StartCoroutine(SpawnNextWave());
+    }
+
+    private IEnumerator SpawnNextWave()
+    {
+        yield return _waveDelay;
+        _nextWave = null;
+        if (_waveCount - _wavesSpawned <= 0) yield break;
+        SpawnWave();
+    }
+
+    private void ResetWaves(object obj = null)
+    {
+        if (_nextWave != null)
+        {
+            StopCoroutine(_nextWave);
+            _nextWave = null;
+        }
+        _spawnOrder.Clear();
+        _cursor = 0;
+        _waveCount = 0;
+        _wavesSpawned = 0;
     }
 
     // it for behavior spawn extra enemy like ability enemy, trap, skill boss. Use RequestSpawnEnemy
@@ -158,4 +222,10 @@ public class RequestSpawnEnemy
     public GameObject prefab;
     // Null keeps the prefab's own EntityData.
     public EntityData data;
+}
+
+public class WaveCheckRequest
+{
+    // Waves still to spawn in the current room. RoomCell resets it to 0 before each ON_CHECK_WAVE.
+    public int Remaining;
 }

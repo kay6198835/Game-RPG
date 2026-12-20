@@ -66,5 +66,8 @@ public enum EventID
     ON_COLLECT_ITEM,
     // Player vitals were (re)seeded: payload is the player's ICharacter root. UI binds to it here.
     ON_PLAYER_READY,
+    // RoomCell -> EnemySpawner when a room's alive count reaches 0: payload is a WaveCheckRequest the
+    // spawner fills synchronously with the waves still to come; 0 (or no listener) means the room is cleared.
+    ON_CHECK_WAVE,
 }
 

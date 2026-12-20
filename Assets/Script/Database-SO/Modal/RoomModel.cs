@@ -5,13 +5,20 @@ using UnityEngine;
 public class RoomModel : EntityModel
 {
     [SerializeField] private List<EnemyModal> enemiesOfRoom = new List<EnemyModal>();
-    [SerializeField] private List<EnemyModal> candidateEnemies = new List<EnemyModal>();
     [SerializeField, Range(0, 500)] private int weightBudget;
     [SerializeField, Range(0f, 1f)] private float overflowPercent = 0.1f;
+    // EnemySpawner spawns the room's enemies in this many waves, in the order GetSpawnSet picked them.
+    [SerializeField, Range(1, 5)] private int waveCount = 1;
+    private readonly List<EnemyModal> candidateEnemies = new List<EnemyModal>();
     private EnemySpawnEntry[] _entries;
 
-    public List<EnemySpawnEntry> GetSpawnSet()
+    public int WaveCount => waveCount;
+
+    // pickOrder, when given, is cleared and filled with one element per enemy in the random order the
+    // budget loop picked them; the returned entries group the same picks by type.
+    public List<EnemySpawnEntry> GetSpawnSet(List<EnemyModal> pickOrder = null)
     {
+        pickOrder?.Clear();
         int n = enemiesOfRoom.Count;
         if (n == 0) return null;
 
@@ -23,7 +30,7 @@ public class RoomModel : EntityModel
         System.Array.Clear(_entries, 0, n);   // reset dedup mỗi call
 
         var outList = new List<EnemySpawnEntry>();
-        var ranDomChosen = new EnemyModal();
+        EnemyModal ranDomChosen;
         var weightBudget = this.weightBudget;
 
         // ----- PHA 1: RANDOM — pick tự do trong nhóm fit, cho trùng loại -----
@@ -40,6 +47,7 @@ public class RoomModel : EntityModel
                     int idx = i;
                     weightBudget -= enemiesOfRoom[i].weight;
                     Emit(idx, outList);
+                    pickOrder?.Add(enemiesOfRoom[idx]);
                     break;
                 }
             }

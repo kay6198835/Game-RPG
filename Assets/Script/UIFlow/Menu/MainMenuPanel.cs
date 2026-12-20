@@ -7,9 +7,8 @@ using UnityEngine.UI;
 namespace UIFlow
 {
     /// <summary>
-    /// Menu chính. "Tiếp tục" chỉ hiện khi đã có save, và khi đó nó là nút nổi bật nhất:
-    /// to hơn, màu nhấn, được chọn sẵn (Enter là vào game ngay).
-    /// Panel chỉ báo sự kiện; MainMenuFlow quyết định mở màn nào.
+    /// Menu chính. Bản demo chỉ còn "Chơi mới" và "Thoát": Tiếp tục / Tải game / Cài đặt bị ẩn
+    /// vì game chưa lưu tiến trình. Panel chỉ báo sự kiện; MainMenuFlow quyết định mở màn nào.
     /// </summary>
     public class MainMenuPanel : UIPanel
     {
@@ -42,24 +41,13 @@ namespace UIFlow
 
         protected override void OnShown()
         {
-            ISaveProvider saves = UIServices.Save;
-            SaveSlotData recent = saves.GetMostRecent();
-            bool hasSave = recent != null;
+            // Demo: no save / load and no settings, so New Game (and Quit) is the only path.
+            continueButton.gameObject.SetActive(false);
+            loadGameButton.gameObject.SetActive(false);
+            settingsButton.gameObject.SetActive(false);
 
-            continueButton.gameObject.SetActive(hasSave);
-            loadGameButton.interactable = saves.HasAnySave;
-            if (hasSave)
-            {
-                continueDetailText.text = $"{recent.characterName} · {recent.className} Lv.{recent.level} · {recent.locationName}";
-            }
-
-            // Nút quan trọng nhất: Tiếp tục (nếu có save), không thì Chơi mới.
-            Button primary = hasSave ? continueButton : newGameButton;
-            Emphasize(continueButton, primary == continueButton);
-            Emphasize(newGameButton, primary == newGameButton);
-
-            // Chọn sẵn để người chơi dùng bàn phím/tay cầm nhấn Enter là vào luôn.
-            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(primary.gameObject);
+            Emphasize(newGameButton, true);
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(newGameButton.gameObject);
         }
 
         private void Emphasize(Button button, bool emphasized)

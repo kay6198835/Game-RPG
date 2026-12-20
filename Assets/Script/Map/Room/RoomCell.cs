@@ -41,9 +41,13 @@ public class RoomCell : BaseCell
         }
     }
 
+    private readonly WaveCheckRequest _waveCheck = new WaveCheckRequest();
+
+    // Adds instead of assigning: an extra enemy spawned during the wave delay stays counted. Stray deaths
+    // that pushed the count below 0 are dropped first.
     public void OnDoneSpawnEnemy(int enemyCount)
     {
-        EnemyCount = enemyCount;
+        EnemyCount = Mathf.Max(0, EnemyCount) + enemyCount;
     }
 
     public void OnSpawnExtraEnemy()
@@ -56,6 +60,10 @@ public class RoomCell : BaseCell
         EnemyCount--;
         if (EnemyCount == 0)
         {
+            _waveCheck.Remaining = 0;
+            EventManager.Emit(EventID.ON_CHECK_WAVE, _waveCheck);
+            if (_waveCheck.Remaining > 0) return;
+
             Debug.Log($"[{nameof(RoomCell)}] Room {name} cleared.");
             try
             {

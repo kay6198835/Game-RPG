@@ -40,6 +40,7 @@ namespace UIFlow
         private IVitalComponent _vital;
         private IStatService _statService;
         private IWallet _wallet;
+        private CoreBase _core;
         private AbilityHolder _abilityHolder;
         private StatPointSession _statSession;
         private bool _deathReported;
@@ -199,7 +200,8 @@ namespace UIFlow
             if (_statusFeed != null) _statusFeed.StatusesChanged += OnStatusesChanged;
             OnStatusesChanged(StatusChangeKind.Cleared, default);
 
-            BuildHotbar(root.GetComponentInChildren<CoreBase>());
+            _core = root.GetComponentInChildren<CoreBase>();
+            BuildHotbar(_core);
             HotbarChanged?.Invoke();
             OnVitalsChanged();
         }
@@ -213,6 +215,7 @@ namespace UIFlow
             _statusFeed = null;
             if (hadStatusFeed) OnStatusesChanged(StatusChangeKind.Cleared, default);
             _vital = null;
+            _core = null;
             _statService = null;
             _abilityHolder = null;
             _statSession = null;
@@ -257,7 +260,9 @@ namespace UIFlow
             // Tên / class lấy từ save đang chơi (game chưa lưu tên trong gameplay).
             SaveSlotData save = FindSelectedSave();
             _stats.characterName = save != null && !string.IsNullOrEmpty(save.characterName) ? save.characterName : DefaultName;
-            _stats.className = save != null && !string.IsNullOrEmpty(save.className) ? save.className : DefaultName;
+            // Class = the PlayerData currently applied (changes when a Champion pedestal swaps it); save only as fallback.
+            _stats.className = _core != null && _core.Data != null ? _core.Data.name
+                : save != null && !string.IsNullOrEmpty(save.className) ? save.className : DefaultName;
 
             if (_vital == null || _statService == null) return;
 
