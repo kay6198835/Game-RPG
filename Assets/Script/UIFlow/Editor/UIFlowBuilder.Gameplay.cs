@@ -106,7 +106,6 @@ namespace UIFlow.EditorTools
             RawImage minimapImage = minimapView.AddComponent<RawImage>();
             minimapImage.raycastTarget = false;
             minimapImage.texture = AssetDatabase.LoadAssetAtPath<RenderTexture>(MinimapTexturePath);
-            minimap.gameObject.SetActive(false);   // LoadRandomMap already draws its own minimap.
 
             // ── Bên phải: theo dõi nhiệm vụ
             Image questFrame = Img(hud.transform, "QuestTracker", new Color(0f, 0f, 0f, 0.35f), Rounded);
