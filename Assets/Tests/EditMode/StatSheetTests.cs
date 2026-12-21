@@ -115,6 +115,29 @@ public class StatSheetTests
         Assert.AreEqual(0f, sheet.GetStatValue(StatType.HP), Tolerance, "a derived stat with no formula reads 0");
     }
 
+    [Test]
+    public void LevelUp_RaisesSheetLevelAndPerLevelStats_ProfileUntouched()
+    {
+        BaseStatsSO profile = NewProfile();
+        var sheet = new StatSheet(profile);
+
+        Assert.IsTrue(sheet.LevelUp(10));
+
+        Assert.AreEqual(4, sheet.GetLevel());
+        Assert.AreEqual(3, profile.Level, "the authored asset was written");
+        Assert.AreEqual(ProbeStart + 2f, sheet.GetStatValue(StatType.Defense), Tolerance);
+        Assert.AreEqual(3, sheet.GetLevelUpStatsBonus());
+    }
+
+    [Test]
+    public void LevelUp_AtMaxLevel_ReturnsFalse()
+    {
+        var sheet = new StatSheet(NewProfile());
+
+        Assert.IsFalse(sheet.LevelUp(3));
+        Assert.AreEqual(3, sheet.GetLevel());
+    }
+
     // QA-STAT-01
     [Test]
     public void FlatModifier_AddsItsValueToFinalValue()

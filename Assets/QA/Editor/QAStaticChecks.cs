@@ -294,7 +294,7 @@ namespace QA.Automation.Editor
                 float move = sheet.GetStatValue(StatType.MoveSpeed);
                 float max = sheet.GetStatValue(StatType.MaxRangeAttack);
                 float min = sheet.GetStatValue(StatType.MinRangeAttack);
-                float fov = data.RangeView(sheet);
+                float fov = data.RangeView(max);
                 info.Add($"{name}: MoveSpeed {move:0.##}, range {min:0.##}-{max:0.##}, FOV {fov:0.##}");
                 if (move <= 0f) findings.Add($"{name}: MoveSpeed {move:0.##} (never moves)");
                 if (max <= 0f) findings.Add($"{name}: MaxRangeAttack {max:0.##} (never attacks)");

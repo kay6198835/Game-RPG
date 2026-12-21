@@ -53,7 +53,7 @@ public class EntityTakeDamageState : EntityDisadvantageState
                 return entity.IdleState;
         }
 
-        float distance = entityData.InvestigateDistance(entityStats);
+        float distance = entityData.InvestigateDistance(entityStats != null ? entityStats.GetStatValue(StatType.MaxRangeAttack) : 0f);
         // MinRange can be 0 (Assasin): never investigate less than one grid cell.
         float minDistance = Mathf.Max(entityFindTarget.MinRange, 1f);
         if (entityMovement.TryPickInvestigatePoint(entityInput.DirectionIsAttakedVector, distance, minDistance, out Vector2 point))

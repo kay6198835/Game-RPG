@@ -166,8 +166,9 @@ namespace QA.Automation
             yield return SpawnFree(ok => ready = ok);
             if (!ready) yield break;
 
-            float idleDuration = _entity.Data.IdleDurationTime(_stats);
-            float moveDuration = _entity.Data.MoveDurationTime(_stats);
+            float strength = _stats.GetStatValue(StatType.STR);
+            float idleDuration = _entity.Data.IdleDurationTime(strength);
+            float moveDuration = _entity.Data.MoveDurationTime(strength);
             // Since 3b02df7d (Entity.Start / OnEnable / SetCharacterData) a spawned enemy starts in EntityMoveState;
             // Idle is reached when the no-target wander times out (MoveDurationTime). Inbox note asks the owner to
             // confirm the change; the start state is recorded, not judged.
@@ -228,7 +229,7 @@ namespace QA.Automation
             yield return SpawnFree(ok => ready = ok);
             if (!ready) yield break;
 
-            float idleDuration = _entity.Data.IdleDurationTime(_stats);
+            float idleDuration = _entity.Data.IdleDurationTime(_stats.GetStatValue(StatType.STR));
             if (idleDuration > 20f)
             {
                 Skip($"IdleDurationTime {idleDuration:0.##}s: the enemy does not start to wander within the case time");

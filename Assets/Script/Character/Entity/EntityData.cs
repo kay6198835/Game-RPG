@@ -26,24 +26,22 @@ public class EntityData : CharacterData
     public LayerMask LayerMask => layerMask;
 
     /// <summary>Investigate distance: RangeView × a random multiplier in [min, max].</summary>
-    public float InvestigateDistance(IStatService stats)
+    public float InvestigateDistance(float maxRangeAttack)
     {
         float min = Mathf.Min(investigateMinMultiplier, investigateMaxMultiplier);
         float max = Mathf.Max(investigateMinMultiplier, investigateMaxMultiplier);
-        return RangeView(stats) * Random.Range(min, max);
+        return RangeView(maxRangeAttack) * Random.Range(min, max);
     }
 
-    /// <summary>Detection range: MaxRangeAttack × multiplier, from the given character's stats.</summary>
-    public float RangeView(IStatService stats) => Read(stats, StatType.MaxRangeAttack) * rangeViewMultiplier;
+    /// <summary>Detection range: the character's MaxRangeAttack × multiplier.</summary>
+    public float RangeView(float maxRangeAttack) => maxRangeAttack * rangeViewMultiplier;
 
-    /// <summary>View cone in degrees: INT × multiplier, capped at 360.</summary>
-    public float AngleView(IStatService stats) => Mathf.Min(360f, Read(stats, StatType.INT) * angleMultiplier);
+    /// <summary>View cone in degrees: the character's INT × multiplier, capped at 360.</summary>
+    public float AngleView(float intelligence) => Mathf.Min(360f, intelligence * angleMultiplier);
 
-    /// <summary>Idle time in seconds: STR × multiplier.</summary>
-    public float IdleDurationTime(IStatService stats) => Read(stats, StatType.STR) * idleMultiplier;
+    /// <summary>Idle time in seconds: the character's STR × multiplier.</summary>
+    public float IdleDurationTime(float strength) => strength * idleMultiplier;
 
-    /// <summary>Wander time in seconds: STR × multiplier.</summary>
-    public float MoveDurationTime(IStatService stats) => Read(stats, StatType.STR) * moveMultiplier;
-
-    private static float Read(IStatService stats, StatType type) => stats != null ? stats.GetStatValue(type) : 0f;
+    /// <summary>Wander time in seconds: the character's STR × multiplier.</summary>
+    public float MoveDurationTime(float strength) => strength * moveMultiplier;
 }

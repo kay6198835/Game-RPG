@@ -16,7 +16,7 @@ public class EntityMoveState : EntityBasicState
     public override void Enter()
     {
         base.Enter();
-        moveDurationTime = entityData.MoveDurationTime(entityStats);
+        moveDurationTime = entityData.MoveDurationTime(entityStats != null ? entityStats.GetStatValue(StatType.STR) : 0f);
         moveTime = startTime + moveDurationTime;
     }
     public override void LogicUpdate()

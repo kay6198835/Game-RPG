@@ -21,10 +21,10 @@ public class EntityDataEditor : Editor
         EditorGUILayout.LabelField("Preview (from Stats, read only)", EditorStyles.boldLabel);
         using (new EditorGUI.DisabledScope(true))
         {
-            EditorGUILayout.FloatField("Range View", data.RangeView(sheet));
-            EditorGUILayout.FloatField("Angle View", data.AngleView(sheet));
-            EditorGUILayout.FloatField("Idle Duration", data.IdleDurationTime(sheet));
-            EditorGUILayout.FloatField("Move Duration", data.MoveDurationTime(sheet));
+            EditorGUILayout.FloatField("Range View", data.RangeView(sheet.GetStatValue(StatType.MaxRangeAttack)));
+            EditorGUILayout.FloatField("Angle View", data.AngleView(sheet.GetStatValue(StatType.INT)));
+            EditorGUILayout.FloatField("Idle Duration", data.IdleDurationTime(sheet.GetStatValue(StatType.STR)));
+            EditorGUILayout.FloatField("Move Duration", data.MoveDurationTime(sheet.GetStatValue(StatType.STR)));
         }
     }
 }

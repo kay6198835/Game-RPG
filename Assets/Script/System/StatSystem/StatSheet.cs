@@ -9,11 +9,12 @@ using UnityEngine;
 /// <c>new StatSheet(profile)</c> wherever stats are needed (character, Inspector preview, QA).
 /// </summary>
 // NEED CHECK: new 2026-11-09 (stat split) — replaces the per-character Instantiate()d BaseStatsSO clone.
-public class StatSheet : IStatService
+public class StatSheet
 {
     private static readonly StatType[] AllTypes = (StatType[])Enum.GetValues(typeof(StatType));
 
     private readonly BaseStatsSO profile;
+    private int level;
     private readonly Dictionary<StatType, Stat> stats = new Dictionary<StatType, Stat>();
     private readonly Dictionary<StatType, StatsViewDTO> views = new Dictionary<StatType, StatsViewDTO>();
 
@@ -21,7 +22,9 @@ public class StatSheet : IStatService
     public event Action<StatType> Changed;
 
     public BaseStatsSO Profile => profile;
-    public int Level => profile != null ? profile.Level : 1;
+    // Starts at the authored profile level (Boss 12, Elite 8, player 1) and only rises at runtime;
+    // the asset itself is never written.
+    public int Level => level;
 
     /// <summary>Every stat in StatType order (for debug views).</summary>
     public IEnumerable<Stat> All
@@ -32,6 +35,7 @@ public class StatSheet : IStatService
     public StatSheet(BaseStatsSO profile)
     {
         this.profile = profile;
+        level = profile != null ? profile.Level : 1;
         foreach (StatType type in AllTypes) stats[type] = new Stat(type);
         RecalculateAll();
     }
@@ -111,6 +115,15 @@ public class StatSheet : IStatService
     {
         foreach (StatType type in AllTypes) stats[type].ModifierList.Clear();
         RecalculateAll();
+    }
+
+    /// <summary>Raises the level by one, unless it is already at <paramref name="maxLevel"/>.</summary>
+    public bool LevelUp(int maxLevel)
+    {
+        if (level >= maxLevel) return false;
+        level++;
+        RecalculateAll();
+        return true;
     }
 
     /// <summary>Adds (or, with a negative amount, refunds) spent points on a primary stat.</summary>
