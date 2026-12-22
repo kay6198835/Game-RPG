@@ -104,6 +104,9 @@ beyond 1.5 × detection range. An enemy dying nearby also alerts others.
 | A3 | Ability cooldowns only tick in Idle, Move, Investigate and Ability. They pause during Attack and TakeDamage | `Processing()` callers | tick once per frame from `EntityBrain` |
 | A4 | Attack, TakeDamage and Death wait for a clip event with no fallback. One missing event freezes the enemy, and a frozen boss keeps the doors shut | `EntityAttackState`, `EntityTakeDamageState`, `EntityDeathState` | leave after clip length + 0.5 s and log a warning |
 | A5 | Attack and Ability always restore `entityData.animationController`, which would undo a phase-specific controller | `EntityAttackState.cs:67`, `EntityAbilityState.cs:79` | restore a new `Entity.BaseController` property |
+| A6 | A hit does not interrupt an enemy attack. The owner wants it to (2026-12-22, NOTE-20261222-1) | `EntityAttackState.cs:19-60` | go to TakeDamage on `IsTakeDamage`, and start recovery on interrupt too; the boss follows question 3 in section 6 |
+| A7 | An attack started from Move keeps the walking direction, so it can miss the player or go the opposite way (NOTE-20261222-2) | `EntityAttackState.cs:17,32`, `Weapon.cs:63` | face the player before `weaponHolder.Attack()` and before an ability starts, then keep the aim locked |
+| A8 | Recovery is a fixed value per weapon, 1 s for 6 of 10 roles, and ignores `AttackSpeed` (NOTE-20261222-4) | `EntityWeaponHolder.cs:20-24` | owner picks: per-role values, a random range, or scaling by `AttackSpeed` |
 
 Smaller cleanup in the same step: Move uses a hardcoded 10 s that is not reset on enter, and ignores the
 `moveDurationTime` it computes (`EntityMoveState.cs:19-32`).
@@ -240,7 +243,7 @@ Each step can be merged alone and leaves the game playable.
 
 | Step | Work | Size | Done when |
 |---|---|---|---|
-| 1 | A1-A5 and the Move timer | M | every current role plays as before; with a clip event removed the enemy recovers and logs a warning |
+| 1 | A1-A8 and the Move timer | M | with a clip event removed the enemy recovers and logs a warning; a hit interrupts a small enemy's attack; a RangedCaster that just backed off shoots at the player; apart from A6-A8 every role plays as before |
 | 2 | `CombatPattern`, `EntityBrain`, range override, forced repath | M | roles without a pattern are unchanged; a boss with two attacks uses both and respects `maxInARow` |
 | 3 | `EntityPhaseChangeState`, stagger and knockback immunity, reset on reuse | M | phases change at 60% and 25%; a hit crossing both enters phase 3 once; a respawned boss starts in phase 1 |
 | 4 | Spin and Ground strike assets, player-layer variants, `EntityAbilityHolder` on `EnemyPrefab`, summons | M | both abilities damage the player only; doors open after boss and summons die |
