@@ -21,10 +21,6 @@ public class BonfireController : InteractiveObjectsRoom
 
     protected override void SetInteractData()
     {
-        base.SetInteractData();
-        interactData = new InteractData
-        {
-            textMessage = "Press " + interactData.keyCode + " to upgrade stats",
-        };
+        interactData.textMessage = "Press " + interactData.keyCode + " to upgrade stats";
     }
 }

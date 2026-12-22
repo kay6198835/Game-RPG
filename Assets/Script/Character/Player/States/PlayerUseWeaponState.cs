@@ -7,6 +7,8 @@ public class PlayerUseWeaponState : PlayerState
     protected PlayerMovement playerMovement;
     protected PlayerInputHandler inputHandler;
     protected WeaponHolder weaponHolder;
+    protected bool isMove;
+    protected bool isDash;
     public PlayerUseWeaponState(Player player, string animBoolName) : base(player, animBoolName)
     {
     }
@@ -46,6 +48,17 @@ public class PlayerUseWeaponState : PlayerState
                 stateMachine.ChangeState(player.MoveState);
                 return;
             }
+        }
+        isDash = inputHandler.IsDash;
+        isMove = inputHandler.MoveVector != Vector2.zero;
+    }
+    public override void AnimationFinishTrigger()
+    {
+
+        if (isMove || isDash)
+        {
+            stateMachine.ChangeState(player.MoveState);
+            return;
         }
     }
 }

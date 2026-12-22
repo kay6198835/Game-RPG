@@ -14,6 +14,8 @@ public class EntityAttackState : EntityBasicState
         startAttackTime = startTime;
         // Same lifecycle as PlayerAttackState. EntityBasicState only enters here when CallAttack() passed,
         // i.e. a weapon is equipped.
+        entityInput.SetTarget(entityInput.TargetPosition());
+        entityInput.DirectionMethod();
         weaponHolder.Attack();
     }
     public override void LogicUpdate()
@@ -29,7 +31,6 @@ public class EntityAttackState : EntityBasicState
         switch (Status)
         {
             case StatusAnimation.Start:
-                entityInput.SetTarget(entityInput.TargetPosition());
                 break;
             case StatusAnimation.StartRangeTrigger:
                 break;

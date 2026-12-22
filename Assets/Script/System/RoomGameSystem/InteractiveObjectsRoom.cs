@@ -24,7 +24,7 @@ public abstract class InteractiveObjectsRoom : InteractiveObjects
     protected virtual void Setup() { }
     protected virtual void Cleanup() { character = null; }
     protected abstract void OnInteract();
-    protected virtual void SetInteractData() { interactData.keyCode = KeyCode.G; }
+    protected abstract void SetInteractData();
 
     protected override void Awake()
     {

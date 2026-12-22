@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerAttackState : PlayerUseWeaponState
 {
     private float startAttackTime;
+    private bool isChain;
 
     public PlayerAttackState(Player player, string animBoolName) : base(player, animBoolName)
     {
@@ -20,6 +21,14 @@ public class PlayerAttackState : PlayerUseWeaponState
         player.Anim.Play(animBoolName, 0, 0f);
         player.Anim.Update(0f);
     }
+
+    public override void LogicUpdate()
+    {
+        inputHandler.SetStatusAnimation(Status);
+        base.LogicUpdate();
+        isChain = (inputHandler.BufferIsAttack || inputHandler.IsAttack) && weaponHolder.CanChain();
+    }
+
     public override void AnimationOnAction()
     {
         base.AnimationOnAction();
@@ -27,14 +36,20 @@ public class PlayerAttackState : PlayerUseWeaponState
     }
     public override void AnimationFinishTrigger()
     {
-        base.AnimationFinishTrigger();
+
+        //need check
         weaponHolder.EndDamage();
+        base.AnimationFinishTrigger();
+        if (isMove || isDash)
+        {
+            stateMachine.ChangeState(player.MoveState);
+        }
+        if (isChain) return;
     }
     public override void AnimationEnd()
     {
-        bool chain = (inputHandler.BufferIsAttack || inputHandler.IsAttack) && weaponHolder.CanChain();
         inputHandler.SetBufferAttack(false);
-        if (chain)
+        if (isChain)
         {
             int stateHash = player.Anim.GetCurrentAnimatorStateInfo(0).fullPathHash;
             weaponHolder.Attack();
@@ -45,11 +60,7 @@ public class PlayerAttackState : PlayerUseWeaponState
         }
         base.AnimationEnd();
     }
-    public override void LogicUpdate()
-    {
-        inputHandler.SetStatusAnimation(Status);
-        base.LogicUpdate();
-    }
+
     public override void Exit()
     {
         inputHandler.SetBufferAttack(false);

@@ -24,11 +24,11 @@ public class StatHandler : StatHandlerBase<Core>, IPlayerStatService
 
     public bool TryLevelup()
     {
-        if (Sheet == null || wallet == null || GetLevel() >= maxLevel)
+        GetRequiredExpForNextLevel();
+        if (!wallet.TryPayCoin(requiredExp))
             return false;
-        if (!wallet.TryPayCoin(GetRequiredExpForNextLevel()))
-            return false;
-        return Sheet.LevelUp(maxLevel);
+        
+        return true;
     }
 
     private int GetRequiredExpForNextLevel()

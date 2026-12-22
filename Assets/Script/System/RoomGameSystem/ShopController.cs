@@ -126,11 +126,7 @@ public class ShopController : InteractiveObjectsRoom, IShopSource
 
     protected override void SetInteractData()
     {
-        base.SetInteractData();
-        interactData = new InteractData
-        {
-            textMessage = "Press " + interactData.keyCode + " to buy item",
-        };
+        interactData.textMessage = "Press " + interactData.keyCode + " to buy item";
     }
 
 }
