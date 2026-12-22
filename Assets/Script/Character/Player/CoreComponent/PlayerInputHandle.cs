@@ -257,7 +257,8 @@ public class PlayerInputHandler : CharacterInputBase<Core>
     {
         mouseVector = mainCamera.ScreenToWorldPoint(Input.mousePosition);
         moveVector = context.ReadValue<Vector2>();
-        AngleCalculateKeyboard(moveVector);
+        // Releasing the keys sends a zero vector, which resolves to a fixed direction: keep the last one instead.
+        if (moveVector != Vector2.zero) AngleCalculateKeyboard(moveVector);
     }
     private void OnAttack(InputAction.CallbackContext context)
     {
