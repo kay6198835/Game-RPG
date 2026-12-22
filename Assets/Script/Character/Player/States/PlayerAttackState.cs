@@ -24,11 +24,7 @@ public class PlayerAttackState : PlayerUseWeaponState
     {
         inputHandler.SetStatusAnimation(Status);
         base.LogicUpdate();
-        if ((isMove || isDash) && Status == StatusAnimation.EndRangeTrigger)
-        {
-            stateMachine.ChangeState(player.MoveState);
-            return;
-        }
+        TryCancel();
     }
 
     public override void AnimationOnAction()

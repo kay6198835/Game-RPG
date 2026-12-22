@@ -56,16 +56,7 @@ public class PlayerSkillWeaponState : PlayerUseWeaponState
     {
         base.LogicUpdate();
         abilityHolder.Processing();
-        switch (abilityHolder.CurrentAbilityState)
-        {
-            case AbilityState.Do:
-                if ((isMove || isDash) && Status == StatusAnimation.EndRangeTrigger)
-                {
-                    stateMachine.ChangeState(player.MoveState);
-                    return;
-                }
-                break;
-        }
+        if (abilityHolder.CurrentAbilityState == AbilityState.Exit) TryCancel();
     }
 
     public override void PhysicsUpdate()

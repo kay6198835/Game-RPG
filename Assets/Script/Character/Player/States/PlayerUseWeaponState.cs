@@ -52,13 +52,10 @@ public class PlayerUseWeaponState : PlayerState
         isDash = inputHandler.IsDash;
         isMove = inputHandler.MoveVector != Vector2.zero;
     }
-    public override void AnimationFinishTrigger()
+    protected void TryCancel()
     {
-
-        if (isMove || isDash)
-        {
-            stateMachine.ChangeState(player.MoveState);
-            return;
-        }
+        if (Status != StatusAnimation.EndRangeTrigger) return;
+        if (isDash) stateMachine.ChangeState(player.DashState);
+        else if (isMove) stateMachine.ChangeState(player.MoveState);
     }
 }

@@ -36,7 +36,7 @@ public class PlayerState : IState
     public virtual void Exit()
     {
         player.Anim.SetBool(animBoolName, false);
-        this.Status = StatusAnimation.End;
+        this.Status = StatusAnimation.None;
     }
 
     public virtual void LogicUpdate()
