@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerAttackState : PlayerUseWeaponState
 {
     private float startAttackTime;
+    private bool hasHit;
 
     public PlayerAttackState(Player player, string animBoolName) : base(player, animBoolName)
     {
@@ -15,6 +16,7 @@ public class PlayerAttackState : PlayerUseWeaponState
         base.Enter();
         Status = StatusAnimation.None;
         startAttackTime = startTime;
+        hasHit = false;
         inputHandler.SetStatusAnimation(StatusAnimation.Start);
         weaponHolder.Attack();
         player.Anim.Play(animBoolName, 0, 0f);
@@ -24,11 +26,13 @@ public class PlayerAttackState : PlayerUseWeaponState
     {
         base.AnimationOnAction();
         weaponHolder.MakeDamage();
+        hasHit = true;
     }
     public override void AnimationFinishTrigger()
     {
         base.AnimationFinishTrigger();
         weaponHolder.EndDamage();
+        isCanCancel = hasHit;   // never before the hit, even if a clip has its events in the wrong order
     }
     public override void AnimationEnd()
     {
@@ -36,6 +40,9 @@ public class PlayerAttackState : PlayerUseWeaponState
         inputHandler.SetBufferAttack(false);
         if (chain)
         {
+            // Same state, new stage: the window of the previous stage must not stay open.
+            hasHit = false;
+            isCanCancel = false;
             int stateHash = player.Anim.GetCurrentAnimatorStateInfo(0).fullPathHash;
             weaponHolder.Attack();
             player.Anim.Play(stateHash, 0, 0f);
@@ -45,6 +52,8 @@ public class PlayerAttackState : PlayerUseWeaponState
         }
         base.AnimationEnd();
     }
+    protected override void OnCancel() => weaponHolder.LockAttackUntilStageEnd();
+
     public override void LogicUpdate()
     {
         inputHandler.SetStatusAnimation(Status);

@@ -11,6 +11,8 @@ public class PlayerState : IState
     public StatusAnimation Status = StatusAnimation.None;
     protected float startTime;
     protected string animBoolName;
+    /// <summary>True in the frame this state was entered: late events of the previous clip can still arrive then.</summary>
+    public bool EnteredThisFrame => Time.time == startTime;
     //protected StateStyle stateStyle;
     public enum StateStyle
     {

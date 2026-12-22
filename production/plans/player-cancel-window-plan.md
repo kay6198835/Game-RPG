@@ -1,6 +1,12 @@
 # Player Cancel Window Plan: end attack and ability animations early
 
-> **Status:** proposal, no cancel code written · **Date:** 2026-12-22
+> **Status:** steps 1-4 of the decision below are in code, not compiled or played · **Date:** 2026-12-22
+>
+> **Owner decision 2026-12-22, replaces `cancelDelay` everywhere in this plan:** the window opens on the existing
+> clip event `AnimationFinishTrigger`, in attack clips and in the ability `Do` clip (state 3). (1) The flag is
+> `PlayerUseWeaponState.isCanCancel`. (2) An attack must have hit first, an ability must have reached `Exit`.
+> (3) Dash and move cancel; casting another ability to cancel is not included (question 1 is open). (4) The
+> attack rate guard of 3.3 applies. To open a window earlier, move the event in all 8 direction clips.
 > **Verified against:** `origin/feature/fix-bug-sprint-25` `35e87c4d`, by reading source, clips and assets.
 > Nothing here was compiled or run in Play Mode.
 > **Related:** [character GDD](../../design/gdd/character-system.md) ·

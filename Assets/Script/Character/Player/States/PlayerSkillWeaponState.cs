@@ -38,6 +38,13 @@ public class PlayerSkillWeaponState : PlayerUseWeaponState
         Status = StatusAnimation.OffActivate;
     }
 
+    // Activate and Cast clips fire this event too; only the Do clip has reached Exit (effect out, cooldown running).
+    public override void AnimationFinishTrigger()
+    {
+        base.AnimationFinishTrigger();
+        isCanCancel = abilityHolder.CurrentAbilityState == AbilityState.Exit;
+    }
+
     public override void AnimationEnd()
     {
         base.AnimationEnd();

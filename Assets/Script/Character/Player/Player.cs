@@ -78,8 +78,16 @@ public class Player : CharacterBase<Core>
     private void AnimationTrigger() => stateMachine.CurrentState.AnimationTrigger();
     private void AnimationOnAction() => stateMachine.CurrentState.AnimationOnAction();
     private void AnimationOffAction() => stateMachine.CurrentState.AnimationOffAction();
-    private void AnimationFinishTrigger() => stateMachine.CurrentState.AnimationFinishTrigger();
-    private void AnimationEnd() => stateMachine.CurrentState.AnimationEnd();
+    // A cancel leaves a clip early. If that clip still fires its end events in the same frame, they belong to the
+    // state that was just left: a new dash would otherwise end at once. AnimationStart must still pass.
+    private void AnimationFinishTrigger()
+    {
+        if (!stateMachine.CurrentState.EnteredThisFrame) stateMachine.CurrentState.AnimationFinishTrigger();
+    }
+    private void AnimationEnd()
+    {
+        if (!stateMachine.CurrentState.EnteredThisFrame) stateMachine.CurrentState.AnimationEnd();
+    }
 
     public override void SetCharacterData(CharacterData data)
     {

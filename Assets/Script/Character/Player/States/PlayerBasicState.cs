@@ -68,7 +68,7 @@ public class PlayerBasicState : PlayerState
             }
         }
         // No weapon, no attack. Abilities are bound on PlayerData and do not need a weapon.
-        else if (inputHandler.IsAttack && weaponHolder.Weapon != null && weaponHolder.CanAttack())
+        else if (inputHandler.IsAttack && weaponHolder.Weapon != null && weaponHolder.CanAttack() && weaponHolder.IsAttackReady)
         {
             stateMachine.ChangeState(player.AttackState);
             return;

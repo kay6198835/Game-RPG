@@ -20,6 +20,8 @@ public abstract class Weapon : InteractiveObjects
     public WeaponStats Stats => stats;
     public AttackSO CurrentStage => currentStage;
     protected Vector2 dirAttackt;
+    /// <summary>When the current stage's clip ends if it is played in full.</summary>
+    public float StageEndTime => lastAttackTime + chainWindow - chainWindowGrace;
 
     protected override void Awake()
     {

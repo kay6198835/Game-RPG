@@ -14,6 +14,15 @@ public class WeaponHolder : WeaponHolderBase<Core>
     [SerializeField] protected int numFound;
 
     private PlayerInputHandler playerInputHandler;
+    private float attackReadyTime;
+
+    /// <summary>False after a cancelled attack until its clip would have ended, so cancelling never speeds up attacks.</summary>
+    public bool IsAttackReady => Time.time >= attackReadyTime;
+
+    public void LockAttackUntilStageEnd()
+    {
+        if (weapon != null) attackReadyTime = weapon.StageEndTime;
+    }
 
     protected override void Awake()
     {
