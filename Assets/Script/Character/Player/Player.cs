@@ -85,7 +85,10 @@ public class Player : CharacterBase<Core>
     {
         this.data = (PlayerData)data;
         gameObject.name = data.name;
+        // A new controller resets its parameters; Idle no longer refreshes the facing, so carry it over.
+        float facing = anim.GetFloat(GameConstants.AnimationName.Parameter.DIRECTION);
         anim.runtimeAnimatorController = data.animationController;
+        anim.SetFloat(GameConstants.AnimationName.Parameter.DIRECTION, facing);
         stateMachine.Initialize(idleState);
         ApplyCharacterData();
     }

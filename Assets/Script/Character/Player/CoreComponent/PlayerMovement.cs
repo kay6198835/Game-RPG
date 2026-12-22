@@ -1,20 +1,9 @@
 using UnityEngine;
-using VContainer;
 
 public class PlayerMovement : MovementBase<Core>
 {
-    IObjectResolver resolver;
-    [SerializeField] SpawnMono dashEffectPrefab;
-    GameObject dashEffectInstance;
-    IObjectPoolService objectPoolManager;
     [Range(0.1f, 20f)]
     private float dashPower;
-    [Inject]
-    public void Construct(IObjectResolver resolver, IObjectPoolService objectPoolManager)
-    {
-        this.resolver = resolver;
-        this.objectPoolManager = objectPoolManager;
-    }
     public override void Setup()
     {
         base.Setup();
@@ -36,8 +25,6 @@ public class PlayerMovement : MovementBase<Core>
     public void Dash(Vector2 direction)
     {
         rb.velocity = direction.normalized * MoveSpeed * dashPower;
-        dashEffectInstance = objectPoolManager.Spawn(dashEffectPrefab.gameObject, transform.position, Quaternion.identity);
-
     }
 
     private float nextDashTime;

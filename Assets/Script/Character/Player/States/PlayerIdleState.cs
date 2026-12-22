@@ -14,11 +14,9 @@ public class PlayerIdleState : PlayerBasicState
         playerMovement.SetVeclocity(Vector2.zero);
     }
 
+    // Idle keeps the facing of the previous state (last move, dash, attack or hit); it does not follow the mouse.
     public override void LogicUpdate()
     {
-
-        player.Anim.SetFloat(GameConstants.AnimationName.Parameter.DIRECTION,
-         inputHandler.DirectionMouse);
         if (inputHandler.MoveVector != Vector2.zero)
         {
             stateMachine.ChangeState(player.MoveState);
