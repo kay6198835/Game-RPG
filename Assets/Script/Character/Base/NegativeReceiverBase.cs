@@ -8,6 +8,9 @@ using UnityEngine;
 [RequireComponent(typeof(BoxCollider2D))]
 public abstract class NegativeReceiverBase<TCore> : CoreComponentBase<TCore>, INegativeReceiver<TCore> where TCore : CoreBase
 {
+    // Defense that halves the damage (design/balance/combat-balance-2026-07-07.md).
+    private const float DEFENSE_SCALE = 100f;
+
     protected IVitalComponent<TCore> vital;
     protected IStatService stats;
     protected ICharacterInput input;
@@ -42,8 +45,17 @@ public abstract class NegativeReceiverBase<TCore> : CoreComponentBase<TCore>, IN
 
     }
     public virtual void InvicisibleHurtbox(bool isInvis) => hurtbox.enabled = !isInvis;
-    /// <summary>Damage reduction before HP is touched. Default: none.</summary>
-    protected virtual float Mitigate(float amountDamage) => amountDamage;
+    /// <summary>
+    /// Final damage of a hit. <paramref name="amountDamage"/> is the raw damage, crit already applied by the
+    /// attacker; <paramref name="defenseType"/> is the stat that reduces it: damage × 100 / (100 + defense).
+    /// </summary>
+    // NEED CHECK: 2026-12-23 (owner) — moved up from EntityNegativeReciver.DamageCalculate(), so the player is
+    // mitigated by the same formula as enemies (the player used to take raw damage).
+    protected virtual float Mitigate(float amountDamage, StatType defenseType = StatType.Defense)
+    {
+        float defense = Mathf.Max(0f, stats.GetStatValue(defenseType));
+        return Mathf.Max(0f, amountDamage * DEFENSE_SCALE / (DEFENSE_SCALE + defense));
+    }
 
     /// <summary>Side effects after HP was reduced (UI, knockback…).</summary>
     protected virtual void OnDamaged(float finalDamage, Vector2 attackPosition)

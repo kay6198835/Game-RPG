@@ -1,5 +1,4 @@
-// The player takes damage unmitigated (no Defense) — an owner decision, kept as before.
-// Override Mitigate() here to change it.
+// The player uses the shared pipeline as is, Defense included (NegativeReceiverBase.Mitigate).
 public class NegativeReciver : NegativeReceiverBase<Core>
 {
 }
