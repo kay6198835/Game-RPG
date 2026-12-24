@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8ffbee53d00d1a4cb405b8a8ea7158f, type: 3}
+  m_Name: LichBossData
+  m_EditorClassIdentifier: 
+  stats: {fileID: 11400000, guid: 39a7dcfd9d184f718504309e17511178, type: 2}
+  abilityBindings:
+  - Slot: 0
+    Ability: {fileID: 11400000, guid: 2d40d16d4f10408a97c8bd403000cb66, type: 2}
+  - Slot: 1
+    Ability: {fileID: 11400000, guid: 281a618d5c83acf325b417972c5294cb, type: 2}
+  - Slot: 2
+    Ability: {fileID: 11400000, guid: 7829c0b1ce151e1cf2fe01a153744388, type: 2}
+  - Slot: 3
+    Ability: {fileID: 11400000, guid: bfe5949b29b7362d43154e18e13fa947, type: 2}
+  animationController: {fileID: 9100000, guid: 5d8f58c37f6a491fb287323732c1b096, type: 2}
+  <Weapon>k__BackingField: {fileID: 3947409047529984676, guid: a6efda5ddfdb402487d63b7ef67f6baa, type: 3}
+  retreatDistance: 3
+  rangeHoldZone: 0.5
+  teleportTriggerDistance: 2
+  teleportDistance: 6
+  teleportCooldown: 6
+  teleportRecovery: 0.8
+  teleportTimeout: 1.5
+  phaseChangeHealthRatio: 0.5
+  phaseChangeDuration: 2
+  attacksPerSkill: 2
+  summonSlot: 0
+  slowRuneSlot: 1
+  drainRuneSlot: 2
+  meteorSlot: 3
+  commonMinion:
+    Prefab: {fileID: 332806021852981584, guid: ab1960eba80261845b0b32248f014e27, type: 3}
+    Data: {fileID: 11400000, guid: a4445a66de6977948b8c8e679465b621, type: 2}
+  eliteMinion:
+    Prefab: {fileID: 332806021852981584, guid: ab1960eba80261845b0b32248f014e27, type: 3}
+    Data: {fileID: 11400000, guid: 18e1b01de5bd683d8a1e457df115f395, type: 2}
+  commonCountPhaseOne: 3
+  commonCountWithElite: 2
+  summonRadius: 2

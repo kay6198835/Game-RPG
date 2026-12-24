@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3551c5d68af9dd4dbd570c6d2682e46, type: 3}
+  m_Name: Lich Blast Spawn Projectile Effect
+  m_EditorClassIdentifier: 
+  AbilityName: Lich Blast Spawn Projectile Effect
+  SubConditions: []
+  Costs: []
+  recipient: 0
+  SubEffects:
+  - {fileID: 11400000, guid: bf84166508f1b2bec7477c6a8c714c40, type: 2}
+  - {fileID: 11400000, guid: ca523078ca070419c4097809676fa7e1, type: 2}
+  Prefab: {fileID: 7954284517090372572, guid: 7f28752182c07a3488134dcdb1c99caf, type: 3}
+  SpawnOffset: 0.7
+  Lifetime: 0.9
+  PositionType: 2
+  RotationType: 0

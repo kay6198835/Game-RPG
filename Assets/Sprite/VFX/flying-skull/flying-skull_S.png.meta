@@ -1,0 +1,906 @@
+fileFormatVersion: 2
+guid: 7e4eba8b3630a2b449ff36662c26ec85
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: flying-skull_S_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 405
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e523e51f21770028624cd31eafee74b4
+      internalID: 145775891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_1
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 405
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c0f2e3a83ea278757ec20a8d88816bd
+      internalID: 346573066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_2
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 405
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95af2150179721867e5573d8dbdb498e
+      internalID: 503233882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_3
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 405
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f199854636c663dbbabb10b90f5c7205
+      internalID: -1701543626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_4
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 405
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c94baff9b27d37bf6a2e707193c087ee
+      internalID: -90617425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_5
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 405
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b96f4c52ceb2edbbf89a2c8e0b3d61aa
+      internalID: -256040781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_6
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 405
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0edb52c6588bbce1a68ee4150e6e43f7
+      internalID: 1908074163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_7
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 405
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6986d4db6886a9750ccb73bc859ae44a
+      internalID: 2142795321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_8
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 405
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 923dcc39e327560e16e69eec1e3858ee
+      internalID: -321800632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 270
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ee8ae429709cb525525dffb50951ad5
+      internalID: -1876620100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_10
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 270
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e243970356ed1e7c47778c1327aa9ad
+      internalID: -2113293141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_11
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 270
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f48fb15e11e1c7f3fdb53945aba8e4d
+      internalID: 712680977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_12
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 270
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f286218f29d5f9bf6095b27b392225a
+      internalID: -890981144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_13
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 270
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bfee79415655640af002d44d8385be9
+      internalID: 1125615802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_14
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 270
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7012a137d04b242bd82eeedcc5c6fa09
+      internalID: 969845950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_15
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 270
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be81aafcea4e0ababec2cebe17bc5412
+      internalID: 1757698084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_16
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 270
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f4650c6083a7b61e8f1c994a99ffab3
+      internalID: 1457871148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_17
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 270
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e411371056bc3c53f4f484f41cef918
+      internalID: -522932059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 135
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fc7d941c813a43c8bef8670e49195de
+      internalID: -105734296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_19
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 135
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b924819211b90338e7192030dc1970b6
+      internalID: 546369723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_20
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 135
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a65a88d993868280fbbcbc866666d461
+      internalID: 1031503656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_21
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 135
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf8a1592ae2bffb7d31308c6d81d8e95
+      internalID: -119420959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_22
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 135
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed4b8fe7e88725159f6e86af2608d13e
+      internalID: 1897459754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_23
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 135
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c16eebcd6c780afc4cded6fb3687a5d
+      internalID: 1336262543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_24
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 135
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 632f20a8c51de786eb1758e44844cfe4
+      internalID: -529315443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_25
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 135
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9f0efb9fa073d5f51de609c347e97ab
+      internalID: 20907695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_26
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 135
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52b3f2f45cd205e0a0c38712da5d3aaf
+      internalID: 1114975167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35c6d12508a7ed7c0447b52150490aa8
+      internalID: 1853976833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_28
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 0
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13fe30463ce455c6ef8d554f0bbe4a45
+      internalID: -1785871976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_29
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 0
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8df8bc47298708823dd9abb68cc60f9d
+      internalID: 442668857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_30
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 0
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43551caaa614549800460fe5723cd16a
+      internalID: 1454047488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_31
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 0
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31faacc90bb39865aab46220b7b7b2da
+      internalID: 1829998680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_32
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 0
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fecb88e1c00a5c2365ccc88919ae2055
+      internalID: 1564782163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_33
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 0
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdd8f01229dd24ce7fa6e2248707d586
+      internalID: -800096644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_34
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 0
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 175f161837e61e857f8458c2c45503bc
+      internalID: -1202188582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flying-skull_S_35
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 0
+        width: 58
+        height: 135
+      alignment: 9
+      pivot: {x: 0.48276, y: 0.17778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d03e69680abbf8f9f79f94888bf33d7d
+      internalID: 1879995854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      flying-skull_S_0: 145775891
+      flying-skull_S_1: 346573066
+      flying-skull_S_10: -2113293141
+      flying-skull_S_11: 712680977
+      flying-skull_S_12: -890981144
+      flying-skull_S_13: 1125615802
+      flying-skull_S_14: 969845950
+      flying-skull_S_15: 1757698084
+      flying-skull_S_16: 1457871148
+      flying-skull_S_17: -522932059
+      flying-skull_S_18: -105734296
+      flying-skull_S_19: 546369723
+      flying-skull_S_2: 503233882
+      flying-skull_S_20: 1031503656
+      flying-skull_S_21: -119420959
+      flying-skull_S_22: 1897459754
+      flying-skull_S_23: 1336262543
+      flying-skull_S_24: -529315443
+      flying-skull_S_25: 20907695
+      flying-skull_S_26: 1114975167
+      flying-skull_S_27: 1853976833
+      flying-skull_S_28: -1785871976
+      flying-skull_S_29: 442668857
+      flying-skull_S_3: -1701543626
+      flying-skull_S_30: 1454047488
+      flying-skull_S_31: 1829998680
+      flying-skull_S_32: 1564782163
+      flying-skull_S_33: -800096644
+      flying-skull_S_34: -1202188582
+      flying-skull_S_35: 1879995854
+      flying-skull_S_4: -90617425
+      flying-skull_S_5: -256040781
+      flying-skull_S_6: 1908074163
+      flying-skull_S_7: 2142795321
+      flying-skull_S_8: -321800632
+      flying-skull_S_9: -1876620100
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

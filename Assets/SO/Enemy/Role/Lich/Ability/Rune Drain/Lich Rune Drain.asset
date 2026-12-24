@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d6bd5f01056914cb578b97e53e17f7, type: 3}
+  m_Name: Lich Rune Drain
+  m_EditorClassIdentifier: 
+  id: d561580a-1cb6-427b-9621-afa530a2ccaa
+  DisplayName: Lich Rune Drain
+  Icon: {fileID: 21300000, guid: e5569c1f894c98147a73ea7a77892ac2, type: 3}
+  ActivationType: 0
+  Cooldown: 6
+  Costs:
+  - value: 0
+    statType: 101
+  MaxHoldTime: 0
+  Conditions: []
+  Effects:
+  - {fileID: 11400000, guid: 6abd771c23a310bea56b5d3312e79859, type: 2}
+  <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: e7d62498da0442e4a9bfa4cd0aab7c5d, type: 2}

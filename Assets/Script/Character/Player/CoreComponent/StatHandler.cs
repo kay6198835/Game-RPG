@@ -27,7 +27,7 @@ public class StatHandler : StatHandlerBase<Core>, IPlayerStatService
         GetRequiredExpForNextLevel();
         if (!wallet.TryPayCoin(requiredExp))
             return false;
-        
+        Sheet.LevelUp();
         return true;
     }
 

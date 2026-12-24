@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d6bd5f01056914cb578b97e53e17f7, type: 3}
+  m_Name: Lich Meteor
+  m_EditorClassIdentifier: 
+  id: 94139735-93ee-4d9f-a9a9-b45bd0aef723
+  DisplayName: Lich Meteor
+  Icon: {fileID: 21300000, guid: 17626987edf7a7c479236e47897cfa99, type: 3}
+  ActivationType: 0
+  Cooldown: 4
+  Costs:
+  - value: 0
+    statType: 101
+  MaxHoldTime: 0
+  Conditions: []
+  Effects:
+  - {fileID: 11400000, guid: 6bc308ce663968ec5851afbcdc98d205, type: 2}
+  <AnimatorOverride>k__BackingField: {fileID: 22100000, guid: a0f0c760bbe94083b7caa8761b66831d, type: 2}

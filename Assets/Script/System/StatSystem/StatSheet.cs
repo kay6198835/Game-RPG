@@ -118,9 +118,9 @@ public class StatSheet
     }
 
     /// <summary>Raises the level by one, unless it is already at <paramref name="maxLevel"/>.</summary>
-    public bool LevelUp(int maxLevel)
+    public bool LevelUp()
     {
-        if (level >= maxLevel) return false;
+        if (level >= GameConstants.SettingStats.LEVEL_MAX) return false;
         level++;
         RecalculateAll();
         return true;
