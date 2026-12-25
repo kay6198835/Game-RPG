@@ -2,9 +2,11 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 /// <summary>
-/// Reports positions, not hits: each wave runs the SubEffects once per point, with
-/// <see cref="AbilityContext.TargetPoint"/> on that point, the wave's radius in AreaRadius and no Target. A Delivery SubEffect acts there
-/// (SpawnSummonEffect with PositionType = Target); it finds who is hit and carries the Payloads.
+/// Runs the SubEffects at the points of each wave, with <see cref="AbilityContext.TargetPoint"/> on the point and the
+/// wave's radius in AreaRadius. The radius picks the mode of the wave:
+/// <br/>0: once per point, without a Target. For Deliveries (spawn an enemy, a meteor, a DamageArea).
+/// <br/>Above 0: once per character of Enemy Mask in that radius, which is the Target. For Payloads (damage, slow).
+/// A Delivery here would also run once per character, so do not mix the two in one emitter.
 /// </summary>
 public class WavePointEmitter : SpawnSummonBase
 {
@@ -13,6 +15,12 @@ public class WavePointEmitter : SpawnSummonBase
     [SerializeField, Tooltip("Runtime: set bởi SetDir(). Editor: chọn dir để xem gizmo")]
     private int dirIndex;
     private List<ImpactWave> waves;          // mỗi phần tử ứng với 1 frame impact
+    [SerializeField, Tooltip("Who the waves with a radius hit.")]
+    private LayerMask enemyMask;
+    [SerializeField, Min(1)] private int maxTargetsPerPoint = 16;
+
+    private Collider2D[] _hitBuffer;
+    private readonly HashSet<Collider2D> _hitThisWave = new();
 
     public override void Launch(float lifetime, AbilityContext context, Action<AbilityContext> callback)
     {
@@ -36,30 +44,48 @@ public class WavePointEmitter : SpawnSummonBase
     }
 
     // Gọi từ Animation Event (clip RainArrows_dir N), Int = index của wave
-    public void OnArrowImpact(int waveIndex)
+    public void OnWaveImpact(int waveIndex)
     {
         if (waves == null) return;
         if (waveIndex < 0 || waveIndex >= waves.Count) return;
         if (waves[waveIndex].points == null || waves[waveIndex].points.Length == 0) return;
 
         //Debug.Log($"OnArrowImpact {waveIndex} {waves[waveIndex].points.Length}");
-        DamageEnemiesInWave(waveIndex);
+        OnImpact(waveIndex);
     }
     // Some Meteor clips call this by name from their Animation Event: do not rename.
-    private void DamageEnemiesInWave(int waveIndex)
+    private void OnImpact(int waveIndex)
     {
         // The context is shared by every effect of this cast: restore it afterwards.
         Vector3 previousPoint = _context.TargetPoint;
         float previousRadius = _context.AreaRadius;
         _context.AreaRadius = waves[waveIndex].radius;
+        _hitThisWave.Clear();
         foreach (Vector2 p in waves[waveIndex].points)
         {
             _context.TargetPoint = transform.position + (Vector3)p;
             _context.Target = null;
-            base.Execute();
+            if (waves[waveIndex].radius <= 0f) base.Execute();
+            else HitCharacters(_context.TargetPoint, waves[waveIndex].radius);
         }
+        _context.Target = null;
         _context.TargetPoint = previousPoint;
         _context.AreaRadius = previousRadius;
+    }
+
+    // One hit per character and wave, even where the points of the wave overlap.
+    private void HitCharacters(Vector2 point, float radius)
+    {
+        _hitBuffer ??= new Collider2D[Mathf.Max(1, maxTargetsPerPoint)];
+        int count = Physics2D.OverlapCircleNonAlloc(point, radius, _hitBuffer, enemyMask);
+        for (int i = 0; i < count; i++)
+        {
+            Collider2D hit = _hitBuffer[i];
+            // INegativeReceiver is only the hurtbox marker here.
+            if (!hit.TryGetComponent(out INegativeReceiver _) || !_hitThisWave.Add(hit)) continue;
+            _context.Target = hit;
+            base.Execute();
+        }
     }
 
     void OnDrawGizmosSelected()
@@ -85,7 +111,7 @@ public class WavePointEmitter : SpawnSummonBase
 public class ImpactWave
 {
     public Vector2[] points;
-    [Tooltip("Size of the DamageArea spawned at each point. 0 keeps the size of its prefab.")]
+    [Tooltip("Hit radius. 0: the wave hits nobody and only runs the SubEffects at its points (spawn).")]
     public float radius = 0.3f;
     public Color gizmoColor = Color.black;
 }   // các điểm tên rơi trong 1 frame

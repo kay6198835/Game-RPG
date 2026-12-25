@@ -7,8 +7,6 @@ public class BossAbilityState : BossUseWeaponState
     private const string StateSkillParameter = "StateSkill";
     private const string DoAbilityParameter = "DoAB";
 
-    private AbilitySlot slot;
-
     public BossAbilityState(Boss boss, string animBoolName) : base(boss, animBoolName)
     {
     }
@@ -16,7 +14,6 @@ public class BossAbilityState : BossUseWeaponState
     public override void Enter()
     {
         base.Enter();
-        slot = input.SkillSlot;
         // A boss never charges: press and release at once.
         abilityHolder.StartHold();
         abilityHolder.CancelHold();
@@ -29,8 +26,6 @@ public class BossAbilityState : BossUseWeaponState
         base.AnimationOnAction();
         AbilityState step = abilityHolder.CurrentAbilityState;
         if (step == AbilityState.Cast) boss.Anim.SetBool(DoAbilityParameter, true);
-        // Runes and meteor come after a number of attacks; the summon has only its cooldown.
-        if (step == AbilityState.Do && slot != boss.Data.SummonSlot) weaponHolder.ResetAttackCount();
         abilityHolder.HandleInput();
     }
 

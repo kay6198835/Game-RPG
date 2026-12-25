@@ -10,6 +10,7 @@ public class BossAttackState : BossUseWeaponState
         base.Enter();
         weaponHolder.Attack();
         // Attack() swapped the Animator controller, which can reset its parameters.
+        boss.ApplyPhaseParameter();
         boss.Anim.SetBool(animBoolName, true);
         FaceAim();
         boss.Anim.Play(animBoolName, 0, 0f);

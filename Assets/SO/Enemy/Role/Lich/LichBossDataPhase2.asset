@@ -28,15 +28,15 @@ MonoBehaviour:
   rangeHoldZone: 0.5
   teleportTriggerDistance: 2
   teleportDistance: 6
-  teleportCooldown: 6
+  teleportCooldown: 30
   teleportRecovery: 0.8
   teleportTimeout: 1.5
   phaseChangeHealthRatio: 0.5
   phaseChangeDuration: 2
   nextPhaseData: {fileID: 0}
-  attacksPerSkill: 2
   summonSlot: 0
-  slowRuneSlot: 1
-  drainRuneSlot: 2
-  meteorSlot: 3
-  blastSlot: 1
+  readySkillsForSummon: 2
+  skillOrder: 030000000200000001000000
+  skillIntervalMin: 3
+  skillIntervalMax: 5
+  skillMinDistance: 3

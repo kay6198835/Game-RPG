@@ -9,6 +9,8 @@ public class SpawnProjectileBase : SpawnEffectMono, IProjectilePayload
     [SerializeField] protected LayerMask targetMask;
     [SerializeField] protected LayerMask blockMask;
     [SerializeField, Range(0, 10)] protected int pierceCount;
+    [Tooltip("Only for a projectile with one clip per direction (float \"Dir\", 0-7). Use RotationType = Direction on its spawn effect.")]
+    [SerializeField] protected Animator directionAnimator;
 
     protected ProjectileBody _body;
 
@@ -31,6 +33,11 @@ public class SpawnProjectileBase : SpawnEffectMono, IProjectilePayload
             blockMask = blockMask,
         };
         _body.Launch(context.Forward, config, this);
+        if (directionAnimator != null)
+        {
+            directionAnimator.SetFloat("Dir", context.DirectionIndex);
+            directionAnimator.Update(0f);
+        }
     }
 
     public void OnHit(Collider2D target, Vector2 hitPos)

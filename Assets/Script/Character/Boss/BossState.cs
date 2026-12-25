@@ -13,6 +13,8 @@ public abstract class BossState : IState
     protected BossWeaponHolder weaponHolder;
     protected BossAbilityHolder abilityHolder;
 
+    /// <summary>Must not change between Enter and Exit.</summary>
+    protected virtual string AnimBoolName => animBoolName;
     public StatusAnimation Status { get; protected set; } = StatusAnimation.None;
 
     protected BossState(Boss boss, string animBoolName)
@@ -32,12 +34,13 @@ public abstract class BossState : IState
         boss.Core.GetCoreComponent(out abilityHolder);
         Status = StatusAnimation.None;
         startTime = Time.time;
-        boss.Anim.SetBool(animBoolName, true);
+        boss.ApplyPhaseParameter();
+        boss.Anim.SetBool(AnimBoolName, true);
     }
 
     public virtual void Exit()
     {
-        boss.Anim.SetBool(animBoolName, false);
+        boss.Anim.SetBool(AnimBoolName, false);
         Status = StatusAnimation.None;
     }
 

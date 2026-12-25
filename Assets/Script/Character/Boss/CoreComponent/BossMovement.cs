@@ -65,7 +65,9 @@ public class BossMovement : MovementBase<BossCore>
         Vector2 target = input.AimPoint;
         Vector2 standOff = target - input.AimDirection * PreferredDistance;
         Node node = Grid.GetNode(standOff);
-        SetDestination(node != null && node.Walkable ? node.WorldPosition : target);
+        // A stand-off point behind a wall would leave the boss waiting there without seeing the player.
+        bool canStand = node != null && node.Walkable && Grid.IsLineWalkable(node.WorldPosition, target);
+        SetDestination(canStand ? node.WorldPosition : target);
     }
 
     /// <summary>Paths away from the player; keeps the picked point until it is reached.</summary>

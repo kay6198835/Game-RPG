@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -30,13 +31,16 @@ public class BossData : CharacterData
     [SerializeField] private BossData nextPhaseData;
 
     [Header("Skills (slots of Ability Bindings)")]
-    [Tooltip("Weapon attacks between two rune / meteor casts.")]
-    [SerializeField, Min(1)] private int attacksPerSkill = 2;
     [SerializeField] private AbilitySlot summonSlot = AbilitySlot.Primary;
-    [SerializeField] private AbilitySlot slowRuneSlot = AbilitySlot.Secondary;
-    [SerializeField] private AbilitySlot drainRuneSlot = AbilitySlot.Utility;
-    [SerializeField] private AbilitySlot meteorSlot = AbilitySlot.Ultimate;
-    [SerializeField] private AbilitySlot blastSlot = AbilitySlot.Ultimate;
+    [Tooltip("The summon also waits until this many skills of the Skill Order are off cooldown.")]
+    [SerializeField, Min(0)] private int readySkillsForSummon = 2;
+    [Tooltip("Skills used in turn while the summon is on cooldown. Without the summon.")]
+    [SerializeField] private List<AbilitySlot> skillOrder = new List<AbilitySlot> { AbilitySlot.Secondary, AbilitySlot.Utility, AbilitySlot.Ultimate };
+    [Tooltip("Seconds from the start of one skill or summon to the next: a random value between min and max.")]
+    [SerializeField, Min(0f)] private float skillIntervalMin = 3f;
+    [SerializeField, Min(0f)] private float skillIntervalMax = 5f;
+    [Tooltip("No skill of the Skill Order when the player is closer than this. The far limit is the attack range.")]
+    [SerializeField, Min(0f)] private float skillMinDistance = 3f;
 
     public float RetreatDistance => retreatDistance;
     public float RangeHoldZone => rangeHoldZone;
@@ -48,10 +52,10 @@ public class BossData : CharacterData
     public float PhaseChangeHealthRatio => phaseChangeHealthRatio;
     public float PhaseChangeDuration => phaseChangeDuration;
     public BossData NextPhaseData => nextPhaseData;
-    public int AttacksPerSkill => attacksPerSkill;
     public AbilitySlot SummonSlot => summonSlot;
-    public AbilitySlot SlowRuneSlot => slowRuneSlot;
-    public AbilitySlot DrainRuneSlot => drainRuneSlot;
-    public AbilitySlot MeteorSlot => meteorSlot;
-    public AbilitySlot BlastSlot => blastSlot;
+    public int ReadySkillsForSummon => readySkillsForSummon;
+    public IReadOnlyList<AbilitySlot> SkillOrder => skillOrder;
+    public float SkillIntervalMin => skillIntervalMin;
+    public float SkillIntervalMax => skillIntervalMax;
+    public float SkillMinDistance => skillMinDistance;
 }

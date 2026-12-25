@@ -13,6 +13,11 @@ public class WavePointEmitterTests
         public override void Apply(AbilityContext context) => Calls++;
     }
 
+    private sealed class Hurtbox : MonoBehaviour, INegativeReceiver
+    {
+        public void TakeDamage(float amountDamage, Vector2 attackPosition) { }
+    }
+
     private sealed class RecordingDelivery : DeliveryEffectBase
     {
         public readonly List<Vector3> Points = new();
@@ -48,7 +53,7 @@ public class WavePointEmitterTests
         var spawner = NewObject(typeof(WavePointEmitter)).GetComponent<WavePointEmitter>();
         spawner.transform.position = new Vector3(10f, 0f, 0f);
         var list = new List<ImpactWave>();
-        foreach (Vector2[] points in waves) list.Add(new ImpactWave { points = points });
+        foreach (Vector2[] points in waves) list.Add(new ImpactWave { points = points, radius = 0f });
         TestSupport.SetField(spawner, "waves", list);
         TestSupport.SetField(spawner, "_context", context);
         TestSupport.SetField(spawner, "_callback", callback);
@@ -65,10 +70,10 @@ public class WavePointEmitterTests
         WavePointEmitter spawner = NewSpawner(context, outer.Report,
             new[] { new Vector2(1f, 2f) }, new[] { new Vector2(-3f, 0f), new Vector2(0f, 4f) });
 
-        spawner.OnArrowImpact(0);
+        spawner.OnWaveImpact(0);
         Assert.AreEqual(new List<Vector3> { new Vector3(11f, 2f, 0f) }, inner.Points);
 
-        spawner.OnArrowImpact(1);
+        spawner.OnWaveImpact(1);
         Assert.AreEqual(3, inner.Points.Count);
         Assert.AreEqual(new Vector3(7f, 0f, 0f), inner.Points[1]);
         Assert.AreEqual(new Vector3(10f, 4f, 0f), inner.Points[2]);
@@ -78,20 +83,65 @@ public class WavePointEmitterTests
     [Test]
     public void OnArrowImpact_PassesTheRadiusOfThatWaveAndRestoresIt()
     {
+        const int layer = 7;
         var inner = NewEffect<RecordingDelivery>();
         var context = new AbilityContext { AreaRadius = 9f };
         WavePointEmitter spawner = NewSpawner(context, inner.Apply);
+        spawner.transform.position = new Vector3(5000f, 5000f, 0f);
+        GameObject target = NewObject(typeof(BoxCollider2D), typeof(Hurtbox));
+        target.layer = layer;
+        target.transform.position = spawner.transform.position;
+        TestSupport.SetField(spawner, "enemyMask", (LayerMask)(1 << layer));
+        Physics2D.SyncTransforms();
         TestSupport.SetField(spawner, "waves", new List<ImpactWave>
         {
             new ImpactWave { points = new[] { Vector2.zero }, radius = 1f },
             new ImpactWave { points = new[] { Vector2.zero }, radius = 1.25f }
         });
 
-        spawner.OnArrowImpact(0);
-        spawner.OnArrowImpact(1);
+        spawner.OnWaveImpact(0);
+        spawner.OnWaveImpact(1);
 
         Assert.AreEqual(new List<float> { 1f, 1.25f }, inner.Radii);
         Assert.AreEqual(9f, context.AreaRadius, "AreaRadius was not restored");
+    }
+
+    [Test]
+    public void OnWaveImpact_WithRadius_HitsEachCharacterOncePerWave()
+    {
+        const int layer = 7;
+        // Far from the origin, so the colliders of an open scene stay out of it.
+        var center = new Vector3(5000f, 5000f, 0f);
+        GameObject target = NewObject(typeof(BoxCollider2D), typeof(Hurtbox));
+        target.layer = layer;
+        target.transform.position = center;
+        GameObject noHurtbox = NewObject(typeof(BoxCollider2D));
+        noHurtbox.layer = layer;
+        noHurtbox.transform.position = center;
+        GameObject otherLayer = NewObject(typeof(BoxCollider2D), typeof(Hurtbox));
+        otherLayer.transform.position = center;
+
+        var hits = new List<Collider2D>();
+        var context = new AbilityContext();
+        WavePointEmitter spawner = NewSpawner(context, c => hits.Add(c.Target));
+        spawner.transform.position = center;
+        TestSupport.SetField(spawner, "waves", new List<ImpactWave>
+        {
+            new ImpactWave { points = new[] { Vector2.zero, new Vector2(0.1f, 0f) }, radius = 0.3f },
+            new ImpactWave { points = new[] { new Vector2(50f, 0f) }, radius = 0.3f }
+        });
+        TestSupport.SetField(spawner, "enemyMask", (LayerMask)(1 << layer));
+        Physics2D.SyncTransforms();
+
+        spawner.OnWaveImpact(0);
+        Assert.AreEqual(new List<Collider2D> { target.GetComponent<Collider2D>() }, hits, "two overlapping points, one hit");
+        Assert.IsNull(context.Target, "Target was not cleared");
+
+        spawner.OnWaveImpact(1);
+        Assert.AreEqual(1, hits.Count, "a wave that touches nobody ran the callback");
+
+        spawner.OnWaveImpact(0);
+        Assert.AreEqual(2, hits.Count, "a new wave hits again");
     }
 
     [Test]
@@ -100,8 +150,8 @@ public class WavePointEmitterTests
         int calls = 0;
         WavePointEmitter spawner = NewSpawner(new AbilityContext(), _ => calls++, new[] { Vector2.zero });
 
-        spawner.OnArrowImpact(1);
-        spawner.OnArrowImpact(-1);
+        spawner.OnWaveImpact(1);
+        spawner.OnWaveImpact(-1);
 
         Assert.AreEqual(0, calls);
     }

@@ -8,6 +8,9 @@ public class BossPhaseChangeState : BossState
 {
     private float endTime;
 
+    // A controller without a phase change clip hovers with the Idle one.
+    protected override string AnimBoolName => boss.HasPhaseChangeClip ? animBoolName : GameConstants.AnimationName.IDLE;
+
     public BossPhaseChangeState(Boss boss, string animBoolName) : base(boss, animBoolName)
     {
     }
