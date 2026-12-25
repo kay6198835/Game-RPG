@@ -10,9 +10,12 @@ public class Boss : CharacterBase<BossCore>
     [SerializeField] private Animator anim;
     [SerializeField] private Rigidbody2D rb;
 
+    // Set from the phase change until the next spawn.
+    private BossData phaseData;
     private readonly BossStateMachine stateMachine = new BossStateMachine();
 
-    public BossData Data => data;
+    /// <summary>The data of the current phase.</summary>
+    public BossData Data => phaseData != null ? phaseData : data;
     public Animator Anim => anim;
     public Rigidbody2D Rb => rb;
     public BossStateMachine StateMachine => stateMachine;
@@ -22,6 +25,7 @@ public class Boss : CharacterBase<BossCore>
     public BossMoveState MoveState { get; private set; }
     public BossAttackState AttackState { get; private set; }
     public BossAbilityState AbilityState { get; private set; }
+    public BossPhaseChangeState PhaseChangeState { get; private set; }
     public BossDeathState DeathState { get; private set; }
 
     public override void Awake()
@@ -35,12 +39,15 @@ public class Boss : CharacterBase<BossCore>
         MoveState = new BossMoveState(this, "Move");
         AttackState = new BossAttackState(this, "Attack");
         AbilityState = new BossAbilityState(this, "Ability");
+        // No clip of its own yet: hovers with the Idle one.
+        PhaseChangeState = new BossPhaseChangeState(this, "Idle");
         DeathState = new BossDeathState(this, "Death");
     }
 
     // A pooled boss is re-enabled still holding the state it died in.
     private void OnEnable()
     {
+        phaseData = null;
         stateMachine.Initialize(IdleState);
         core.ReloadCore();
     }
@@ -61,10 +68,22 @@ public class Boss : CharacterBase<BossCore>
             return;
         }
         this.data = bossData;
+        phaseData = null;
         gameObject.name = bossData.name;
         ApplyAnimatorController();
         ApplyCharacterData();
         stateMachine.Initialize(IdleState);
+    }
+
+    /// <summary>
+    /// Switches to the next phase's data and equips its abilities, all ready. Not SetCharacterData(): that one
+    /// refills HP and drops buffs and debuffs.
+    /// </summary>
+    public void ApplyNextPhaseData()
+    {
+        if (Data == null || Data.NextPhaseData == null) return;
+        phaseData = Data.NextPhaseData;
+        if (core.TryGetCapability(out BossAbilityHolder abilities)) abilities.SetAbility();
     }
 
     /// <summary>Puts the boss's own controller back after a weapon stage or an ability replaced it.</summary>

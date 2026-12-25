@@ -44,7 +44,7 @@ public class BossMoveState : BossState
         }
         if (input.IsPhaseChange)
         {
-            stateMachine.ChangeState(boss.IdleState);
+            stateMachine.ChangeState(boss.PhaseChangeState);
             return;
         }
         if (TryBeginTeleport() || TryStartAction()) return;

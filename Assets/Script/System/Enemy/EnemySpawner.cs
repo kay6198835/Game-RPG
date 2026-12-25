@@ -32,14 +32,12 @@ public class EnemySpawner : MonoBehaviour
     }
     public void OnEnable()
     {
-        EventManager.Resgister(EventID.ON_SPAWN_EXTRA_ENEMY, SpawnExtraEnemy);
         EventManager.Resgister(EventID.ON_ENEMY_DEATH, ReleaseEnemy);
         EventManager.Resgister(EventID.ON_CHECK_WAVE, OnCheckWave);
         EventManager.Resgister(EventID.ON_PLAYER_DEATH, ResetWaves);
     }
     public void OnDisable()
     {
-        EventManager.UnResgister(EventID.ON_SPAWN_EXTRA_ENEMY, SpawnExtraEnemy);
         EventManager.UnResgister(EventID.ON_ENEMY_DEATH, ReleaseEnemy);
         EventManager.UnResgister(EventID.ON_CHECK_WAVE, OnCheckWave);
         EventManager.UnResgister(EventID.ON_PLAYER_DEATH, ResetWaves);
@@ -190,15 +188,6 @@ public class EnemySpawner : MonoBehaviour
     }
 
     // it for behavior spawn extra enemy like ability enemy, trap, skill boss. Use RequestSpawnEnemy
-    public void SpawnExtraEnemy(object obj = null)
-    {
-        if (obj is not RequestSpawnEnemy spawnEnemy || spawnEnemy.prefab == null)
-        {
-            Debug.LogWarning($"[{nameof(EnemySpawner)}] SpawnExtraEnemy: payload is not a RequestSpawnEnemy with a prefab");
-            return;
-        }
-        SpawnRequest(spawnEnemy);
-    }
 
     private GameObject SpawnRequest(RequestSpawnEnemy request)
     {

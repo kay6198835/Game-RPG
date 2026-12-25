@@ -480,6 +480,7 @@ namespace QA.Automation
             public Vector2 DirectorForward() => Vector2.right;
             public int DirectorForwardIndex() => 0;
             public Vector2 TargetPosition() => Transform.position;
+            public Vector2 RoomCenter() => Transform.position;
         }
 
         private IEnumerator FindEffectReceiver(System.Action<EntityEffectReceiver> found)

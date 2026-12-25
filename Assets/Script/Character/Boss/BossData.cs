@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 /// <summary>
@@ -27,6 +26,8 @@ public class BossData : CharacterData
     [Header("Phase change")]
     [SerializeField, Range(0f, 1f)] private float phaseChangeHealthRatio = 0.5f;
     [SerializeField, Min(0f)] private float phaseChangeDuration = 2f;
+    [Tooltip("Data used after the phase change: its tuning and Ability Bindings. Stats, weapon and Animator stay those of the first data. Empty keeps this data.")]
+    [SerializeField] private BossData nextPhaseData;
 
     [Header("Skills (slots of Ability Bindings)")]
     [Tooltip("Weapon attacks between two rune / meteor casts.")]
@@ -35,14 +36,7 @@ public class BossData : CharacterData
     [SerializeField] private AbilitySlot slowRuneSlot = AbilitySlot.Secondary;
     [SerializeField] private AbilitySlot drainRuneSlot = AbilitySlot.Utility;
     [SerializeField] private AbilitySlot meteorSlot = AbilitySlot.Ultimate;
-
-    [Header("Minions")]
-    [SerializeField] private BossMinion commonMinion = new BossMinion();
-    [SerializeField] private BossMinion eliteMinion = new BossMinion();
-    [SerializeField, Min(0)] private int commonCountPhaseOne = 3;
-    [Tooltip("Phase 2, while an elite is still alive.")]
-    [SerializeField, Min(0)] private int commonCountWithElite = 2;
-    [SerializeField, Min(0.5f)] private float summonRadius = 2f;
+    [SerializeField] private AbilitySlot blastSlot = AbilitySlot.Ultimate;
 
     public float RetreatDistance => retreatDistance;
     public float RangeHoldZone => rangeHoldZone;
@@ -53,22 +47,11 @@ public class BossData : CharacterData
     public float TeleportTimeout => teleportTimeout;
     public float PhaseChangeHealthRatio => phaseChangeHealthRatio;
     public float PhaseChangeDuration => phaseChangeDuration;
+    public BossData NextPhaseData => nextPhaseData;
     public int AttacksPerSkill => attacksPerSkill;
     public AbilitySlot SummonSlot => summonSlot;
     public AbilitySlot SlowRuneSlot => slowRuneSlot;
     public AbilitySlot DrainRuneSlot => drainRuneSlot;
     public AbilitySlot MeteorSlot => meteorSlot;
-    public BossMinion CommonMinion => commonMinion;
-    public BossMinion EliteMinion => eliteMinion;
-    public int CommonCountPhaseOne => commonCountPhaseOne;
-    public int CommonCountWithElite => commonCountWithElite;
-    public float SummonRadius => summonRadius;
-}
-
-[Serializable]
-public class BossMinion
-{
-    public GameObject Prefab;
-    [Tooltip("Empty keeps the prefab's own EntityData.")]
-    public EntityData Data;
+    public AbilitySlot BlastSlot => blastSlot;
 }

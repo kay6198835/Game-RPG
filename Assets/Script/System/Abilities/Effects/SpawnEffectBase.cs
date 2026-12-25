@@ -18,8 +18,12 @@ public abstract class SpawnEffectBase : DeliveryEffectBase
         // if (dir.sqrMagnitude < 0.01f)
         //     dir = Vector2.right;
         // dir.Normalize();
+        SpawnAt(context, SpawnPos(context));
+    }
+
+    protected void SpawnAt(AbilityContext context, Vector2 spawnPos)
+    {
         float angle = Angle(context);
-        Vector2 spawnPos = SpawnPos(context);
         var obj = context.Services.Pool.Spawn(Prefab.gameObject, spawnPos, Quaternion.Euler(0f, 0f, angle));
         var orb = obj.GetComponent<SpawnEffectMono>();
         if (orb != null)

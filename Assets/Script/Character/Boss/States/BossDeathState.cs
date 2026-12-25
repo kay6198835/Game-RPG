@@ -1,4 +1,4 @@
-/// <summary>Plays the death clip; its OnAction event removes the minions and reports the death once.</summary>
+/// <summary>Plays the death clip; its OnAction event reports the death once.</summary>
 public class BossDeathState : BossState
 {
     private bool isReported;
@@ -20,8 +20,6 @@ public class BossDeathState : BossState
         base.LogicUpdate();
         if (isReported || Status != StatusAnimation.OnActivate) return;
         isReported = true;
-        // Minions first: the room opens on the boss's death only when nothing else is counted.
-        if (boss.Core.TryGetCapability(out BossSummonTracker summons)) summons.DespawnAll();
         EventManager.Emit(EventID.ON_ENEMY_DEATH, boss.gameObject);
     }
 }

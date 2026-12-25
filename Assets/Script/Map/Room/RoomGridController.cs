@@ -13,6 +13,8 @@ public class RoomGridController : BaseGrid<RoomCell>
     [SerializeField] private int _endIndex;
     private int enemyCount = 0;
     private PlayerManager _playerManager;
+    /// <summary>The room the player is in, cleared or not. Null until the maze is loaded.</summary>
+    public RoomCell CurrentRoom => _current;
     public override void Setting(int columns, int rows)
     {
         base.Setting(columns, rows);

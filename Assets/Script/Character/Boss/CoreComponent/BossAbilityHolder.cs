@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 /// <summary>
@@ -6,17 +5,9 @@ using UnityEngine;
 /// </summary>
 public class BossAbilityHolder : AbilityHolderBase<BossCore>
 {
-    private readonly float[] blockedUntil = new float[Slots.Length];
-
     private void Update()
     {
         Processing();
-    }
-
-    public override void ReloadComponent()
-    {
-        base.ReloadComponent();
-        Array.Clear(blockedUntil, 0, blockedUntil.Length);
     }
 
     /// <summary>
@@ -25,7 +16,6 @@ public class BossAbilityHolder : AbilityHolderBase<BossCore>
     /// </summary>
     public bool IsReady(AbilitySlot slot)
     {
-        if (Time.time < blockedUntil[(int)slot]) return false;
         if (!_equipped.TryGetValue(slot, out AbilityInstance ability) || ability.CooldownRemaining > 0f) return false;
         var costs = ability.Definition.Costs;
         for (int i = 0; costs != null && i < costs.Count; i++)
@@ -35,10 +25,10 @@ public class BossAbilityHolder : AbilityHolderBase<BossCore>
         return true;
     }
 
-    /// <summary>Makes the slot wait its full cooldown from now, without using it.</summary>
-    public void RestartCooldown(AbilitySlot slot)
+    /// <summary>Makes the slot ready now. Call it between two actions, not while the slot is being cast.</summary>
+    public void ResetCooldown(AbilitySlot slot)
     {
         if (!_equipped.TryGetValue(slot, out AbilityInstance ability)) return;
-        blockedUntil[(int)slot] = Time.time + ability.Definition.Cooldown;
+        Equip(new AbilityBinding { Slot = slot, Ability = ability.Definition });
     }
 }

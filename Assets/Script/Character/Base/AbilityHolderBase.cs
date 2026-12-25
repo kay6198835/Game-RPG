@@ -18,6 +18,7 @@ public abstract class AbilityHolderBase<TCore> : CoreComponentBase<TCore>, IAbil
 
     protected readonly Dictionary<AbilitySlot, AbilityInstance> _equipped = new();
     protected IObjectPoolService objectPoolService;
+    private RoomGridController roomGrid;
     protected IAbilityServices services;
     protected IVitalComponent<TCore> vital;
     protected IStatService statService;
@@ -61,9 +62,10 @@ public abstract class AbilityHolderBase<TCore> : CoreComponentBase<TCore>, IAbil
     protected Animator Animator => animator != null ? animator : (animator = GetComponentInParent<Animator>());
 
     [Inject]
-    public void Construct(IObjectPoolService pool)
+    public void Construct(IObjectPoolService pool, RoomGridController roomGrid)
     {
         objectPoolService = pool;
+        this.roomGrid = roomGrid;
     }
 
     /// <summary>Where this character's slot → ability bindings are authored: CharacterData, never the weapon.</summary>
@@ -131,6 +133,12 @@ public abstract class AbilityHolderBase<TCore> : CoreComponentBase<TCore>, IAbil
     public Vector2 TargetPosition()
     {
         return CharacterInput.AimPoint;
+    }
+    /// <summary>Centre of the current room; the caster's position while no room is loaded.</summary>
+    public Vector2 RoomCenter()
+    {
+        RoomCell room = roomGrid != null ? roomGrid.CurrentRoom : null;
+        return room != null ? room.transform.position : transform.position;
     }
 
     public void Equip(AbilityBinding binding)

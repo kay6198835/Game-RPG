@@ -10,4 +10,6 @@ public interface IAbilityOwner
     Vector2 DirectorForward();
     int DirectorForwardIndex();
     Vector2 TargetPosition();
+    /// <summary>World position of the centre of the current room.</summary>
+    Vector2 RoomCenter();
 }

@@ -1,24 +1,18 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-public class DamagesInManyPos : SpawnSummonBase
+/// <summary>
+/// Reports positions, not hits: each wave runs the SubEffects once per point, with
+/// <see cref="AbilityContext.TargetPoint"/> on that point, the wave's radius in AreaRadius and no Target. A Delivery SubEffect acts there
+/// (SpawnSummonEffect with PositionType = Target); it finds who is hit and carries the Payloads.
+/// </summary>
+public class WavePointEmitter : SpawnSummonBase
 {
     [SerializeField]
     private List<DirImpactWave> dirsImpactWave;
     [SerializeField, Tooltip("Runtime: set bởi SetDir(). Editor: chọn dir để xem gizmo")]
     private int dirIndex;
     private List<ImpactWave> waves;          // mỗi phần tử ứng với 1 frame impact
-    public LayerMask enemyMask;
-    [SerializeField] private int maxTargetsPerPoint = 16;
-
-    private Collider2D[] _hitBuffer;
-    private readonly HashSet<Collider2D> _hitThisWave = new();
-
-    protected override void Awake()
-    {
-        base.Awake();
-        _hitBuffer = new Collider2D[Mathf.Max(1, maxTargetsPerPoint)];
-    }
 
     public override void Launch(float lifetime, AbilityContext context, Action<AbilityContext> callback)
     {
@@ -31,7 +25,7 @@ public class DamagesInManyPos : SpawnSummonBase
     {
         if (index < 0 || index >= dirsImpactWave.Count)
         {
-            Debug.LogWarning($"[DamagesInManyPos] dir {index} out of range (0..{dirsImpactWave.Count - 1})", this);
+            Debug.LogWarning($"[WavePointEmitter] dir {index} out of range (0..{dirsImpactWave.Count - 1})", this);
             waves = null;
             return;
         }
@@ -51,28 +45,21 @@ public class DamagesInManyPos : SpawnSummonBase
         //Debug.Log($"OnArrowImpact {waveIndex} {waves[waveIndex].points.Length}");
         DamageEnemiesInWave(waveIndex);
     }
+    // Some Meteor clips call this by name from their Animation Event: do not rename.
     private void DamageEnemiesInWave(int waveIndex)
     {
-
-        var wave = waves[waveIndex];
-        float radius = wave.radius > 0f ? wave.radius : 0.3f;
-        _hitThisWave.Clear();
-        foreach (var p in wave.points)
+        // The context is shared by every effect of this cast: restore it afterwards.
+        Vector3 previousPoint = _context.TargetPoint;
+        float previousRadius = _context.AreaRadius;
+        _context.AreaRadius = waves[waveIndex].radius;
+        foreach (Vector2 p in waves[waveIndex].points)
         {
-            Vector2 pos = (Vector2)transform.position + p;
-            int count = Physics2D.OverlapCircleNonAlloc(pos, radius, _hitBuffer, enemyMask);
-            for (int i = 0; i < count; i++)
-            {
-                var col = _hitBuffer[i];
-                // 1 enemy chỉ ăn 1 hit mỗi wave. INegativeReceiver is only the hurtbox marker here.
-                if (!_hitThisWave.Add(col) || !col.TryGetComponent(out INegativeReceiver _)) continue;
-                // NEED CHECK: 2026-11-25 — was receiver.TakeDamage(damagePerArrow = 10, pos), which skipped the
-                // callback and every on-hit SubEffect. Now set-then-invoke like DamageArea; the damage is the
-                // ability's DamageEffect (GDD AB-S7, AB-S11).
-                _context.Target = col;
-                base.Execute();
-            }
+            _context.TargetPoint = transform.position + (Vector3)p;
+            _context.Target = null;
+            base.Execute();
         }
+        _context.TargetPoint = previousPoint;
+        _context.AreaRadius = previousRadius;
     }
 
     void OnDrawGizmosSelected()
@@ -98,6 +85,7 @@ public class DamagesInManyPos : SpawnSummonBase
 public class ImpactWave
 {
     public Vector2[] points;
+    [Tooltip("Size of the DamageArea spawned at each point. 0 keeps the size of its prefab.")]
     public float radius = 0.3f;
     public Color gizmoColor = Color.black;
 }   // các điểm tên rơi trong 1 frame

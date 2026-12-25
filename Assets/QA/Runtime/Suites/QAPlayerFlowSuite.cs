@@ -660,13 +660,13 @@ namespace QA.Automation
 
             Note("effects: " + string.Join(", ", def.Effects.Where(e => e != null).Select(e => $"{e.name} ({e.GetType().Name})")));
             bool spawns = def.Effects.Any(e => e is SpawnEffectBase);
-            // A scattered-point summon (DamagesInManyPos, e.g. Rain Arrows) only hits at authored points of
+            // A scattered-point summon (WavePointEmitter, e.g. Rain Arrows) only hits at authored points of
             // radius ~0.3, so a single target 2.5 units ahead can sit between points: geometry, not a verdict.
             bool scattered = def.Effects.OfType<SpawnSummonEffect>().Any(IsScatteredSummon);
             if (spawns && scattered)
                 Note(target.Hits.Count > 0
                     ? $"scattered summon hit the target {target.Hits.Count}x"
-                    : "not judged: scattered-point summon (DamagesInManyPos) missed the single target 2.5 units ahead; damage pattern is checked by hand (manual checklist)");
+                    : "not judged: scattered-point summon (WavePointEmitter) missed the single target 2.5 units ahead; damage pattern is checked by hand (manual checklist)");
             else if (spawns)
                 Check(target.Hits.Count > 0, $"target hit {target.Hits.Count}x, first {(target.Hits.Count > 0 ? target.Hits[0].Damage : 0):0.##}",
                     "spawn effect dealt no damage to a target 2.5 units ahead within 2.5s");
@@ -846,7 +846,7 @@ namespace QA.Automation
             if (current == null) current = effect.Prefab;
             for (int depth = 0; current != null && depth < 4; depth++)
             {
-                if (current.GetComponent<DamagesInManyPos>() != null) return true;
+                if (current.GetComponent<WavePointEmitter>() != null) return true;
                 CircleSummon circle = current.GetComponent<CircleSummon>();
                 current = circle != null ? circle.spawnPrefab : null;
             }
