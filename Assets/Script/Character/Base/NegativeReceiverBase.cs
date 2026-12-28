@@ -27,6 +27,12 @@ public abstract class NegativeReceiverBase<TCore> : CoreComponentBase<TCore>, IN
         hurtbox = GetComponent<BoxCollider2D>();
     }
 
+    public override void ReloadComponent()
+    {
+        base.ReloadComponent();
+        InvicisibleHurtbox(false);
+    }
+
     public void TakeDamage(float amountDamage, Vector2 attackPosition)
     {
         // NEED CHECK: new 2026-11-04 — a dead character ignores further hits, and a hit whose damage is
@@ -37,9 +43,12 @@ public abstract class NegativeReceiverBase<TCore> : CoreComponentBase<TCore>, IN
         if (currentHP <= 0) return;
         float finalDamage = Mitigate(amountDamage);
         if (finalDamage <= 0) return;
-        bool lethal = finalDamage >= currentHP;
         vital.Reduction(VitalStatType.HP, finalDamage);
-        if (lethal) return;
+        if (vital.GetCurrentStatValue(VitalStatType.HP) <= 0)
+        {
+            InvicisibleHurtbox(true);
+            return;
+        }
         input?.OnTakeDamage(attackPosition);
         OnDamaged(finalDamage, attackPosition);
 

@@ -457,7 +457,7 @@ namespace UIFlow.EditorTools
             Button accept = Btn(footer.transform, "AcceptButton", "Xác nhận", 28, AccentColor);
             Size(accept, 240, 76);
 
-            // ── Hàng trên footer: vàng hiện có, giá nâng cấp, nút Nâng cấp (chỉ dựng UI, chưa nối logic)
+            // ── Hàng trên footer: vàng hiện có, giá nâng cấp, nút Nâng cấp
             TextMeshProUGUI gold = Txt(window, "Gold", "Vàng hiện có: <color=#F5B333><b>0</b></color>", 30, TextAlignmentOptions.MidlineLeft);
             Place(gold.gameObject, BottomLeft, BottomLeft, new Vector2(48, 140), new Vector2(520, 76));
             TextMeshProUGUI upgradeCost = Txt(window, "UpgradeCost", "Giá nâng cấp: <color=#F5B333><b>0</b></color>", 30, TextAlignmentOptions.MidlineRight);
@@ -467,7 +467,8 @@ namespace UIFlow.EditorTools
 
             Wire(panel, ("pointsText", points), ("primaryContainer", primaryBody), ("derivedContainer", derivedBody),
                  ("primaryRowTemplate", primaryView), ("derivedRowTemplate", derivedView),
-                 ("acceptButton", accept), ("revertButton", revert), ("respecButton", respec), ("closeButton", close));
+                 ("acceptButton", accept), ("revertButton", revert), ("respecButton", respec), ("closeButton", close),
+                 ("currentCoin", gold), ("payLevelUp", upgradeCost), ("upgradeButton", upgrade));
 
             SetLayerRecursive(panel.gameObject);
             panel.transform.SetParent(null, false);

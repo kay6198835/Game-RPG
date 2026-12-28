@@ -5,6 +5,9 @@ public class StatHandler : StatHandlerBase<Core>, IPlayerStatService
     WalletComponent wallet;
     [SerializeField] private int requiredExp;
     [SerializeField] private int maxLevel = GameConstants.SettingStats.LEVEL_MAX;
+    [Tooltip("Coins for the next level = base cost x level ^ exponent, rounded up.")]
+    [SerializeField, Range(1f, 200f)] private float levelUpBaseCost = 15f;
+    [SerializeField, Range(1f, 3f)] private float levelUpCostExponent = 1.3f;
 
     protected override void Start()
     {
@@ -24,11 +27,14 @@ public class StatHandler : StatHandlerBase<Core>, IPlayerStatService
 
     public bool TryLevelup()
     {
-        GetRequiredExpForNextLevel();
-        if (!wallet.TryPayCoin(requiredExp))
-            return false;
-        Sheet.LevelUp();
-        return true;
+        // 0 = no next level (max level reached): never charge for it.
+        int cost = GetRequiredExpForNextLevel();
+        if (cost <= 0 || Sheet == null || wallet == null) return false;
+        if (!wallet.TryPayCoin(cost)) return false;
+        if (Sheet.LevelUp()) return true;
+
+        wallet.AddCoins(cost);
+        return false;
     }
 
     private int GetRequiredExpForNextLevel()
@@ -37,8 +43,13 @@ public class StatHandler : StatHandlerBase<Core>, IPlayerStatService
         if (currentLevel < 1 || currentLevel >= maxLevel)
             return 0;
 
-        requiredExp = Mathf.CeilToInt(35f * Mathf.Pow(currentLevel, 1.8f));
+        requiredExp = Mathf.CeilToInt(levelUpBaseCost * Mathf.Pow(currentLevel, levelUpCostExponent));
 
         return requiredExp;
+    }
+
+    public int GetLevelUpRequiredExp()
+    {
+        return GetRequiredExpForNextLevel();
     }
 }

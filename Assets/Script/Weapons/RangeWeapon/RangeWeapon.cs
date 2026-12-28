@@ -10,6 +10,7 @@ public class RangeWeapon : Weapon, IProjectilePayload
 
     private float nextFireTime;
     private float finalDamage;
+    private Vector2 attackAimPoint;
 
     private RangeWeaponStats StatsRange => stats as RangeWeaponStats;
     private RangeAttackSO CurrentRangeStage => currentStage as RangeAttackSO;
@@ -38,17 +39,22 @@ public class RangeWeapon : Weapon, IProjectilePayload
     public override void OnAttackEnter(IWeaponHolder user)
     {
         base.OnAttackEnter(user);
-        firePoint = (Vector2)holder.Transform.position + aim.AimDirection.normalized * spawnOffset;
+        attackAimPoint = aim.AimPoint;
     }
 
     public override void OnActivate(float finalDamage)
     {
         var stage = CurrentRangeStage;
-        if (stage == null || stage.ProjectilePrefab == null) return;
+        if (holder == null || stage == null || stage.ProjectilePrefab == null) return;
+
+        // Read on the fire event, not in OnAttackEnter: the attack clip moves the holder to the hand.
+        Vector2 muzzle = holder.Transform.position;
+        Vector2 shotDirection = Utility.AimFromMuzzle(muzzle, attackAimPoint, dirAttackt);
+        firePoint = muzzle + shotDirection * spawnOffset;
 
         ProjectileConfig config = stage.ProjectileConfig;
 
-        float baseAngle = Mathf.Atan2(dirAttackt.y, dirAttackt.x) * Mathf.Rad2Deg;
+        float baseAngle = Mathf.Atan2(shotDirection.y, shotDirection.x) * Mathf.Rad2Deg;
         float step = stage.ProjectileCount > 1
             ? stage.SpreadAngle / (stage.ProjectileCount - 1)
             : 0f;

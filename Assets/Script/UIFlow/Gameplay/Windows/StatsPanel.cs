@@ -22,6 +22,9 @@ namespace UIFlow
         [SerializeField] private Button revertButton;
         [SerializeField] private Button respecButton;
         [SerializeField] private Button closeButton;
+        [SerializeField] private TMP_Text currentCoin;
+        [SerializeField] private TMP_Text payLevelUp;
+        [SerializeField] private Button upgradeButton;
 
         private readonly Dictionary<StatType, StatRowView> _rows = new();
 
@@ -34,6 +37,7 @@ namespace UIFlow
             revertButton.onClick.AddListener(() => UIServices.Player.RevertStats());
             respecButton.onClick.AddListener(() => UIServices.Player.RespecStats());
             closeButton.onClick.AddListener(CloseSelf);
+            upgradeButton.onClick.AddListener(() => UIServices.Player.TryLevelUp());
         }
 
         private void OnEnable() => UIServices.Player.StatsChanged += OnStatsChanged;
@@ -60,9 +64,13 @@ namespace UIFlow
             IPlayerDataProvider player = UIServices.Player;
 
             int remaining = player.UnspentStatPoints;
+            int currentCoins = player.CurrentCoins;
+            int costLevelUp = player.CostLevelUp;
             bool showSteps = player.StatPointsAtOpen > 0;
             pointsText.text = showSteps ? $"Điểm còn lại: <color=#F5B333><b>{remaining}</b></color>" : "Không có điểm để cộng";
-
+            currentCoin.text = $"Vàng hiện có: <color=#F5B333><b>{currentCoins}</b></color>";
+            payLevelUp.text = costLevelUp > 0 ? $"Giá nâng cấp: <color=#F5B333><b>{costLevelUp}</b></color>" : "Đã đạt cấp tối đa";
+            upgradeButton.interactable = player.CanLevelUp;
             foreach (StatRowData row in player.GetStatRows())
             {
                 GetOrCreateRow(row).Bind(row, showSteps, remaining > 0);

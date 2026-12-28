@@ -23,5 +23,5 @@ public class EntityNegativeReciver : NegativeReceiverBase<EntityCore>
     public float UpdateUIHealth()
     {
         return vital.GetCurrentStatValue(VitalStatType.HP) / stats.GetStatValue(StatType.HP);
-    }
+    }    
 }

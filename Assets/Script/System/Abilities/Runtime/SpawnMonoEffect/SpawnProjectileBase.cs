@@ -11,6 +11,8 @@ public class SpawnProjectileBase : SpawnEffectMono, IProjectilePayload
     [SerializeField, Range(0, 10)] protected int pierceCount;
     [Tooltip("Only for a projectile with one clip per direction (float \"Dir\", 0-7). Use RotationType = Direction on its spawn effect.")]
     [SerializeField] protected Animator directionAnimator;
+    [Tooltip("Fly from the spawn point to the target point. Off: fly parallel to the caster's aim.")]
+    [SerializeField] protected bool aimFromSpawnPoint;
 
     protected ProjectileBody _body;
 
@@ -32,7 +34,10 @@ public class SpawnProjectileBase : SpawnEffectMono, IProjectilePayload
             targetMask = targetMask,
             blockMask = blockMask,
         };
-        _body.Launch(context.Forward, config, this);
+        Vector2 direction = aimFromSpawnPoint
+            ? Utility.AimFromMuzzle(transform.position, context.TargetPoint, context.Forward)
+            : (Vector2)context.Forward;
+        _body.Launch(direction, config, this);
         if (directionAnimator != null)
         {
             directionAnimator.SetFloat("Dir", context.DirectionIndex);

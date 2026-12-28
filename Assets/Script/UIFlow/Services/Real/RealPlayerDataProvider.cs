@@ -38,7 +38,7 @@ namespace UIFlow
         private readonly List<SkillNodeData> _skillTree = new();
         private readonly List<StatRowData> _statRows = new();
         private IVitalComponent _vital;
-        private IStatService _statService;
+        private IPlayerStatService _statService;
         private IWallet _wallet;
         private CoreBase _core;
         private AbilityHolder _abilityHolder;
@@ -90,6 +90,9 @@ namespace UIFlow
         public bool TryUnlockSkill(string skillId) => false;
 
         public int UnspentStatPoints => _statSession?.PointsRemaining ?? 0;
+        public int CurrentCoins => _wallet?.GetCurrentCoin() ?? 0;
+        public int CostLevelUp => _statService?.GetLevelUpRequiredExp() ?? 0;
+        public bool CanLevelUp => CostLevelUp > 0 && CurrentCoins >= CostLevelUp;
 
         public int StatPointsAtOpen => _statSession?.PointsAtOpen ?? 0;
 
@@ -130,6 +133,14 @@ namespace UIFlow
             bool changed = delta > 0 ? _statSession.TryIncrease(statType) : _statSession.TryDecrease(statType);
             if (changed) OnVitalsChanged();   // Max HP/Mana đổi theo VIT/INT → HUD và tab Nhân vật vẽ lại
             return changed;
+        }
+
+        public bool TryLevelUp()
+        {
+            if (_statService == null || !_statService.TryLevelup()) return false;
+            _statSession?.SyncPoints();
+            OnVitalsChanged();
+            return true;
         }
 
         public void AcceptStats()
@@ -180,7 +191,7 @@ namespace UIFlow
             Unbind();
             Transform root = character.Transform;
             _vital = root.GetComponentInChildren<IVitalComponent>();
-            _statService = root.GetComponentInChildren<IStatService>();
+            _statService = root.GetComponentInChildren<IPlayerStatService>();
             _abilityHolder = root.GetComponentInChildren<AbilityHolder>();
             _wallet = root.GetComponentInChildren<IWallet>();
             if (_vital == null || _statService == null)
