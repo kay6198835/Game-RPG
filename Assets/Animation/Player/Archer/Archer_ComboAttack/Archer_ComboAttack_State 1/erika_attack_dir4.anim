@@ -19,7 +19,7 @@ AnimationClip:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0.4
+        time: 0.26666667
         value: {x: 0.341, y: 0.297, z: 0}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -38,48 +38,48 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: 1020864655, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
-    - time: 0.033333333
+    - time: 0.025
       value: {fileID: -965518535, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
-    - time: 0.066666667
+    - time: 0.04166667
       value: {fileID: -2037250659, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
-    - time: 0.1
+    - time: 0.06666667
       value: {fileID: 450147375, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
-    - time: 0.13333333
+    - time: 0.09166667
       value: {fileID: -907522578, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
-    - time: 0.16666667
+    - time: 0.10833333
       value: {fileID: -2015603283, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
-    - time: 0.2
+    - time: 0.13333333
       value: {fileID: -247411506, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
-    - time: 0.23333333
+    - time: 0.15833333
       value: {fileID: 174496630, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
-    - time: 0.26666667
+    - time: 0.175
       value: {fileID: 1265482839, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
-    - time: 0.3
+    - time: 0.2
       value: {fileID: 566844929, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
-    - time: 0.33333333
+    - time: 0.225
       value: {fileID: -241540160, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
-    - time: 0.36666667
+    - time: 0.24166667
       value: {fileID: -1808406490, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
-    - time: 0.4
+    - time: 0.26666667
       value: {fileID: 1797147112, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
-    - time: 0.43333333
+    - time: 0.29166667
       value: {fileID: -1117179318, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
-    - time: 0.46666667
+    - time: 0.30833333
       value: {fileID: 1909449644, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
-    - time: 0.5
+    - time: 0.33333333
       value: {fileID: -225958282, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
-    - time: 0.53333333
+    - time: 0.35833333
       value: {fileID: -477040213, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
-    - time: 0.56666667
+    - time: 0.375
       value: {fileID: 1914543663, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
-    - time: 0.6
+    - time: 0.4
       value: {fileID: 1112679594, guid: 75eafd5b7f6e84b48bda8e38adce1e1b, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
     script: {fileID: 0}
     flags: 2
-  m_SampleRate: 30
+  m_SampleRate: 120
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -129,7 +129,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.6333334
+    m_StopTime: 0.425
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -150,7 +150,7 @@ AnimationClip:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0.4
+        time: 0.26666667
         value: 0.341
         inSlope: 0
         outSlope: 0
@@ -171,7 +171,7 @@ AnimationClip:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0.4
+        time: 0.26666667
         value: 0.297
         inSlope: 0
         outSlope: 0
@@ -192,7 +192,7 @@ AnimationClip:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0.4
+        time: 0.26666667
         value: 0
         inSlope: 0
         outSlope: 0
@@ -219,28 +219,28 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.1698667
+  - time: 0.11666667
     functionName: AnimationTrigger
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.4
+  - time: 0.26666667
     functionName: AnimationOnAction
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.53333336
+  - time: 0.35833333
     functionName: AnimationFinishTrigger
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.6
+  - time: 0.4
     functionName: AnimationEnd
     data: 
     objectReferenceParameter: {fileID: 0}
