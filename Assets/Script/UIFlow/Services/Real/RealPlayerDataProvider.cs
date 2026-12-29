@@ -8,7 +8,7 @@ namespace UIFlow
     /// Cầu nối tới nhân vật thật trong LoadRandomMap. Đã nối:
     /// - Máu / mana hiện tại (IVitalComponent) và tối đa + level + chỉ số (IStatService) → HUD, bảng Nhân vật.
     /// - Hotbar từ CharacterData.AbilityBindings (4 ô Primary/Secondary/Utility/Ultimate = phím 1–4) và
-    ///   cooldown thật từ AbilityHolderBase.AbilityCooldownStarted.
+    ///   cooldown thật từ AbilityHolder.AbilityCooldownStarted.
     /// - Sự kiện chết (ON_PLAYER_DEATH) → Game Over.
     /// - Cộng điểm chỉ số ở tab Nhân vật qua StatPointSession (IPlayerStatService của chính Player) — thay UI stats cũ
     ///   (StatsUIController) từng nằm trong Canvas của LoadRandomMap.

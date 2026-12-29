@@ -13,15 +13,7 @@ MonoBehaviour:
   m_Name: LichBossData
   m_EditorClassIdentifier: 
   stats: {fileID: 11400000, guid: 39a7dcfd9d184f718504309e17511178, type: 2}
-  abilityBindings:
-  - Slot: 0
-    Ability: {fileID: 11400000, guid: 6bd5659a24d206b100a4c686d7cdb008, type: 2}
-  - Slot: 1
-    Ability: {fileID: 11400000, guid: 281a618d5c83acf325b417972c5294cb, type: 2}
-  - Slot: 2
-    Ability: {fileID: 11400000, guid: 7829c0b1ce151e1cf2fe01a153744388, type: 2}
-  - Slot: 3
-    Ability: {fileID: 11400000, guid: 2d40d16d4f10408a97c8bd403000cb66, type: 2}
+  abilityBindings: []
   animationController: {fileID: 9100000, guid: 5d8f58c37f6a491fb287323732c1b096, type: 2}
   <Weapon>k__BackingField: {fileID: 3947409047529984676, guid: a6efda5ddfdb402487d63b7ef67f6baa, type: 3}
   retreatDistance: 3
@@ -34,9 +26,12 @@ MonoBehaviour:
   phaseChangeHealthRatio: 0.5
   phaseChangeDuration: 3
   nextPhaseData: {fileID: 11400000, guid: a94567154c9d4e37ec3feb1c752a615a, type: 2}
-  summonSlot: 0
+  summon: {fileID: 11400000, guid: 6bd5659a24d206b100a4c686d7cdb008, type: 2}
   readySkillsForSummon: 2
-  skillOrder: 010000000200000003000000
+  skills:
+  - {fileID: 11400000, guid: 281a618d5c83acf325b417972c5294cb, type: 2}
+  - {fileID: 11400000, guid: 7829c0b1ce151e1cf2fe01a153744388, type: 2}
+  - {fileID: 11400000, guid: 2d40d16d4f10408a97c8bd403000cb66, type: 2}
   skillIntervalMin: 3
   skillIntervalMax: 5
   skillMinDistance: 3

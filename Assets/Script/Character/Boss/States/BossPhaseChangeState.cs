@@ -37,8 +37,8 @@ public class BossPhaseChangeState : BossState
         input.CompletePhaseChange();
         boss.ApplyNextPhaseData();
         // The first summon of the new phase comes at once; the full cooldown runs from that cast.
-        abilityHolder.ResetCooldown(boss.Data.SummonSlot);
-        // Idle reads its first command next frame: one given for the old phase's slots is never used.
+        abilityHolder.ResetCooldown(boss.Data.Summon);
+        // Idle reads its first command next frame: one given for the old phase's skills is never used.
         stateMachine.ChangeState(boss.IdleState);
     }
 
