@@ -4,7 +4,7 @@ using UnityEngine;
 /// Approach, retreat and teleport, picked by BossInput. The boss always faces the player. A teleport runs to its
 /// end: only death stops it. Teleport clip: OnAction on the frame the boss is gone, End on the last frame.
 /// </summary>
-public class BossMoveState : BossState
+public class BossMoveState : BossBasicState
 {
     private static readonly int IsMoveBackHash = Animator.StringToHash("IsMoveBack");
     private static readonly int TeleportHash = Animator.StringToHash("Teleport");

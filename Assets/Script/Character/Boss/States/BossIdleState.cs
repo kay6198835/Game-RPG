@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>Hovers in place. Also the stand after a teleport.</summary>
-public class BossIdleState : BossState
+public class BossIdleState : BossBasicState
 {
     private float nextStand;
     private float standUntil;

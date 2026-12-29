@@ -7,6 +7,13 @@ Built 2026-10-05 from `git log --follow` and the per-document trail in `docs/CHA
 Where neither source states a reason, the entry says so instead of guessing. From 2026-10-05 on,
 append entries by hand (template in `docs/systems/README.md`).
 
+## 2026-12-29 — Ability slots are player-only (Amendment 4)
+- **Commit:** `b12f9f78`, `a3b405e0` (PR kay6198835/Game-RPG#86, merged into `origin/feature/boss-lich` as `0e751310`)
+- **Changed:** Amendment 4 added; pointers from Amendments 2 and 3; Date line.
+- **From → To:** abilities of every character keyed by `AbilitySlot` on the base → a list on the base, chosen by slot (player), list order (enemy) or `AbilityDefinition` (boss); `ResolveBindings()` → `EquipAbilities()`.
+- **Why:** a boss phase was capped at four abilities by the player's key slots, and a new enum value would have added an empty box to the player's hotbar (owner decision 2026-12-29).
+- **Evidence:** STATIC — not run in Unity.
+
 ## 2026-10-09 — ⚠️ Out of date against code (found by doc-sync, not yet fixed)
 - **Commit:** branch `pm/doc-sync-2026-10-09` (base `sprint-17` `cdf68555`)
 - **Stale sentence:** Context, `:33`: "`StatModifierGroup.Apply/Remmove` becomes the one way to attach a modifier bundle to a character".

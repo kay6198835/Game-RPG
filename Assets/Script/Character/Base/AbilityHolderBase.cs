@@ -84,7 +84,7 @@ public abstract class AbilityHolderBase<TCore> : CoreComponentBase<TCore>, IAbil
         EquipAbilities();
     }
 
-    /// <summary>Ticks cooldowns and hold timers. Call every frame from the character's states.</summary>
+    /// <summary>Ticks cooldowns and hold timers. Called by the character's basic and ability states, never by the holder.</summary>
     public void Processing()
     {
         float dt = Time.deltaTime;

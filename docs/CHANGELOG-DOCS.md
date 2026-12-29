@@ -17,6 +17,22 @@ which code change caused it.
 
 ---
 
+## 2026-12-29 — Ability slots are player-only; boss abilities documented
+
+**Cause.** `b12f9f78`, `a3b405e0` (PR kay6198835/Game-RPG#86, merged into `origin/feature/boss-lich` as `0e751310`):
+`AbilityHolderBase` holds a list, `AbilitySlot` stays with the player, `BossData` references its abilities. Owner
+request 2026-12-29, applied directly instead of through `/daily-review`. Evidence: STATIC.
+
+| Document | Change |
+|---|---|
+| `design/gdd/abilities-v2-system.md` (+ changelog) | AB-D4 slots player-only, AB-N3 list order, new AB-N9 (boss) and AC-51, line references |
+| `docs/architecture/adr-0005-unified-character-contract.md` (+ changelog) | Amendment 4 |
+| `docs/systems/abilities/README.md`, `CHANGELOG.md` | "Who owns which abilities", how to add a boss skill or a player slot |
+| `docs/systems/{character,enemy,ui}/README.md`, `CHANGELOG.md` | Holder row, enemy order, hotbar source |
+| `docs/ui/ui-ux-flow.md` (+ changelog) | Cooldown event owner, `HotbarSlots` |
+| `docs/diagrams/ability-system-diagrams.md`, `character-architecture-diagrams.md` (+ changelogs) | Holder classes, `BossData` |
+| `.claude/rules/weapon-skill-code.md`, `scriptableobject-data.md` | Holder table, "never add a slot for an enemy or a boss", `BossData` |
+
 ## 2026-11-28 — Doc-truth pass: room JSON TextAsset, StatModifier magnitude, abilities code table (HEAD `d7105421`)
 
 **Cause.** `7a41d7c4` (room JSON from `TextAsset`, Bug #15 / TD-022), `070bc0a5` (build clean-up: TMP examples,

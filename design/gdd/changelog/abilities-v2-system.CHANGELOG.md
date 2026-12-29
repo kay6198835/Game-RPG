@@ -4,6 +4,21 @@ Change log for [`design/gdd/abilities-v2-system.md`](../abilities-v2-system.md).
 this file records **when** it changed, **what** changed (**from → to**) and **why**. Newest first.
 Append entries by hand (template in `docs/systems/README.md`).
 
+## 2026-12-29 — Boss cooldowns tick in the boss states (AB-CD3)
+- **From → To:** AB-CD3, boss: every frame from `BossAbilityHolder.Update()` → Idle, Move and the ability state, like the player and enemies. Boss cooldowns now stop during a weapon attack and the phase change. AB-CD4 `[PLANNED]` (count in every state) is unchanged and still open.
+- **Why:** owner decision 2026-12-29: `Processing()` is called by the basic state of every character, never by the component itself.
+- **Evidence:** STATIC — not run in Unity.
+
+## 2026-12-29 — Ability slots are player-only; boss abilities (AB-N9)
+- **Commit:** `b12f9f78`, `a3b405e0` (PR kay6198835/Game-RPG#86, merged into `origin/feature/boss-lich` as `0e751310`)
+- **Changed:** Overview, AB-D3, AB-D4, AB-G1, AB-CD2, AB-CD3, AB-CD5, AB-N2, AB-N3, Dependencies, rule index (CONFIRMED 45 → 47, AS-BUILT 38 → 37, total 89 → 90); AB-N9 and AC-51 added; `AbilityHolderBase.cs` line references refreshed.
+- **From → To:**
+  - AB-D4: "a character has at most one ability per `AbilitySlot`" → slots belong to the player only; enemies and bosses own a list of any length.
+  - AB-N3: an enemy tries Primary, Secondary, Utility, Ultimate → it tries `AbilityBindings` in list order.
+  - Boss abilities: not documented → `BossData.Summon` + `Skills`, found by `AbilityDefinition`.
+- **Why:** a boss phase was capped at four abilities by the player's key slots, and a new enum value would have added an empty box to the player's hotbar (owner decision 2026-12-29).
+- **Evidence:** STATIC — not run in Unity.
+
 ## 2026-12-04 — daily-review A20261203-15 / -17: as-built kits, AB-K1 / AB-K2 retired, AB-E13 per-time exception
 - Ability Catalogue "as authored on `origin/sprint-22`" (Paladin test values, Archer / Mage shells) → the three as-built kits of 2026-12-03 (`e6177483`, `a68c0873`, `f9b5ad78`, `b99ac826`) with cost, cooldown, delivery and payloads; known gaps listed (AttackSpeed, player Defense, Evasion, `pierceCount` unread). AB-K1, AB-K2, EC-23 and AC-46 retired; the `(GDD)` assets listed for cleanup (A20261201-22). Archer key 4 = Piercing Shot (DEC-007 closed).
 - AB-E13: per-time vital effects may carry a `StatusType` (DEC-015 = B); the `RecoveryReductionPerTimeForDuration` row notes it. Code still forces None (Dev change pending). Owner approval 2026-12-04.
