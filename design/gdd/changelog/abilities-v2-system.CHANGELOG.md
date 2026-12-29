@@ -4,6 +4,11 @@ Change log for [`design/gdd/abilities-v2-system.md`](../abilities-v2-system.md).
 this file records **when** it changed, **what** changed (**from → to**) and **why**. Newest first.
 Append entries by hand (template in `docs/systems/README.md`).
 
+## 2026-12-29 — Boss cooldowns tick in the boss states (AB-CD3)
+- **From → To:** AB-CD3, boss: every frame from `BossAbilityHolder.Update()` → Idle, Move and the ability state, like the player and enemies. Boss cooldowns now stop during a weapon attack and the phase change. AB-CD4 `[PLANNED]` (count in every state) is unchanged and still open.
+- **Why:** owner decision 2026-12-29: `Processing()` is called by the basic state of every character, never by the component itself.
+- **Evidence:** STATIC — not run in Unity.
+
 ## 2026-12-29 — Ability slots are player-only; boss abilities (AB-N9)
 - **Commit:** `b12f9f78`, `a3b405e0` (PR kay6198835/Game-RPG#86, merged into `origin/feature/boss-lich` as `0e751310`)
 - **Changed:** Overview, AB-D3, AB-D4, AB-G1, AB-CD2, AB-CD3, AB-CD5, AB-N2, AB-N3, Dependencies, rule index (CONFIRMED 45 → 47, AS-BUILT 38 → 37, total 89 → 90); AB-N9 and AC-51 added; `AbilityHolderBase.cs` line references refreshed.
