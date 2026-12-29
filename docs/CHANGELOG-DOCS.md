@@ -17,6 +17,16 @@ which code change caused it.
 
 ---
 
+## 2026-12-29 — Cooldown rule AB-CD4 withdrawn
+
+**Cause.** `3d2f5159` (PR kay6198835/Game-RPG#87): `Processing()` is called by the character states, never by the
+holder. Owner decision 2026-12-29, applied directly instead of through `/daily-review`. Evidence: STATIC.
+
+| Document | Change |
+|---|---|
+| `design/gdd/abilities-v2-system.md` (+ changelog) | AB-CD4 withdrawn, AB-CD3 confirmed and corrected; OQ-1, EC-22, AC-38, AC-39, rule index |
+| `docs/systems/abilities/README.md` | AB-CD4 removed from the decisions not in code |
+
 ## 2026-12-29 — Ability slots are player-only; boss abilities documented
 
 **Cause.** `b12f9f78`, `a3b405e0` (PR kay6198835/Game-RPG#86, merged into `origin/feature/boss-lich` as `0e751310`):

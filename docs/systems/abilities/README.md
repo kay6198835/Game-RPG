@@ -4,9 +4,9 @@
 > History: [CHANGELOG.md](CHANGELOG.md) · Diagrams: `docs/diagrams/ability-system-diagrams.md`
 > **Design:** `design/gdd/abilities-v2-system.md` (2026-11-13, reverse-documented at `sprint-22` `a8725a77`, awaiting owner review) —
 > rules tagged CONFIRMED / AS-BUILT / OPEN, the per-class ability catalogue and acceptance criteria. Reviewed by the owner
-> 2026-11-13: 3 questions parked (OQ-4, OQ-9, OQ-12). **Eight decisions are not in code yet** — GDD AB-G7 (activate only in
+> 2026-11-13: 3 questions parked (OQ-4, OQ-9, OQ-12). **Seven decisions are not in code yet** — GDD AB-G7 (activate only in
 > Idle / Move), AB-G8 (aim at release), AB-L7 (a hit interrupts a cast), AB-H5 (hold value at release, BUG-083), AB-C3
-> (`HP > cost`), AB-CD4 (cooldown counts in every state), AB-S7 (scaling stat + coefficient), AB-N7 (enemy ability hits the player).
+> (`HP > cost`), AB-S7 (scaling stat + coefficient), AB-N7 (enemy ability hits the player).
 > This README stays the short code map; where the two disagree on behaviour, re-read the code and fix both.
 
 ## Purpose
