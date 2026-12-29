@@ -1,10 +1,16 @@
 using System.Collections.Generic;
 using NUnit.Framework;
+using UnityEngine;
 
 // BossAnalyz: the priority list (BossDecision), the HP floor before the phase change and the lich data it reads.
 public class BossDecisionTests
 {
     private const string LichDataPath = "Assets/SO/Enemy/Role/Lich/LichBossData.asset";
+
+    private readonly List<Object> created = new List<Object>();
+
+    [TearDown]
+    public void TearDown() => TestSupport.DestroyAll(created);
 
     // Nothing ready, player inside the attack range with a clear line.
     private static BossSituation Situation(float distance = 5f)
@@ -139,29 +145,74 @@ public class BossDecisionTests
     }
 
     [Test]
-    public void LichData_EveryPhaseBindsItsSummonAndSkills()
+    public void LichData_EveryPhaseHasItsSummonAndSkills()
     {
         BossData phase1 = TestSupport.LoadAsset<BossData>(LichDataPath);
         Assert.IsNotNull(phase1.NextPhaseData, "the lich has no phase 2 data");
         CollectionAssert.AreEqual(new[] { "Lich Rune Slow", "Lich Rune Drain", "Lich Blast" }, SkillNames(phase1));
         CollectionAssert.AreEqual(new[] { "Lich Meteor", "Lich Rune Slow Drain", "Lich Blast" }, SkillNames(phase1.NextPhaseData));
-        Assert.AreEqual("Lich Summon", AbilityName(phase1, phase1.SummonSlot));
-        Assert.AreEqual("Lich Summon", AbilityName(phase1.NextPhaseData, phase1.NextPhaseData.SummonSlot));
+        Assert.AreEqual("Lich Summon", phase1.Summon.name);
+        Assert.AreEqual("Lich Summon", phase1.NextPhaseData.Summon.name);
+    }
+
+    [Test]
+    public void AbilityHolder_EquipsMoreSkillsThanThePlayerHasSlots()
+    {
+        BossData data = Create<BossData>();
+        AbilityDefinition summon = Create<AbilityDefinition>();
+        var skills = new List<AbilityDefinition>();
+        for (int i = 0; i < 6; i++) skills.Add(Create<AbilityDefinition>());
+        TestSupport.SetField(data, "summon", summon);
+        TestSupport.SetField(data, "skills", skills);
+
+        BossAbilityHolder holder = NewHolder(data);
+        holder.SetAbility();
+
+        Assert.IsTrue(holder.IsReady(summon));
+        foreach (AbilityDefinition skill in skills) Assert.IsTrue(holder.IsReady(skill));
+        Assert.IsFalse(holder.IsReady(Create<AbilityDefinition>()), "an ability the boss does not have");
+        Assert.IsFalse(holder.IsReady(null), "an empty entry");
+    }
+
+    [Test]
+    public void AbilityHolder_EmptyOrRepeatedEntries_AreEquippedOnce()
+    {
+        BossData data = Create<BossData>();
+        AbilityDefinition skill = Create<AbilityDefinition>();
+        TestSupport.SetField(data, "skills", new List<AbilityDefinition> { skill, null, skill });
+
+        BossAbilityHolder holder = NewHolder(data);
+        holder.SetAbility();
+
+        Assert.AreEqual(1, TestSupport.GetField<List<AbilityInstance>>(holder, "_abilities").Count);
+    }
+
+    // Edit mode runs no Awake, so the references it would find are set here.
+    private BossAbilityHolder NewHolder(BossData data)
+    {
+        var root = new GameObject("Boss");
+        created.Add(root);
+        Boss boss = root.AddComponent<Boss>();
+        TestSupport.SetField(boss, "data", data);
+        var child = new GameObject("Core");
+        child.transform.SetParent(root.transform);
+        BossCore core = child.AddComponent<BossCore>();
+        BossAbilityHolder holder = child.AddComponent<BossAbilityHolder>();
+        holder.Core = core;
+        return holder;
+    }
+
+    private T Create<T>() where T : ScriptableObject
+    {
+        T asset = ScriptableObject.CreateInstance<T>();
+        created.Add(asset);
+        return asset;
     }
 
     private static List<string> SkillNames(BossData data)
     {
         var names = new List<string>();
-        foreach (AbilitySlot slot in data.SkillOrder) names.Add(AbilityName(data, slot));
+        foreach (AbilityDefinition skill in data.Skills) names.Add(skill != null ? skill.name : null);
         return names;
-    }
-
-    private static string AbilityName(BossData data, AbilitySlot slot)
-    {
-        foreach (AbilityBinding binding in data.AbilityBindings)
-        {
-            if (binding.Slot == slot) return binding.Ability != null ? binding.Ability.name : null;
-        }
-        return null;
     }
 }

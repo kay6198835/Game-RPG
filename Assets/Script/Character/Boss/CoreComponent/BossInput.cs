@@ -23,7 +23,7 @@ public class BossInput : CharacterInputBase<BossCore>
     [Header("Commands")]
     [SerializeField] private BossMoveCommand moveCommand;
     [SerializeField] private bool isTeleport;
-    [SerializeField] private AbilitySlot skillSlot;
+    [SerializeField] private AbilityDefinition skill;
 
     [Header("Phase")]
     [SerializeField] private int phase = 1;
@@ -37,7 +37,8 @@ public class BossInput : CharacterInputBase<BossCore>
     public bool HasTarget => hasTarget;
     public BossMoveCommand MoveCommand => moveCommand;
     public bool IsTeleport => isTeleport;
-    public AbilitySlot SkillSlot => skillSlot;
+    /// <summary>The skill or summon to cast. Kept after the command is cleared.</summary>
+    public AbilityDefinition Skill => skill;
     /// <summary>1 or 2.</summary>
     public int Phase => phase;
     /// <summary>The boss has to change phase; it does so once its current action has ended.</summary>
@@ -71,9 +72,9 @@ public class BossInput : CharacterInputBase<BossCore>
     public void SetTeleport() => isTeleport = true;
     public void SetAttack() => isAttack = true;
 
-    public void SetSkill(AbilitySlot slot)
+    public void SetSkill(AbilityDefinition definition)
     {
-        skillSlot = slot;
+        skill = definition;
         isSkill = true;
     }
 

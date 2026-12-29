@@ -110,19 +110,19 @@ public class BossAnalyz : CoreComponentBase<BossCore>
         {
             BossData data = Boss.Data;
             nextSkillTime = Time.time + Random.Range(data.SkillIntervalMin, data.SkillIntervalMax);
-            int index = IndexOf(data.SkillOrder, input.SkillSlot);
-            if (index >= 0) nextSkillIndex = (index + 1) % data.SkillOrder.Count;
+            int index = IndexOf(data.Skills, input.Skill);
+            if (index >= 0) nextSkillIndex = (index + 1) % data.Skills.Count;
         }
         wasCasting = isCasting;
     }
 
     private void Decide(BossData data)
     {
-        BossSituation situation = ReadSituation(data, out AbilitySlot nextSkill);
+        BossSituation situation = ReadSituation(data, out AbilityDefinition nextSkill);
         switch (BossDecision.Choose(in situation))
         {
             case BossAction.Summon:
-                input.SetSkill(data.SummonSlot);
+                input.SetSkill(data.Summon);
                 break;
             case BossAction.Teleport:
                 input.SetTeleport();
@@ -142,7 +142,7 @@ public class BossAnalyz : CoreComponentBase<BossCore>
         }
     }
 
-    private BossSituation ReadSituation(BossData data, out AbilitySlot nextSkill)
+    private BossSituation ReadSituation(BossData data, out AbilityDefinition nextSkill)
     {
         Vector2 toPlayer = (Vector2)player.position - Position;
         float distance = toPlayer.magnitude;
@@ -151,9 +151,9 @@ public class BossAnalyz : CoreComponentBase<BossCore>
         {
             Distance = distance,
             HasClearLine = distance <= attackRange && !Physics2D.Raycast(Position, toPlayer, distance, obstacles),
-            IsSummonReady = abilityHolder.IsReady(data.SummonSlot),
-            SkillCount = data.SkillOrder.Count,
-            ReadySkillCount = CountReadySkills(data.SkillOrder, out nextSkill),
+            IsSummonReady = abilityHolder.IsReady(data.Summon),
+            SkillCount = data.Skills.Count,
+            ReadySkillCount = CountReadySkills(data.Skills, out nextSkill),
             ReadySkillsForSummon = data.ReadySkillsForSummon,
             IsSkillIntervalOver = Time.time >= nextSkillTime,
             IsTeleportReady = movement.IsTeleportReady,
@@ -166,25 +166,25 @@ public class BossAnalyz : CoreComponentBase<BossCore>
     }
 
     // nextSkill is the first ready one, starting from the skill whose turn it is.
-    private int CountReadySkills(IReadOnlyList<AbilitySlot> order, out AbilitySlot nextSkill)
+    private int CountReadySkills(IReadOnlyList<AbilityDefinition> order, out AbilityDefinition nextSkill)
     {
-        nextSkill = default;
+        nextSkill = null;
         int ready = 0;
         for (int i = 0; i < order.Count; i++)
         {
-            AbilitySlot slot = order[(nextSkillIndex + i) % order.Count];
-            if (!abilityHolder.IsReady(slot)) continue;
-            if (ready == 0) nextSkill = slot;
+            AbilityDefinition skill = order[(nextSkillIndex + i) % order.Count];
+            if (!abilityHolder.IsReady(skill)) continue;
+            if (ready == 0) nextSkill = skill;
             ready++;
         }
         return ready;
     }
 
-    private static int IndexOf(IReadOnlyList<AbilitySlot> order, AbilitySlot slot)
+    private static int IndexOf(IReadOnlyList<AbilityDefinition> order, AbilityDefinition skill)
     {
         for (int i = 0; i < order.Count; i++)
         {
-            if (order[i] == slot) return i;
+            if (order[i] == skill) return i;
         }
         return -1;
     }
