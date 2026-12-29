@@ -55,7 +55,6 @@ public class PlayerSkillWeaponState : PlayerUseWeaponState
     override public void LogicUpdate()
     {
         base.LogicUpdate();
-        abilityHolder.Processing();
         if (abilityHolder.CurrentAbilityState == AbilityState.Exit) TryCancel();
     }
 

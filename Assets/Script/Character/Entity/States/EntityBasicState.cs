@@ -44,7 +44,6 @@ public class EntityBasicState : EntityState
         // Optional component: enemies without EntityAbilityHolder behave exactly as before.
         if (abilityHolder != null)
         {
-            abilityHolder.Processing();
             if (entityFindTarget.HasTarget && entityFindTarget.IsInRangeAttack() && abilityHolder.TryDoAnyAbility())
             {
                 stateMachine.ChangeState(entity.AbilityState);

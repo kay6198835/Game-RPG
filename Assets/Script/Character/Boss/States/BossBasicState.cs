@@ -1,17 +1,10 @@
 /// <summary>
-/// Shared part of Idle and Move, after PlayerBasicState and EntityBasicState: ticks the ability cooldowns and
-/// starts the action the input asks for.
+/// Shared part of Idle and Move: starts the action the input asks for.
 /// </summary>
 public abstract class BossBasicState : BossState
 {
     protected BossBasicState(Boss boss, string animBoolName) : base(boss, animBoolName)
     {
-    }
-
-    public override void LogicUpdate()
-    {
-        base.LogicUpdate();
-        abilityHolder.Processing();
     }
 
     /// <summary>Starts the skill or the weapon attack the input asks for; false when neither can start now.</summary>

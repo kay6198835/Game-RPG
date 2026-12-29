@@ -2,6 +2,12 @@
 
 Newest first. Entries before 2026-10-05 reconstructed from `CLAUDE.md` history, `docs/CHANGELOG-DOCS.md`, the bug files and `git log`.
 
+## 2026-12-29 — The holder ticks itself, for every character
+- **Changed:** `AbilityHolderBase.Processing()` → private `Update()`; its calls removed from the player, enemy and boss states. `BossBasicState` keeps `TryStartAction()` only.
+- **Effect:** cooldowns no longer pause during attacks, dash, hits, interaction or phase change (AB-CD4).
+- **Why:** owner decision 2026-12-29, replaces the entry below.
+- **Evidence:** STATIC — not run in Unity.
+
 ## 2026-12-29 — Boss cooldowns tick in the boss states
 - **Changed:** new `BossBasicState` (base of `BossIdleState`, `BossMoveState`; takes `TryStartAction()` from `BossState`); `BossAbilityState` calls `Processing()`; `BossAbilityHolder.Update()` removed.
 - **Why:** owner decision 2026-12-29: `Processing()` is called by the basic state of every character, never by the component itself.

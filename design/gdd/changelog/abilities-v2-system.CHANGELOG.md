@@ -4,6 +4,11 @@ Change log for [`design/gdd/abilities-v2-system.md`](../abilities-v2-system.md).
 this file records **when** it changed, **what** changed (**from → to**) and **why**. Newest first.
 Append entries by hand (template in `docs/systems/README.md`).
 
+## 2026-12-29 — Cooldowns count in every state (AB-CD4 implemented)
+- **From → To:** AB-CD3: ticked by the basic and ability states → by `AbilityHolderBase.Update()` for every character. AB-CD4 CONFIRMED `[PLANNED]` → CONFIRMED, in code. AB-H3, EC-22, AC-38, AC-39 and the rule index follow.
+- **Why:** owner decision 2026-12-29, replaces the "tick in the boss states" entry of the same day.
+- **Evidence:** STATIC — not run in Unity. Bug-inbox NOTE-20261113-12 reports the old behaviour and is left for `/daily-review`.
+
 ## 2026-12-29 — Boss cooldowns tick in the boss states (AB-CD3)
 - **From → To:** AB-CD3, boss: every frame from `BossAbilityHolder.Update()` → Idle, Move and the ability state, like the player and enemies. Boss cooldowns now stop during a weapon attack and the phase change. AB-CD4 `[PLANNED]` (count in every state) is unchanged and still open.
 - **Why:** owner decision 2026-12-29: `Processing()` is called by the basic state of every character, never by the component itself.
