@@ -292,8 +292,8 @@ namespace UIFlow
             _stats.currentMana = _vital.GetCurrentStatValue(VitalStatType.Mana);
             //_stats.currentHP = full.ContainsKey(StatType.HP) ? _vital.GetCurrentStatValue(VitalStatType.HP) : 0f;
             // TODO: nối logic thật — gameplay chưa có EXP; expToNextLevel = 0 thì HUD ẩn thanh EXP.
-            _stats.exp = 0;
-            _stats.expToNextLevel = 0;
+            _stats.exp = _wallet.GetCurrentCoin();
+            _stats.expToNextLevel = _statService.GetLevelUpRequiredExp();
 
             _stats.attributes.Clear();
             foreach (KeyValuePair<StatType, float> pair in full)

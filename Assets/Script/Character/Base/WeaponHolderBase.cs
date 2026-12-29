@@ -20,6 +20,10 @@ public abstract class WeaponHolderBase<TCore> : CoreComponentBase<TCore>, IWeapo
     private IObjectPoolService objectPoolManager;
 
     public Weapon Weapon => weapon;
+    public float AttackSpeed => StatService != null
+        ? Mathf.Clamp(StatService.GetStatValue(StatType.AttackSpeed),
+            GameConstants.SettingStats.ATTACK_SPEED_MIN, GameConstants.SettingStats.ATTACK_SPEED_MAX)
+        : 1f;
     public Transform Transform => transform;
     public Transform OwnerTransform => Owner != null ? Owner.Transform : transform;
     public Animator Animator => animator != null ? animator : (animator = GetComponentInParent<Animator>());

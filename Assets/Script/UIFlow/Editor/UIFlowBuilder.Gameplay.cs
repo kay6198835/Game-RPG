@@ -151,12 +151,11 @@ namespace UIFlow.EditorTools
             NotificationFeed notifications = feed.AddComponent<NotificationFeed>();
             Wire(notifications, ("container", feed.transform), ("entryTemplate", entryGroup));
 
-            TextMeshProUGUI hints = Txt(hud.transform, "Hints", "I túi đồ · K kỹ năng · J nhiệm vụ · Q/E đổi tab · Esc tạm dừng", 20, TextAlignmentOptions.Left, MutedColor);
-            Place(hints.gameObject, BottomLeft, BottomLeft, new Vector2(30, 20), new Vector2(900, 36));
-            hints.gameObject.SetActive(false);
+            TextMeshProUGUI hints = Txt(hud.transform, "Hints", "", 20, TextAlignmentOptions.Left, MutedColor);
+            Place(hints.gameObject, BottomLeft, BottomLeft, new Vector2(30, 20), new Vector2(500, 84));
 
             Wire(hud, ("hpBar", hp), ("manaBar", mana), ("nameText", characterName), ("levelText", level),
-                 ("hotbar", hotbar), ("notifications", notifications));
+                 ("hotbar", hotbar), ("notifications", notifications), ("hintsText", hints));
             return hud;
         }
 

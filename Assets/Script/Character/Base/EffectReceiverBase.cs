@@ -24,9 +24,9 @@ public class EffectReceiverBase<TCore> : CoreComponentBase<TCore>, IEffectReceiv
     }
 
     // NEED CHECK: 2026-11-28 (owner, GDD AB-E20 revised) — statuses are cleared **only on death** (player and
-    // enemy), in Update below. A disable that is not a death (pool release without death, cutscene, ...) keeps
+    // enemy), by the death state. A disable that is not a death (pool release without death, cutscene, ...) keeps
     // them. End times are in game time (Time.time), so they keep running while the object is inactive: on
-    // re-enable an expired status ends on the first Update (after at most one late tick). A respawn (ReloadComponent)
+    // re-enable an expired status ends on the first ProcessStatuses() (after at most one late tick). A respawn (ReloadComponent)
     // also clears, as a safety net for an enemy released to the pool without dying.
 
     // NEED CHECK: new 2026-11-25 — ability hit damage enters here (DamageEffect) and is forwarded to the
@@ -99,7 +99,7 @@ public class EffectReceiverBase<TCore> : CoreComponentBase<TCore>, IEffectReceiv
 
     #region Status registry (B6, GDD OQ-4)
     // NEED CHECK: new 2026-11-28 (B6) — replaces the coroutine + pooled SourceEffect per call.
-    // One list, one Update. The ActiveStatus itself is the modifier source, so removing it never touches
+    // One list, one ProcessStatuses(). The ActiveStatus itself is the modifier source, so removing it never touches
     // another source (weapon, item, another status).
     private readonly List<ActiveStatus> _statuses = new();
     public IReadOnlyList<ActiveStatus> ActiveStatuses => _statuses;
@@ -138,22 +138,17 @@ public class EffectReceiverBase<TCore> : CoreComponentBase<TCore>, IEffectReceiv
             TickInterval = request.TickInterval,
             Context = request.Context,
             EndTime = Time.time + request.Duration,
-            NextTick = Time.time,                     // first tick on the next Update
+            NextTick = Time.time,                     // first tick on the next ProcessStatuses()
         };
         if (status.MaxModifiers != null) statHandler?.AddModifiersFromSource(status, status.MaxModifiers.GetStatsModifiers);
         _statuses.Add(status);
         NotifyStatus(StatusChangeKind.Added, status);
     }
 
-    protected virtual void Update()
+    /// <summary>Ticks and expires the statuses. Called by the character's alive state, never by the receiver.</summary>
+    public void ProcessStatuses()
     {
         if (_statuses.Count == 0) return;
-        // Death clears every status (owner rule 2026-11-28). AB-E19 already refuses new ones.
-        if (IsDead)
-        {
-            ClearAllStatuses();
-            return;
-        }
         float now = Time.time;
         for (int i = _statuses.Count - 1; i >= 0; i--)
         {
@@ -180,7 +175,7 @@ public class EffectReceiverBase<TCore> : CoreComponentBase<TCore>, IEffectReceiv
     }
 
     /// <summary>Ends every status now, each removed by its own source (never ClearModifiers, which would
-    /// also drop the weapon's). Called on death (Update) and respawn (ReloadComponent).</summary>
+    /// also drop the weapon's). Called on death (the death state) and respawn (ReloadComponent).</summary>
     public void ClearAllStatuses()
     {
         bool hadStatuses = _statuses.Count > 0;

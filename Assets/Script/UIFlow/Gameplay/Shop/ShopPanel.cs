@@ -39,6 +39,7 @@ namespace UIFlow
             {
                 item.ClearData();
             }
+            viewDetail.ClearData();
         }
 
         private void Rebuild()
@@ -52,10 +53,12 @@ namespace UIFlow
                     displayName = shopController.ItemShopList[index].ItemName,
                     description = shopController.ItemShopList[index].Description,
                     icon = shopController.ItemShopList[index].ItemSprite,
+                    iconClip = shopController.ItemShopList[index].AnimationClip,
                     rarity = shopController.ItemShopList[index].Rarity,
                     buyPrice = shopController.ItemShopList[index].Value,
                 };
                 FillDetail(shopController.ItemShopList[index], itemData);
+                _rows[index].gameObject.SetActive(true);   // SetShopSold tắt row; shop sau phải bật lại
                 _rows[index].Bind(itemData
                        , hovered => viewDetail.Show(itemData)
                        , () => OnBuyItem(index)

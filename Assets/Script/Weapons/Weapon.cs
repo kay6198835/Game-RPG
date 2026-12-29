@@ -50,7 +50,7 @@ public abstract class Weapon : InteractiveObjects
 
         currentStage = stats.GetStage(CurrentStageIndex);
         Animator animator = user.Animator;
-        animator.speed = 1f;
+        animator.speed = user.AttackSpeed;
         chainWindow = Utility.DurationNextAttack(
             Utility.GetOverrideClips(currentStage.directionAttackAnimatorOV, "Attack")) / animator.speed
             + chainWindowGrace;

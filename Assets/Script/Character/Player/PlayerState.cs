@@ -29,6 +29,8 @@ public class PlayerState : IState
     public virtual void Enter()
     {
         DoChecks();
+        // Attack and cast states speed the clips up after this; every other state plays them as authored.
+        player.Anim.speed = 1f;
         player.Anim.SetBool(animBoolName, true);
         startTime = Time.time;
 

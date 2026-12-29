@@ -7,7 +7,7 @@ public class EntityFindTarget : EntityCoreComponent<EntityCore>
 
     // NEED CHECK: was a serialized field, 0 on EnemyPrefab and assigned nowhere, so IsInFOV() never saw a
     // target (inbox NOTE-20261104-6). Detection range is EntityData.rangeCheckFieldOfView, per role
-    // (owner decision 2026-11-04; briefly MaxRange the same day). Must stay >= MaxRangeAttack.
+    // (owner decision 2026-11-04; briefly MaxRange the same day). Must stay >= MaxRange.
     //[SerializeField] private float range;
     private float range => Core != null ? Core.Entity.Data.RangeView(MaxRange) : 0f;
     private float fieldOfView => Core != null ? (Core.Entity.Data.AngleView(statService != null ? statService.GetStatValue(StatType.INT) : 0f)) : 0f;
@@ -31,10 +31,11 @@ public class EntityFindTarget : EntityCoreComponent<EntityCore>
     [SerializeField] private EntityInput entityInput;
     private IStatService statService;
 
-    /// <summary>StatType.MinRangeAttack: the entity backs off when the target is closer than this.</summary>
-    public float MinRange => statService != null ? statService.GetStatValue(StatType.MinRangeAttack) : 0f;
-    /// <summary>StatType.MaxRangeAttack: the entity attacks when the target is at most this far.</summary>
-    public float MaxRange => statService != null ? statService.GetStatValue(StatType.MaxRangeAttack) : 0f;
+    private float Dexterity => statService != null ? statService.GetStatValue(StatType.DEX) : 0f;
+    /// <summary>EntityData.MinRange: the entity backs off when the target is closer than this.</summary>
+    public float MinRange => Core != null ? Core.Entity.Data.MinRange(Dexterity) : 0f;
+    /// <summary>EntityData.MaxRange: the entity attacks when the target is at most this far.</summary>
+    public float MaxRange => Core != null ? Core.Entity.Data.MaxRange(Dexterity) : 0f;
 
     /// <summary>Distance the entity tries to keep from a locked target: the middle of the attack band.</summary>
     public float PreferredDistance => (MinRange + MaxRange) * 0.5f;
@@ -55,7 +56,7 @@ public class EntityFindTarget : EntityCoreComponent<EntityCore>
         base.Start();
 
         Core.GetCoreComponent(out entityInput);
-        // NEED CHECK: new — range stats (MinRange / MaxRange).
+        // DEX (MinRange / MaxRange) and INT (view cone).
         Core.TryGetCapability(out statService);
     }
 

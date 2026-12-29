@@ -13,7 +13,9 @@ public class EntityData : CharacterData
     // cached here by OnValidate from the authored asset (and read 0 when the asset was not recalculated yet).
     // They are now computed from the enemy's own stats, so buffs and debuffs reach them.
     [Header("Multipliers (value = stat × multiplier)")]
-    [SerializeField] private float rangeViewMultiplier = 1.2f;   // × MaxRangeAttack
+    [SerializeField, Min(0f)] private float maxRangeMultiplier = 0.25f;  // × DEX, attack when the target is at most this far
+    [SerializeField, Min(0f)] private float minRangeMultiplier = 0.05f;  // × DEX, back off when the target is closer
+    [SerializeField] private float rangeViewMultiplier = 1.2f;   // × MaxRange
     [SerializeField] private float angleMultiplier = 1.5f;       // × INT, capped at 360
     [SerializeField] private float idleMultiplier = 0.1f;        // × STR
     [SerializeField] private float moveMultiplier = 0.5f;        // × STR
@@ -25,16 +27,22 @@ public class EntityData : CharacterData
 
     public LayerMask LayerMask => layerMask;
 
+    /// <summary>Farthest attack distance in world units: the character's DEX × multiplier.</summary>
+    public float MaxRange(float dexterity) => dexterity * maxRangeMultiplier;
+
+    /// <summary>Distance under which the entity backs off: the character's DEX × multiplier.</summary>
+    public float MinRange(float dexterity) => dexterity * minRangeMultiplier;
+
     /// <summary>Investigate distance: RangeView × a random multiplier in [min, max].</summary>
-    public float InvestigateDistance(float maxRangeAttack)
+    public float InvestigateDistance(float maxRange)
     {
         float min = Mathf.Min(investigateMinMultiplier, investigateMaxMultiplier);
         float max = Mathf.Max(investigateMinMultiplier, investigateMaxMultiplier);
-        return RangeView(maxRangeAttack) * Random.Range(min, max);
+        return RangeView(maxRange) * Random.Range(min, max);
     }
 
-    /// <summary>Detection range: the character's MaxRangeAttack × multiplier.</summary>
-    public float RangeView(float maxRangeAttack) => maxRangeAttack * rangeViewMultiplier;
+    /// <summary>Detection range: MaxRange × multiplier.</summary>
+    public float RangeView(float maxRange) => maxRange * rangeViewMultiplier;
 
     /// <summary>View cone in degrees: the character's INT × multiplier, capped at 360.</summary>
     public float AngleView(float intelligence) => Mathf.Min(360f, intelligence * angleMultiplier);

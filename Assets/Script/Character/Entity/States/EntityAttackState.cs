@@ -1,8 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-public class EntityAttackState : EntityBasicState
+public class EntityAttackState : EntityUseWeaponState
 {
+    private EntityFindTarget entityFindTarget;
     float startAttackTime;
     public EntityAttackState(Entity etity, EntityStateMachine stateMachine, EntityData entityData, string animBoolName) : base(etity, stateMachine, entityData, animBoolName)
     {
@@ -11,6 +12,7 @@ public class EntityAttackState : EntityBasicState
     public override void Enter()
     {
         base.Enter();
+        entity.Core.GetCoreComponent(out entityFindTarget);
         startAttackTime = startTime;
         // Same lifecycle as PlayerAttackState. EntityBasicState only enters here when CallAttack() passed,
         // i.e. a weapon is equipped.
@@ -20,12 +22,8 @@ public class EntityAttackState : EntityBasicState
     }
     public override void LogicUpdate()
     {
-        // Does not call base.LogicUpdate(), so it reads the death flag itself.
-        if (entityInput.IsDeath)
-        {
-            stateMachine.ChangeState(entity.DeathState);
-            return;
-        }
+        base.LogicUpdate();
+        if (stateMachine.CurrentState != this) return;
         entity.Anim.SetFloat(GameConstants.AnimationName.Parameter.DIRECTION, entityInput.DirectionLook);
 
         switch (Status)
@@ -63,9 +61,7 @@ public class EntityAttackState : EntityBasicState
     public override void Exit()
     {
         weaponHolder.EndDamage();
-        // The weapon stage swapped the animator controller; restore the enemy's own.
-        // NEED CHECK: was entityData.Aima.
-        entity.Anim.runtimeAnimatorController = entityData.animationController;
         base.Exit();
+        entityFindTarget = null;
     }
 }

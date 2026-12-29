@@ -4,7 +4,7 @@ using UnityEngine;
 /// The boss stands still and invulnerable for BossData.PhaseChangeDuration, then switches to the data of the next
 /// phase. Takes no command. Entered from Idle or Move, so an attack, a skill or a teleport always ends first.
 /// </summary>
-public class BossPhaseChangeState : BossState
+public class BossPhaseChangeState : BossAliveState
 {
     private float endTime;
 
@@ -26,11 +26,7 @@ public class BossPhaseChangeState : BossState
     public override void LogicUpdate()
     {
         base.LogicUpdate();
-        if (input.IsDeath)
-        {
-            stateMachine.ChangeState(boss.DeathState);
-            return;
-        }
+        if (stateMachine.CurrentState != this) return;
         FaceAim();
         if (Time.time < endTime) return;
 

@@ -31,7 +31,7 @@ public class BossAnalyz : CoreComponentBase<BossCore>
 
     private Boss Boss => Core.Boss;
     private Vector2 Position => Boss.transform.position;
-    private float AttackRange => stats.GetStatValue(StatType.MaxRangeAttack);
+    private float AttackRange => Boss.Data.MaxRange(stats.GetStatValue(StatType.DEX));
 
     [Inject]
     public void Construct(IPlayerService playerService)

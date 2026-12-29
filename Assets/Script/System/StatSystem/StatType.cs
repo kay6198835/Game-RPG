@@ -22,17 +22,14 @@ public enum StatType
     PhysicalDamage = 102,
     MagicDamage = 103,
     Defense = 104,
-    AttackSpeed = 105,  // số đòn / giây
+    AttackSpeed = 105,  // hệ số tốc độ animation đánh / niệm: 1 = tốc độ gốc của clip
     CritChance = 106,  // đơn vị %: 5 = 5%
     CritDamage = 107,  // đơn vị %: 150 = x1.5
     MoveSpeed = 108,
     HPRegen = 109,  // HP / giây
     ManaRegen = 110,  // Mana / giây
-    Evasion = 111,  // đơn vị %
-    // NEED CHECK: new 2026-11-04. Distances in world units. Enemy AI reads them in EntityFindTarget
-    // (was EntityFindTarget.minRange / maxRange on the prefab). Every BaseStatsSO asset carries a formula for both.
-    MaxRangeAttack = 112,  // attack when the target is at most this far
-    MinRangeAttack = 113,  // back off when the target is closer than this
+    Evasion = 111,  // mỗi điểm tăng 3% khoảng cách dash
+    // 112 / 113 were MaxRangeAttack / MinRangeAttack, now multipliers on EntityData / BossData. Do not reuse the ids.
 }
 
 public static class StatTypeExtensions

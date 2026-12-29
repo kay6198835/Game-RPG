@@ -2,10 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerUseWeaponState : PlayerState
+public class PlayerUseWeaponState : PlayerAliveState
 {
-    protected PlayerMovement playerMovement;
-    protected PlayerInputHandler inputHandler;
     protected WeaponHolder weaponHolder;
     protected bool isMove;
     protected bool isDash;
@@ -15,8 +13,6 @@ public class PlayerUseWeaponState : PlayerState
     public override void Enter()
     {
         base.Enter();
-        player.Core.GetCoreComponent(out playerMovement);
-        player.Core.GetCoreComponent(out inputHandler);
         player.Core.GetCoreComponent(out weaponHolder);
         playerMovement.SetVeclocity(Vector2.zero);
         player.Anim.SetFloat(GameConstants.AnimationName.Parameter.DIRECTION, inputHandler.DirectionMouse);
@@ -24,18 +20,12 @@ public class PlayerUseWeaponState : PlayerState
     public override void Exit()
     {
         base.Exit();
-        playerMovement = null;
-        inputHandler = null;
         weaponHolder = null;
     }
     public override void LogicUpdate()
     {
         base.LogicUpdate();
-        if (inputHandler.IsDeath)
-        {
-            stateMachine.ChangeState(player.DeathState);
-            return;
-        }
+        if (stateMachine.CurrentState != this) return;
         if (Status == StatusAnimation.End)
         {
             if (inputHandler.MoveVector == Vector2.zero)

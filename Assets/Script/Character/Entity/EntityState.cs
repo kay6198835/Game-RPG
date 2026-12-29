@@ -23,6 +23,8 @@ public class EntityState : IState
     public virtual void Enter()
     {
         DoChecks();
+        // Attack and cast states speed the clips up after this; every other state plays them as authored.
+        entity.Anim.speed = 1f;
         entity.Anim.SetBool(animBoolName, true);
         startTime = Time.time;
         this.Status = StatusAnimation.Start;

@@ -7,7 +7,8 @@ public class EntityDeathState : EntityState
     public override void Enter()
     {
         base.Enter();
-        
+        entity.Core.GetCoreComponent(out EntityEffectReceiver effectReceiver);
+        effectReceiver.ClearAllStatuses();
     }
 
     public override void LogicUpdate()

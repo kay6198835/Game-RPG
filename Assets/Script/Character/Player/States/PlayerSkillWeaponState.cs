@@ -5,7 +5,6 @@ using UnityEngine;
 public class PlayerSkillWeaponState : PlayerUseWeaponState
 {
     private int stateIndex;
-    protected AbilityHolder abilityHolder;
     public PlayerSkillWeaponState(Player player, string animBoolName) : base(player, animBoolName)
     {
 
@@ -13,7 +12,6 @@ public class PlayerSkillWeaponState : PlayerUseWeaponState
 
     public override void Enter()
     {
-        player.Core.GetCoreComponent(out abilityHolder);
         base.Enter();
         stateIndex = 0;
         player.Anim.SetFloat("StateSkill", stateIndex);
@@ -55,7 +53,7 @@ public class PlayerSkillWeaponState : PlayerUseWeaponState
     override public void LogicUpdate()
     {
         base.LogicUpdate();
-        abilityHolder.Processing();
+        if (stateMachine.CurrentState != this) return;
         if (abilityHolder.CurrentAbilityState == AbilityState.Exit) TryCancel();
     }
 

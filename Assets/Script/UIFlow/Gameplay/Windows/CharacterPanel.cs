@@ -12,6 +12,7 @@ namespace UIFlow
     {
         [SerializeField] private TMP_Text nameText;
         [SerializeField] private TMP_Text levelText;
+        [SerializeField] private TMP_Text expText;
         [SerializeField] private TMP_Text headerText;
         [SerializeField] private Transform primaryContainer;
         [SerializeField] private Transform derivedContainer;
@@ -38,6 +39,8 @@ namespace UIFlow
         {
             nameText.text = stats.className;
             levelText.text = $"Cấp {stats.level}";
+            levelText.text = $"Cấp {stats.level}";
+            expText.text = $"{stats.exp}/{stats.expToNextLevel}";
             headerText.text = $"HP {Mathf.CeilToInt(stats.currentHP)} / {Mathf.CeilToInt(stats.maxHP)}" +
                               $"    Mana {Mathf.CeilToInt(stats.currentMana)} / {Mathf.CeilToInt(stats.maxMana)}";
 

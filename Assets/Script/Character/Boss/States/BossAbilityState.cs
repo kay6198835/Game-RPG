@@ -17,14 +17,10 @@ public class BossAbilityState : BossUseWeaponState
         // A boss never charges: press and release at once.
         abilityHolder.StartHold();
         abilityHolder.CancelHold();
+        AbilityDefinition ability = abilityHolder.CurrentDefinition;
+        boss.Anim.speed = weaponHolder.AttackSpeed * (ability != null ? ability.CastSpeed : 1f);
         boss.Anim.SetFloat(StateSkillParameter, 0f);
         boss.Anim.SetBool(DoAbilityParameter, false);
-    }
-
-    public override void LogicUpdate()
-    {
-        base.LogicUpdate();
-        abilityHolder.Processing();
     }
 
     public override void AnimationOnAction()

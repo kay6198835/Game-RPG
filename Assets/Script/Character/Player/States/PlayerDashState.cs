@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerDashState : PlayerBasicState
+public class PlayerDashState : PlayerAliveState
 {
     INegativeReceiver<Core> negativeReceiver;
     int CurrentDirection;
@@ -23,12 +23,6 @@ public class PlayerDashState : PlayerBasicState
         player.Anim.SetBool(GameConstants.AnimationName.Parameter.IS_DASH, inputHandler.IsDash);
         player.Core.TryGetCapability(out negativeReceiver);
         playerMovement.StartDashCooldown();
-    }
-
-    public override void LogicUpdate()
-    {
-
-        
     }
 
     public override void AnimationOnAction()

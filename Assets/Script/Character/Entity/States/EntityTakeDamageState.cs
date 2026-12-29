@@ -4,17 +4,11 @@ using UnityEngine;
 
 public class EntityTakeDamageState : EntityDisadvantageState
 {
-    EntityInput entityInput;
-    EntityMovement entityMovement;
     EntityFindTarget entityFindTarget;
-    EntityStatsHandler entityStats;
     public override void Enter()
     {
         base.Enter();
-        entity.Core.GetCoreComponent(out entityMovement);
-        entity.Core.GetCoreComponent(out entityInput);
         entity.Core.GetCoreComponent(out entityFindTarget);
-        entity.Core.GetCoreComponent(out entityStats);
         entityMovement.StopMove();
         entity.Anim.SetFloat(GameConstants.AnimationName.Parameter.DIRECTION, entityInput.DirectionIsAttaked);
     }
@@ -24,11 +18,7 @@ public class EntityTakeDamageState : EntityDisadvantageState
     public override void LogicUpdate()
     {
         base.LogicUpdate();
-        if (entityInput.IsDeath)
-        {
-            stateMachine.ChangeState(entity.DeathState);
-            return;
-        }
+        if (stateMachine.CurrentState != this) return;
         if (Status == StatusAnimation.EndRangeTrigger)
         {
             stateMachine.ChangeState(NextStateAfterHit());
@@ -53,7 +43,7 @@ public class EntityTakeDamageState : EntityDisadvantageState
                 return entity.IdleState;
         }
 
-        float distance = entityData.InvestigateDistance(entityStats != null ? entityStats.GetStatValue(StatType.MaxRangeAttack) : 0f);
+        float distance = entityData.InvestigateDistance(entityFindTarget.MaxRange);
         // MinRange can be 0 (Assasin): never investigate less than one grid cell.
         float minDistance = Mathf.Max(entityFindTarget.MinRange, 1f);
         if (entityMovement.TryPickInvestigatePoint(entityInput.DirectionIsAttakedVector, distance, minDistance, out Vector2 point))
@@ -67,9 +57,6 @@ public class EntityTakeDamageState : EntityDisadvantageState
     public override void Exit()
     {
         base.Exit();
-        entityMovement = null;
-        entityInput = null;
         entityFindTarget = null;
-        entityStats = null;
     }
 }

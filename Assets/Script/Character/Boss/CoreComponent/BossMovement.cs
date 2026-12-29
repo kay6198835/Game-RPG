@@ -122,9 +122,15 @@ public class BossMovement : MovementBase<BossCore>
         pathVersion++;
     }
 
-    private float PreferredDistance => statService == null
-        ? 0f
-        : (statService.GetStatValue(StatType.MinRangeAttack) + statService.GetStatValue(StatType.MaxRangeAttack)) * 0.5f;
+    private float PreferredDistance
+    {
+        get
+        {
+            if (statService == null) return 0f;
+            float dexterity = statService.GetStatValue(StatType.DEX);
+            return (Data.MinRange(dexterity) + Data.MaxRange(dexterity)) * 0.5f;
+        }
+    }
 
     private void SetDestination(Vector2 point)
     {

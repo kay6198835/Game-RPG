@@ -2,12 +2,18 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Tuning of one boss. HP, speed and attack range come from the stat profile, damage and attack recovery from
-/// the weapon's AttackSO, skill cooldowns from each AbilityDefinition. Ability Bindings are not used by a boss.
+/// Tuning of one boss. HP and speed come from the stat profile, damage and attack recovery from
+/// the weapon's AttackSO, skill cooldowns from each AbilityDefinition.
 /// </summary>
 [CreateAssetMenu(fileName = "newBossData", menuName = "Data/Boss Data/Base Data")]
 public class BossData : CharacterData
 {
+    [Header("Attack range (value = DEX × multiplier)")]
+    [Tooltip("The boss attacks when the player is at most this far.")]
+    [SerializeField, Min(0f)] private float maxRangeMultiplier = 0.5f;
+    [Tooltip("Near edge of the attack range. The boss approaches to the middle of min and max.")]
+    [SerializeField, Min(0f)] private float minRangeMultiplier = 0.2f;
+
     [Header("Movement")]
     [Tooltip("Length of one retreat step, in world units.")]
     [SerializeField, Min(0.5f)] private float retreatDistance = 3f;
@@ -42,6 +48,10 @@ public class BossData : CharacterData
     [Tooltip("None of the Skills when the player is closer than this. The far limit is the attack range.")]
     [SerializeField, Min(0f)] private float skillMinDistance = 3f;
 
+    /// <summary>Farthest attack distance in world units: the boss's DEX × multiplier.</summary>
+    public float MaxRange(float dexterity) => dexterity * maxRangeMultiplier;
+    /// <summary>Near edge of the attack range: the boss's DEX × multiplier.</summary>
+    public float MinRange(float dexterity) => dexterity * minRangeMultiplier;
     public float RetreatDistance => retreatDistance;
     public float RangeHoldZone => rangeHoldZone;
     public float TeleportTriggerDistance => teleportTriggerDistance;

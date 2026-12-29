@@ -136,6 +136,11 @@ public static class GameConstants
         public static float DASH_POWER = 3.5f;
         // DEC-013: placeholder until the stat balance pass sets the value.
         public static float DASH_COOLDOWN = 0.5f;
+        /// <summary>Dash distance gained per point of Evasion: 0.03 = +3%.</summary>
+        public static float DASH_DISTANCE_PER_EVASION = 0.03f;
+        public static float DASH_DISTANCE_BONUS_MAX = 0.75f;
+        public static float ATTACK_SPEED_MIN = 0.5f;
+        public static float ATTACK_SPEED_MAX = 2f;
         public static float TAKE_DAMAGE_FLAG_DURATION = 0.1f;
         public static float WAVE_DELAY = 1.5f;
     }
@@ -186,7 +191,5 @@ public static class GameConstants
         { StatType.ManaRegen, "Mana Regen" },
         { StatType.Evasion, "Evasion" },
         // NEED CHECK: StatsViewDTO indexes this dictionary unguarded — every StatType needs an entry.
-        { StatType.MaxRangeAttack, "Max Attack Range" },
-        { StatType.MinRangeAttack, "Min Attack Range" },
     };
 }

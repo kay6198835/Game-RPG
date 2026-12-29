@@ -15,14 +15,18 @@ namespace UIFlow
     {
         private const string NoDescription = "<color=#888>Chưa có mô tả</color>";
 
-        private static readonly StatType[] PrimaryStats =
-            { StatType.STR, StatType.DEX, StatType.INT, StatType.VIT, StatType.LUK };
+private static readonly StatType[] PrimaryStats = GetStats(primary: true);
+private static readonly StatType[] DerivedStats = GetStats(primary: false);
 
-        private static readonly StatType[] DerivedStats =
-        {
-            StatType.HP, StatType.Mana, StatType.PhysicalDamage, StatType.MagicDamage,
-            StatType.Defense, StatType.AttackSpeed, StatType.CritChance,
-        };
+private static StatType[] GetStats(bool primary)
+{
+    List<StatType> result = new();
+    foreach (StatType type in (StatType[])Enum.GetValues(typeof(StatType)))
+    {
+        if (type.IsPrimary() == primary) result.Add(type);
+    }
+    return result.ToArray();
+}
 
         [Header("Class")]
         [SerializeField] private Image previewImage;

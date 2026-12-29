@@ -6,12 +6,25 @@ using UnityEngine;
 /// </summary>
 // IVitalComponent is listed again on purpose: VitalStatsBase.Reduction is not virtual, and re-implementing the
 // interface is what sends calls made through it (hurtbox, effects, ability costs) to the method below.
-public class BossVitalStats : VitalStatsBase<BossCore>, IVitalComponent<BossCore>
+public class BossVitalStats : VitalStatsBase<BossCore>, IVitalComponent<BossCore>, IRegenResource<BossCore>
 {
     // Float error must not leave the boss just above the threshold: it could neither change phase nor die.
     private const float ThresholdTolerance = 0.01f;
 
+    private const float ManaRegenInterval = 1f;
+
     private BossInput bossInput;
+    private float nextManaRegenTime;
+
+    /// <summary>Mana only. Called by BossAliveState: the boss is attacking or casting most of the fight.</summary>
+    public void Regenning()
+    {
+        if (statHandler == null || Time.time < nextManaRegenTime) return;
+        nextManaRegenTime = Time.time + ManaRegenInterval;
+        float regen = statHandler.GetStatValue(StatType.ManaRegen);
+        if (regen <= 0f || GetCurrentStatValue(VitalStatType.Mana) >= statHandler.GetStatValue(StatType.Mana)) return;
+        Recovery(VitalStatType.Mana, regen * ManaRegenInterval);
+    }
 
     /// <summary>HP is down to the threshold and the phase change has not been done yet.</summary>
     public bool HasReachedPhaseChange

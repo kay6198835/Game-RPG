@@ -24,11 +24,7 @@ public class BossIdleState : BossBasicState
     public override void LogicUpdate()
     {
         base.LogicUpdate();
-        if (input.IsDeath)
-        {
-            stateMachine.ChangeState(boss.DeathState);
-            return;
-        }
+        if (stateMachine.CurrentState != this) return;
         if (input.IsPhaseChange)
         {
             stateMachine.ChangeState(boss.PhaseChangeState);

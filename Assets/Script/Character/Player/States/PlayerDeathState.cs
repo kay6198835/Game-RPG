@@ -10,6 +10,8 @@ public class PlayerDeathState : PlayerState
     public override void Enter()
     {
         base.Enter();
+        player.Core.GetCoreComponent(out PlayerEffectReceiver effectReceiver);
+        effectReceiver.ClearAllStatuses();
     }
 
     public override void AnimationOnAction()

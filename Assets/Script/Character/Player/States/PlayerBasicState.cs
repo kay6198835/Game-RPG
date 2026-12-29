@@ -2,14 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerBasicState : PlayerState
+public class PlayerBasicState : PlayerAliveState
 {
     protected WeaponHolder weaponHolder;
     protected Interactor interactor;
-    protected AbilityHolder abilityHolder;
-    protected IRegenResource<Core> regenResource;
-    protected PlayerInputHandler inputHandler;
-    protected PlayerMovement playerMovement;
     protected VitalStatsComponent vitalStats;
     protected ResourceReceiver resourceReceiver;
     public PlayerBasicState(Player player, string animBoolName) : base(player, animBoolName)
@@ -20,29 +16,18 @@ public class PlayerBasicState : PlayerState
         base.Enter();
         player.Core.GetCoreComponent(out weaponHolder);
         player.Core.GetCoreComponent(out interactor);
-        player.Core.GetCoreComponent(out abilityHolder);
-        player.Core.TryGetCapability(out regenResource);
-        player.Core.GetCoreComponent(out inputHandler);
-        player.Core.GetCoreComponent(out playerMovement);
         player.Core.GetCoreComponent(out vitalStats);
         player.Core.GetCoreComponent(out resourceReceiver);
     }
     public override void LogicUpdate()
     {
         base.LogicUpdate();
-        // NEED CHECK: 2026-11-05 — death is read from the input flag, first, no longer from VitalStatsComponent HP.
-        if (inputHandler.IsDeath)
-        {
-            stateMachine.ChangeState(player.DeathState);
-            return;
-        }
+        if (stateMachine.CurrentState != this) return;
         if (inputHandler.IsDash && playerMovement.CanDash)
         {
             stateMachine.ChangeState(player.DashState);
             return;
         }
-        abilityHolder.Processing();
-        regenResource.Regenning();
         if (inputHandler.IsEquip_Unequip)
         {
             if (weaponHolder.FindInteraction())
@@ -99,11 +84,7 @@ public class PlayerBasicState : PlayerState
         base.Exit();
         weaponHolder = null;
         interactor = null;
-        abilityHolder = null;
-        inputHandler = null;
-        playerMovement = null;
         vitalStats = null;
         resourceReceiver = null;
-        regenResource = null;
     }
 }

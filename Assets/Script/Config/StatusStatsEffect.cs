@@ -34,7 +34,7 @@ public enum StatusType
     ManaSurge = 20,     // Instant   current Mana +                  icon Buff/MP Recovery (never shown)
     // Archer kit
     RapidFire = 22,     // Duration  AttackSpeed +                   icon Buff/Attack Speed up
-    Longshot = 24,      // Duration  MaxRangeAttack +                icon Buff/Focus_v1
+    Longshot = 24,      // Duration  DEX + (range)                    icon Buff/Focus_v1
     Deadeye = 26,       // Duration  CritDamage +                    icon Buff/Critical Attack
     // Added 2026-12-04 to cover the icon set
     SuperArmor = 28,    // Duration  Defense +                       icon Buff/Super Armor
@@ -55,12 +55,12 @@ public enum StatusType
     // Archer kit
     Bleed = 21,         // Tick      HP - per tick                   icon Status Effects/bleed_v1..v3
     HuntersMark = 23,   // Duration  Defense -, Evasion -            icon Status Effects/Curse
-    Blind = 25,         // Duration  MaxRangeAttack -, CritChance -  icon Debuff/Blind
+    Blind = 25,         // Duration  DEX - (range), CritChance -      icon Debuff/Blind
     // Added 2026-12-04 to cover the icon set
     MagicWeaken = 27,   // Duration  MagicDamage -                   icon Debuff/Magic Attack Down
     DeadlyPoison = 29,  // Tick      HP - per tick, PhysicalDamage - icon Status Effects/Deadly Poison
     Freeze = 31,        // Duration  MoveSpeed -                     icon Status Effects/Freeze_v1|v2
-    Darkness = 33,      // Duration  MaxRangeAttack -                icon Status Effects/Darkness_v1|v2
+    Darkness = 33,      // Duration  DEX - (range)                    icon Status Effects/Darkness_v1|v2
 }
 
 public static class StatusTypeExtensions

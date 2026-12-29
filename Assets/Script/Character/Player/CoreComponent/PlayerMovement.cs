@@ -24,7 +24,18 @@ public class PlayerMovement : MovementBase<Core>
 
     public void Dash(Vector2 direction)
     {
-        rb.velocity = direction.normalized * MoveSpeed * dashPower;
+        rb.velocity = direction.normalized * MoveSpeed * dashPower * DashDistanceMultiplier;
+    }
+
+    // The dash lasts as long as its clip, so a faster dash is a longer one.
+    private float DashDistanceMultiplier
+    {
+        get
+        {
+            float evasion = statService != null ? statService.GetStatValue(StatType.Evasion) : 0f;
+            return 1f + Mathf.Clamp(evasion * GameConstants.SettingStats.DASH_DISTANCE_PER_EVASION,
+                0f, GameConstants.SettingStats.DASH_DISTANCE_BONUS_MAX);
+        }
     }
 
     private float nextDashTime;

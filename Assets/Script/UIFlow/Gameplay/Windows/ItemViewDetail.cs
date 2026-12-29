@@ -37,7 +37,7 @@ namespace UIFlow
                 classIconSlots[i].enabled = classIcon != null;
             }
 
-            imageItem.sprite = item.icon;
+            UIClipPlayer.For(imageItem).Play(item.iconClip, item.icon);
             imageItem.color = item.icon != null ? Color.white : item.iconColor;   // Chưa có sprite → ô màu
             imageItem.enabled = true;
 
@@ -58,6 +58,7 @@ namespace UIFlow
                 slot.sprite = null;
                 slot.enabled = false;   // Image không có sprite vẽ ra ô trắng → tắt hẳn
             }
+            UIClipPlayer.For(imageItem).Stop();
             imageItem.sprite = null;
             imageItem.enabled = false;
             nameText.text = "";

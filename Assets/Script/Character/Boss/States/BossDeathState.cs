@@ -10,6 +10,8 @@ public class BossDeathState : BossState
     public override void Enter()
     {
         base.Enter();
+        boss.Core.GetCoreComponent(out BossEffectReceiver effectReceiver);
+        effectReceiver.ClearAllStatuses();
         isReported = false;
         movement.Stop();
         FaceAim();

@@ -7,11 +7,8 @@ using UnityEngine;
 /// releasing — the same shape as a player pressing and letting go.
 /// Requires an "Ability" bool on the enemy's animator controller.
 /// </summary>
-public class EntityAbilityState : EntityState
+public class EntityAbilityState : EntityUseWeaponState
 {
-    private EntityAbilityHolder abilityHolder;
-    private EntityMovement entityMovement;
-    private EntityInput entityInput;
     private float holdStartTime;
     private bool castDispatched;
 
@@ -22,9 +19,6 @@ public class EntityAbilityState : EntityState
     public override void Enter()
     {
         base.Enter();
-        entity.Core.GetCoreComponent(out abilityHolder);
-        entity.Core.GetCoreComponent(out entityMovement);
-        entity.Core.GetCoreComponent(out entityInput);
         entityMovement.Stop();
         abilityHolder.StartHold();
         holdStartTime = Time.time;
@@ -34,12 +28,7 @@ public class EntityAbilityState : EntityState
     public override void LogicUpdate()
     {
         base.LogicUpdate();
-        if (entityInput.IsDeath)
-        {
-            stateMachine.ChangeState(entity.DeathState);
-            return;
-        }
-        abilityHolder.Processing();
+        if (stateMachine.CurrentState != this) return;
 
         switch (abilityHolder.CurrentAbilityState)
         {
@@ -74,12 +63,6 @@ public class EntityAbilityState : EntityState
     public override void Exit()
     {
         if (abilityHolder != null && abilityHolder.IsHolding) abilityHolder.CancelHold();
-        // An ability's AnimatorOverride replaced the controller; restore the enemy's own.
-        // NEED CHECK: was entityData.Aima.
-        entity.Anim.runtimeAnimatorController = entityData.animationController;
         base.Exit();
-        abilityHolder = null;
-        entityMovement = null;
-        entityInput = null;
     }
 }

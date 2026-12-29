@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 /// <summary>
 /// Boss abilities: the summon and skills of the current phase's BossData, any number of them, found by their
-/// AbilityDefinition. Like every holder it is ticked by the states (BossBasicState, BossAbilityState).
+/// AbilityDefinition. Cooldowns tick in the base class: an Update() here would hide that one and stop them.
 /// </summary>
 public class BossAbilityHolder : AbilityHolderBase<BossCore>
 {

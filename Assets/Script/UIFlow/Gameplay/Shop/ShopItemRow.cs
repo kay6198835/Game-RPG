@@ -25,7 +25,7 @@ namespace UIFlow
             _item = item;
             _onHover = onHover;
             // _onExit = onExit;
-            icon.sprite = item.icon;
+            UIClipPlayer.For(icon).Play(item.iconClip, item.icon);
             icon.color = item.icon != null ? Color.white : item.iconColor;
             nameText.text = item.displayName;
             rarityText.text = $"<color=#{ColorUtility.ToHtmlStringRGB(ItemTooltip.RarityColor(item.rarity))}>{item.rarity}</color>";
@@ -39,6 +39,7 @@ namespace UIFlow
         {
             _onHover = null;
             _onExit = null;
+            UIClipPlayer.For(icon).Stop();
             icon.sprite = null;
             icon.color = Color.white;
             nameText.text = "";

@@ -34,6 +34,7 @@ namespace UIFlow
         [TextArea] public string description;
         public Sprite icon;                 // null → UI tô màu iconColor thay thế
         public Color iconColor = Color.white;
+        public AnimationClip iconClip;      // null → icon là ảnh tĩnh
         public List<Sprite> classIcons = new();   // Icon các class dùng được món này
         public List<string> buffLines = new();    // Dòng hiệu ứng có lợi, đã định dạng sẵn ("Sát thương vật lý +10%")
         public List<string> debuffLines = new();  // Dòng hiệu ứng bất lợi
