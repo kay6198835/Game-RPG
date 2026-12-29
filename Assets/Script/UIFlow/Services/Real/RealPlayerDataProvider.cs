@@ -25,9 +25,14 @@ namespace UIFlow
     {
         private const string DefaultName = "Paladin";
 
-        // Phím của từng ô, theo PlayerInput.inputactions (map Control): Primary = 1 … Ultimate = 4.
-        private static readonly string[] SlotKeyLabels = { "1", "2", "3", "4" };
-        private static readonly AbilitySlot[] Slots = (AbilitySlot[])Enum.GetValues(typeof(AbilitySlot));
+        // Các ô của hotbar theo thứ tự hiển thị, kèm phím trong PlayerInput.inputactions (map Control).
+        private static readonly (AbilitySlot slot, string key)[] HotbarSlots =
+        {
+            (AbilitySlot.Primary, "1"),
+            (AbilitySlot.Secondary, "2"),
+            (AbilitySlot.Utility, "3"),
+            (AbilitySlot.Ultimate, "4"),
+        };
         // Thứ tự enum: chỉ số chính (0–4) trước, chỉ số phụ (100+) sau.
         private static readonly StatType[] StatTypes = (StatType[])Enum.GetValues(typeof(StatType));
         private static readonly Color EmptySlotColor = new(1f, 1f, 1f, 0.08f);
@@ -302,12 +307,12 @@ namespace UIFlow
             _hotbar.Clear();
             List<AbilityBinding> bindings = core != null && core.Data != null ? core.Data.AbilityBindings : null;
 
-            for (int i = 0; i < Slots.Length; i++)
+            foreach ((AbilitySlot slot, string key) in HotbarSlots)
             {
-                AbilityDefinition ability = FindAbility(bindings, Slots[i]);
+                AbilityDefinition ability = FindAbility(bindings, slot);
                 _hotbar.Add(new SkillSlotData
                 {
-                    keyLabel = i < SlotKeyLabels.Length ? SlotKeyLabels[i] : string.Empty,
+                    keyLabel = key,
                     skillName = ability != null ? ability.DisplayName : string.Empty,
                     icon = ability != null ? ability.Icon : null,
                     iconColor = ability != null ? BoundSlotColor : EmptySlotColor,
@@ -328,8 +333,9 @@ namespace UIFlow
 
         private void OnCooldownStarted(AbilitySlot slot, float duration)
         {
-            int index = Array.IndexOf(Slots, slot);
-            if (index >= 0 && index < _hotbar.Count) _hotbar[index].cooldownSeconds = duration;
+            int index = Array.FindIndex(HotbarSlots, entry => entry.slot == slot);
+            if (index < 0) return;
+            if (index < _hotbar.Count) _hotbar[index].cooldownSeconds = duration;
             UIEvents.UseSkill(index);
         }
 
