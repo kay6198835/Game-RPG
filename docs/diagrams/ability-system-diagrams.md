@@ -155,8 +155,7 @@ VitalStatsComponent"]
 
     subgraph STATE["Runtime — Player State Machine"]
         PSWS["PlayerSkillWeaponState
-AnimationOnAction calls HandleInput()
-LogicUpdate calls Processing()"]
+AnimationOnAction calls HandleInput()"]
     end
 
     subgraph WORLD["Runtime — pooled spawned objects"]

@@ -237,7 +237,7 @@ the enemy controller and a `LayerMask` that hits the player hurtbox.
 
 **Enemy ability.** `EntityAbilityState` steps Start → Cast → Do → Exit from `LogicUpdate` (enemy
 animators carry no ability events), dispatches Cast once, holds for `MaxHoldTime`, then restores
-`EntityData.Aima`. `EntityBasicState` ticks cooldowns and casts the first ready ability (list order
+`EntityData.Aima`. `EntityBasicState` casts the first ready ability (list order
 since Amendment 4; was `AbilitySlot` order) when the target is locked and in attack range. Content requirement: an `Ability` bool on the enemy
 controller; bindings on `EntityData.AbilityBindings`.
 

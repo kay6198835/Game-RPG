@@ -1,5 +1,5 @@
 /// <summary>
-/// Shared part of Idle and Move, after PlayerBasicState and EntityBasicState: starts the action the input asks for.
+/// Shared part of Idle and Move: starts the action the input asks for.
 /// </summary>
 public abstract class BossBasicState : BossAliveState
 {

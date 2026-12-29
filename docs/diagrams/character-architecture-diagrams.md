@@ -276,7 +276,7 @@ sequenceDiagram
     participant AH as EntityAbilityHolder
     participant AS as EntityAbilityState
     participant AI as AbilityInstance
-    BS->>AH: Processing() (cooldowns)
+    BS->>AH: Processing() (cooldowns, from the EntityAliveState base)
     BS->>AH: target locked && in attack range → TryDoAnyAbility()
     AH-->>BS: true (first ready ability in list order, animator override applied)
     BS->>AS: ChangeState(AbilityState)

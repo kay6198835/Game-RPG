@@ -7,6 +7,10 @@ Built 2026-10-05 from `git log --follow` and the per-document trail in `docs/CHA
 Where neither source states a reason, the entry says so instead of guessing. From 2026-10-05 on,
 append entries by hand (template in `docs/systems/README.md`).
 
+## 2026-12-29 — Ability cooldowns tick in the alive state
+- **Changed:** "Enemy ability": `EntityBasicState` no longer ticks cooldowns; its base `EntityAliveState` does.
+- **Why:** The alive state (`PlayerAliveState` / `EntityAliveState` / `BossAliveState`) calls `Processing()`; no other state does. Owner decision 2026-12-29. STATIC.
+
 ## 2026-12-29 — Ability slots are player-only (Amendment 4)
 - **Commit:** `b12f9f78`, `a3b405e0` (PR kay6198835/Game-RPG#86, merged into `origin/feature/boss-lich` as `0e751310`)
 - **Changed:** Amendment 4 added; pointers from Amendments 2 and 3; Date line.

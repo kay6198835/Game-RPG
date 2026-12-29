@@ -17,6 +17,20 @@ which code change caused it.
 
 ---
 
+## 2026-12-29 — Ability cooldowns tick in the alive state
+
+**Cause.** `AbilityHolderBase.Processing()` is called only by the alive state of each character. Owner decision
+2026-12-29, applied directly instead of through `/daily-review`. Evidence: STATIC.
+
+| Document | Change |
+|---|---|
+| `design/gdd/abilities-v2-system.md` (+ changelog) | AB-CD3 rewritten, AB-CD4 implemented; AB-H3, EC-22, AC-38, AC-39, rule index |
+| `docs/systems/abilities/README.md`, `CHANGELOG.md` | Who ticks |
+| `docs/diagrams/ability-system-diagrams.md`, `character-architecture-diagrams.md` | `Processing()` moved to the alive state |
+| `.claude/rules/weapon-skill-code.md` | Only the alive state ticks cooldowns |
+
+---
+
 ## 2026-12-29 — QA stage removed from the daily pipeline
 
 **Cause.** Owner request: `6d375501` deleted `Assets/QA/`, `qa-automation/` (runner, cases, reports) and the QA
