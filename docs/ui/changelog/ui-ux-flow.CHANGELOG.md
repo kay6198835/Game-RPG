@@ -7,6 +7,10 @@ Built 2026-10-05 from `git log --follow` and the per-document trail in `docs/CHA
 Where neither source states a reason, the entry says so instead of guessing. From 2026-10-05 on,
 append entries by hand (template in `docs/systems/README.md`).
 
+## 2026-12-29 — Ability slots are player-only
+- **Commit:** `b12f9f78`, `a3b405e0` (PR kay6198835/Game-RPG#86, merged into `origin/feature/boss-lich` as `0e751310`)
+- **From → To:** `AbilityHolderBase.AbilityCooldownStarted` → `AbilityHolder.AbilityCooldownStarted` (two places); the hotbar's boxes come from `HotbarSlots`, no longer from every `AbilitySlot` value.
+
 ## 2026-12-02 — daily-review A20261201-8: Stats panel has no C key
 - Moved note, Hotkeys bullet and Stats panel bullet: "opened by C or the HUD [C] button" → opens only when the player interacts with a bonfire (`BonfireController` → `UIEvents.RequestStats()`); no C key, no HUD button in the design (owner, 2026-12-02). No Mermaid change.
 

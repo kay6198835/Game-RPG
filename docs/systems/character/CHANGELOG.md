@@ -2,6 +2,10 @@
 
 Newest first. Entries before 2026-10-05 reconstructed from `CLAUDE.md` history, `docs/CHANGELOG-DOCS.md` and `git log`.
 
+## 2026-12-29 — Ability slots are player-only
+- **Commit:** `b12f9f78`, `a3b405e0` (PR kay6198835/Game-RPG#86, merged into `origin/feature/boss-lich` as `0e751310`)
+- **Changed:** README row `AbilityHolderBase<T>`: the base holds a list, only the player uses `AbilitySlot`; `BossAbilityHolder` named. Details: `docs/systems/abilities/CHANGELOG.md`.
+
 ## 2026-11-22 — Hurtbox interface split, pooled player spawn, dash state, death event (doc-truth re-sync)
 - **Commits:** `91c42d79` "add dash state" (2026-11-16), `49c58e35` "fix death flow" (2026-11-19), `19540dff` "knockback, update UI confirm" (2026-11-20), `be973605` "coding need check", `8005d27e` "update animation, asset" (2026-11-21), on `sprint-23`
 - **Changed:** `INegativeReciver.cs` gains `INegativeReceiver<TCore>` (`InvicisibleHurtbox(bool)`); `NegativeReceiverBase<TCore>` implements only that one and requires a `BoxCollider2D` hurtbox; `PlayerManager` spawns the player through `IObjectPoolService.Spawn()`; `Player.Awake()` builds `PlayerDashState`; `PlayerDeathState` emits on `AnimationOnAction()`; `CharacterInputBase.OnTakeDamage()` applies knockback and `OnDeath()` is idempotent.

@@ -1,6 +1,6 @@
 # Abilities — v2 (v1 deleted 2026-11-04)
 
-> **Status:** v2 live for player and enemy; v1 deleted 2026-11-04 (`6094aa10`, on `sprint-21`) · **Last verified:** 2026-11-28, `sprint-24` `d7105421` (code table `Core/`, `Conditions/`, `Runtime/` rows only, STATIC); 2026-11-05, `sprint-21` `028fdb90` (status, assets row); body sections dated by the owner in each commit
+> **Status:** v2 live for player, enemy and boss; v1 deleted 2026-11-04 (`6094aa10`, on `sprint-21`) · **Last verified:** 2026-12-29, `origin/feature/boss-lich` `0e751310` (Owners row and "Who owns which abilities" only, STATIC); 2026-11-28, `sprint-24` `d7105421` (code table `Core/`, `Conditions/`, `Runtime/` rows only, STATIC); 2026-11-05, `sprint-21` `028fdb90` (status, assets row); body sections dated by the owner in each commit
 > History: [CHANGELOG.md](CHANGELOG.md) · Diagrams: `docs/diagrams/ability-system-diagrams.md`
 > **Design:** `design/gdd/abilities-v2-system.md` (2026-11-13, reverse-documented at `sprint-22` `a8725a77`, awaiting owner review) —
 > rules tagged CONFIRMED / AS-BUILT / OPEN, the per-class ability catalogue and acceptance criteria. Reviewed by the owner
@@ -23,7 +23,7 @@ effects and conditions, run per owner by an `AbilityInstance`.
 | ~~`System/Abilities/Conditions/`~~ | not in the tree (was empty) |
 | `System/Abilities/Runtime/` | `BaseController/{SpawnMono, SpawnEffectMono}`, `SpawnMonoEffect/{SpawnProjectileBase, ProjectileBody, SpawnSummonBase, SlashProjectile, DamageArea, CircleSummon, DamagesInManyPos, RainArrowsProjectile, Interface/ISpawn}` (folder was `SpawnMono/` until `f2a580b2`; `DamageArea` / `CircleSummon` were `LightningController` / `RuneCircleController` until `cae75317`), `SpawnMono/Trap` (`f2a580b2`, BUG-136). `ImpactMono/SourceEffect` deleted in `00cc9e56` |
 | ~~`System/Skill_Ability/`~~ | **Deleted 2026-11-04.** v1 (`ActivateSkill`, `AbstractSkillSO`, Dash/Slash/Block/Dual, effect SOs, `InternalSkillSO`) removed with its six SO assets, `EntityWeapon`, `Spell` + `Spell.prefab`, `IEffectable`. `WeaponSO` moved to `System/Item/` |
-| Owners | `Character/Base/AbilityHolderBase.cs` → `AbilityHolder` (player), `EntityAbilityHolder` (enemy) |
+| Owners | `Character/Base/AbilityHolderBase.cs` → `AbilityHolder` (player), `EntityAbilityHolder` (enemy), `Boss/CoreComponent/BossAbilityHolder` (boss) |
 | Assets | `Assets/SO/Skill/Paladin/Ability/{Consecrate, Blessed Slash, Blessing, Avatar of Light}/` (live); `Assets/SO/Skill/{Archer,Mage}/` (temporary class abilities, `6c61ccdb`, GDD Phase 1 `ae0d6e82`) |
 
 ## How it works (v2)
@@ -35,6 +35,19 @@ input (keys 1-4) → AbilityHolder.TryDoAbility(slot)
   → DoInstant → Execute() → effect.Apply(context) for every effect, in list order
   → StartCooldown; Tick() via Processing()
 ```
+
+**Who owns which abilities (2026-12-29, ADR-0005 Amendment 4).** The base holds a list of any length; the
+holder decides what goes in (`EquipAbilities()`) and how one is chosen:
+
+| Owner | Authored on | Chosen by | Limit |
+|---|---|---|---|
+| Player | `PlayerData.AbilityBindings` | `AbilitySlot` = key `1`-`4` = hotbar box | 4 |
+| Enemy | `EntityData.AbilityBindings` | first ready one in list order (`Slot` ignored) | none |
+| Boss | `BossData.Summon` + `Skills`, one `BossData` per phase | `BossAnalyz`: the summon, or the skill whose turn it is | none |
+
+- **Add a boss skill:** drag its `AbilityDefinition` into `Skills` (order = rotation, each one once). No code, no slot.
+- **Add a player slot:** a new `AbilitySlot` value at the end, a key in `PlayerInputHandler`, a row in
+  `RealPlayerDataProvider.HotbarSlots`. The hotbar draws only the rows of `HotbarSlots`.
 
 `AbilityContext`: Caster, Origin, Forward, TargetPoint, HoldTime, HoldRatio, `Target`
 (`Collider2D`), `Services` (`IAbilityServices` = **`Pool` only**). Character data comes from

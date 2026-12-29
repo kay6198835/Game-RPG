@@ -63,7 +63,7 @@ unused.
 
 UIFlow originally modified no gameplay file. To feed the HUD real data, three gameplay **events** were added
 (no behaviour change): `EventID.ON_PLAYER_READY`, `IVitalComponent.CurrentStatsChanged` and
-`AbilityHolderBase.AbilityCooldownStarted` (section 8). What gameplay still lacks (inventory, quests, EXP, skill
+`AbilityHolder.AbilityCooldownStarted` (section 8). What gameplay still lacks (inventory, quests, EXP, skill
 tree) stays stubbed, marked `// TODO: nối logic thật` in source.
 
 ---
@@ -347,7 +347,7 @@ Exercise the UI by playing the real game from `MainGamePlay`.
 |---|---|
 | `ISaveProvider` | **Works** — slot metadata to `ui_saves.json`. Does not save any gameplay state (room, stats, items) and the selected slot is not passed into the dungeon |
 | `ILoginService` | One "Offline" server, always succeeds |
-| `IPlayerDataProvider` | **Wired (2026-10-05):** HP/Mana current (`IVitalComponent`) and max + level + all stats (`IStatService`), `StatsChanged` on every vitals change, 4-slot hotbar from `CharacterData.AbilityBindings`, real cooldowns, `PlayerDied` (fires once; `ON_PLAYER_DEATH` is emitted once since `49c58e35`, and `_deathReported` still guards it). Name/class come from the selected save. Not wired: EXP (gameplay has none), skill tree. `Respawn()` reloads the gameplay scene through Loading (BUG-087: no in-place rebirth) |
+| `IPlayerDataProvider` | **Wired (2026-10-05):** HP/Mana current (`IVitalComponent`) and max + level + all stats (`IStatService`), `StatsChanged` on every vitals change, 4-slot hotbar (`HotbarSlots`: slot + key label) from `CharacterData.AbilityBindings`, real cooldowns, `PlayerDied` (fires once; `ON_PLAYER_DEATH` is emitted once since `49c58e35`, and `_deathReported` still guards it). Name/class come from the selected save. Not wired: EXP (gameplay has none), skill tree. `Respawn()` reloads the gameplay scene through Loading (BUG-087: no in-place rebirth) |
 | `IInventoryProvider` | Empty 24-slot bag, 0 gold, shop refuses ("not connected") |
 | `IQuestProvider` | Empty list |
 
@@ -358,7 +358,7 @@ VitalStatsComponent.Reborn()  --EventManager ON_PLAYER_READY (ICharacter root)--
                                                          GetComponentInChildren from the root:
                                                          IVitalComponent, IStatService, AbilityHolder, CoreBase.Data
 VitalStatsBase.UpdateStatField() --IVitalComponent.CurrentStatsChanged--> StatsChanged -> HUDPanel, CharacterPanel
-AbilityInstance.StartCooldown()  --AbilityHolderBase.AbilityCooldownStarted(slot, s)--> UIEvents.UseSkill -> SkillHotbar
+AbilityInstance.StartCooldown()  --AbilityHolder.AbilityCooldownStarted(slot, s)--> UIEvents.UseSkill -> SkillHotbar
 PlayerDeathState.AnimationOnAction --EventManager ON_PLAYER_DEATH (once)--> PlayerDied (once) -> GameOverPanel
 ```
 

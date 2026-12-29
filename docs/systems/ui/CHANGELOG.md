@@ -2,6 +2,10 @@
 
 Newest first. Entries before 2026-10-05 reconstructed from `CLAUDE.md` history, `docs/CHANGELOG-DOCS.md` and `git log`.
 
+## 2026-12-29 — Ability slots are player-only
+- **Commit:** `b12f9f78`, `a3b405e0` (PR kay6198835/Game-RPG#86, merged into `origin/feature/boss-lich` as `0e751310`)
+- **From → To:** the hotbar drew one box per `AbilitySlot` value → it draws the four rows of `RealPlayerDataProvider.HotbarSlots` (slot + key label); cooldown event `AbilityHolderBase` → `AbilityHolder`. Same boxes and keys on screen.
+
 ## 2026-12-02 — daily-review A20261201-8: Stats panel has no C key
 - README `Gameplay/` row: "StatsPanel … key C" → opens only on bonfire interaction (`UIEvents.RequestStats()`), no C key (owner, 2026-12-02).
 
