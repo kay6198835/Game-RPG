@@ -35,7 +35,7 @@ the player-specific states, input and vitals on top of it.
 | `VitalStatsBase<T> : IVitalComponent` (current values, `Dictionary<StatType,float>`, `Reborn()`) | `VitalStatsComponent` (file `VitalComponent.cs`) | `EntityVitalStats` |
 | `NegativeReceiverBase<T> : INegativeReceiver<T>` (`InvicisibleHurtbox(bool)`, `[RequireComponent(BoxCollider2D)]`) — ⚠️ since `8005d27e` it no longer implements `INegativeReceiver`, so no hit lookup finds it (**BUG-135**) | `NegativeReciver` | `EntityNegativeReciver` |
 | `WeaponHolderBase<T> : IWeaponHolder` | `WeaponHolder` | `EntityWeaponHolder` |
-| `AbilityHolderBase<T> : IAbilityOwner` | `AbilityHolder` | `EntityAbilityHolder` |
+| `AbilityHolderBase<T> : IAbilityOwner` (a list of abilities; only the player uses `AbilitySlot`) | `AbilityHolder` | `EntityAbilityHolder` (boss: `BossAbilityHolder`) |
 | `MovementBase<T> : IMovement` (velocity, speed multipliers, locks, knockback) | `PlayerMovement` | `EntityMovement` |
 | `CharacterInputBase<T>` | `PlayerInputHandler` (file `PlayerInputHandle.cs`) | `EntityInput` |
 

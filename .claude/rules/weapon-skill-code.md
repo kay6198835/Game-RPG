@@ -49,9 +49,18 @@ paths:
   `AbilityEffectDefinition` + a list of `AbilityConditionDefinition` — not a subclass
 - Runtime state lives in `AbilityInstance` (cooldown, hold time); phases are the **`AbilityState`**
   enum: `Start → Cast → Do → Exit` (declared in `AbilityDefinition.cs`, not its own file)
-- Bound per `AbilitySlot` (Primary / Secondary / Utility / Ultimate) via `AbilityHolder.abilityBindings`,
-  which is **overwritten in `Start()`** from `Player.Data.AbilityBindings` — author the bindings on the
-  `PlayerData` SO, not on the component
+- `AbilityHolderBase` holds a plain list of abilities and knows no slot. Each subclass fills it in
+  `EquipAbilities()` from the character's data SO (never from the component) and chooses its own way:
+
+  | Holder | Authored on | Chosen by |
+  |---|---|---|
+  | `AbilityHolder` (player) | `PlayerData.AbilityBindings` | `AbilitySlot` (Primary / Secondary / Utility / Ultimate) |
+  | `EntityAbilityHolder` (enemy) | `EntityData.AbilityBindings` | list order, `Slot` ignored |
+  | `BossAbilityHolder` (boss) | `BossData.Summon` + `Skills` | the `AbilityDefinition` itself |
+
+- **`AbilitySlot` = a player key and a hotbar box.** Never add a value for an enemy or a boss; they take
+  any number of abilities. A new player slot also needs a key in `PlayerInputHandler` and a row in
+  `RealPlayerDataProvider.HotbarSlots`
 - `AbilityHolder : IAbilityOwner` drives it every frame from `PlayerSkillWeaponState` — do not
   call `ActivateInstant()` / `CastInstant()` / `DoInstant()` from a state class directly.
   ⚠️ **Renamed in `2a83469`** (2026-09-22): the three lost their `Try` prefix and their `bool`
@@ -151,7 +160,7 @@ paths:
   cost is a **channelled** cost that keeps draining. Put a one-off cost in `AbilityDefinition.Costs`
 - ✅ **Ability-scope costs ARE affordability-checked, as of `2a83469`** (BUG-076 b′ fixed). The gate
   is `AbilityDefinition.TryStart()` (`:50-64`), reached from `AbilityInstance.CanStart():94` and
-  through `AbilityHolder.TryDoAbility():107` — **before** any state change or payment. It reads each
+  through `AbilityHolderBase.TrySelect()` — **before** any state change or payment. It reads each
   cost’s own `statType` through `IVitalComponent`, so it is generic: a non-Mana cost such as Avatar
   of Light’s 50 HP is now validated. `TryPayCost()` and `ValidateConditions()` are deleted; payment
   is `PayCost(Definition.Costs)` inside `ActivateInstant():44`, reachable only after the gate passed.
@@ -176,13 +185,15 @@ paths:
 - `Weapon` works for any `IWeaponHolder` — never reference `Player`, `WeaponHolder` or
   `PlayerInputHandler` from a weapon. Use `user.Animator`, `user.OwnerTransform`, `holder.Aim`
 - **No weapon, no attack** on either side — there is no fallback attack path (`EntityAttack` was deleted,
-  ADR-0005 Amendment 3). Abilities never depend on the weapon; they come from `CharacterData.AbilityBindings`
+  ADR-0005 Amendment 3). Abilities never depend on the weapon; they come from the character's data SO
 - Any character gets a weapon at spawn by pointing `CharacterData.DefaultWeapon` (`PlayerData` / `EntityData`)
   at a `WeaponSO` whose prefab carries a `Weapon`; `WeaponHolderBase` equips it the same way for both sides.
   Enemy `AttackSO`s need animator overrides built on the **enemy** controller and a `LayerMask` hitting the
   player hurtbox; `AttackSO.attackRate` is the enemy's pause between attacks
 - An enemy gets Abilities v2 by adding `EntityAbilityHolder` to its prefab, authoring
   `EntityData.AbilityBindings`, and giving its controller an `Ability` bool. Cast range = attack range
+- A boss lists its abilities on `BossData` (`Summon`, `Skills` in rotation order, each once); its
+  `AbilityBindings` is not read and is hidden in the Inspector
 - Movement impacts (knockback, slow, stun) go through `IMovement` with a stable `source` object; always
   remove what you add (`RemoveSpeedMultiplier` / `Unlock`)
 

@@ -7,6 +7,11 @@ Built 2026-10-05 from `git log --follow` and the per-document trail in `docs/CHA
 Where neither source states a reason, the entry says so instead of guessing. From 2026-10-05 on,
 append entries by hand (template in `docs/systems/README.md`).
 
+## 2026-12-29 — Ability slots are player-only
+- **Commit:** `b12f9f78`, `a3b405e0` (PR kay6198835/Game-RPG#86, merged into `origin/feature/boss-lich` as `0e751310`)
+- **Changed:** component graph (`HOLDER` node), wiring note on the ability source, section 10 Owner row and section 10.1 entry node. Dated snapshots (sections 6-9) untouched.
+- **From → To:** dictionary keyed by `AbilitySlot` on every holder → a list on the base, slot map on the player's holder only.
+
 ## 2026-10-05 — Re-synced against code (doc-sync)
 - **Commit:** not yet committed (working tree on `origin/feature/synce-doc-and-code`, base HEAD `93ba6d8e`)
 - **Changed:** corrected every statement found stale against HEAD `93ba6d8e`. Each item reads *was stale → now says*:

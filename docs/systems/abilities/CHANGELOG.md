@@ -2,6 +2,18 @@
 
 Newest first. Entries before 2026-10-05 reconstructed from `CLAUDE.md` history, `docs/CHANGELOG-DOCS.md`, the bug files and `git log`.
 
+## 2026-12-29 — Ability slots are player-only
+- **Commit:** `b12f9f78`, `a3b405e0` (PR kay6198835/Game-RPG#86, merged into `origin/feature/boss-lich` as `0e751310`)
+- **Changed:** `AbilityHolderBase`, `AbilityHolder`, `EntityAbilityHolder`, `BossAbilityHolder`, `BossData` (+ `BossDataEditor`), `BossInput`, `BossAnalyz`, `AbilityInstance.ResetCooldown()`, `RealPlayerDataProvider.HotbarSlots`, both `LichBossData` assets; README Owners row and new "Who owns which abilities" part.
+- **From → To:**
+  - Abilities keyed by `AbilitySlot` for everyone (four per character) → a list on the base; only the player maps slots.
+  - `BossData.summonSlot` / `skillOrder` (slots) → `Summon` / `Skills` (`AbilityDefinition` references).
+  - Enemy order: slot order → list order.
+  - `AbilityCooldownStarted`: on the base → on the player's `AbilityHolder`.
+- **Why:** a boss phase was capped at four abilities by the player's key slots, and a new enum value would have added an empty box to the player's hotbar (owner decision 2026-12-29).
+- **Evidence:** STATIC — not run in Unity.
+- **Bugs:** none.
+
 ## 2026-12-02 — daily-review A20261201-21: StatusType 21-26 documented
 - README "Status" list gains item 5: `StatusType` 21-26 (Bleed, RapidFire, HuntersMark, Longshot, Blind, Deadeye) with config rows; stale `Knockback` 17 / `Stun` 19 enum comments noted. Also added to `design/balance/status-debuff-stat-combos.md` section 4 (no changelog there). Owner approval 2026-12-02.
 
