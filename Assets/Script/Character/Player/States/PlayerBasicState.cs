@@ -41,7 +41,6 @@ public class PlayerBasicState : PlayerState
             stateMachine.ChangeState(player.DashState);
             return;
         }
-        abilityHolder.Processing();
         regenResource.Regenning();
         if (inputHandler.IsEquip_Unequip)
         {

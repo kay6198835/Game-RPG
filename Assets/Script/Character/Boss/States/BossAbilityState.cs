@@ -21,12 +21,6 @@ public class BossAbilityState : BossUseWeaponState
         boss.Anim.SetBool(DoAbilityParameter, false);
     }
 
-    public override void LogicUpdate()
-    {
-        base.LogicUpdate();
-        abilityHolder.Processing();
-    }
-
     public override void AnimationOnAction()
     {
         base.AnimationOnAction();

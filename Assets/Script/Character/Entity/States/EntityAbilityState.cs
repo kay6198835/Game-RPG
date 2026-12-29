@@ -39,7 +39,6 @@ public class EntityAbilityState : EntityState
             stateMachine.ChangeState(entity.DeathState);
             return;
         }
-        abilityHolder.Processing();
 
         switch (abilityHolder.CurrentAbilityState)
         {
