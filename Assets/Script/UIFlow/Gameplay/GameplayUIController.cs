@@ -25,6 +25,7 @@ namespace UIFlow
         [SerializeField] private GameOverPanel gameOverPanel;
         [SerializeField] private ConfirnPanel confirnPanel;
         [SerializeField] private StatsPanel statsPanel;
+        [SerializeField] private ClassPreviewPanel classPreviewPanel;
         [SerializeField] private Button openStatsButton;
 
         private void OnEnable()
@@ -32,6 +33,8 @@ namespace UIFlow
             UIEvents.DialogueRequested += OnDialogueRequested;
             UIEvents.ShopRequested += OnShopRequested;
             UIEvents.StatRequested += OnStatsRequested;
+            // Chưa có panel trong scene thì không nghe, để bệ Champion áp class ngay thay vì bấm mà không có gì.
+            if (classPreviewPanel != null) UIEvents.ClassPreviewRequested += OnClassPreviewRequested;
             UIEvents.NotificationRequested += OnNotification;
             UIEvents.InteractiveNotificationRequested += OnInteractiveNotification;
             UIEvents.SkillUsed += OnSkillUsed;
@@ -45,6 +48,7 @@ namespace UIFlow
             UIEvents.DialogueRequested -= OnDialogueRequested;
             UIEvents.ShopRequested -= OnShopRequested;
             UIEvents.StatRequested -= OnStatsRequested;
+            UIEvents.ClassPreviewRequested -= OnClassPreviewRequested;
             UIEvents.NotificationRequested -= OnNotification;
             UIEvents.InteractiveNotificationRequested -= OnInteractiveNotification;
             UIEvents.SkillUsed -= OnSkillUsed;
@@ -113,6 +117,13 @@ namespace UIFlow
             uiManager.Open(shopPanel);
         }
         private void OnStatsRequested() => uiManager.Open(statsPanel);
+
+        private void OnClassPreviewRequested(ClassPreviewData preview, Action onChosen)
+        {
+            classPreviewPanel.SetPreview(preview, onChosen);
+            uiManager.Open(classPreviewPanel);
+        }
+
         private void OnInteractiveNotification(InteractData data) => hud.InteractiveNotifications.Switch(data);
         private void OnNotification(string message) => hud.Notifications.Show(message);
 

@@ -17,6 +17,7 @@ public static class GameConstants
         public static class Parameter
         {
             public static readonly string DIRECTION = "Direction";
+            public static readonly string PHASE = "PHS";
             public static readonly string IS_DASH = "IsDash";
         }
     }

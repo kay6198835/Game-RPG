@@ -45,6 +45,15 @@ public class StatPointSession
         PointsRemaining = PointsAtOpen;
     }
 
+    /// <summary>Picks up points gained mid-session (level-up) and keeps this session's spends revertible.</summary>
+    public void SyncPoints()
+    {
+        int spent = 0;
+        foreach (int gain in _sessionGains.Values) spent += gain;
+        PointsRemaining = _playerStatService.GetLevelUpStatsBonus();
+        PointsAtOpen = PointsRemaining + spent;
+    }
+
     public bool TryIncrease(StatType type)
     {
         if (!type.IsPrimary() || PointsRemaining <= 0) return false;

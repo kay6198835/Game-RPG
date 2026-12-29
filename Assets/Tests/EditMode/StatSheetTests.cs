@@ -121,7 +121,7 @@ public class StatSheetTests
         BaseStatsSO profile = NewProfile();
         var sheet = new StatSheet(profile);
 
-        Assert.IsTrue(sheet.LevelUp(10));
+        Assert.IsTrue(sheet.LevelUp());
 
         Assert.AreEqual(4, sheet.GetLevel());
         Assert.AreEqual(3, profile.Level, "the authored asset was written");
@@ -134,7 +134,7 @@ public class StatSheetTests
     {
         var sheet = new StatSheet(NewProfile());
 
-        Assert.IsFalse(sheet.LevelUp(3));
+        Assert.IsFalse(sheet.LevelUp());
         Assert.AreEqual(3, sheet.GetLevel());
     }
 

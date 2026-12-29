@@ -1781,7 +1781,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.05, y: 0.27}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -2165,6 +2165,7 @@ MonoBehaviour:
   collider: {fileID: 0}
   distanceToPlayer: 0
   entityInput: {fileID: 0}
+  isLockTargetConfig: 0
 --- !u!1 &4837926989771171320
 GameObject:
   m_ObjectHideFlags: 0

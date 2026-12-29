@@ -16,6 +16,8 @@ public class AbilityDefinition : ScriptableObject
     public string Id => id;
     public string DisplayName;
     public Sprite Icon;
+    [SerializeField, TextArea(2, 4)] private string description;
+    public string Description => description;
 
     [Header("Activation")]
     public AbilityActivationType ActivationType = AbilityActivationType.Active;

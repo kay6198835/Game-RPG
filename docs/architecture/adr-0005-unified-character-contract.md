@@ -9,7 +9,7 @@ Proposed — implemented on branch `demo-architeture-1` for review; not yet veri
 > deleted in `7f632021`. See the change log; an Amendment is an owner decision.
 
 ## Date
-2026-09-23 · **Amendment 1: 2026-09-24** · **Amendment 2: 2026-09-25** (see the end of this document)
+2026-09-23 · **Amendment 1: 2026-09-24** · **Amendment 2: 2026-09-25** · **Amendment 4: 2026-12-29** (see the end of this document)
 
 > **Amendment 1 summary.** `ICharacter` is an identity marker only and exposes **no component
 > interfaces**. Any system that needs an interface gets it with `TryGetComponent` / `GetComponent` /
@@ -237,8 +237,8 @@ the enemy controller and a `LayerMask` that hits the player hurtbox.
 
 **Enemy ability.** `EntityAbilityState` steps Start → Cast → Do → Exit from `LogicUpdate` (enemy
 animators carry no ability events), dispatches Cast once, holds for `MaxHoldTime`, then restores
-`EntityData.Aima`. `EntityBasicState` ticks cooldowns and casts the first ready ability (`AbilitySlot`
-order) when the target is locked and in attack range. Content requirement: an `Ability` bool on the enemy
+`EntityData.Aima`. `EntityBasicState` ticks cooldowns and casts the first ready ability (list order
+since Amendment 4; was `AbilitySlot` order) when the target is locked and in attack range. Content requirement: an `Ability` bool on the enemy
 controller; bindings on `EntityData.AbilityBindings`.
 
 **Out of scope, kept:** Abilities v1 (`EntityWeapon`, `ActivateSkill`) is untouched and no longer
@@ -269,7 +269,7 @@ stays on `EntityData`. `FormerlySerializedAs` maps both sides' previous names (`
 GUIDs are unchanged. `CoreBase.Data` exposes it to the component bases — it is the character's own data,
 reached through its own hub, so `ICharacter` stays identity-only. Defaults now live on the bases:
 `StatHandlerBase.ResolveProfile()` → `Data.Stats`, `AbilityHolderBase.ResolveBindings()` →
-`Data.AbilityBindings`.
+`Data.AbilityBindings` (replaced by `EquipAbilities()` in Amendment 4).
 
 **Holder-agnostic equip.** `WeaponHolderBase` equips `Data.DefaultWeapon` once at `Start` when the
 holder is empty and the prefab carries a `Weapon` — the same code for Player and Entity. `Player.asset` has
@@ -280,6 +280,29 @@ no default weapon, so the player still starts unarmed and picks weapons up.
 current `WeaponStats` field names; mask = player layer) and one stage `Knight_Attack1.asset` using
 `Knight_Controller.overrideController` (range 1, damage 10 — the values `EntityAttack` used). Enemy damage
 is now `PhysicalDamage + stage damage (+ crit)` from the enemy's own stats, not a flat 10.
+
+## Amendment 4 — 2026-12-29 (owner decision): ability slots are player-only
+
+**Problem.** `AbilityHolderBase` keyed every character's abilities by `AbilitySlot`, whose four values are the
+player's keys and hotbar boxes. A boss phase could therefore hold only four abilities, and adding enum values
+for the boss would have added empty boxes to the player's hotbar.
+
+**Decision.** The base holds a plain list of `AbilityInstance` and knows no slot. Each holder fills it in
+`EquipAbilities()` (replaces `ResolveBindings()`) and selects through the shared `TrySelect()`:
+
+| Holder | Source | Selection |
+|---|---|---|
+| `AbilityHolder` | `PlayerData.AbilityBindings` | `TryDoAbility(AbilitySlot)`; owns the slot map and `AbilityCooldownStarted` |
+| `EntityAbilityHolder` | `EntityData.AbilityBindings` | `TryDoAnyAbility()`, in list order; `Slot` is ignored |
+| `BossAbilityHolder` | `BossData.Summon` + `Skills` | `TryDoAbility(AbilityDefinition)` |
+
+**Rejected.** Extending the enum (`Extra1`, `Extra2`, …): still a fixed limit, names without meaning for a boss,
+and the HUD and QA checks would have to filter the values.
+
+**Consequences.** A boss phase takes any number of skills by adding assets to `Skills`; the same definition
+listed twice is equipped once and shares one cooldown. `CharacterData.AbilityBindings` stays on the shared base
+because the player and enemies use it; `BossDataEditor` hides it on a boss. The two lich assets were migrated.
+Code: `b12f9f78`, `a3b405e0`. STATIC evidence only — not run in Unity.
 
 ## Residuals (out of scope)
 

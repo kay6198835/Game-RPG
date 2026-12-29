@@ -137,9 +137,9 @@ statModifierGroup / duration"]
 
     subgraph CORE["Runtime — Player Core"]
         HOLDER["AbilityHolder
-CoreComponent of Core, IAbilityOwner
-Dictionary of AbilitySlot to AbilityInstance
-abilityBindings from Player.Data"]
+AbilityHolderBase of Core, IAbilityOwner
+list of AbilityInstance, slot map on top
+AbilityBindings from Player.Data"]
         SVC["AbilityServices : IAbilityServices
 Pool / Stats / ResourceReceiver / Vital
 NegativeReceiver — shared mutable, BUG-072"]
@@ -204,8 +204,10 @@ random Index 0-9 into Animator"]
   player is spawned by `PlayerManager` through `resolver.Instantiate`, which injects the whole
   hierarchy; enemy `EntityAbilityHolder`s are injected by `Pool.Spawn()`. *(Was:
   `RegisterComponentInHierarchy<AbilityHolder>()`, scene-placed player.)*
-- `abilityBindings` is read from `core.Player.Data.AbilityBindings` in `Start()` — the serialized list
-  on the component is overwritten, so editing it on the prefab has no effect.
+- The abilities are read from `Core.Data.AbilityBindings` in `EquipAbilities()`, called by `SetAbility()`;
+  the component has no list of its own. Enemies read the same list in order, a boss reads
+  `BossData.Summon` + `Skills` (2026-12-29, ADR-0005 Amendment 4). *(Was: a serialized list on the
+  component, overwritten in `Start()`.)*
 - Pooled spawn objects are injected by `Pool.Spawn()`, never registered in the container.
 
 ---
@@ -1228,7 +1230,7 @@ Supersedes the damage-path diagrams of §6.3, §8 and §9. Read from source; no 
 |------|-----------------|-----|
 | Hit target | `ctx.Services.NegativeReceiver` assigned by the spawned object | `ctx.Target` (`Collider2D`) assigned by the spawned object; the effect resolves `INegativeReceiver` from it (ADR-0005, 2026-09-25) |
 | `IAbilityServices` | Pool / Stats / ResourceReceiver / Vital / NegativeReceiver | **Pool only** |
-| Owner | Player `AbilityHolder` only | `AbilityHolderBase<T>` → `AbilityHolder` (player), `EntityAbilityHolder` (enemy) |
+| Owner | Player `AbilityHolder` only | `AbilityHolderBase<T>` → `AbilityHolder` (player), `EntityAbilityHolder` (enemy), `BossAbilityHolder` (boss, 2026-12-29) |
 | Projectile hit detection | `SpawnProjectileBase.OnTriggerEnter2D` on its own `Rigidbody2D` + `CircleCollider2D` | `ProjectileBody.OnTriggerEnter2D` (required component), filtered by `targetMask` / `blockMask`, calls `SpawnProjectileBase.OnHit()` (2026-09-28) |
 | Projectile lifetime | `SpawnMono` despawn coroutine | `ProjectileBody` owns it; `SpawnMono` gets lifetime `0` |
 | Input | `E` → Utility slot | `1` / `2` / `3` / `4` → Primary / Secondary / Utility / Ultimate |
@@ -1238,7 +1240,7 @@ Supersedes the damage-path diagrams of §6.3, §8 and §9. Read from source; no 
 
 ```mermaid
 flowchart TD
-    IN["Key 1-4 → AbilityHolderBase.TryDoAbility(slot)"] --> GATE["AbilityInstance.CanStart()<br/>→ AbilityDefinition.TryStart()"]
+    IN["Key 1-4 → AbilityHolder.TryDoAbility(slot)<br/>→ AbilityHolderBase.TrySelect(instance)"] --> GATE["AbilityInstance.CanStart()<br/>→ AbilityDefinition.TryStart()"]
     GATE --> APPLY["Do phase → effect.Apply(ctx)"]
     APPLY --> SPAWN["SpawnEffectBase.Apply()<br/>Services.Pool.Spawn(Prefab, SpawnPos(), Angle())<br/>SpawnMono.Launch(Lifetime, ctx, Execute)"]
 

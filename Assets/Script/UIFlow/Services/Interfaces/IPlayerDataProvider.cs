@@ -60,5 +60,15 @@ namespace UIFlow
         void RevertStats();
 
         void RespecStats();
+        int CurrentCoins { get; }
+
+        /// <summary>Giá lên cấp kế tiếp. 0 → đã đạt cấp tối đa.</summary>
+        int CostLevelUp { get; }
+
+        /// <summary>Còn cấp để lên và đủ vàng.</summary>
+        bool CanLevelUp { get; }
+
+        /// <summary>Trả vàng để lên một cấp; giữ nguyên điểm đang cộng dở trong phiên.</summary>
+        bool TryLevelUp();
     }
 }

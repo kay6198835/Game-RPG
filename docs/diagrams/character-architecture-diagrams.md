@@ -233,7 +233,10 @@ classDiagram
     class CharacterInputBase["CharacterInputBase~TCore~"] { <<abstract>> +AimDirection +AimPoint +OnTakeDamage() }
     class MovementBase["MovementBase~TCore~"] { <<abstract>> +SetVelocity() +ApplyKnockback() +AddSpeedMultiplier() +Lock() }
     class WeaponHolderBase["WeaponHolderBase~TCore~"] { <<abstract>> +Attack() +MakeDamage() +EndDamage() }
-    class AbilityHolderBase["AbilityHolderBase~TCore~"] { <<abstract>> +TryDoAbility() +TryDoAnyAbility() +HandleInput() #ResolveBindings() }
+    class AbilityHolderBase["AbilityHolderBase~TCore~"] { <<abstract>> +SetAbility() +HandleInput() #EquipAbilities() #TrySelect() }
+    class AbilityHolder { +TryDoAbility(AbilitySlot) }
+    class EntityAbilityHolder { +TryDoAnyAbility() }
+    class BossAbilityHolder { +TryDoAbility(AbilityDefinition) }
     class INegativeReceiver { <<interface>> }
     class ICharacterInput { <<interface>> }
     class IMovement { <<interface>> }
@@ -261,6 +264,7 @@ classDiagram
     WeaponHolderBase <|-- EntityWeaponHolder
     AbilityHolderBase <|-- AbilityHolder
     AbilityHolderBase <|-- EntityAbilityHolder
+    AbilityHolderBase <|-- BossAbilityHolder
     Weapon --> IWeaponHolder : equipped to
 ```
 
@@ -274,7 +278,7 @@ sequenceDiagram
     participant AI as AbilityInstance
     BS->>AH: Processing() (cooldowns)
     BS->>AH: target locked && in attack range → TryDoAnyAbility()
-    AH-->>BS: true (first ready slot, animator override applied)
+    AH-->>BS: true (first ready ability in list order, animator override applied)
     BS->>AS: ChangeState(AbilityState)
     AS->>AH: StartHold()
     loop LogicUpdate
@@ -305,13 +309,21 @@ classDiagram
     }
     CharacterData <|-- PlayerData
     CharacterData <|-- EntityData
+    class BossData {
+        +AbilityDefinition Summon
+        +IReadOnlyList~AbilityDefinition~ Skills
+        +BossData NextPhaseData
+    }
+    CharacterData <|-- BossData
     class CoreBase {
         <<abstract>>
         +CharacterData Data
     }
     CoreBase ..> CharacterData : Core → Player.Data / EntityCore → Entity.Data
     StatHandlerBase ..> CharacterData : Stats
-    AbilityHolderBase ..> CharacterData : AbilityBindings
+    AbilityHolder ..> CharacterData : AbilityBindings by slot
+    EntityAbilityHolder ..> CharacterData : AbilityBindings in list order
+    BossAbilityHolder ..> BossData : Summon and Skills
     WeaponHolderBase ..> CharacterData : DefaultWeapon (equipped once at Start)
 ```
 

@@ -6,11 +6,25 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer))]
 public class PedestalChampionController : InteractiveObjectsRoom
 {
-    [SerializeField] private PlayerData dataChampition;
+    [SerializeField] private ClassPreviewData preview;
+
+    protected override bool OpensDoorOnInteract => false;
 
     protected override void OnInteract()
     {
-        character.SetCharacterData(dataChampition);
+        if (preview == null || preview.ClassData == null)
+        {
+            Debug.LogError($"[{name}] ClassPreviewData or its Class Data is not assigned; class cannot be picked.", this);
+            return;
+        }
+        ICharacter picker = character;
+        if (!UIEvents.RequestClassPreview(preview, () => ApplyClass(picker))) ApplyClass(picker);
+    }
+
+    private void ApplyClass(ICharacter picker)
+    {
+        picker.SetCharacterData(preview.ClassData);
+        EventManager.Emit(EventID.ON_OPEN_DOOR);
     }
 
     protected override void SetInteractData()
