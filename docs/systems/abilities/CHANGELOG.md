@@ -2,6 +2,11 @@
 
 Newest first. Entries before 2026-10-05 reconstructed from `CLAUDE.md` history, `docs/CHANGELOG-DOCS.md`, the bug files and `git log`.
 
+## 2026-12-29 — Boss cooldowns tick in the boss states
+- **Changed:** new `BossBasicState` (base of `BossIdleState`, `BossMoveState`; takes `TryStartAction()` from `BossState`); `BossAbilityState` calls `Processing()`; `BossAbilityHolder.Update()` removed.
+- **Why:** owner decision 2026-12-29: `Processing()` is called by the basic state of every character, never by the component itself.
+- **Evidence:** STATIC — not run in Unity.
+
 ## 2026-12-29 — Ability slots are player-only
 - **Commit:** `b12f9f78`, `a3b405e0` (PR kay6198835/Game-RPG#86, merged into `origin/feature/boss-lich` as `0e751310`)
 - **Changed:** `AbilityHolderBase`, `AbilityHolder`, `EntityAbilityHolder`, `BossAbilityHolder`, `BossData` (+ `BossDataEditor`), `BossInput`, `BossAnalyz`, `AbilityInstance.ResetCooldown()`, `RealPlayerDataProvider.HotbarSlots`, both `LichBossData` assets; README Owners row and new "Who owns which abilities" part.

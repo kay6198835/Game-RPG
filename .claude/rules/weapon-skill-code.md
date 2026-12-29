@@ -58,6 +58,8 @@ paths:
   | `EntityAbilityHolder` (enemy) | `EntityData.AbilityBindings` | list order, `Slot` ignored |
   | `BossAbilityHolder` (boss) | `BossData.Summon` + `Skills` | the `AbilityDefinition` itself |
 
+- **`Processing()` (cooldowns, hold timer) is called by the basic state and the ability state of every
+  character** (`PlayerBasicState`, `EntityBasicState`, `BossBasicState`), never from the holder's `Update()`
 - **`AbilitySlot` = a player key and a hotbar box.** Never add a value for an enemy or a boss; they take
   any number of abilities. A new player slot also needs a key in `PlayerInputHandler` and a row in
   `RealPlayerDataProvider.HotbarSlots`

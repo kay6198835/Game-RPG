@@ -2,15 +2,10 @@ using System.Collections.Generic;
 
 /// <summary>
 /// Boss abilities: the summon and skills of the current phase's BossData, any number of them, found by their
-/// AbilityDefinition. Cooldowns tick here every frame, so boss states must not call Processing() themselves.
+/// AbilityDefinition. Like every holder it is ticked by the states (BossBasicState, BossAbilityState).
 /// </summary>
 public class BossAbilityHolder : AbilityHolderBase<BossCore>
 {
-    private void Update()
-    {
-        Processing();
-    }
-
     protected override void EquipAbilities()
     {
         if (Core.Data is not BossData data) return;

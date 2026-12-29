@@ -45,6 +45,8 @@ holder decides what goes in (`EquipAbilities()`) and how one is chosen:
 | Enemy | `EntityData.AbilityBindings` | first ready one in list order (`Slot` ignored) | none |
 | Boss | `BossData.Summon` + `Skills`, one `BossData` per phase | `BossAnalyz`: the summon, or the skill whose turn it is | none |
 
+- **Who ticks:** the character's basic state and ability state call `Processing()` (`PlayerBasicState`,
+  `EntityBasicState`, `BossBasicState`, …). A holder never ticks itself in `Update()`.
 - **Add a boss skill:** drag its `AbilityDefinition` into `Skills` (order = rotation, each one once). No code, no slot.
 - **Add a player slot:** a new `AbilitySlot` value at the end, a key in `PlayerInputHandler`, a row in
   `RealPlayerDataProvider.HotbarSlots`. The hotbar draws only the rows of `HotbarSlots`.
