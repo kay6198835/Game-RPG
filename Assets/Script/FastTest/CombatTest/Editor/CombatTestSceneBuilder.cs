@@ -90,10 +90,6 @@ public static class CombatTestSceneBuilder
         Wire(enemySpawner, "spawnPoint", enemySpawnPoint.transform);
         Wire(enemySpawner, "moveSpeedMultiplier", 0f);
 
-        GameObject debugger = new("AttackFlowDebugger");
-        debugger.AddComponent<AttackFlowDebugger>();
-        debugger.SetActive(false);
-
         Directory.CreateDirectory(System.IO.Path.GetDirectoryName(ScenePath));
         EditorSceneManager.SaveScene(scene, ScenePath);
         Debug.Log($"[CombatTest] Built {ScenePath}. Press Play, walk to a monument, press G to pick a class (or F1/F2/F3).");
