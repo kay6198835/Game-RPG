@@ -17,6 +17,23 @@ which code change caused it.
 
 ---
 
+## 2026-12-29 — QA stage removed from the daily pipeline
+
+**Cause.** Owner request: `6d375501` deleted `Assets/QA/`, `qa-automation/` (runner, cases, reports) and the QA
+documents, so the pipeline's QA stage had nothing to run. Stages are now S0–S2; fixes are verified by the owner's
+playtest sheet only.
+
+| Document | Change |
+|---|---|
+| `.claude/docs/daily-pipeline-protocol.md`, `.claude/skills/pm-daily/SKILL.md` | S3 removed, S4 folded into S2, no QA branch merge |
+| `.claude/rules/handoff-protocol.md` | QA role, H2 and H3 removed; Dev owns `Assets/Tests/` and `production/qa/playtests/` |
+| `.claude/rules/bug-inbox.md`, `.claude/docs/pm-routine-protocol.md` | RUNTIME evidence = filled playtest sheet |
+| `.claude/skills/daily-review/`, `dev-daily/`, `weekly-wrapup/` | QA inputs, `qa-known-issue` type and QA digest line removed |
+| `.claude/docs/templates/daily/` | `handoff-to-qa.md`, `qa-report.md` deleted; `gdpm-report`, `dev-report`, `personal-note` updated |
+| `production/daily/README.md`, `production/plans/pm-daily-migration.md` | File table updated; plan banner added |
+
+---
+
 ## 2026-11-28 — Doc-truth pass: room JSON TextAsset, StatModifier magnitude, abilities code table (HEAD `d7105421`)
 
 **Cause.** `7a41d7c4` (room JSON from `TextAsset`, Bug #15 / TD-022), `070bc0a5` (build clean-up: TMP examples,

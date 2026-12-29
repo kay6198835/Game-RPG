@@ -30,8 +30,8 @@ Confirmed by owner: yes — <time>
 ## 7. Open questions / unsure
 - <question>
 
-## 8. For QA
-- Please test: <behaviour, steps>
+## 8. To check in playtest
+- Please check: <behaviour, steps>
 - Known broken, do not report: <item>
 
 ## 9. Uncommitted / WIP
