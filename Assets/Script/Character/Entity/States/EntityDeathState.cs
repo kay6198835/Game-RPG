@@ -7,6 +7,7 @@ public class EntityDeathState : EntityState
     public override void Enter()
     {
         base.Enter();
+        
     }
 
     public override void LogicUpdate()

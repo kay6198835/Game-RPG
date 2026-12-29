@@ -29,6 +29,8 @@ public class SpawnSummonEffect : SpawnEffectBase
                 return context.TargetPoint;
             case SpawnPositionType.Caster:
                 return context.Caster.Transform.position;
+            case SpawnPositionType.CenterRoom:
+                return context.RoomCenter;
             default:
                 return Vector2.zero;
         }
@@ -69,6 +71,7 @@ public enum SpawnPositionType
     Origin, // player's position when cast
     Target, // mouse point when cast
     Caster, // abilityHolder's position when cast
+    CenterRoom, // centre of the current room
 }
 public enum SpawnRotationType
 {

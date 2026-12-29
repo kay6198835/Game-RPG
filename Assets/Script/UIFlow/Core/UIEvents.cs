@@ -19,6 +19,7 @@ namespace UIFlow
         public static event Action<ConfirnData> OpenConfirnPanel;
         public static event Action<IShopSource> ShopRequested;
         public static event Action StatRequested;
+        public static event Action<ClassPreviewData, Action> ClassPreviewRequested;
 
         /// <summary>Thông báo tự ẩn góc màn hình.</summary>
         public static event Action<string> NotificationRequested;
@@ -49,6 +50,17 @@ namespace UIFlow
 
         public static void RequestShop(IShopSource shop) => ShopRequested?.Invoke(shop);
 
+        /// <summary>
+        /// Mở màn xem trước class; onChosen chạy khi người chơi bấm Chọn.
+        /// Trả false khi không có GameplayUI nào nghe (bấm Play thẳng ở LoadRandomMap) → nơi gọi tự xử lý.
+        /// </summary>
+        public static bool RequestClassPreview(ClassPreviewData preview, Action onChosen)
+        {
+            if (ClassPreviewRequested == null) return false;
+            ClassPreviewRequested.Invoke(preview, onChosen);
+            return true;
+        }
+
         public static void RequestStats() => StatRequested?.Invoke();
         public static void Notify(string message) => NotificationRequested?.Invoke(message);
 
@@ -73,6 +85,7 @@ namespace UIFlow
             DialogueRequested = null;
             ShopRequested = null;
             StatRequested = null;
+            ClassPreviewRequested = null;
             NotificationRequested = null;
             DamageNumberRequested = null;
             SkillUsed = null;

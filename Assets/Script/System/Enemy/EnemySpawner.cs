@@ -32,14 +32,12 @@ public class EnemySpawner : MonoBehaviour
     }
     public void OnEnable()
     {
-        EventManager.Resgister(EventID.ON_SPAWN_EXTRA_ENEMY, SpawnExtraEnemy);
         EventManager.Resgister(EventID.ON_ENEMY_DEATH, ReleaseEnemy);
         EventManager.Resgister(EventID.ON_CHECK_WAVE, OnCheckWave);
         EventManager.Resgister(EventID.ON_PLAYER_DEATH, ResetWaves);
     }
     public void OnDisable()
     {
-        EventManager.UnResgister(EventID.ON_SPAWN_EXTRA_ENEMY, SpawnExtraEnemy);
         EventManager.UnResgister(EventID.ON_ENEMY_DEATH, ReleaseEnemy);
         EventManager.UnResgister(EventID.ON_CHECK_WAVE, OnCheckWave);
         EventManager.UnResgister(EventID.ON_PLAYER_DEATH, ResetWaves);
@@ -70,7 +68,7 @@ public class EnemySpawner : MonoBehaviour
     public void SpawnBoss(List<Vector2Int> positions)
     {
         ResetWaves();
-        EnemyModal boss = mapModel != null ? mapModel.EnemyModalBoss : null;
+        BossModal boss = mapModel != null ? mapModel.EnemyModalBoss : null;
         if (boss == null || boss.Prefab == null)
         {
             Debug.LogError($"[{nameof(EnemySpawner)}] SpawnBoss: MapModel has no EnemyModalBoss prefab — doors stay shut");
@@ -81,12 +79,14 @@ public class EnemySpawner : MonoBehaviour
             Debug.LogError($"[{nameof(EnemySpawner)}] SpawnBoss: boss room has no Tile_Spawn_Enemy marker — doors stay shut");
             return;
         }
-        SpawnRequest(new RequestSpawnEnemy
+        GameObject instance = objectPoolManager.Spawn(boss.Prefab, positions[Random.Range(0, positions.Count)], Quaternion.identity);
+        // Not ApplyData(): that one only knows Entity, and a boss may be a Boss with its own BossData.
+        if (instance != null && instance.TryGetComponent(out ICharacter character))
         {
-            prefab = boss.Prefab,
-            positionSpawn = positions[Random.Range(0, positions.Count)],
-            data = boss.Data
-        });
+            CharacterData data = boss.Data;
+            if (data == null && character.Core is CoreBase core) data = core.Data;
+            if (data != null) character.SetCharacterData(data);
+        }
         Debug.Log($"[{nameof(EnemySpawner)}] Spawned boss {boss.Prefab.name}.");
         EventManager.Emit(EventID.ON_DONE_SPAWN_ENEMY, 1);
     }
@@ -188,15 +188,6 @@ public class EnemySpawner : MonoBehaviour
     }
 
     // it for behavior spawn extra enemy like ability enemy, trap, skill boss. Use RequestSpawnEnemy
-    public void SpawnExtraEnemy(object obj = null)
-    {
-        if (obj is not RequestSpawnEnemy spawnEnemy || spawnEnemy.prefab == null)
-        {
-            Debug.LogWarning($"[{nameof(EnemySpawner)}] SpawnExtraEnemy: payload is not a RequestSpawnEnemy with a prefab");
-            return;
-        }
-        SpawnRequest(spawnEnemy);
-    }
 
     private GameObject SpawnRequest(RequestSpawnEnemy request)
     {

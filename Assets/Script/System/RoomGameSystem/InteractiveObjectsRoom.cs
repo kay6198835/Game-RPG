@@ -14,7 +14,7 @@ public abstract class InteractiveObjectsRoom : InteractiveObjects
         if (character != null)
         {
             OnInteract();
-            EventManager.Emit(EventID.ON_OPEN_DOOR);
+            if (OpensDoorOnInteract) EventManager.Emit(EventID.ON_OPEN_DOOR);
             return true;
         }
         return false;
@@ -24,6 +24,8 @@ public abstract class InteractiveObjectsRoom : InteractiveObjects
     protected virtual void Setup() { }
     protected virtual void Cleanup() { character = null; }
     protected abstract void OnInteract();
+    // False when the interaction is only a request (class preview) and the object opens the door itself later.
+    protected virtual bool OpensDoorOnInteract => true;
     protected abstract void SetInteractData();
 
     protected override void Awake()

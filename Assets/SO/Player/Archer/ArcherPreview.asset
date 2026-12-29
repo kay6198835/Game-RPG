@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65a17ea5c01646e49bb1a98631956796, type: 3}
+  m_Name: ArcherPreview
+  m_EditorClassIdentifier: 
+  classData: {fileID: 11400000, guid: c2978fcb97b5f694d854797219d3dcd8, type: 2}
+  previewSprite: {fileID: 1771612300115131540, guid: 5f8e382f30cab2641ae616de8091f11d, type: 3}
+  attackClip: {fileID: 7400000, guid: 6cdcbceaa4304337834bd3a90732a790, type: 2}
+  abilityClips:
+  - Ability: {fileID: 11400000, guid: 4b3af32351ca9a71fb67f4948fb35c98, type: 2}
+    Clip: {fileID: 7400000, guid: 04e80118de7840879f0a8202435edbf6, type: 2}
+  - Ability: {fileID: 11400000, guid: a87e250df35a6e4b6aa163bf987c7833, type: 2}
+    Clip: {fileID: 7400000, guid: f733aa1dc2fe45168e87c3807efd70eb, type: 2}
+  - Ability: {fileID: 11400000, guid: 423f4731c71eabbb9d0d1dc9f5aaf9df, type: 2}
+    Clip: {fileID: 7400000, guid: 90c2f5e10d674e189ce6669455468c5b, type: 2}
+  - Ability: {fileID: 11400000, guid: 656487587f7b4a07b05a0b6e8ec7f42f, type: 2}
+    Clip: {fileID: 7400000, guid: e85ac1d6e5ea4e36961c06c9b5f58e68, type: 2}

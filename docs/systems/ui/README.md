@@ -38,7 +38,7 @@ MainGamePlay: Splash → (Login, unless skipLogin) → MainMenu
 In game: HUD root; panels pushed on UIManager's stack; Esc = Back / Pause
 Player ready: VitalStatsComponent.ReloadComponent() → Emit(ON_PLAYER_READY, ICharacter) → RealPlayerDataProvider binds
   IVitalComponent.CurrentStatsChanged (HP/Mana), IStatService (max/level/stats), CharacterData.AbilityBindings (hotbar),
-  AbilityHolderBase.AbilityCooldownStarted (cooldowns)
+  AbilityHolder.AbilityCooldownStarted (cooldowns); boxes and keys = RealPlayerDataProvider.HotbarSlots
 Death: ON_PLAYER_DEATH → RealPlayerDataProvider.PlayerDied → GameOverPanel → Respawn() = reload gameplay scene
 ```
 

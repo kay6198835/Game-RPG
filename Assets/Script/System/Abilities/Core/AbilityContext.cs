@@ -9,6 +9,9 @@ public class AbilityContext
     public Vector3 Forward;
     public int DirectionIndex;
     public Vector3 TargetPoint;
+    public Vector3 RoomCenter;
+    /// <summary>Radius asked for by the effect that spawns the next object; 0 keeps the size of its prefab.</summary>
+    public float AreaRadius;
 
     public float HoldTime;
     public float HoldRatio;

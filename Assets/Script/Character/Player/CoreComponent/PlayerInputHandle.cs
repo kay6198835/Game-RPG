@@ -291,7 +291,7 @@ public class PlayerInputHandler : CharacterInputBase<Core>
     {
         if (context.started)
         {
-            if (Core.Player.stateMachine.CurrentState is PlayerSkillWeaponState) return;
+            if (Core.Player.stateMachine.CurrentState is not (PlayerIdleState or PlayerMoveState)) return;
             if (abilityHolder.TryDoAbility(slot))
             {
                 abilityHolder.StartHold();

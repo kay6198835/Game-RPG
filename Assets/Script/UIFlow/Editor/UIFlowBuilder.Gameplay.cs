@@ -60,6 +60,7 @@ namespace UIFlow.EditorTools
             GameOverPanel gameOver = BuildGameOver(canvas.transform);
             ConfirnPanel confirn = BuildConfirn(canvas.transform);
             StatsPanel stats = PlaceStatsPanel(canvas.transform);
+            ClassPreviewPanel classPreview = PlaceClassPreviewPanel(canvas.transform);
 
             // Nút mở bảng chỉ số trên HUD — đúng chỗ nút "Open Stats UI" của UI cũ (góc trên-phải; minimap nằm ngay dưới).
             Button statsButton = Btn(hud.transform, "StatsButton", "Chỉ số [C]", 26, AccentColor);
@@ -70,7 +71,7 @@ namespace UIFlow.EditorTools
             Wire(manager, ("rootPanel", hud), ("escapeFallbackPanel", pause), ("controlsTimeScale", true));
             Wire(controller, ("uiManager", manager), ("hud", hud), ("tabWindow", tabWindow), ("dialoguePanel", dialogue),
                  ("shopPanel", shop), ("gameOverPanel", gameOver), ("confirnPanel", confirn),
-                 ("statsPanel", stats), ("openStatsButton", statsButton));
+                 ("statsPanel", stats), ("openStatsButton", statsButton), ("classPreviewPanel", classPreview));
 
             GameObject numbers = new("DamageNumbers");
             numbers.SetActive(false);   // Hidden from the demo (2026-12-21).
@@ -457,7 +458,7 @@ namespace UIFlow.EditorTools
             Button accept = Btn(footer.transform, "AcceptButton", "Xác nhận", 28, AccentColor);
             Size(accept, 240, 76);
 
-            // ── Hàng trên footer: vàng hiện có, giá nâng cấp, nút Nâng cấp (chỉ dựng UI, chưa nối logic)
+            // ── Hàng trên footer: vàng hiện có, giá nâng cấp, nút Nâng cấp
             TextMeshProUGUI gold = Txt(window, "Gold", "Vàng hiện có: <color=#F5B333><b>0</b></color>", 30, TextAlignmentOptions.MidlineLeft);
             Place(gold.gameObject, BottomLeft, BottomLeft, new Vector2(48, 140), new Vector2(520, 76));
             TextMeshProUGUI upgradeCost = Txt(window, "UpgradeCost", "Giá nâng cấp: <color=#F5B333><b>0</b></color>", 30, TextAlignmentOptions.MidlineRight);
@@ -467,7 +468,8 @@ namespace UIFlow.EditorTools
 
             Wire(panel, ("pointsText", points), ("primaryContainer", primaryBody), ("derivedContainer", derivedBody),
                  ("primaryRowTemplate", primaryView), ("derivedRowTemplate", derivedView),
-                 ("acceptButton", accept), ("revertButton", revert), ("respecButton", respec), ("closeButton", close));
+                 ("acceptButton", accept), ("revertButton", revert), ("respecButton", respec), ("closeButton", close),
+                 ("currentCoin", gold), ("payLevelUp", upgradeCost), ("upgradeButton", upgrade));
 
             SetLayerRecursive(panel.gameObject);
             panel.transform.SetParent(null, false);

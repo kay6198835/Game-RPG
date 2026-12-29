@@ -220,6 +220,17 @@ public static class Utility
         return Random.Range(0f, 100f) < percentChance;
     }
 
+    /// <summary>
+    /// Unit direction from a hand or staff to the aimed point. Falls back to the character's own aim direction when
+    /// the point is on top of the muzzle or behind it, so a target at arm's length never turns the shot around.
+    /// </summary>
+    public static Vector2 AimFromMuzzle(Vector2 muzzle, Vector2 aimPoint, Vector2 aimDirection)
+    {
+        Vector2 toPoint = aimPoint - muzzle;
+        bool isUsable = toPoint.sqrMagnitude > 0.01f && Vector2.Dot(toPoint, aimDirection) > 0f;
+        return (isUsable ? toPoint : aimDirection).normalized;
+    }
+
     public static void RandomShuffle<T>(this IList<T> list)
     {
         int n = list.Count;

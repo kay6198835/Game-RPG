@@ -41,6 +41,8 @@ public class AbilityInstance
         }
     }
 
+    public void ResetCooldown() => CooldownRemaining = 0f;
+
     public void ActivateInstant()
     {
         PayCost(Definition.Costs);
@@ -124,6 +126,7 @@ public class AbilityInstance
             Forward = Owner.DirectorForward(),
             DirectionIndex = Owner.DirectorForwardIndex(),
             TargetPoint = Owner.TargetPosition(),
+            RoomCenter = Owner.RoomCenter(),
             HoldTime = CurrentHoldTime,
             HoldRatio = holdRatio,
             AbilityDefinition = Definition,

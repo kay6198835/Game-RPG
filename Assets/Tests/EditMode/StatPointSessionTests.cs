@@ -29,6 +29,11 @@ public class StatPointSessionTests
         public float GetStatValue(StatType statType) => Sheet.GetStatValue(statType);
         public void RemoveModifiersFromSource(object source) => Sheet.RemoveModifiersFromSource(source);
         public void AddModifiersFromSource(object source, IReadOnlyList<StatModifier> modifiers) => Sheet.AddModifiersFromSource(source, modifiers);
+
+        public int GetLevelUpRequiredExp()
+        {
+            return 0;
+        }
     }
 
     private static (FakePlayerStats stats, StatPointSession session) Open(int level)
@@ -134,6 +139,26 @@ public class StatPointSessionTests
         Assert.AreEqual(1f, stats.GetStat(StatType.VIT).LevelUpValue, 0.0001f);
         session.Revert();
         Assert.AreEqual(1f, stats.GetStat(StatType.VIT).LevelUpValue, 0.0001f, "Revert after Accept removed a committed point");
+    }
+
+    [Test]
+    public void SyncPoints_AfterLevelUp_AddsThePointAndKeepsTheSessionRevertible()
+    {
+        var (stats, session) = Open(level: 3);
+        session.TryIncrease(StatType.STR);
+
+        stats.Level++;
+        session.SyncPoints();
+
+        Assert.AreEqual(2, session.PointsRemaining);
+        Assert.AreEqual(3, session.PointsAtOpen);
+        Assert.AreEqual(1, session.SpentThisSession(StatType.STR));
+
+        session.Revert();
+
+        Assert.AreEqual(3, session.PointsRemaining);
+        Assert.AreEqual(3, stats.GetLevelUpStatsBonus());
+        Assert.AreEqual(0f, stats.GetStat(StatType.STR).LevelUpValue, 0.0001f);
     }
 
     [Test]

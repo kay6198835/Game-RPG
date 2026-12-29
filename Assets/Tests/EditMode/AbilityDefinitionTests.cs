@@ -19,6 +19,16 @@ public class AbilityDefinitionTests
         public Vector2 DirectorForward() => Vector2.right;
         public int DirectorForwardIndex() => 0;
         public Vector2 TargetPosition() => Vector2.zero;
+        public Vector2 RoomCenter() => Vector2.zero;
+    }
+
+    private sealed class SpawnPositionProbe : SpawnSummonEffect
+    {
+        public Vector2 PositionFor(SpawnPositionType type, AbilityContext context)
+        {
+            PositionType = type;
+            return SpawnPos(context);
+        }
     }
 
     [TearDown]
@@ -33,6 +43,17 @@ public class AbilityDefinitionTests
     }
 
     private static AbilityContext Context(float hp, float mana) => new AbilityContext { Caster = new FakeCaster { Hp = hp, Mana = mana } };
+
+    [Test]
+    public void SpawnPos_CenterRoom_UsesTheRoomCentreNotTheTarget()
+    {
+        SpawnPositionProbe effect = ScriptableObject.CreateInstance<SpawnPositionProbe>();
+        _created.Add(effect);
+        var context = new AbilityContext { Origin = Vector3.one, TargetPoint = Vector3.right, RoomCenter = new Vector3(30f, -60f) };
+
+        Assert.AreEqual(new Vector2(30f, -60f), effect.PositionFor(SpawnPositionType.CenterRoom, context));
+        Assert.AreEqual(Vector2.right, effect.PositionFor(SpawnPositionType.Target, context));
+    }
 
     [Test]
     public void TryStart_NoCostNoCondition_AlwaysStarts()

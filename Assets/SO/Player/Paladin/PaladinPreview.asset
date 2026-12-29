@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65a17ea5c01646e49bb1a98631956796, type: 3}
+  m_Name: PaladinPreview
+  m_EditorClassIdentifier: 
+  classData: {fileID: 11400000, guid: 4b9d05015cf30b749819557c909c6a2c, type: 2}
+  previewSprite: {fileID: -1796117672257881943, guid: e78d8f5e6ca922f43a7418ab3de2b350, type: 3}
+  attackClip: {fileID: 7400000, guid: 719289f14ffc416695188253fdfa56e6, type: 2}
+  abilityClips:
+  - Ability: {fileID: 11400000, guid: aed2ad9224a6b3d4db556a88faba6e38, type: 2}
+    Clip: {fileID: 7400000, guid: e02d1f061bb245a6b1d39755d763d303, type: 2}
+  - Ability: {fileID: 11400000, guid: 58f72a51482429c41b8065fa874b46d9, type: 2}
+    Clip: {fileID: 7400000, guid: dbb11910d321459fb58bba9a6e6be44e, type: 2}
+  - Ability: {fileID: 11400000, guid: a3c7ab07869879449b26abc4aac66f1b, type: 2}
+    Clip: {fileID: 7400000, guid: 75fde3c27d3140c5a46c1022edf2ef06, type: 2}
+  - Ability: {fileID: 11400000, guid: 863889af46fdcfe4c8f149be03c18097, type: 2}
+    Clip: {fileID: 7400000, guid: 6325d9e4902148a0aacaaaeb3e03b55b, type: 2}

@@ -31,6 +31,26 @@ playtest sheet only.
 | `.claude/skills/daily-review/`, `dev-daily/`, `weekly-wrapup/` | QA inputs, `qa-known-issue` type and QA digest line removed |
 | `.claude/docs/templates/daily/` | `handoff-to-qa.md`, `qa-report.md` deleted; `gdpm-report`, `dev-report`, `personal-note` updated |
 | `production/daily/README.md`, `production/plans/pm-daily-migration.md` | File table updated; plan banner added |
+| `.claude/rules/prototype-code.md`, `docs/tech-debt-register.md` (TD-014), `production/ui/status-effect-icons/engine-notes.md`, `.graphifyignore` | Pointers to the deleted `Assets/QA/` removed |
+| `production/qa/bug-inbox.md` | NOTE-20261229-1: CombatTest scope misses `RoomGridController` (kept from the deleted `dev-change-notes-2026-12-25.md`) |
+
+---
+
+## 2026-12-29 — Ability slots are player-only; boss abilities documented
+
+**Cause.** `b12f9f78`, `a3b405e0` (PR kay6198835/Game-RPG#86, merged into `origin/feature/boss-lich` as `0e751310`):
+`AbilityHolderBase` holds a list, `AbilitySlot` stays with the player, `BossData` references its abilities. Owner
+request 2026-12-29, applied directly instead of through `/daily-review`. Evidence: STATIC.
+
+| Document | Change |
+|---|---|
+| `design/gdd/abilities-v2-system.md` (+ changelog) | AB-D4 slots player-only, AB-N3 list order, new AB-N9 (boss) and AC-51, line references |
+| `docs/architecture/adr-0005-unified-character-contract.md` (+ changelog) | Amendment 4 |
+| `docs/systems/abilities/README.md`, `CHANGELOG.md` | "Who owns which abilities", how to add a boss skill or a player slot |
+| `docs/systems/{character,enemy,ui}/README.md`, `CHANGELOG.md` | Holder row, enemy order, hotbar source |
+| `docs/ui/ui-ux-flow.md` (+ changelog) | Cooldown event owner, `HotbarSlots` |
+| `docs/diagrams/ability-system-diagrams.md`, `character-architecture-diagrams.md` (+ changelogs) | Holder classes, `BossData` |
+| `.claude/rules/weapon-skill-code.md`, `scriptableobject-data.md` | Holder table, "never add a slot for an enemy or a boss", `BossData` |
 
 ---
 
