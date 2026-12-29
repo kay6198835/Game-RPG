@@ -43,8 +43,8 @@ is a wall or off the grid; too close or behind a wall → Idle. `EntityMovement.
 `CharacterData.Weapon` (inherited by `EntityData`), equipped by `EnemySpawner` → `Entity.SetCharacterData()`
 → `ApplyCharacterData()` on every spawn (`6094aa10`). No weapon, no attack. Enemy `AttackSO`s need animator
 overrides built on the enemy controller and a `LayerMask` that hits the player hurtbox.
-Optional: `EntityAbilityHolder` casts Abilities v2 from `EntityData.AbilityBindings` (cast range =
-attack range).
+Optional: `EntityAbilityHolder` casts Abilities v2 from `EntityData.AbilityBindings`, trying them in
+list order; the `Slot` field is ignored (cast range = attack range).
 
 **Damage received.** `EntityNegativeReciver` (via `NegativeReceiverBase`) → `DamageCalculate()`
 subtracts `StatType.Defense`, clamps at 0 → `EntityVitalStats.ReceiveReduction(HP)` →

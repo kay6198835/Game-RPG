@@ -41,6 +41,8 @@ public class AbilityInstance
         }
     }
 
+    public void ResetCooldown() => CooldownRemaining = 0f;
+
     public void ActivateInstant()
     {
         PayCost(Definition.Costs);
