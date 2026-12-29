@@ -831,7 +831,7 @@ namespace QA.Automation
 
         private AbilityInstance Instance(AbilitySlot slot)
         {
-            FieldInfo field = typeof(AbilityHolderBase<Core>).GetField("_equipped", BindingFlags.Instance | BindingFlags.NonPublic);
+            FieldInfo field = typeof(AbilityHolder).GetField("_equipped", BindingFlags.Instance | BindingFlags.NonPublic);
             var equipped = field?.GetValue(_rig.AbilityHolder) as Dictionary<AbilitySlot, AbilityInstance>;
             return equipped != null && equipped.TryGetValue(slot, out AbilityInstance instance) ? instance : null;
         }

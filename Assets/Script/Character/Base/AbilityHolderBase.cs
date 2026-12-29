@@ -1,22 +1,19 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 
 /// <summary>
-/// Shared Abilities v2 owner for Player and Entity: equips AbilityDefinitions per slot and drives the
-/// Start → Cast → Do → Exit instance. Bindings come from CharacterData (PlayerData / EntityData); aim comes from
-/// ICharacterInput and costs from IVitalComponent, so the same AbilityDefinition runs on either side.
+/// Shared Abilities v2 owner of Player, Entity and Boss: holds the equipped abilities, any number of them, and
+/// drives the Start → Cast → Do → Exit instance. Which abilities are equipped and how one is chosen (player: slot,
+/// boss: definition, enemy: list order) belongs to the subclass. Aim comes from ICharacterInput and costs from
+/// IVitalComponent, so the same AbilityDefinition runs on every side.
 /// </summary>
 public abstract class AbilityHolderBase<TCore> : CoreComponentBase<TCore>, IAbilityOwner where TCore : CoreBase
 {
-    protected static readonly AbilitySlot[] Slots = (AbilitySlot[])Enum.GetValues(typeof(AbilitySlot));
-
-    [SerializeField] protected List<AbilityBinding> abilityBindings = new();
     [field: SerializeField] public bool IsHolding { get; protected set; }
     [SerializeField] protected AbilityInstance currentAbility;
 
-    protected readonly Dictionary<AbilitySlot, AbilityInstance> _equipped = new();
+    protected readonly List<AbilityInstance> _abilities = new();
     protected IObjectPoolService objectPoolService;
     private RoomGridController roomGrid;
     protected IAbilityServices services;
@@ -29,9 +26,6 @@ public abstract class AbilityHolderBase<TCore> : CoreComponentBase<TCore>, IAbil
     public AbilityState CurrentAbilityState => currentAbility?.State ?? AbilityState.Start;
     public AbilityActivationType CurrentActivationType => currentAbility.Definition.ActivationType;
     public AbilityDefinition CurrentDefinition => currentAbility?.Definition;
-
-    /// <summary>An equipped ability started its cooldown: slot and full duration in seconds. Read by the HUD.</summary>
-    public event Action<AbilitySlot, float> AbilityCooldownStarted;
 
     // Lazy: a pooled enemy runs Awake before Pool.Spawn() injects it, so the pool is not known yet in Setup().
     protected IAbilityServices Services => services ??= new AbilityServices(objectPoolService);
@@ -68,8 +62,8 @@ public abstract class AbilityHolderBase<TCore> : CoreComponentBase<TCore>, IAbil
         this.roomGrid = roomGrid;
     }
 
-    /// <summary>Where this character's slot → ability bindings are authored: CharacterData, never the weapon.</summary>
-    protected virtual List<AbilityBinding> ResolveBindings() => Core.Data.AbilityBindings;
+    /// <summary>Adds every ability of the current CharacterData, never of the weapon. The old ones are already gone.</summary>
+    protected abstract void EquipAbilities();
 
     protected override void Start()
     {
@@ -82,20 +76,12 @@ public abstract class AbilityHolderBase<TCore> : CoreComponentBase<TCore>, IAbil
         IsHolding = false;
     }
 
-    /// <summary>Re-equips every slot from CharacterData.AbilityBindings, dropping the previous data's abilities first.</summary>
+    /// <summary>Re-equips every ability from CharacterData, dropping the previous data's abilities first.</summary>
     public void SetAbility()
     {
-        _equipped.Clear();
+        _abilities.Clear();
         currentAbility = null;
-        List<AbilityBinding> bindings = ResolveBindings();
-        if (bindings != null) abilityBindings = bindings;
-        for (int i = 0; i < abilityBindings.Count; i++)
-        {
-            var binding = abilityBindings[i];
-            if (binding.Ability == null) continue;
-
-            Equip(binding);
-        }
+        EquipAbilities();
     }
 
     /// <summary>Ticks cooldowns and hold timers. Call every frame from the character's states.</summary>
@@ -103,9 +89,9 @@ public abstract class AbilityHolderBase<TCore> : CoreComponentBase<TCore>, IAbil
     {
         float dt = Time.deltaTime;
 
-        foreach (var pair in _equipped)
+        for (int i = 0; i < _abilities.Count; i++)
         {
-            pair.Value.Tick(dt);
+            _abilities[i].Tick(dt);
         }
     }
 
@@ -141,52 +127,22 @@ public abstract class AbilityHolderBase<TCore> : CoreComponentBase<TCore>, IAbil
         return room != null ? room.transform.position : transform.position;
     }
 
-    public void Equip(AbilityBinding binding)
+    protected AbilityInstance AddAbility(AbilityDefinition definition)
     {
-        if (binding.Ability == null) return;
-
-        var instance = new AbilityInstance(binding.Ability, this, Services);
-        instance.CooldownStarted += duration => AbilityCooldownStarted?.Invoke(binding.Slot, duration);
-        _equipped[binding.Slot] = instance;
-    }
-
-    public void Unequip(AbilitySlot slot)
-    {
-        if (_equipped.ContainsKey(slot))
-        {
-            _equipped.Remove(slot);
-        }
-    }
-
-    public AbilityInstance GetAbility(AbilitySlot slot)
-    {
-        _equipped.TryGetValue(slot, out var instance);
-        currentAbility = instance;
-        if (currentAbility != null) ApplyAnimatorOverride(currentAbility.Definition);
+        var instance = new AbilityInstance(definition, this, Services);
+        _abilities.Add(instance);
         return instance;
     }
 
-    public bool TryDoAbility(AbilitySlot slot)
+    /// <summary>Makes the ability the current one; false when it is null or cannot start now.</summary>
+    protected bool TrySelect(AbilityInstance instance)
     {
-        if (!_equipped.TryGetValue(slot, out var instance))
-        {
-            return false;
-        }
+        if (instance == null) return false;
         currentAbility = instance;
         if (!currentAbility.CanStart()) return false;
         ApplyAnimatorOverride(currentAbility.Definition);
 
         return true;
-    }
-
-    /// <summary>Selects the first equipped ability, in AbilitySlot order, that can start now.</summary>
-    public bool TryDoAnyAbility()
-    {
-        for (int i = 0; i < Slots.Length; i++)
-        {
-            if (TryDoAbility(Slots[i])) return true;
-        }
-        return false;
     }
 
     public void HandleInput()
