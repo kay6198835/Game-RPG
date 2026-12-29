@@ -60,6 +60,7 @@ namespace UIFlow.EditorTools
             GameOverPanel gameOver = BuildGameOver(canvas.transform);
             ConfirnPanel confirn = BuildConfirn(canvas.transform);
             StatsPanel stats = PlaceStatsPanel(canvas.transform);
+            ClassPreviewPanel classPreview = PlaceClassPreviewPanel(canvas.transform);
 
             // Nút mở bảng chỉ số trên HUD — đúng chỗ nút "Open Stats UI" của UI cũ (góc trên-phải; minimap nằm ngay dưới).
             Button statsButton = Btn(hud.transform, "StatsButton", "Chỉ số [C]", 26, AccentColor);
@@ -70,7 +71,7 @@ namespace UIFlow.EditorTools
             Wire(manager, ("rootPanel", hud), ("escapeFallbackPanel", pause), ("controlsTimeScale", true));
             Wire(controller, ("uiManager", manager), ("hud", hud), ("tabWindow", tabWindow), ("dialoguePanel", dialogue),
                  ("shopPanel", shop), ("gameOverPanel", gameOver), ("confirnPanel", confirn),
-                 ("statsPanel", stats), ("openStatsButton", statsButton));
+                 ("statsPanel", stats), ("openStatsButton", statsButton), ("classPreviewPanel", classPreview));
 
             GameObject numbers = new("DamageNumbers");
             numbers.SetActive(false);   // Hidden from the demo (2026-12-21).
