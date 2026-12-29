@@ -21,9 +21,9 @@ MonoBehaviour:
   - <Type>k__BackingField: 2
     baseValue: 6
   - <Type>k__BackingField: 3
-    baseValue: 14
+    baseValue: 12
   - <Type>k__BackingField: 4
-    baseValue: 8
+    baseValue: 10
   derivedStats:
   - targetStat: 100
     baseConstant: 100
@@ -62,23 +62,23 @@ MonoBehaviour:
     perLevel: 0.6
     contributions:
     - sourceStat: 0
-      coefficient: 0.5
+      coefficient: 1
     - sourceStat: 3
-      coefficient: 1.5
+      coefficient: 1
   - targetStat: 105
-    baseConstant: 0.8
+    baseConstant: 0.88
     perLevel: 0
     contributions:
     - sourceStat: 1
       coefficient: 0.015
   - targetStat: 106
-    baseConstant: 5
+    baseConstant: 0
     perLevel: 0
     contributions:
     - sourceStat: 1
       coefficient: 0.05
     - sourceStat: 4
-      coefficient: 0.35
+      coefficient: 0.8
   - targetStat: 107
     baseConstant: 150
     perLevel: 0
@@ -86,11 +86,11 @@ MonoBehaviour:
     - sourceStat: 4
       coefficient: 0.8
   - targetStat: 108
-    baseConstant: 3
+    baseConstant: 2.8
     perLevel: 0
     contributions:
-    - sourceStat: 1
-      coefficient: 0.02
+    - sourceStat: 4
+      coefficient: 0.04
   - targetStat: 109
     baseConstant: 1
     perLevel: 0.1
@@ -101,6 +101,8 @@ MonoBehaviour:
     baseConstant: 1
     perLevel: 0.08
     contributions:
+    - sourceStat: 1
+      coefficient: 0.04
     - sourceStat: 2
       coefficient: 0.08
   - targetStat: 111
@@ -111,11 +113,3 @@ MonoBehaviour:
       coefficient: 0.25
     - sourceStat: 4
       coefficient: 0.1
-  - targetStat: 112
-    baseConstant: 1.5
-    perLevel: 0
-    contributions: []
-  - targetStat: 113
-    baseConstant: 0
-    perLevel: 0
-    contributions: []

@@ -21,7 +21,10 @@ public class EntityDataEditor : Editor
         EditorGUILayout.LabelField("Preview (from Stats, read only)", EditorStyles.boldLabel);
         using (new EditorGUI.DisabledScope(true))
         {
-            EditorGUILayout.FloatField("Range View", data.RangeView(sheet.GetStatValue(StatType.MaxRangeAttack)));
+            float maxRange = data.MaxRange(sheet.GetStatValue(StatType.DEX));
+            EditorGUILayout.FloatField("Max Range", maxRange);
+            EditorGUILayout.FloatField("Min Range", data.MinRange(sheet.GetStatValue(StatType.DEX)));
+            EditorGUILayout.FloatField("Range View", data.RangeView(maxRange));
             EditorGUILayout.FloatField("Angle View", data.AngleView(sheet.GetStatValue(StatType.INT)));
             EditorGUILayout.FloatField("Idle Duration", data.IdleDurationTime(sheet.GetStatValue(StatType.STR)));
             EditorGUILayout.FloatField("Move Duration", data.MoveDurationTime(sheet.GetStatValue(StatType.STR)));

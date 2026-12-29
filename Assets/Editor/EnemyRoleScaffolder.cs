@@ -12,8 +12,8 @@ using UnityEngine;
 /// Weapons and EntityData are copied from the TrashMelee (melee) / RangedCaster (ranged) templates, then tuned
 /// from the <see cref="Role"/> row. Skips any role whose controller already exists, so it never overwrites
 /// authored work: the Roles table is the record of every role's tuning, and re-running only builds new rows.
-/// The role's stat profile (Assets/SO/Stat/Enemy/...) must be authored first, with MaxRangeAttack /
-/// MinRangeAttack formulas.
+/// The role's stat profile (Assets/SO/Stat/Enemy/...) must be authored first: the EntityData
+/// multipliers are the Roles table values divided by the DEX / INT / STR of that profile.
 /// </summary>
 public static class EnemyRoleScaffolder
 {
@@ -49,50 +49,55 @@ public static class EnemyRoleScaffolder
         "AnimationOffAction", "AnimationFinishTrigger", "AnimationEnd",
     };
 
-    /// <summary>One enemy role: spawn weight / rarity, sight, weapon stage and (ranged) projectile tuning.</summary>
+    /// <summary>One enemy role: spawn weight / rarity, AI ranges and times, weapon stage and (ranged) projectile tuning.</summary>
     struct Role
     {
         public string Name, Stats;
         public bool Ranged, Boss;
         public int Weight;
         public RarityTierEnemy Rarity;
-        public float Sight, Idle;                       // EntityData.rangeCheckFieldOfView / idleDurationTime
+        // AI values as the enemy uses them: distances in world units, Angle in degrees, times in seconds.
+        public float MinRange, MaxRange, Sight, Angle, Idle, Move;
         public int Damage;                              // AttackSO.attackDamage
         public float Range, Rate;                       // AttackSO.attackRange / attackRate
         public int Shots;                               // ranged only: projectile count
         public float Spread, Speed, Lifetime;           // ranged only
 
-        public static Role Melee(string name, string stats, int weight, RarityTierEnemy rarity, float sight, float idle,
+        public static Role Melee(string name, string stats, int weight, RarityTierEnemy rarity,
+            float minRange, float maxRange, float sight, float angle, float idle, float move,
             int damage, float range, float rate, bool boss = false) => new Role
         {
-            Name = name, Stats = stats, Weight = weight, Rarity = rarity, Sight = sight, Idle = idle,
+            Name = name, Stats = stats, Weight = weight, Rarity = rarity,
+            MinRange = minRange, MaxRange = maxRange, Sight = sight, Angle = angle, Idle = idle, Move = move,
             Damage = damage, Range = range, Rate = rate, Boss = boss,
         };
 
-        public static Role RangedRole(string name, string stats, int weight, RarityTierEnemy rarity, float sight, float idle,
+        public static Role RangedRole(string name, string stats, int weight, RarityTierEnemy rarity,
+            float minRange, float maxRange, float sight, float angle, float idle, float move,
             int damage, float range, float rate, int shots, float spread, float speed, float lifetime) => new Role
         {
-            Name = name, Stats = stats, Ranged = true, Weight = weight, Rarity = rarity, Sight = sight, Idle = idle,
+            Name = name, Stats = stats, Ranged = true, Weight = weight, Rarity = rarity,
+            MinRange = minRange, MaxRange = maxRange, Sight = sight, Angle = angle, Idle = idle, Move = move,
             Damage = damage, Range = range, Rate = rate, Shots = shots, Spread = spread, Speed = speed, Lifetime = lifetime,
         };
     }
 
-    // Values match the assets as tuned on 2026-11-04 (docs/systems/enemy/README.md). Sight must stay >= the
-    // role's MaxRangeAttack stat. Existing rows are skipped on a re-run; edit the assets, then this table.
+    // Values match the assets as tuned on 2026-11-04 (docs/systems/enemy/README.md). Sight must stay >= max.
+    // Existing rows are skipped on a re-run; edit the assets, then this table.
     static readonly Role[] Roles =
     {
-        //            name            stats                                         wt  rarity                    sight idle  dmg range rate
-        Role.Melee("TrashMelee",  "Assets/SO/Stat/Enemy/TrashMeleeStats.asset",    5, RarityTierEnemy.Common,    5f,   1f,   10, 1f,   1f),
-        Role.Melee("FastSwarm",   "Assets/SO/Stat/Enemy/FastSwarmStats.asset",     3, RarityTierEnemy.Common,    6.5f, 1f,   10, 1f,   1f),
-        Role.Melee("Tank",        "Assets/SO/Stat/Enemy/TankStats.asset",          8, RarityTierEnemy.Rare,      4f,   1f,   10, 1f,   1f),
-        Role.Melee("Assasin",     "Assets/SO/Stat/Enemy/AssasinStats.asset",       6, RarityTierEnemy.Rare,      7f,   1f,   10, 1f,   1f),
-        Role.Melee("Brute",       "Assets/SO/Stat/Enemy/BruteStats.asset",         7, RarityTierEnemy.Rare,      4.5f, 1.5f, 20, 1.3f, 2.2f),
-        Role.Melee("Elite",       "Assets/SO/Stat/Enemy/EliteStats.asset",        15, RarityTierEnemy.Epic,      7f,   0.6f, 15, 1.5f, 1.1f),
-        Role.Melee("Boss",        "Assets/SO/Stat/Enemy/Boss/BossStats.asset",    50, RarityTierEnemy.Legendary, 10f,  1f,   10, 1f,   1f, boss: true),
-        //                                                                                                                                   shots spread speed life
-        Role.RangedRole("RangedCaster", "Assets/SO/Stat/Enemy/RangedCasterStats.asset", 5, RarityTierEnemy.Common, 8f,  1f,   35, 10f, 1f,   1, 0f,  2f,   4f),
-        Role.RangedRole("Sniper",       "Assets/SO/Stat/Enemy/SniperStats.asset",       6, RarityTierEnemy.Rare,   11f, 1.2f, 48, 10f, 2.5f, 1, 0f,  6f,   3f),
-        Role.RangedRole("Scatter",      "Assets/SO/Stat/Enemy/ScatterStats.asset",      5, RarityTierEnemy.Common, 6.5f, 1f,  27, 6f,  1.8f, 3, 45f, 2.5f, 2.5f),
+        // columns: name, stats, weight, rarity, min range, max range, sight, view angle, idle, move, damage, stage range, stage rate
+        Role.Melee("TrashMelee",  "Assets/SO/Stat/Enemy/TrashMeleeStats.asset",    5, RarityTierEnemy.Common,    0.4f,  1.5f,   5f,  90f,   1f, 5f,  10, 1f,   1f),
+        Role.Melee("FastSwarm",   "Assets/SO/Stat/Enemy/FastSwarmStats.asset",     3, RarityTierEnemy.Common,    0.2f,  1.2f, 6.5f, 140f,   1f, 5f,  10, 1f,   1f),
+        Role.Melee("Tank",        "Assets/SO/Stat/Enemy/TankStats.asset",          8, RarityTierEnemy.Rare,      0.3f,  1.4f,   4f,  70f,   1f, 5f,  10, 1f,   1f),
+        Role.Melee("Assasin",     "Assets/SO/Stat/Enemy/AssasinStats.asset",       6, RarityTierEnemy.Rare,        0f,  1.3f,   7f, 120f,   1f, 5f,  10, 1f,   1f),
+        Role.Melee("Brute",       "Assets/SO/Stat/Enemy/BruteStats.asset",         7, RarityTierEnemy.Rare,      0.6f,    2f, 4.5f,  80f, 1.5f, 5f,  20, 1.3f, 2.2f),
+        Role.Melee("Elite",       "Assets/SO/Stat/Enemy/EliteStats.asset",        15, RarityTierEnemy.Epic,      0.5f,  2.3f,   7f, 110f, 0.6f, 5f,  15, 1.5f, 1.1f),
+        Role.Melee("Boss",        "Assets/SO/Stat/Enemy/Boss/BossStats.asset",    50, RarityTierEnemy.Legendary, 0.5f,  1.6f,  10f, 180f,   1f, 5f,  10, 1f,   1f, boss: true),
+        // ranged adds: shots, spread, projectile speed, projectile lifetime
+        Role.RangedRole("RangedCaster", "Assets/SO/Stat/Enemy/RangedCasterStats.asset", 5, RarityTierEnemy.Common,   3f,  6.1f,   8f, 100f,   1f, 5f,  35, 10f, 1f,   1, 0f,  2f,   4f),
+        Role.RangedRole("Sniper",       "Assets/SO/Stat/Enemy/SniperStats.asset",       6, RarityTierEnemy.Rare,   4.5f, 8.04f,  11f,  60f, 1.2f, 5f,  48, 10f, 2.5f, 1, 0f,  6f,   3f),
+        Role.RangedRole("Scatter",      "Assets/SO/Stat/Enemy/ScatterStats.asset",      5, RarityTierEnemy.Common,   2f, 4.52f, 6.5f, 120f,   1f, 5f,  27, 6f,  1.8f, 3, 45f, 2.5f, 2.5f),
     };
 
     [MenuItem("Tools/Enemy/Scaffold Role Assets")]
@@ -124,27 +129,11 @@ public static class EnemyRoleScaffolder
             Debug.LogError($"{Tag} {role.Name}: stat profile '{role.Stats}' not found — author it first. Skipped.");
             return null;
         }
-        WarnMissingRangeFormulas(role, stats);
 
         AnimatorController controller = BuildController(role, controllerPath, out List<AnimationClip> attackClips);
         AnimatorOverrideController attackOverride = BuildAttackOverride(role, controller, attackClips);
         GameObject weapon = role.Ranged ? BuildRangeWeapon(role, attackOverride) : BuildMeleeWeapon(role, attackOverride);
         return weapon != null ? BuildEntityData(role, stats, controller, weapon) : null;
-    }
-
-    static void WarnMissingRangeFormulas(Role role, BaseStatsSO stats)
-    {
-        SerializedProperty formulas = new SerializedObject(stats).FindProperty("derivedStats");
-        bool hasMax = false, hasMin = false;
-        for (int i = 0; formulas != null && i < formulas.arraySize; i++)
-        {
-            int target = formulas.GetArrayElementAtIndex(i).FindPropertyRelative("targetStat").intValue;
-            hasMax |= target == (int)StatType.MaxRangeAttack;
-            hasMin |= target == (int)StatType.MinRangeAttack;
-        }
-        if (!hasMax || !hasMin)
-            Debug.LogWarning($"{Tag} {role.Name}: '{stats.name}' has no MaxRangeAttack/MinRangeAttack formula — the role " +
-                             "will read 0 and never attack. Add both (see docs/systems/enemy/README.md).");
     }
 
     static AnimatorController BuildController(Role role, string controllerPath, out List<AnimationClip> attackClips)
@@ -479,8 +468,15 @@ public static class EnemyRoleScaffolder
         so.FindProperty("animationController").objectReferenceValue = controller;
         so.FindProperty("<Weapon>k__BackingField").objectReferenceValue = weapon.GetComponent<Weapon>();
         so.FindProperty("abilityBindings").ClearArray();
-        so.FindProperty("rangeCheckFieldOfView").floatValue = role.Sight;
-        so.FindProperty("idleDurationTime").floatValue = role.Idle;
+        var sheet = new StatSheet(stats);
+        float dex = sheet.GetStatValue(StatType.DEX);
+        float str = sheet.GetStatValue(StatType.STR);
+        SetMultiplier(so, "maxRangeMultiplier", role, role.MaxRange, dex);
+        SetMultiplier(so, "minRangeMultiplier", role, role.MinRange, dex);
+        SetMultiplier(so, "rangeViewMultiplier", role, role.Sight, role.MaxRange);
+        SetMultiplier(so, "angleMultiplier", role, role.Angle, sheet.GetStatValue(StatType.INT));
+        SetMultiplier(so, "idleMultiplier", role, role.Idle, str);
+        SetMultiplier(so, "moveMultiplier", role, role.Move, str);
         so.ApplyModifiedPropertiesWithoutUndo();
 
         string folder = $"{DataRoot}/{role.Name}";
@@ -488,6 +484,14 @@ public static class EnemyRoleScaffolder
         AssetDatabase.CreateAsset(data, $"{folder}/{role.Name}EntityData.asset");
         Debug.Log($"{Tag} {role.Name}: created.");
         return data;
+    }
+
+    /// <summary>Writes the EntityData multiplier that turns <paramref name="source"/> into <paramref name="value"/>.</summary>
+    static void SetMultiplier(SerializedObject so, string property, Role role, float value, float source)
+    {
+        if (source <= 0f)
+            Debug.LogWarning($"{Tag} {role.Name}: {property} set to 0, the value it multiplies is {source}. Check '{role.Stats}'.");
+        so.FindProperty(property).floatValue = source > 0f ? value / source : 0f;
     }
 
     /// <summary>
