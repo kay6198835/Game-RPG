@@ -253,8 +253,8 @@ layer or mask change). GameplayUI.unity gains `StatusIconStrip` under StatusTopL
   Setup does not run in EditMode, so `statHandler`/`input` are null; `ApplyStatus` uses `statHandler?.` and
   `IsDead` is false). Covers: Added fires once with correct DTO; same key reapply -> Refreshed, still one entry,
   same Id; `ClearAllStatuses` -> exactly one Cleared and no Removed; no event when empty; `CopyStatuses` order.
-  `Removed` by expiry needs `Time.time` to advance -> not EditMode-testable; cover in a Play Mode / QA case
-  (QA owns `Assets/QA/`, hand off via H2). Needs a `StatModifierGroup` constructible in tests (verify at code time;
+  `Removed` by expiry needs `Time.time` to advance -> not EditMode-testable; check it by hand in
+  Play Mode. Needs a `StatModifierGroup` constructible in tests (verify at code time;
   `StatSheetTests` already builds modifiers).
 
 ## 10. Gotchas checklist

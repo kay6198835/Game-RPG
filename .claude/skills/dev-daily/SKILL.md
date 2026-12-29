@@ -1,6 +1,6 @@
 ---
 name: dev-daily
-description: "Owner's end-of-day hand-off (Dev → GD/PM). Collects the day's commits and uncommitted changes, drafts a daily summary, interviews the owner in rounds until nothing is missing (work items, bugs, pending, accepted risks, flow/rule/doc/design changes, decisions, QA asks, WIP, tomorrow), then overwrites production/daily/personal-note.md and pushes it for the 02:00 /pm-daily run."
+description: "Owner's end-of-day hand-off (Dev → GD/PM). Collects the day's commits and uncommitted changes, drafts a daily summary, interviews the owner in rounds until nothing is missing (work items, bugs, pending, accepted risks, flow/rule/doc/design changes, decisions, playtest asks, WIP, tomorrow), then overwrites production/daily/personal-note.md and pushes it for the 02:00 /pm-daily run."
 argument-hint: "[work date YYYY-MM-DD, blank = today]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash, Write, Edit, AskUserQuestion
@@ -20,7 +20,7 @@ Work date = argument, else today. Run in the owner folder (current working direc
    (until 04:00 so after-midnight commits belong to the evening they continue).
 2. `git status --porcelain` — uncommitted and untracked files.
 3. Group every changed path by system (folder under `Assets/Script/`, `Assets/SO/`, `design/gdd/`,
-   `.claude/rules/`, `docs/`, `qa-automation/`, other). Map systems to GDDs via `design/gdd/systems-index.md`
+   `.claude/rules/`, `docs/`, other). Map systems to GDDs via `design/gdd/systems-index.md`
    and note which are `Approved` / `Designed`.
 4. Extract bug IDs and note IDs from commit messages and diffs. Read the current sprint daily plan
    (`production/sprints/sprint-*-daily-plan.md`, newest) and mark which tasks the commits touch.
@@ -37,7 +37,7 @@ not already answer:
 | 2 | Bugs | Which bugs/notes were fixed, fully or partly, tested in Play Mode or not, confidence |
 | 3 | Pending · risk accepted · decisions | What waits on what; risks accepted and until when; decisions taken today |
 | 4 | Flow / rule / doc / design changes | Whether each change to an `Approved`/`Designed` system, a GDD, a rule or a doc is intended |
-| 5 | For QA | What QA should test; what is known broken and must not be reported |
+| 5 | To check in playtest | What the Saturday playtest should check; what is known broken and must not be reported |
 | 6 | Tomorrow | Plan and blockers |
 
 **Consistency checks — ask whenever one fails:**

@@ -1,7 +1,7 @@
 # GD/PM Daily Report — YYYY-MM-DD
 
-From: GD/PM · To: Owner · Work date: YYYY-MM-DD · Sprint: sprint-NN · Stage: DRAFT (S2) | FINAL (S4)
-Inputs: 01-dev-report.md (<confirmed / NOT CONFIRMED BY DEV>), 04-qa-report.md (<status>)
+From: GD/PM · To: Owner · Work date: YYYY-MM-DD · Sprint: sprint-NN
+Inputs: 01-dev-report.md (<confirmed / NOT CONFIRMED BY DEV>)
 
 ## 1. Executive summary
 - Verdict: ON-TRACK | CONCERNS | SLIPPED | BLOCKED — <reason> · evidence: <tier>
@@ -9,11 +9,11 @@ Inputs: 01-dev-report.md (<confirmed / NOT CONFIRMED BY DEV>), 04-qa-report.md (
 - Overdue: <approval items > 7 days, decisions > 14 days>
 
 ## 2. Bugs fixed today
-| Bug | Change | QA verification | Proposed status | Approval item |
+| Bug | Change | Playtest verification | Proposed status | Approval item |
 |---|---|---|---|---|
 
 ## 3. Affected systems — what else to check
-| Changed system | Wired systems (GDD Dependencies / impact-map) | Risk | Check |
+| Changed system | Wired systems (GDD Dependencies) | Risk | Check |
 |---|---|---|---|
 
 ## 4. Unclear issues — double check with owner
@@ -38,7 +38,7 @@ Inputs: 01-dev-report.md (<confirmed / NOT CONFIRMED BY DEV>), 04-qa-report.md (
 - Tasks moved: <task → status>
 
 ## 9. Bug trend
-- Open: <n> (S1 <n>) · new notes today: <n> · fixed claimed: <n> · confirmed by QA: <n>
+- Open: <n> (S1 <n>) · new notes today: <n> · fixed claimed: <n> · confirmed by playtest: <n>
 
 ## 10. Doc debt
 | Doc | Out of date because | Approval item |
@@ -51,9 +51,9 @@ Inputs: 01-dev-report.md (<confirmed / NOT CONFIRMED BY DEV>), 04-qa-report.md (
 ## 12. Milestone / demo readiness
 - `production/demo-checklist.md`: <x> / <y> ready · moved today: <items>
 
-## 13. QA results (filled in S4)
-- Run: <PASS / FAIL / KNOWN / SKIP> · new FAIL: <n> · fixes verified: <n> / <n>
-- QA questions back to GD/PM: <list>
+## 13. Checks for the owner's playtest
+| Bug / behaviour | Steps | Expected | Result (PASS / FAIL / NOT VERIFIED) |
+|---|---|---|---|
 
 ## 14. Suggested priorities for the next working day
 1. <item> — why
@@ -61,7 +61,7 @@ Inputs: 01-dev-report.md (<confirmed / NOT CONFIRMED BY DEV>), 04-qa-report.md (
 ## 15. Approval list
 | ID | Type | Proposed action | Evidence | Age (days) |
 |---|---|---|---|---|
-<!-- Types: bug-new · bug-status · decision · doc · gdd · plan · qa-known-issue · rule · other.
+<!-- Types: bug-new · bug-status · decision · doc · gdd · plan · rule · other.
      Carried items keep their original ID and show their age. -->
 
 ## (Saturday) Weekly retro draft

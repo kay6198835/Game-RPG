@@ -38,7 +38,7 @@ Status: OK | PARTIAL — <reason> | NOT RUN — <reason>
 ## 7. Pending and risk accepted
 ## 8. Decisions taken by Dev
 ## 9. Requests to GD/PM
-## 10. For QA (from the note)
+## 10. To check in playtest (from the note)
 ## 11. Uncommitted / WIP (invisible to the pipeline)
 ## 12. Static review findings (rules, null safety, state machine, hot path) → inbox notes
 | Note | file:line | Finding |

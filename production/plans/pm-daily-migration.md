@@ -4,6 +4,9 @@ Approved by the owner on 2026-12-01 (all proposals, including: stored files in E
 role subagents per stage, Monday 02:00 sprint close/open, Saturday 02:00 deep QA).
 Process spec: `.claude/docs/daily-pipeline-protocol.md`.
 
+> **2026-12-29 (owner decision):** the QA stage and `qa-automation/` were removed. Every QA worktree, QA runner and
+> deep-QA step below is history; do not set them up.
+
 ## Phase A — Design (done 2026-12-01)
 
 | File | Purpose |

@@ -30,11 +30,11 @@ Append a row to the **Open notes** table of `production/qa/bug-inbox.md`:
 | Field | Content |
 |---|---|
 | Note | `NOTE-YYYYMMDD-N` — date of writing + running number for that day. Never reused. Before numbering, search the **whole** inbox (Open notes, text archives, Triaged notes) for `NOTE-<today>-` and take the next free number — another routine may have used `-1` earlier that day (2026-11-28: wrap-up and doc-sync) |
-| Source | who wrote it: `standup`, `wrapup`, `doc-sync`, `module-audit`, `compile-check`, `editor-log`, `fix-survival`, `playtest`, `owner`, `session`, `qa-auto` (Friday automated QA run, `qa/weekly-automation`) |
+| Source | who wrote it: `standup`, `wrapup`, `doc-sync`, `module-audit`, `compile-check`, `editor-log`, `fix-survival`, `playtest`, `owner`, `session`, `qa-auto` (old notes only; automated QA run removed 2026-12-29) |
 | Severity guess | S1–S4 (a guess; triage decides) |
 | Where | `file:line`, asset path, or playtest step |
 | What | one or two sentences, evidence first |
-| Evidence tier | `STATIC` (read code) · `LOG` (Editor.log) · `COMPILED` (batchmode) · `RUNTIME` (played, by hand or by the automated QA run in Play Mode) |
+| Evidence tier | `STATIC` (read code) · `LOG` (Editor.log) · `COMPILED` (batchmode) · `RUNTIME` (played in Play Mode) |
 
 - Before adding, search the inbox and `production/qa/bugs/` for the same defect; if it is already
   there, add the new evidence to that note or bug instead.
@@ -70,6 +70,6 @@ numbers. Three-digit format: `BUG-103`, never `BUG-0103`.
 
 Decided 2026-12-02 (DEC-001, option A): **Open → FIXED → Closed**. A code fix (claimed by the owner or seen in
 code, STATIC / COMPILED) sets **FIXED** and cites the commit in `**Fixed in**`. A bug becomes **Closed** only
-after RUNTIME evidence: a QA run case PASS (`/pm-daily` S3 fix-verification table) or a filled playtest sheet.
+after RUNTIME evidence: a filled playtest sheet.
 A FIXED bug whose verification FAILs goes back to **Open** with the evidence appended. Keep the `**Status**`
 line in the header of every bug file.

@@ -1,6 +1,6 @@
 ---
 name: daily-review
-description: "Owner's morning review of the /pm-daily report (Owner → GD/PM). Walks the approval list item by item (approve / reject / edit / carry), then applies only approved items: bug IDs and bug status, decision log, GDD and doc edits, sprint plan and tracker, sprint branch on Monday, QA known issues. The single write point of the daily pipeline. Records production/daily/<date>/05-owner-approval.md."
+description: "Owner's morning review of the /pm-daily report (Owner → GD/PM). Walks the approval list item by item (approve / reject / edit / carry), then applies only approved items: bug IDs and bug status, decision log, GDD and doc edits, sprint plan and tracker, sprint branch on Monday. The single write point of the daily pipeline. Records production/daily/<date>/05-owner-approval.md."
 argument-hint: "[work date YYYY-MM-DD, blank = newest unreviewed report]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash, Write, Edit, AskUserQuestion
@@ -18,7 +18,7 @@ Protocols: `.claude/docs/daily-pipeline-protocol.md` §6, `.claude/rules/handoff
   files this review would touch, stop and ask.
 
 ## Step 2 — Present (chat, Vietnamese)
-Executive summary, verdict, QA results, section-4 questions, then the approval list grouped by type, overdue
+Executive summary, verdict, playtest checks, section-4 questions, then the approval list grouped by type, overdue
 items first.
 
 ## Step 3 — Decide
@@ -35,7 +35,6 @@ wording) · **Carry**. The owner may also say "approve all of type X".
 | `decision` | Add or update `DEC-NNN` in `production/decisions/decision-log.md` (template `decision-entry.md`) |
 | `doc` / `gdd` | Edit the doc; add the line to its `changelog/<doc>.CHANGELOG.md` when one exists; lint Mermaid with `py .claude/hooks/lint-mermaid.py <file>` if a diagram changed |
 | `plan` | Update `sprint-NN.md` / daily plan; on Monday create `sprint-NN` from `origin/sprint-<NN-1>` and open the draft PR as the former `/weekly-kickoff` did |
-| `qa-known-issue` | Record in `05` for QA (the QA branch owns `known-issues.json`; S3 applies it next run) |
 | `rule` | Edit `.claude/rules/<file>.md` (interactive session, so the `.claude/` approval prompt is fine) |
 | `other` | As worded |
 

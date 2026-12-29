@@ -17,6 +17,25 @@ which code change caused it.
 
 ---
 
+## 2026-12-29 — QA stage removed from the daily pipeline
+
+**Cause.** Owner request: `6d375501` deleted `Assets/QA/`, `qa-automation/` (runner, cases, reports) and the QA
+documents, so the pipeline's QA stage had nothing to run. Stages are now S0–S2; fixes are verified by the owner's
+playtest sheet only.
+
+| Document | Change |
+|---|---|
+| `.claude/docs/daily-pipeline-protocol.md`, `.claude/skills/pm-daily/SKILL.md` | S3 removed, S4 folded into S2, no QA branch merge |
+| `.claude/rules/handoff-protocol.md` | QA role, H2 and H3 removed; Dev owns `Assets/Tests/` and `production/qa/playtests/` |
+| `.claude/rules/bug-inbox.md`, `.claude/docs/pm-routine-protocol.md` | RUNTIME evidence = filled playtest sheet |
+| `.claude/skills/daily-review/`, `dev-daily/`, `weekly-wrapup/` | QA inputs, `qa-known-issue` type and QA digest line removed |
+| `.claude/docs/templates/daily/` | `handoff-to-qa.md`, `qa-report.md` deleted; `gdpm-report`, `dev-report`, `personal-note` updated |
+| `production/daily/README.md`, `production/plans/pm-daily-migration.md` | File table updated; plan banner added |
+| `.claude/rules/prototype-code.md`, `docs/tech-debt-register.md` (TD-014), `production/ui/status-effect-icons/engine-notes.md`, `.graphifyignore` | Pointers to the deleted `Assets/QA/` removed |
+| `production/qa/bug-inbox.md` | NOTE-20261229-1: CombatTest scope misses `RoomGridController` (kept from the deleted `dev-change-notes-2026-12-25.md`) |
+
+---
+
 ## 2026-12-29 — Ability slots are player-only; boss abilities documented
 
 **Cause.** `b12f9f78`, `a3b405e0` (PR kay6198835/Game-RPG#86, merged into `origin/feature/boss-lich` as `0e751310`):
@@ -32,6 +51,8 @@ request 2026-12-29, applied directly instead of through `/daily-review`. Evidenc
 | `docs/ui/ui-ux-flow.md` (+ changelog) | Cooldown event owner, `HotbarSlots` |
 | `docs/diagrams/ability-system-diagrams.md`, `character-architecture-diagrams.md` (+ changelogs) | Holder classes, `BossData` |
 | `.claude/rules/weapon-skill-code.md`, `scriptableobject-data.md` | Holder table, "never add a slot for an enemy or a boss", `BossData` |
+
+---
 
 ## 2026-11-28 — Doc-truth pass: room JSON TextAsset, StatModifier magnitude, abilities code table (HEAD `d7105421`)
 
