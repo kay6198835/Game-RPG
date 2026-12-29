@@ -45,7 +45,7 @@ public class PlayerUseWeaponState : PlayerAliveState
     protected void TryCancel()
     {
         if (Status != StatusAnimation.EndRangeTrigger) return;
-        if (isDash) stateMachine.ChangeState(player.DashState);
+        if (isDash && playerMovement.CanDash) stateMachine.ChangeState(player.DashState);
         else if (isMove) stateMachine.ChangeState(player.MoveState);
     }
 }
