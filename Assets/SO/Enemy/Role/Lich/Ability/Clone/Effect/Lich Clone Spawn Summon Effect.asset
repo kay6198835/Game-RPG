@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3551c5d68af9dd4dbd570c6d2682e46, type: 3}
+  m_Name: Lich Clone Spawn Summon Effect
+  m_EditorClassIdentifier: 
+  AbilityName: Lich Clone Spawn Summon Effect
+  SubConditions: []
+  Costs: []
+  recipient: 0
+  SubEffects:
+  - {fileID: 11400000, guid: 6ed7de802b9f4cc3a044c7f5f79aedbb, type: 2}
+  Prefab: {fileID: 6468643377100551862, guid: f5dcdd390d364bd089b263d6dcbda4a9, type: 3}
+  SpawnOffset: 0
+  Lifetime: 0
+  PositionType: 2
+  RotationType: 1
