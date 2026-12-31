@@ -27,8 +27,19 @@ public class EntityBasicState : EntityAliveState
         entity.Anim.SetFloat(GameConstants.AnimationName.Parameter.DIRECTION, entityInput.DirectionLook);
         if (entityInput.IsTakeDamage)
         {
-            stateMachine.ChangeState(entity.TakeDamageState);
-            return;
+            if (entityData.FlinchOnHit)
+            {
+                stateMachine.ChangeState(entity.TakeDamageState);
+                return;
+            }
+            // No hit reaction, but an unaware enemy still turns to the attacker. The flag is consumed so one
+            // hit gives one response instead of one per frame while the flag is up.
+            entityInput.ConsumeTakeDamage();
+            if (!entityInput.IsLockTarget)
+            {
+                stateMachine.ChangeState(NextStateAfterHit(entityFindTarget));
+                return;
+            }
         }
         // Optional component: enemies without EntityAbilityHolder behave exactly as before.
         if (abilityHolder != null)

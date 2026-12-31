@@ -90,6 +90,12 @@ public class EntityInput : CharacterInputBase<EntityCore>
         DirectionMethod();
     }
 
+    public void ConsumeTakeDamage()
+    {
+        CancelInvoke(nameof(ResetTakeDamage));
+        ResetTakeDamage();
+    }
+
     public void SetInvestigatePoint(Vector2 point)
     {
         investigatePoint = point;

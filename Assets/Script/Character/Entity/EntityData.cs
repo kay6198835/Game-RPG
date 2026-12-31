@@ -25,7 +25,12 @@ public class EntityData : CharacterData
     [SerializeField, Range(0f, 2f)] private float investigateMinMultiplier = 0.5f;
     [SerializeField, Range(0f, 2f)] private float investigateMaxMultiplier = 1f;
 
+    [Header("Hit reaction")]
+    [Tooltip("Off: hits never interrupt this enemy (no TakeDamage state). It still loses HP and notices the attacker.")]
+    [SerializeField] private bool flinchOnHit = true;
+
     public LayerMask LayerMask => layerMask;
+    public bool FlinchOnHit => flinchOnHit;
 
     /// <summary>Farthest attack distance in world units: the character's DEX × multiplier.</summary>
     public float MaxRange(float dexterity) => dexterity * maxRangeMultiplier;
