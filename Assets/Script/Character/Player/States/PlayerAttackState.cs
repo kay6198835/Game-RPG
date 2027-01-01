@@ -32,12 +32,6 @@ public class PlayerAttackState : PlayerUseWeaponState
         base.AnimationOnAction();
         weaponHolder.MakeDamage();
     }
-    public override void AnimationFinishTrigger()
-    {
-        base.AnimationFinishTrigger();
-        //need check
-        weaponHolder.EndDamage();
-    }
     public override void AnimationEnd()
     {
         bool isChain = (inputHandler.BufferIsAttack || inputHandler.IsAttack) && weaponHolder.CanChain();
@@ -56,6 +50,7 @@ public class PlayerAttackState : PlayerUseWeaponState
 
     public override void Exit()
     {
+        weaponHolder.EndDamage();
         inputHandler.SetBufferAttack(false);
         inputHandler.SetStatusAnimation(StatusAnimation.None);
         isDash = false;

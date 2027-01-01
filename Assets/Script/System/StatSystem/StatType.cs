@@ -22,13 +22,13 @@ public enum StatType
     PhysicalDamage = 102,
     MagicDamage = 103,
     Defense = 104,
-    AttackSpeed = 105,  // hệ số tốc độ animation đánh / niệm: 1 = tốc độ gốc của clip
+    AttackSpeed = 105,  // số đòn / giây
     CritChance = 106,  // đơn vị %: 5 = 5%
     CritDamage = 107,  // đơn vị %: 150 = x1.5
     MoveSpeed = 108,
     HPRegen = 109,  // HP / giây
     ManaRegen = 110,  // Mana / giây
-    Evasion = 111,  // mỗi điểm tăng 3% khoảng cách dash
+    Evasion = 111,  // cộng thêm vào tốc độ dash: Evasion x DASH_EVASION_FACTOR
     // 112 / 113 were MaxRangeAttack / MinRangeAttack, now multipliers on EntityData / BossData. Do not reuse the ids.
 }
 

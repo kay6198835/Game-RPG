@@ -18,7 +18,7 @@ public class BossAbilityState : BossUseWeaponState
         abilityHolder.StartHold();
         abilityHolder.CancelHold();
         AbilityDefinition ability = abilityHolder.CurrentDefinition;
-        boss.Anim.speed = weaponHolder.AttackSpeed * (ability != null ? ability.CastSpeed : 1f);
+        boss.Anim.speed = ability != null ? ability.CastSpeed : 1f;
         boss.Anim.SetFloat(StateSkillParameter, 0f);
         boss.Anim.SetBool(DoAbilityParameter, false);
     }

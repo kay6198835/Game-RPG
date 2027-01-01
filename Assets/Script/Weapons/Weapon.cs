@@ -20,6 +20,8 @@ public abstract class Weapon : InteractiveObjects
     public WeaponStats Stats => stats;
     public AttackSO CurrentStage => currentStage;
     protected Vector2 dirAttackt;
+    protected IStatService ownerStats;
+    protected Animator animator => holder?.Animator;
 
     protected override void Awake()
     {
@@ -49,8 +51,7 @@ public abstract class Weapon : InteractiveObjects
         }
 
         currentStage = stats.GetStage(CurrentStageIndex);
-        Animator animator = user.Animator;
-        animator.speed = user.AttackSpeed;
+        animator.speed = ownerStats?.GetStatValue(StatType.AttackSpeed) ?? 1f;
         chainWindow = Utility.DurationNextAttack(
             Utility.GetOverrideClips(currentStage.directionAttackAnimatorOV, "Attack")) / animator.speed
             + chainWindowGrace;
@@ -67,7 +68,10 @@ public abstract class Weapon : InteractiveObjects
     public abstract void OnActivate(float damage);
 
     /// <summary>End of the active frames. Optional per weapon type.</summary>
-    public virtual void OnDeactivate() { }
+    public virtual void OnDeactivate()
+    {
+        animator.speed = 1f;
+    }
 
     public virtual void SetAbility()
     {
@@ -89,10 +93,10 @@ public abstract class Weapon : InteractiveObjects
     {
         pickupCollider.enabled = false;
         holder = weaponHolder;
-        IStatService ownerStats = OwnerStats(weaponHolder);
+        ownerStats = OwnerStats(holder);
         if (ownerStats != null) ownerStats.AddModifiersFromSource(this, stats.StatModifiers.GetStatsModifiers);
         else Debug.LogWarning($"[{name}] equipped by a holder with no character stats.", this);
-        transform.SetParent(weaponHolder.Transform);
+        transform.SetParent(holder.Transform);
         transform.position = transform.parent.position;
     }
 
@@ -111,7 +115,6 @@ public abstract class Weapon : InteractiveObjects
         }
         transform.SetParent(null);
         pickupCollider.enabled = true;
-        IStatService ownerStats = OwnerStats(weaponHolder);
         if (ownerStats != null) ownerStats.RemoveModifiersFromSource(this);
         this.holder = null;
         CurrentStageIndex = 0;

@@ -2,12 +2,11 @@ using UnityEngine;
 
 public class PlayerMovement : MovementBase<Core>
 {
-    [Range(0.1f, 20f)]
-    private float dashPower;
+    private float Evasion => statService != null ? statService.GetStatValue(StatType.Evasion) : 0f;
+
     public override void Setup()
     {
         base.Setup();
-        dashPower = GameConstants.SettingStats.DASH_POWER;
     }
     // Kept under its original (misspelt) name: five player states call it.
     public void SetVeclocity(Vector2 velocity)
@@ -24,18 +23,9 @@ public class PlayerMovement : MovementBase<Core>
 
     public void Dash(Vector2 direction)
     {
-        rb.velocity = direction.normalized * MoveSpeed * dashPower * DashDistanceMultiplier;
-    }
-
-    // The dash lasts as long as its clip, so a faster dash is a longer one.
-    private float DashDistanceMultiplier
-    {
-        get
-        {
-            float evasion = statService != null ? statService.GetStatValue(StatType.Evasion) : 0f;
-            return 1f + Mathf.Clamp(evasion * GameConstants.SettingStats.DASH_DISTANCE_PER_EVASION,
-                0f, GameConstants.SettingStats.DASH_DISTANCE_BONUS_MAX);
-        }
+        float dashSpeed = MoveSpeed * GameConstants.SettingStats.DASH_MOVE_SPEED_FACTOR
+            + Evasion * GameConstants.SettingStats.DASH_EVASION_FACTOR;
+        rb.velocity = direction.normalized * dashSpeed;
     }
 
     private float nextDashTime;

@@ -1,4 +1,4 @@
-/// <summary>One weapon attack. Clip events: OnAction deals the damage, FinishTrigger ends it, End leaves the state.</summary>
+/// <summary>One weapon attack. Clip events: OnAction deals the damage, End leaves the state.</summary>
 public class BossAttackState : BossUseWeaponState
 {
     public BossAttackState(Boss boss, string animBoolName) : base(boss, animBoolName)
@@ -21,12 +21,6 @@ public class BossAttackState : BossUseWeaponState
     {
         base.AnimationOnAction();
         weaponHolder.MakeDamage();
-    }
-
-    public override void AnimationFinishTrigger()
-    {
-        base.AnimationFinishTrigger();
-        weaponHolder.EndDamage();
     }
 
     public override void Exit()

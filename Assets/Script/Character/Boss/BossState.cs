@@ -35,7 +35,7 @@ public abstract class BossState : IState
         Status = StatusAnimation.None;
         startTime = Time.time;
         boss.ApplyPhaseParameter();
-        // Attack and cast states speed the clips up after this; every other state plays them as authored.
+        // The ability state applies CastSpeed after this; every other state plays its clips as authored.
         boss.Anim.speed = 1f;
         boss.Anim.SetBool(AnimBoolName, true);
     }

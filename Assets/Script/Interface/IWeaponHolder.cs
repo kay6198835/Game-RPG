@@ -13,6 +13,4 @@ public interface IWeaponHolder
     Animator Animator { get; }
     IAimProvider Aim { get; }
     Weapon Weapon { get; }
-    /// <summary>Playback speed of attack and cast clips, from the AttackSpeed stat; 1 = as authored.</summary>
-    float AttackSpeed { get; }
 }
