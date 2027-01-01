@@ -157,8 +157,8 @@ public class EntityInput : CharacterInputBase<EntityCore>
         this.isLockTarget = isLockTarget;
     }
 
-    /// <summary>True when the player transform is known, locked or not.</summary>
-    public bool HasPlayer => targetTransform != null;
+    /// <summary>True when the player is in the scene, locked or not. A dead player is only deactivated (pooled).</summary>
+    public bool HasPlayer => targetTransform != null && targetTransform.gameObject.activeInHierarchy;
 
     /// <summary>The player's real position, independent of the lock. Detection reads this.</summary>
     public Vector2 PlayerPosition => targetTransform != null ? (Vector2)targetTransform.position : (Vector2)transform.position;

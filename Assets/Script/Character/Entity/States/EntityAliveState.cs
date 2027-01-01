@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Base of every state except Death: leaves for DeathState as soon as the input reports the death, and ticks
-/// the ability cooldowns and the statuses, so they run in every state.
+/// the ability cooldowns, the statuses, the view of the player and EntityDecision, so they run in every state.
 /// A subclass that keeps working after base.LogicUpdate() must first check that it is still the current state.
 /// </summary>
 public abstract class EntityAliveState : EntityState
@@ -11,6 +11,9 @@ public abstract class EntityAliveState : EntityState
     protected EntityMovement entityMovement;
     protected EntityAbilityHolder abilityHolder;
     protected EntityEffectReceiver effectReceiver;
+    protected EntityFindTarget entityFindTarget;
+    protected EntityWeaponHolder weaponHolder;
+    protected EntityDecision decision;
 
     protected EntityAliveState(Entity etity, EntityStateMachine stateMachine, EntityData entityData, string animBoolName) : base(etity, stateMachine, entityData, animBoolName)
     {
@@ -23,6 +26,9 @@ public abstract class EntityAliveState : EntityState
         entity.Core.GetCoreComponent(out entityMovement);
         entity.Core.GetCoreComponent(out abilityHolder);
         entity.Core.GetCoreComponent(out effectReceiver);
+        entity.Core.GetCoreComponent(out entityFindTarget);
+        entity.Core.GetCoreComponent(out weaponHolder);
+        entity.Core.GetCoreComponent(out decision);
     }
 
     public override void LogicUpdate()
@@ -37,14 +43,35 @@ public abstract class EntityAliveState : EntityState
         }
         // Optional component: not every enemy has abilities.
         if (abilityHolder != null) abilityHolder.Processing();
+
+        entityFindTarget.DistanceToPlayer();
+        entityFindTarget.FindTargetMethod();
+        entityFindTarget.CheckObstacle();
+        UpdateDecision();
     }
 
-    // Already locked: keep chasing. Otherwise turn the view toward the hit and look:
-    // seen → lock and chase; blocked by an obstacle → Idle; out of view → investigate along the hit
-    // direction, or Idle when no straight walkable point exists (see EntityMovement.TryPickInvestigatePoint).
-    protected EntityState NextStateAfterHit(EntityFindTarget entityFindTarget)
+    protected virtual void UpdateDecision() => decision.Evaluate();
+
+    protected EntityState StateFor(EntityBehavior behavior)
     {
-        if (entityInput.IsLockTarget || entityFindTarget == null) return entity.MoveState;
+        switch (behavior)
+        {
+            case EntityBehavior.Chase:
+            case EntityBehavior.Flee:
+                return entity.MoveState;
+            case EntityBehavior.Attack:
+                return entity.AttackState;
+            default:
+                return entity.IdleState;
+        }
+    }
+
+    // Already locked: follow the decision. Otherwise turn the view toward the hit and look:
+    // seen → lock and decide; blocked by an obstacle → Idle; out of view → investigate along the hit
+    // direction, or Idle when no straight walkable point exists (see EntityMovement.TryPickInvestigatePoint).
+    protected EntityState NextStateAfterHit()
+    {
+        if (entityInput.IsLockTarget) return StateFor(decision.Behavior);
 
         entityInput.FaceHitDirection();
         entityFindTarget.DistanceToPlayer();
@@ -52,7 +79,8 @@ public abstract class EntityAliveState : EntityState
         {
             case EntityFindTarget.ViewResult.Seen:
                 entityInput.SetLockTarget(true);
-                return entity.MoveState;
+                decision.Evaluate();
+                return StateFor(decision.Behavior);
             case EntityFindTarget.ViewResult.Blocked:
                 return entity.IdleState;
         }
@@ -75,5 +103,8 @@ public abstract class EntityAliveState : EntityState
         entityMovement = null;
         abilityHolder = null;
         effectReceiver = null;
+        entityFindTarget = null;
+        weaponHolder = null;
+        decision = null;
     }
 }

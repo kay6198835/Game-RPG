@@ -126,7 +126,6 @@ public class EntityMovement : MovementBase<EntityCore>
 
     public void FleeTarget()
     {
-        if (!entityFindTarget.IsNearPlayer()) return;
         // Keep the current flee point until it is reached; picking a new one every frame makes the path flicker.
         if (isFleeing && !CheckNearPostion(endPosition)) return;
         isFleeing = true;
@@ -151,7 +150,7 @@ public class EntityMovement : MovementBase<EntityCore>
         SendResquestPath();
     }
 
-    /// <summary>Paths to a point at the preferred attack distance from the locked target; repaths only when the player changes grid cell.</summary>
+    /// <summary>Paths to the locked target's own cell; repaths only when the player changes grid cell. EntityDecision ends the chase.</summary>
     public void ChaseToTarget()
     {
         bool wasFleeing = isFleeing;
@@ -159,14 +158,8 @@ public class EntityMovement : MovementBase<EntityCore>
         if (!CheckPlayerPosition() && !wasFleeing) return;
 
         Vector2 playerPosition = entityInput.TargetPosition();
-        Vector2 self = Core.Entity.transform.Position2D();
-        Vector2 away = self - playerPosition;
-        Vector2 standOff = away.sqrMagnitude > Mathf.Epsilon
-            ? playerPosition + away.normalized * entityFindTarget.PreferredDistance
-            : playerPosition;
-
-        Node node = EnemyManager.Instance.GetNodeByPositionWorld(standOff);
-        endPosition = node != null && node.Walkable ? node.WorldPosition : playerPosition;
+        Node node = GetWalkableNodeNear(playerPosition);
+        endPosition = node != null ? node.WorldPosition : playerPosition;
         if (wasFleeing)
         {
             Waypoints.Clear();
@@ -174,6 +167,25 @@ public class EntityMovement : MovementBase<EntityCore>
             nextRepathTime = 0f;
         }
         SendResquestPath();
+    }
+
+    // A player pressed against a wall can stand in the wall's cell, which A* refuses as a target.
+    private static Node GetWalkableNodeNear(Vector2 position)
+    {
+        Node node = EnemyManager.Instance.GetNodeByPositionWorld(position);
+        if (node == null || node.Walkable) return node;
+
+        Node nearest = null;
+        float nearestSqr = float.MaxValue;
+        foreach (Node neighbor in node.Neighbors)
+        {
+            if (!neighbor.Walkable) continue;
+            float sqr = ((Vector2)neighbor.WorldPosition - position).sqrMagnitude;
+            if (sqr >= nearestSqr) continue;
+            nearestSqr = sqr;
+            nearest = neighbor;
+        }
+        return nearest;
     }
 
     private bool CheckNearPostion(Vector2 positionCheck)

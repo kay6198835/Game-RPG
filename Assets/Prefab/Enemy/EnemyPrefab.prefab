@@ -2118,6 +2118,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1022378900842642636}
   - component: {fileID: 5381730836571762867}
+  - component: {fileID: 6120457389012345671}
   m_Layer: 6
   m_Name: FindTarget
   m_TagString: Untagged
@@ -2154,8 +2155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   core: {fileID: 0}
   target: {fileID: 0}
-  rangeHysteresis: 0.25
-  loseTargetRangeMultiplier: 1.5
+  blockedDelay: 0.15
   player:
     serializedVersion: 2
     m_Bits: 128
@@ -2166,6 +2166,28 @@ MonoBehaviour:
   distanceToPlayer: 0
   entityInput: {fileID: 0}
   isLockTargetConfig: 0
+--- !u!114 &6120457389012345671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4464370259628664231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d3e5b1c9a4f4e0f8b2c6a1d0e9f3b57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  core: {fileID: 0}
+  rangeBuffer: 0.25
+  flags:
+    hasTarget: 0
+    isAttackReady: 0
+    hasObstacle: 0
+    isBlocked: 0
+    isTooFar: 0
+    isTooClose: 0
+  behavior: 0
 --- !u!1 &4837926989771171320
 GameObject:
   m_ObjectHideFlags: 0

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 public class EntityAttackState : EntityUseWeaponState
 {
-    private EntityFindTarget entityFindTarget;
     float startAttackTime;
     public EntityAttackState(Entity etity, EntityStateMachine stateMachine, EntityData entityData, string animBoolName) : base(etity, stateMachine, entityData, animBoolName)
     {
@@ -12,9 +11,8 @@ public class EntityAttackState : EntityUseWeaponState
     public override void Enter()
     {
         base.Enter();
-        entity.Core.GetCoreComponent(out entityFindTarget);
         startAttackTime = startTime;
-        // Same lifecycle as PlayerAttackState. EntityBasicState only enters here when CallAttack() passed,
+        // Same lifecycle as PlayerAttackState. EntityDecision only gives Attack when CallAttack() passed,
         // i.e. a weapon is equipped.
         entityInput.SetTarget(entityInput.TargetPosition());
         entityInput.DirectionMethod();
@@ -43,16 +41,9 @@ public class EntityAttackState : EntityUseWeaponState
                 break;
             case StatusAnimation.End:
                 weaponHolder.SetRecovery();
-                if (entityFindTarget.IsInRangeAttack())
-                {
-                    stateMachine.ChangeState(entity.IdleState);
-                    return;
-                }
-                else
-                {
-                    stateMachine.ChangeState(entity.MoveState);
-                    return;
-                }
+                decision.Evaluate();
+                stateMachine.ChangeState(StateFor(decision.Behavior));
+                return;
             default:
                 break;
         }
@@ -62,6 +53,5 @@ public class EntityAttackState : EntityUseWeaponState
     {
         weaponHolder.EndDamage();
         base.Exit();
-        entityFindTarget = null;
     }
 }

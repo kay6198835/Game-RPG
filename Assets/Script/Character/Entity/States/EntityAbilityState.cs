@@ -55,7 +55,8 @@ public class EntityAbilityState : EntityUseWeaponState
                 abilityHolder.HandleInput();
                 break;
             case AbilityState.Exit:
-                stateMachine.ChangeState(entity.IdleState);
+                decision.Evaluate();
+                stateMachine.ChangeState(StateFor(decision.Behavior));
                 return;
         }
     }

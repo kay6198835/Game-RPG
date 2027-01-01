@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Hit from out of view: walk straight to EntityInput.InvestigatePoint (picked by EntityTakeDamageState along
-/// the hit direction). Sees the player on the way → lock and chase (MoveState); arrives or the path fails → Idle.
+/// the hit direction). Sees the player on the way → lock, and EntityDecision picks the next state; arrives or the path fails → Idle.
 /// Plays the Move animation.
 /// </summary>
 public class EntityInvestigateState : EntityBasicState
@@ -20,19 +20,15 @@ public class EntityInvestigateState : EntityBasicState
 
     public override void LogicUpdate()
     {
-        if (entityInput.IsLockTarget)
-        {
-            entity.StateMachine.ChangeState(entity.MoveState);
-            return;
-        }
+        // Death, take-damage and decision transitions, facing.
+        base.LogicUpdate();
+        if (stateMachine.CurrentState != this) return;
         if (entityMovement.PathFailed || entityMovement.HasReachedEnd)
         {
             entity.StateMachine.ChangeState(entity.IdleState);
             return;
         }
         entityMovement.MoveToNodeTarget();
-        // Death, take-damage and attack transitions, facing and the per-frame target search.
-        base.LogicUpdate();
     }
 
     public override void PhysicsUpdate()

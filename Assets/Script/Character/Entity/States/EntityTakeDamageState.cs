@@ -4,11 +4,9 @@ using UnityEngine;
 
 public class EntityTakeDamageState : EntityDisadvantageState
 {
-    EntityFindTarget entityFindTarget;
     public override void Enter()
     {
         base.Enter();
-        entity.Core.GetCoreComponent(out entityFindTarget);
         entityMovement.StopMove();
         entity.Anim.SetFloat(GameConstants.AnimationName.Parameter.DIRECTION, entityInput.DirectionIsAttaked);
     }
@@ -21,13 +19,7 @@ public class EntityTakeDamageState : EntityDisadvantageState
         if (stateMachine.CurrentState != this) return;
         if (Status == StatusAnimation.EndRangeTrigger)
         {
-            stateMachine.ChangeState(NextStateAfterHit(entityFindTarget));
+            stateMachine.ChangeState(NextStateAfterHit());
         }
-    }
-
-    public override void Exit()
-    {
-        base.Exit();
-        entityFindTarget = null;
     }
 }

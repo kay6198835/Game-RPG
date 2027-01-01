@@ -21,25 +21,15 @@ public class EntityIdleState : EntityBasicState
     }
     public override void LogicUpdate()
     {
-        idleTime += Time.deltaTime;
-        bool leave;
+        base.LogicUpdate();
+        if (stateMachine.CurrentState != this) return;
         if (entityFindTarget.HasTarget)
         {
-            // Locked: hold position while the target stays in the attack band; face it so the
-            // next attack and the view cone point at the player, not at the last waypoint.
+            // Face the player while waiting, so the next attack and the view cone do not point at the last waypoint.
             entityInput.SetTarget(entityInput.TargetPosition());
-            leave = !entityFindTarget.IsInRangeAttack();
-        }
-        else
-        {
-            leave = idleTime >= idleDurationTime;
-        }
-        if (leave)
-        {
-            idleTime = 0;
-            entity.StateMachine.ChangeState(entity.MoveState);
             return;
         }
-        base.LogicUpdate();
+        idleTime += Time.deltaTime;
+        if (idleTime >= idleDurationTime) stateMachine.ChangeState(entity.MoveState);
     }
 }

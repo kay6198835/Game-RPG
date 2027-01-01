@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class EntityBasicState : EntityAliveState
 {
-    protected EntityWeaponHolder weaponHolder;
-    protected EntityFindTarget entityFindTarget;
     protected EntityVitalStats entityVitalStats;
     protected EntityStatsHandler entityStats;
     public EntityBasicState(Entity etity, EntityStateMachine stateMachine, EntityData entityData, string animBoolName) : base(etity, stateMachine, entityData, animBoolName)
@@ -14,8 +12,6 @@ public class EntityBasicState : EntityAliveState
     public override void Enter()
     {
         base.Enter();
-        entity.Core.GetCoreComponent(out weaponHolder);
-        entity.Core.GetCoreComponent(out entityFindTarget);
         entity.Core.GetCoreComponent(out entityVitalStats);
         entity.Core.GetCoreComponent(out entityStats);
     }
@@ -37,33 +33,24 @@ public class EntityBasicState : EntityAliveState
             entityInput.ConsumeTakeDamage();
             if (!entityInput.IsLockTarget)
             {
-                stateMachine.ChangeState(NextStateAfterHit(entityFindTarget));
+                stateMachine.ChangeState(NextStateAfterHit());
                 return;
             }
         }
-        // Optional component: enemies without EntityAbilityHolder behave exactly as before.
-        if (abilityHolder != null)
+        // Patrol has no state of its own: Idle, Move and Investigate each handle it.
+        if (decision.Behavior == EntityBehavior.Patrol) return;
+        // Optional component: not every enemy has abilities.
+        if (decision.Behavior == EntityBehavior.Attack && abilityHolder != null && abilityHolder.TryDoAnyAbility())
         {
-            if (entityFindTarget.HasTarget && entityFindTarget.IsInRangeAttack() && abilityHolder.TryDoAnyAbility())
-            {
-                stateMachine.ChangeState(entity.AbilityState);
-                return;
-            }
-        }
-        // No weapon, no attack: CallAttack() is false while nothing is equipped.
-        if (weaponHolder != null && weaponHolder.CallAttack() && entityFindTarget.IsInRangeAttack())
-        {
-            entity.StateMachine.ChangeState(entity.AttackState);
+            stateMachine.ChangeState(entity.AbilityState);
             return;
         }
-        entityFindTarget.DistanceToPlayer();
-        entityFindTarget.FindTargetMethod();
+        EntityState next = StateFor(decision.Behavior);
+        if (next != this) stateMachine.ChangeState(next);
     }
     public override void Exit()
     {
         base.Exit();
-        weaponHolder = null;
-        entityFindTarget = null;
         entityVitalStats = null;
     }
 

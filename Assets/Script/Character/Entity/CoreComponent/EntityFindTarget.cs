@@ -11,9 +11,9 @@ public class EntityFindTarget : EntityCoreComponent<EntityCore>
     //[SerializeField] private float range;
     private float range => Core != null ? Core.Entity.Data.RangeView(MaxRange) : 0f;
     private float fieldOfView => Core != null ? (Core.Entity.Data.AngleView(statService != null ? statService.GetStatValue(StatType.INT) : 0f)) : 0f;
-    // Inner margin of the attack band used to stop moving; Idle only leaves when the band itself is left.
-    [SerializeField, Range(0f, 2f)] private float rangeHysteresis = 0.25f;
-    [SerializeField, Range(1f, 2f)] private float loseTargetRangeMultiplier = 1.5f;
+    [Tooltip("Seconds the line to the player must stay blocked before IsBlocked; stops flicker at wall corners.")]
+    [SerializeField, Range(0f, 1f)] private float blockedDelay = 0.15f;
+    private float blockedTime;
 
     [SerializeField] private LayerMask player;
     [SerializeField] private LayerMask obstracles;
@@ -37,8 +37,14 @@ public class EntityFindTarget : EntityCoreComponent<EntityCore>
     /// <summary>EntityData.MaxRange: the entity attacks when the target is at most this far.</summary>
     public float MaxRange => Core != null ? Core.Entity.Data.MaxRange(Dexterity) : 0f;
 
-    /// <summary>Distance the entity tries to keep from a locked target: the middle of the attack band.</summary>
-    public float PreferredDistance => (MinRange + MaxRange) * 0.5f;
+    /// <summary>Distance to the player as of the last DistanceToPlayer() call.</summary>
+    public float Distance => distanceToPlayer;
+
+    /// <summary>An obstacle stands between the entity and the locked player this frame.</summary>
+    public bool HasObstacle { get; private set; }
+
+    /// <summary>HasObstacle without a break for blockedDelay seconds.</summary>
+    public bool IsBlocked => HasObstacle && blockedTime >= blockedDelay;
 
     public Transform Target => target;
 
@@ -58,6 +64,13 @@ public class EntityFindTarget : EntityCoreComponent<EntityCore>
         Core.GetCoreComponent(out entityInput);
         // DEX (MinRange / MaxRange) and INT (view cone).
         Core.TryGetCapability(out statService);
+    }
+
+    public override void ReloadComponent()
+    {
+        base.ReloadComponent();
+        HasObstacle = false;
+        blockedTime = 0f;
     }
 
     protected void OnEnable()
@@ -85,39 +98,6 @@ public class EntityFindTarget : EntityCoreComponent<EntityCore>
         return distanceToPlayer = Vector2.Distance(
             Core.Entity.transform.Position2D(),
             entityInput.PlayerPosition);
-    }
-
-    #endregion
-
-    #region Attack Range
-
-    /// <summary>Locked target closer than MinRange.</summary>
-    public bool IsNearPlayer()
-    {
-        return HasTarget && distanceToPlayer < MinRange;
-    }
-
-    /// <summary>Locked target farther than MaxRange.</summary>
-    public bool OutOfRange()
-    {
-        return HasTarget && distanceToPlayer > MaxRange;
-    }
-
-    /// <summary>Locked target inside [MinRange, MaxRange].</summary>
-    public bool IsInRangeAttack()
-    {
-        return HasTarget
-            && distanceToPlayer >= MinRange
-            && distanceToPlayer <= MaxRange;
-    }
-
-    /// <summary>Locked target inside the attack band shrunk by the hysteresis margin: where moving stops.</summary>
-    public bool IsInComfortRange()
-    {
-        if (!HasTarget) return false;
-        float margin = Mathf.Min(rangeHysteresis, (MaxRange - MinRange) * 0.25f);
-        return distanceToPlayer >= MinRange + margin
-            && distanceToPlayer <= MaxRange - margin;
     }
 
     #endregion
@@ -177,29 +157,32 @@ public class EntityFindTarget : EntityCoreComponent<EntityCore>
 
     #region Find Target
 
-    /// <summary>Locks the player when seen; releases the lock when the player is far beyond detection range.</summary>
+    /// <summary>Locks the player when seen. Distance never releases the lock, only the player leaving the scene does.</summary>
     public void FindTargetMethod()
     {
         if (entityInput == null) return;
 
-        if (isLockTargetConfig)
+        if (!entityInput.HasPlayer)
         {
-            entityInput.SetLockTarget(true);
-        }
-        else if (HasTarget)
-        {
-            if (!entityInput.HasPlayer || distanceToPlayer > range * loseTargetRangeMultiplier)
-                entityInput.SetLockTarget(false);
+            entityInput.SetLockTarget(false);
             return;
         }
+        if (HasTarget) return;
 
-        if (CanDetectTarget())
+        if (isLockTargetConfig || CanDetectTarget())
             entityInput.SetLockTarget(true);
     }
 
     #endregion
 
     #region Obstacle
+
+    /// <summary>Refreshes HasObstacle / IsBlocked. Called every frame by EntityAliveState.</summary>
+    public void CheckObstacle()
+    {
+        HasObstacle = HasTarget && FindWall(entityInput.PlayerPosition - (Vector2)transform.position);
+        blockedTime = HasObstacle ? blockedTime + Time.deltaTime : 0f;
+    }
 
     private bool FindWall(Vector2 direction)
     {

@@ -8,6 +8,7 @@ public class EntityMoveState : EntityBasicState
     protected Vector2 directionMoveVector;
     private float time;
     private float distance;
+    private bool wasLocked;
 
     public EntityMoveState(Entity etity, EntityStateMachine stateMachine, EntityData entityData, string animBoolName) : base(etity, stateMachine, entityData, animBoolName)
     {
@@ -18,43 +19,33 @@ public class EntityMoveState : EntityBasicState
         base.Enter();
         moveDurationTime = entityData.MoveDurationTime(entityStats != null ? entityStats.GetStatValue(StatType.STR) : 0f);
         moveTime = startTime + moveDurationTime;
+        wasLocked = false;
     }
     public override void LogicUpdate()
     {
-        if (!entityInput.IsLockTarget)
-        {
-            time += Time.deltaTime;
-            if (time >= 10)
-            {
-                time = 0;
-                entity.StateMachine.ChangeState(entity.IdleState);
-                return;
-            }
-        }
-        if (entityInput.IsLockTarget)
-        {
-            // Inside the attack band (with margin): stop and wait for the weapon in Idle instead of
-            // chasing through MinRange and fleeing back out again.
-            if (entityFindTarget.IsInComfortRange())
-            {
-                entity.StateMachine.ChangeState(entity.IdleState);
-                return;
-            }
-            if (entityFindTarget.IsNearPlayer())
-            {
-                entityMovement.FleeTarget();
-            }
-            else
-            {
-                entityMovement.ChaseToTarget();
-            }
-        }
-        else
-        {
-            entityMovement.ToRandomPosition();
-        }
-        entityMovement.MoveToNodeTarget();
         base.LogicUpdate();
+        if (stateMachine.CurrentState != this) return;
+        switch (decision.Behavior)
+        {
+            case EntityBehavior.Patrol:
+                time += Time.deltaTime;
+                if (wasLocked || time >= 10)
+                {
+                    time = 0;
+                    stateMachine.ChangeState(entity.IdleState);
+                    return;
+                }
+                entityMovement.ToRandomPosition();
+                break;
+            case EntityBehavior.Flee:
+                entityMovement.FleeTarget();
+                break;
+            default:
+                entityMovement.ChaseToTarget();
+                break;
+        }
+        wasLocked = decision.Behavior != EntityBehavior.Patrol;
+        entityMovement.MoveToNodeTarget();
     }
     public override void DoChecks()
     {
