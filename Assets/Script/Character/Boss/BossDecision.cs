@@ -19,17 +19,20 @@ public struct BossSituation
     public bool HasClearLine;
 
     public bool IsSummonReady;
-    /// <summary>Skills of the rotation, the summon not included.</summary>
+    /// <summary>The summon is off cooldown but its cost is missing: no skill may spend it.</summary>
+    public bool IsSavingForSummon;
+    /// <summary>All skills of the phase, the summon not included.</summary>
     public int SkillCount;
     public int ReadySkillCount;
     public int ReadySkillsForSummon;
-    /// <summary>Enough time has passed since the last skill or summon started.</summary>
+    /// <summary>The skill whose turn it is can be used at this distance.</summary>
+    public bool HasSkillInReach;
+    /// <summary>The rest after the last skill or summon is over.</summary>
     public bool IsSkillIntervalOver;
     public bool IsTeleportReady;
     public bool IsAttackReady;
 
     public float TeleportTriggerDistance;
-    public float SkillMinDistance;
     public float AttackRange;
     public float RangeHoldZone;
 }
@@ -42,12 +45,9 @@ public static class BossDecision
         if (s.IsSkillIntervalOver && s.IsSummonReady && s.ReadySkillCount >= Mathf.Min(s.ReadySkillsForSummon, s.SkillCount))
             return BossAction.Summon;
         if (s.IsTeleportReady && s.Distance < s.TeleportTriggerDistance) return BossAction.Teleport;
-
-        bool isInRange = s.Distance <= s.AttackRange;
         // Skills ignore walls on purpose: only the weapon attack needs a clear line.
-        if (s.IsSkillIntervalOver && !s.IsSummonReady && s.ReadySkillCount > 0 && isInRange && s.Distance >= s.SkillMinDistance)
-            return BossAction.Skill;
-        if (!isInRange || !s.HasClearLine) return BossAction.Approach;
+        if (s.IsSkillIntervalOver && !s.IsSummonReady && !s.IsSavingForSummon && s.HasSkillInReach) return BossAction.Skill;
+        if (s.Distance > s.AttackRange || !s.HasClearLine) return BossAction.Approach;
         if (s.IsAttackReady) return BossAction.Attack;
         return s.Distance < s.AttackRange - s.RangeHoldZone ? BossAction.Retreat : BossAction.Stand;
     }

@@ -4,12 +4,12 @@ using UnityEngine;
 
 public class CircleSummon : SpawnSummonBase
 {
-    [SerializeField] public SpawnSummonBase spawnPrefab;
+    [SerializeField] public SpawnEffectMono spawnPrefab;
     public override void Execute()
     {
-        SpawnSummonBase spawn = _context.Services.Pool.
+        SpawnEffectMono spawn = _context.Services.Pool.
         Spawn(spawnPrefab.gameObject, transform.position, Quaternion.identity)
-        .GetComponent<SpawnSummonBase>();
+        .GetComponent<SpawnEffectMono>();
         spawn.Launch(0, _context, _callback);
     }
 }

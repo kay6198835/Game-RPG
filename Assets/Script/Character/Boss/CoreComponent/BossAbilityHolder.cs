@@ -1,8 +1,7 @@
 using System.Collections.Generic;
 
 /// <summary>
-/// Boss abilities: the summon and skills of the current phase's BossData, any number of them, found by their
-/// AbilityDefinition.
+/// Boss abilities: the summon and skills of the current phase's BossData, any number of them, found by their AbilityDefinition.
 /// </summary>
 public class BossAbilityHolder : AbilityHolderBase<BossCore>
 {
@@ -10,8 +9,8 @@ public class BossAbilityHolder : AbilityHolderBase<BossCore>
     {
         if (Core.Data is not BossData data) return;
         AddOnce(data.Summon);
-        IReadOnlyList<AbilityDefinition> skills = data.Skills;
-        for (int i = 0; i < skills.Count; i++) AddOnce(skills[i]);
+        IReadOnlyList<BossSkill> skills = data.Skills;
+        for (int i = 0; i < skills.Count; i++) AddOnce(skills[i].Ability);
     }
 
     /// <summary>
@@ -20,14 +19,20 @@ public class BossAbilityHolder : AbilityHolderBase<BossCore>
     /// </summary>
     public bool IsReady(AbilityDefinition definition)
     {
-        AbilityInstance ability = Find(definition);
-        if (ability == null || ability.CooldownRemaining > 0f) return false;
-        var costs = ability.Definition.Costs;
+        if (!IsOffCooldown(definition)) return false;
+        var costs = definition.Costs;
         for (int i = 0; costs != null && i < costs.Count; i++)
         {
             if (costs[i] != null && costs[i].value > GetCurrentStatValue(costs[i].statType)) return false;
         }
         return true;
+    }
+
+    /// <summary>The boss has the ability and it is off cooldown, affordable or not.</summary>
+    public bool IsOffCooldown(AbilityDefinition definition)
+    {
+        AbilityInstance ability = Find(definition);
+        return ability != null && ability.CooldownRemaining <= 0f;
     }
 
     public bool TryDoAbility(AbilityDefinition definition) => TrySelect(Find(definition));

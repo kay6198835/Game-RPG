@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 
@@ -24,7 +23,7 @@ public class BossAnalyz : CoreComponentBase<BossCore>
     private BossVitalStats vitalStats;
     private IStatService stats;
 
-    private int nextSkillIndex;
+    private readonly BossSkillRotation rotation = new BossSkillRotation();
     private float nextSkillTime;
     private bool wasCasting;
     private int lastPhase = 1;
@@ -61,7 +60,7 @@ public class BossAnalyz : CoreComponentBase<BossCore>
     public override void ReloadComponent()
     {
         base.ReloadComponent();
-        nextSkillIndex = 0;
+        rotation.Reset();
         nextSkillTime = 0f;
         wasCasting = false;
         lastPhase = 1;
@@ -95,24 +94,20 @@ public class BossAnalyz : CoreComponentBase<BossCore>
         return state == Boss.IdleState || state == Boss.MoveState;
     }
 
-    // A command can be refused, so the rotation and the interval only move once the boss is really casting.
+    // A command can be refused, so only a real cast counts as a use. The rest starts at its end, however long it was.
     private void TrackSkills()
     {
         if (input.Phase != lastPhase)
         {
             lastPhase = input.Phase;
-            nextSkillIndex = 0;
+            rotation.Reset();
             nextSkillTime = 0f;
         }
 
         bool isCasting = Boss.StateMachine.CurrentState == Boss.AbilityState;
-        if (isCasting && !wasCasting)
-        {
-            BossData data = Boss.Data;
-            nextSkillTime = Time.time + Random.Range(data.SkillIntervalMin, data.SkillIntervalMax);
-            int index = IndexOf(data.Skills, input.Skill);
-            if (index >= 0) nextSkillIndex = (index + 1) % data.Skills.Count;
-        }
+        BossData data = Boss.Data;
+        if (isCasting && !wasCasting) rotation.MarkUsed(data.Skills, input.Skill);
+        if (!isCasting && wasCasting) nextSkillTime = Time.time + Random.Range(data.SkillIntervalMin, data.SkillIntervalMax);
         wasCasting = isCasting;
     }
 
@@ -147,46 +142,25 @@ public class BossAnalyz : CoreComponentBase<BossCore>
         Vector2 toPlayer = (Vector2)player.position - Position;
         float distance = toPlayer.magnitude;
         float attackRange = AttackRange;
+        nextSkill = rotation.Pick(data.Skills, distance, attackRange, abilityHolder, out int readySkillCount);
+        bool isSummonReady = abilityHolder.IsReady(data.Summon);
         return new BossSituation
         {
             Distance = distance,
             HasClearLine = distance <= attackRange && !Physics2D.Raycast(Position, toPlayer, distance, obstacles),
-            IsSummonReady = abilityHolder.IsReady(data.Summon),
+            IsSummonReady = isSummonReady,
+            IsSavingForSummon = !isSummonReady && abilityHolder.IsOffCooldown(data.Summon),
             SkillCount = data.Skills.Count,
-            ReadySkillCount = CountReadySkills(data.Skills, out nextSkill),
+            ReadySkillCount = readySkillCount,
+            HasSkillInReach = nextSkill != null,
             ReadySkillsForSummon = data.ReadySkillsForSummon,
             IsSkillIntervalOver = Time.time >= nextSkillTime,
             IsTeleportReady = movement.IsTeleportReady,
             IsAttackReady = weaponHolder.IsAttackReady,
             TeleportTriggerDistance = data.TeleportTriggerDistance,
-            SkillMinDistance = data.SkillMinDistance,
             AttackRange = attackRange,
             RangeHoldZone = data.RangeHoldZone,
         };
-    }
-
-    // nextSkill is the first ready one, starting from the skill whose turn it is.
-    private int CountReadySkills(IReadOnlyList<AbilityDefinition> order, out AbilityDefinition nextSkill)
-    {
-        nextSkill = null;
-        int ready = 0;
-        for (int i = 0; i < order.Count; i++)
-        {
-            AbilityDefinition skill = order[(nextSkillIndex + i) % order.Count];
-            if (!abilityHolder.IsReady(skill)) continue;
-            if (ready == 0) nextSkill = skill;
-            ready++;
-        }
-        return ready;
-    }
-
-    private static int IndexOf(IReadOnlyList<AbilityDefinition> order, AbilityDefinition skill)
-    {
-        for (int i = 0; i < order.Count; i++)
-        {
-            if (order[i] == skill) return i;
-        }
-        return -1;
     }
 
     private void OnDrawGizmosSelected()
@@ -194,8 +168,6 @@ public class BossAnalyz : CoreComponentBase<BossCore>
         if (stats == null || Core == null || Boss.Data == null) return;
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(Position, AttackRange);
-        Gizmos.color = Color.magenta;
-        Gizmos.DrawWireSphere(Position, Boss.Data.SkillMinDistance);
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(Position, Boss.Data.TeleportTriggerDistance);
         if (!input.HasTarget) return;

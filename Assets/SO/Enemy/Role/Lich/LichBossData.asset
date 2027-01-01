@@ -31,9 +31,20 @@ MonoBehaviour:
   summon: {fileID: 11400000, guid: 6bd5659a24d206b100a4c686d7cdb008, type: 2}
   readySkillsForSummon: 2
   skills:
-  - {fileID: 11400000, guid: 281a618d5c83acf325b417972c5294cb, type: 2}
-  - {fileID: 11400000, guid: 7829c0b1ce151e1cf2fe01a153744388, type: 2}
-  - {fileID: 11400000, guid: 2d40d16d4f10408a97c8bd403000cb66, type: 2}
+  - ability: {fileID: 11400000, guid: c9796806725a45ddb25dff234d62efe9, type: 2}
+    minDistance: 0
+    maxDistance: 3
+  - ability: {fileID: 11400000, guid: 281a618d5c83acf325b417972c5294cb, type: 2}
+    minDistance: 3
+    maxDistance: 0
+  - ability: {fileID: 11400000, guid: 7829c0b1ce151e1cf2fe01a153744388, type: 2}
+    minDistance: 3
+    maxDistance: 0
+  - ability: {fileID: 11400000, guid: 2d40d16d4f10408a97c8bd403000cb66, type: 2}
+    minDistance: 3
+    maxDistance: 0
+  - ability: {fileID: 11400000, guid: ee506308812e4987811157e6fc1dee4e, type: 2}
+    minDistance: 3
+    maxDistance: 0
   skillIntervalMin: 3
   skillIntervalMax: 5
-  skillMinDistance: 3

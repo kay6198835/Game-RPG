@@ -40,13 +40,11 @@ public class BossData : CharacterData
     [SerializeField] private AbilityDefinition summon;
     [Tooltip("The summon also waits until this many of the Skills are off cooldown.")]
     [SerializeField, Min(0)] private int readySkillsForSummon = 2;
-    [Tooltip("Skills used in turn, in this order, while the summon is on cooldown. Any number, each one once, without the summon.")]
-    [SerializeField] private List<AbilityDefinition> skills = new List<AbilityDefinition>();
-    [Tooltip("Seconds from the start of one skill or summon to the next: a random value between min and max.")]
+    [Tooltip("Used while the summon is on cooldown: the one unused for the longest time, in this order at first. Any number, each one once, without the summon.")]
+    [SerializeField] private List<BossSkill> skills = new List<BossSkill>();
+    [Tooltip("Rest from the end of one skill or summon to the next: a random value between min and max.")]
     [SerializeField, Min(0f)] private float skillIntervalMin = 3f;
     [SerializeField, Min(0f)] private float skillIntervalMax = 5f;
-    [Tooltip("None of the Skills when the player is closer than this. The far limit is the attack range.")]
-    [SerializeField, Min(0f)] private float skillMinDistance = 3f;
 
     /// <summary>Farthest attack distance in world units: the boss's DEX × multiplier.</summary>
     public float MaxRange(float dexterity) => dexterity * maxRangeMultiplier;
@@ -64,8 +62,7 @@ public class BossData : CharacterData
     public BossData NextPhaseData => nextPhaseData;
     public AbilityDefinition Summon => summon;
     public int ReadySkillsForSummon => readySkillsForSummon;
-    public IReadOnlyList<AbilityDefinition> Skills => skills;
+    public IReadOnlyList<BossSkill> Skills => skills;
     public float SkillIntervalMin => skillIntervalMin;
     public float SkillIntervalMax => skillIntervalMax;
-    public float SkillMinDistance => skillMinDistance;
 }
