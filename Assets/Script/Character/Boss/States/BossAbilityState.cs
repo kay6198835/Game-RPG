@@ -4,8 +4,8 @@
 /// </summary>
 public class BossAbilityState : BossUseWeaponState
 {
-    private const string StateSkillParameter = "StateSkill";
-    private const string DoAbilityParameter = "DoAB";
+    private const string StateSkillParameter = GameConstants.AnimationName.Parameter.STATE_SKILL;
+    private const string DoAbilityParameter = GameConstants.AnimationName.Parameter.DO_ABILITY;
 
     public BossAbilityState(Boss boss, string animBoolName) : base(boss, animBoolName)
     {

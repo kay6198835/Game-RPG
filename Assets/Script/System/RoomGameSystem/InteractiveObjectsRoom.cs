@@ -32,7 +32,7 @@ public abstract class InteractiveObjectsRoom : InteractiveObjects
     {
         base.Awake();
         circleCollider = GetComponent<CircleCollider2D>();
-        layerMask = LayerMask.GetMask("Player");
+        layerMask = LayerMask.GetMask(GameConstants.LayerName.PLAYER);
         SetInteractData();
     }
 

@@ -40,7 +40,7 @@ public class SpawnProjectileBase : SpawnEffectMono, IProjectilePayload
         _body.Launch(direction, config, this, context.Origin);
         if (directionAnimator != null)
         {
-            directionAnimator.SetFloat("Dir", context.DirectionIndex);
+            directionAnimator.SetFloat(GameConstants.AnimationName.Parameter.DIR, context.DirectionIndex);
             directionAnimator.Update(0f);
         }
     }

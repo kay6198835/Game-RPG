@@ -16,8 +16,8 @@ public class PlayerSkillWeaponState : PlayerUseWeaponState
         stateIndex = 0;
         AbilityDefinition ability = abilityHolder.CurrentDefinition;
         player.Anim.speed = ability != null ? ability.CastSpeed : 1f;
-        player.Anim.SetFloat("StateSkill", stateIndex);
-        player.Anim.SetBool("DoAB", false);
+        player.Anim.SetFloat(GameConstants.AnimationName.Parameter.STATE_SKILL, stateIndex);
+        player.Anim.SetBool(GameConstants.AnimationName.Parameter.DO_ABILITY, false);
     }
 
     public override void AnimationStart()
@@ -31,8 +31,8 @@ public class PlayerSkillWeaponState : PlayerUseWeaponState
         // DoAB opens Cast -> Do; it must stay closed until Cast's own OnAction has run.
         switch (abilityHolder.CurrentAbilityState)
         {
-            case AbilityState.Start: player.Anim.SetBool("DoAB", false); break;
-            case AbilityState.Cast: player.Anim.SetBool("DoAB", !abilityHolder.IsHolding); break;
+            case AbilityState.Start: player.Anim.SetBool(GameConstants.AnimationName.Parameter.DO_ABILITY, false); break;
+            case AbilityState.Cast: player.Anim.SetBool(GameConstants.AnimationName.Parameter.DO_ABILITY, !abilityHolder.IsHolding); break;
         }
         abilityHolder.HandleInput();
         Status = StatusAnimation.OffActivate;

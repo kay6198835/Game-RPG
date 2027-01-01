@@ -39,7 +39,7 @@ public class WavePointEmitter : SpawnSummonBase
         }
         dirIndex = index;
         waves = dirsImpactWave[index].waves;
-        animator.SetFloat("Dir", index);
+        animator.SetFloat(GameConstants.AnimationName.Parameter.DIR, index);
         animator.Update(0f);
     }
 

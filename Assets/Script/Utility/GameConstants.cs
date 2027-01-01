@@ -19,6 +19,9 @@ public static class GameConstants
             public static readonly string DIRECTION = "Direction";
             public static readonly string PHASE = "PHS";
             public static readonly string IS_DASH = "IsDash";
+            public const string STATE_SKILL = "StateSkill";
+            public const string DO_ABILITY = "DoAB";
+            public const string DIR = "Dir";
         }
     }
     #endregion
@@ -144,6 +147,10 @@ public static class GameConstants
         // World units around a hit enemy in which idle enemies go to look at the attacker's position.
         public static float ALERT_RADIUS = 6f;
         public static float WAVE_DELAY = 1.5f;
+        // Each shop reroll raises the next price by this share: 0.3 = 30%.
+        public const float REROLL_COST_GROWTH_FACTOR = 0.3f;
+        // World units below the shrine where a bought item drops.
+        public const float SHOP_ITEM_DROP_OFFSET = 3f;
     }
     #endregion
 
@@ -172,6 +179,20 @@ public static class GameConstants
         { RoomType.SecretRoom,   "SecretRoom"   },
         { RoomType.ExitRoom,     "ExitRoom"     },
     };
+    #endregion
+
+    #region Layer name
+    public static class LayerName
+    {
+        public const string PLAYER = "Player";
+    }
+    #endregion
+
+    #region UI text
+    public static class UIText
+    {
+        public const string NO_CLASS = "Chưa chọn class";
+    }
     #endregion
 
     #region Tile name

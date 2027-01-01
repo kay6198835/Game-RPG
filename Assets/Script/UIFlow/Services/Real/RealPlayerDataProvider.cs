@@ -23,7 +23,7 @@ namespace UIFlow
     /// </summary>
     public class RealPlayerDataProvider : IPlayerDataProvider, IDisposable
     {
-        private const string DefaultName = "Chưa chọn class";
+        private const string DefaultName = GameConstants.UIText.NO_CLASS;
 
         // Các ô của hotbar theo thứ tự hiển thị, kèm phím trong PlayerInput.inputactions (map Control).
         private static readonly (AbilitySlot slot, string key)[] HotbarSlots =

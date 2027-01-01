@@ -8,15 +8,17 @@ public class ShopController : InteractiveObjectsRoom, IShopSource
     [SerializeField] public List<ItemShopSO> itemShopList = new List<ItemShopSO>();
 
     [SerializeField, Range(1, 5)] int maxItemInShop = 3;
+    [SerializeField, Min(0)] int baseRerollCost = 5;
     [SerializeField] bool isSold;
     [SerializeField] bool isBuild;
     public IReadOnlyList<ItemShopSO> ItemShopList => itemShopList;
     private IWallet wallet;
     IVitalComponent vital;
-    private int currentRerollCost = 5;
+    private int currentRerollCost;
     public int CoinCurrent => wallet.GetCurrentCoin();
 
     public int RerollCost => currentRerollCost;
+    public bool CanReroll => !isSold && wallet != null && RerollCost <= CoinCurrent;
 
     protected override void Awake()
     {
@@ -40,6 +42,7 @@ public class ShopController : InteractiveObjectsRoom, IShopSource
         if (isBuild == false)
         {
             LoadShopItems();
+            currentRerollCost = baseRerollCost;
             isBuild = true;
         }
         else if (isSold)
@@ -53,28 +56,14 @@ public class ShopController : InteractiveObjectsRoom, IShopSource
         itemShopList.Clear();
         isSold = false;
         isBuild = false;
-        currentRerollCost = 0;
-    }
-
-    public bool TryRefreshShop()
-    {
-        return RerollCost <= CoinCurrent;
     }
 
     public void Reroll()
     {
-        if (!TryRefreshShop()) return;
-        RenewCostRoll();
+        if (!CanReroll || !wallet.TryPayCoin(currentRerollCost)) return;
+        currentRerollCost = Mathf.RoundToInt(currentRerollCost * (1f + GameConstants.SettingStats.REROLL_COST_GROWTH_FACTOR));
         itemShopList.Clear();
         LoadShopItems();
-    }
-
-    public void RenewCostRoll()
-    {
-        if (currentRerollCost == 0)
-        {
-            currentRerollCost = (int)0.3f * currentRerollCost;
-        }
     }
 
     public void LoadShopItems()
@@ -95,7 +84,7 @@ public class ShopController : InteractiveObjectsRoom, IShopSource
         SpawnItemShopRequest request = new SpawnItemShopRequest
         {
             item = ItemShopList[index],
-            position = transform.position + Vector3.down * 3
+            position = transform.position + Vector3.down * GameConstants.SettingStats.SHOP_ITEM_DROP_OFFSET
         };
         {
             if (request.item == null)

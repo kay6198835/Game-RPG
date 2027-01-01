@@ -18,5 +18,6 @@ namespace UIFlow
         void Reroll();
         int CoinCurrent { get; }
         int RerollCost { get; }
+        bool CanReroll { get; }
     }
 }

@@ -22,6 +22,6 @@ public class EnemySO : StatsCharacter
     [SerializeField] public DepotItem depotItem;
     private void Awake()
     {
-        layerMask = LayerMask.GetMask("Player");
+        layerMask = LayerMask.GetMask(GameConstants.LayerName.PLAYER);
     }
 }

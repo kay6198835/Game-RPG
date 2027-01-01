@@ -103,6 +103,14 @@ namespace UIFlow
         {
             shopController.Reroll();
             Rebuild();
+            RefreshCosts();
+        }
+
+        private void RefreshCosts()
+        {
+            goldText.text = shopController.CoinCurrent.ToString();
+            rerollCostText.text = shopController.RerollCost.ToString();
+            rerollButton.interactable = shopController.CanReroll;
         }
 
         public void OnBuyItem(int index)
@@ -132,8 +140,7 @@ namespace UIFlow
             {
                 SetShopSold();
             }
-            goldText.text = shopController.CoinCurrent.ToString();
-            rerollCostText.text = shopController.RerollCost.ToString();
+            RefreshCosts();
         }
 
         public void SetShopSold()

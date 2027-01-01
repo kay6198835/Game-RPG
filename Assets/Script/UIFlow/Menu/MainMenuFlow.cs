@@ -19,7 +19,7 @@ namespace UIFlow
         [SerializeField] private SaveSelectPanel saveSelectPanel;
         [SerializeField] private SettingsPanel settingsPanel;
 
-        private const string DefaultClassName = "Chưa chọn class";
+        private const string DefaultClassName = GameConstants.UIText.NO_CLASS;
 
         // Chỉ hiện logo ở lần mở game đầu tiên; quay về menu từ gameplay thì vào thẳng menu chính.
         private static bool _splashShown;
