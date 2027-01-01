@@ -21,7 +21,7 @@ public class AbilityDefinition : ScriptableObject
 
     [Header("Activation")]
     public AbilityActivationType ActivationType = AbilityActivationType.Active;
-    [Min(0.1f), Tooltip("Playback speed of the boss cast clips. 1 = as authored.")]
+    [Min(0.1f), Tooltip("Playback speed of the player and boss cast clips. 1 = as authored.")]
     public float CastSpeed = 1f;
 
     [Header("Cost & Cooldown")]

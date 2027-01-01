@@ -52,6 +52,32 @@ public class MapModelTests
     }
 
     [Test]
+    public void GetRandomRoom_KeepsTheHeaviestRoomForTheEndOfACycle()
+    {
+        MapModel map = UnityEditor.AssetDatabase.LoadAssetAtPath<MapModel>(MapModelPath);
+        int count = map.fullRoomList.Count;
+        int heaviest = map.fullRoomList.Max(r => r.WeightBudget);
+        for (int run = 0; run < 50; run++)
+        {
+            map.ResetBag();
+            for (int i = 0; i < count - 3; i++)
+                Assert.Less(map.GetRandomRoom().WeightBudget, heaviest, "draw " + i);
+        }
+        map.ResetBag();
+    }
+
+    [Test]
+    public void ResetBag_StartsANewCycle()
+    {
+        MapModel map = NewMap(4);
+        map.GetRandomRoom();
+        map.ResetBag();
+        var cycle = new HashSet<RoomModel>();
+        for (int i = 0; i < 4; i++) cycle.Add(map.GetRandomRoom());
+        Assert.AreEqual(4, cycle.Count);
+    }
+
+    [Test]
     public void GetRandomRoom_StartsANewCycleWhenTheBagIsEmpty()
     {
         MapModel map = NewMap(3);

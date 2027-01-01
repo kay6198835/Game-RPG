@@ -31,7 +31,7 @@ public class RoomGeneraterController : MonoBehaviour
     {
         _playerService = playerService;
     }
-    public void Setting(int startIndex, int endIndex, int listCount)
+    public void Setting(int startIndex, int endIndex, int listCount, int beforeEndIndex)
     {
         if (_enemyManager == null)
             _enemyManager = GetComponentInChildren<EnemyManager>(true);
@@ -49,7 +49,7 @@ public class RoomGeneraterController : MonoBehaviour
         _listTiles = _levelManager.GetTileSOs();
         _genmap = _levelManager.GetTilemaps();
 
-        if (!BuildMazeRooms(listCount, startIndex, endIndex)) return;
+        if (!BuildMazeRooms(listCount, startIndex, endIndex, beforeEndIndex)) return;
         pathfindingGrid = new PathfindingGrid();
         if (_enemyManager != null) _enemyManager.SetPathfindingGrid(pathfindingGrid);
     }
@@ -57,7 +57,7 @@ public class RoomGeneraterController : MonoBehaviour
     // Start / end rooms are chosen by RoomType (StartRoom / BossRoom), never by their position in the
     // library, so adding, deleting or re-sorting rooms cannot move them. Every other cell gets a distinct
     // random room of any other type.
-    private bool BuildMazeRooms(int cellCount, int startIndex, int endIndex)
+    private bool BuildMazeRooms(int cellCount, int startIndex, int endIndex, int beforeEndIndex)
     {
         List<RoomFile> library = _fullDungeonRoomSO.room;
         List<RoomFile> startRooms = library.FindAll(r => r.roomType == RoomType.StartRoom);
@@ -73,6 +73,9 @@ public class RoomGeneraterController : MonoBehaviour
         }
 
         Shuffle(middleRooms);
+        // A rest room holds the bonfire, the place to level up: every run gets one, next to the boss when possible.
+        int rest = middleRooms.FindIndex(r => r.roomType == RoomType.RestRoom);
+        if (rest >= middleCount) (middleRooms[0], middleRooms[rest]) = (middleRooms[rest], middleRooms[0]);
         List<RoomFile> picked = middleRooms.GetRange(0, middleCount);
 
         _mazeRooms.Clear();
@@ -83,6 +86,9 @@ public class RoomGeneraterController : MonoBehaviour
             else if (cell == endIndex) _mazeRooms.Add(bossRooms[Random.Range(0, bossRooms.Count)]);
             else _mazeRooms.Add(picked[next++]);
         }
+        int restCell = _mazeRooms.FindIndex(r => r.roomType == RoomType.RestRoom);
+        if (restCell >= 0 && beforeEndIndex != startIndex)
+            (_mazeRooms[restCell], _mazeRooms[beforeEndIndex]) = (_mazeRooms[beforeEndIndex], _mazeRooms[restCell]);
         return true;
     }
 

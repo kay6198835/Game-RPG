@@ -13,6 +13,7 @@ public class RoomModel : EntityModel
     private EnemySpawnEntry[] _entries;
 
     public int WaveCount => waveCount;
+    public int WeightBudget => weightBudget;
 
     // pickOrder, when given, is cleared and filled with one element per enemy in the random order the
     // budget loop picked them; the returned entries group the same picks by type.

@@ -6,7 +6,7 @@ public class StatHandler : StatHandlerBase<Core>, IPlayerStatService
     [SerializeField] private int requiredExp;
     [SerializeField] private int maxLevel = GameConstants.SettingStats.LEVEL_MAX;
     [Tooltip("Coins for the next level = base cost x level ^ exponent, rounded up.")]
-    [SerializeField, Range(1f, 200f)] private float levelUpBaseCost = 15f;
+    [SerializeField, Range(1f, 200f)] private float levelUpBaseCost = 8f;
     [SerializeField, Range(1f, 3f)] private float levelUpCostExponent = 1.3f;
 
     protected override void Start()

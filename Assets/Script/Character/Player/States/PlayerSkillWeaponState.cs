@@ -14,6 +14,8 @@ public class PlayerSkillWeaponState : PlayerUseWeaponState
     {
         base.Enter();
         stateIndex = 0;
+        AbilityDefinition ability = abilityHolder.CurrentDefinition;
+        player.Anim.speed = ability != null ? ability.CastSpeed : 1f;
         player.Anim.SetFloat("StateSkill", stateIndex);
         player.Anim.SetBool("DoAB", false);
     }
@@ -64,6 +66,7 @@ public class PlayerSkillWeaponState : PlayerUseWeaponState
 
     public override void Exit()
     {
+        player.Anim.speed = 1f;
         base.Exit();
     }
 }

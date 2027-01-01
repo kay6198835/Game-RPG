@@ -29,6 +29,7 @@ public class EnemySpawner : MonoBehaviour
     void Awake()
     {
         _waveDelay = new WaitForSeconds(GameConstants.SettingStats.WAVE_DELAY);
+        if (mapModel != null) mapModel.ResetBag();
     }
     public void OnEnable()
     {
