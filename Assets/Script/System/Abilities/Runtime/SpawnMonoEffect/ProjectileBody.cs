@@ -13,6 +13,8 @@ public class ProjectileBody : MonoBehaviour
     protected ProjectileConfig _config;
     protected IProjectilePayload _payload;
     protected float _lifetime;
+    protected Vector2 _attackPosition;
+    protected float _power;
 
     [Inject]
     public void Construct(IObjectPoolService pool)
@@ -29,13 +31,15 @@ public class ProjectileBody : MonoBehaviour
     }
 
     /// <summary>
-    /// Starts flight. The payload decides what a hit does; power is handed back to it unchanged.
+    /// Starts flight. The payload decides what a hit does; attackPosition and power are handed back to it unchanged.
     /// </summary>
     public void Launch(Vector2 direction, ProjectileConfig config,
-                       IProjectilePayload payload)
+                       IProjectilePayload payload, Vector2 attackPosition, float power = 0f)
     {
         _config = config;
         _payload = payload;
+        _attackPosition = attackPosition;
+        _power = power;
         _lifetime = config.lifetime;
         _rb.velocity = direction.normalized * config.speed;
         if (_lifetime > 0)
@@ -61,7 +65,7 @@ public class ProjectileBody : MonoBehaviour
         if (!IsInMask(_config.targetMask, layer)) return;
 
 
-        _payload?.OnHit(other, transform.Position2D());
+        _payload?.OnHit(other, _attackPosition, _power);
 
         Despawn();
     }

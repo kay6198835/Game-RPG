@@ -23,6 +23,7 @@ public class MeleeWeapon : Weapon
 
     public override void OnActivate(float finalDamage)
     {
+        Vector2 attackPosition = holder.OwnerTransform.position;
         int count = Physics2D.OverlapCircleNonAlloc(
             centerAttackPosition, currentStage.attackRange, hits, stats.LayerMask);
 
@@ -30,7 +31,7 @@ public class MeleeWeapon : Weapon
         {
             if (hits[i].TryGetComponent(out INegativeReceiver receiver))
             {
-                receiver.TakeDamage(finalDamage, transform.position);
+                receiver.TakeDamage(finalDamage, attackPosition);
             }
         }
     }

@@ -37,7 +37,7 @@ public class SpawnProjectileBase : SpawnEffectMono, IProjectilePayload
         Vector2 direction = aimFromSpawnPoint
             ? Utility.AimFromMuzzle(transform.position, context.TargetPoint, context.Forward)
             : (Vector2)context.Forward;
-        _body.Launch(direction, config, this);
+        _body.Launch(direction, config, this, context.Origin);
         if (directionAnimator != null)
         {
             directionAnimator.SetFloat("Dir", context.DirectionIndex);
@@ -45,7 +45,7 @@ public class SpawnProjectileBase : SpawnEffectMono, IProjectilePayload
         }
     }
 
-    public void OnHit(Collider2D target, Vector2 hitPos)
+    public void OnHit(Collider2D target, Vector2 attackPosition, float power)
     {
         if (_context == null || _callback == null) return;
         // Set-then-invoke: always assign (null for a non-hurtbox) so a stale target is never reused.

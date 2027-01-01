@@ -109,7 +109,7 @@ public abstract class VitalStatsBase<TCore> : CoreComponentBase<TCore>, IVitalCo
     {
         if (vitalStatType == VitalStatType.HP && GetCurrentStatValue(VitalStatType.HP) <= 0)
         {
-            input?.OnDeath(input.AimPoint);
+            input?.OnDeath();
         }
     }
 

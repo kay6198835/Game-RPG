@@ -9,7 +9,6 @@ public class RangeWeapon : Weapon, IProjectilePayload
     private IObjectPoolService _objectPoolService;
 
     private float nextFireTime;
-    private float finalDamage;
     private Vector2 attackAimPoint;
 
     private RangeWeaponStats StatsRange => stats as RangeWeaponStats;
@@ -49,6 +48,7 @@ public class RangeWeapon : Weapon, IProjectilePayload
 
         // Read on the fire event, not in OnAttackEnter: the attack clip moves the holder to the hand.
         Vector2 muzzle = holder.Transform.position;
+        Vector2 attackPosition = holder.OwnerTransform.position;
         Vector2 shotDirection = Utility.AimFromMuzzle(muzzle, attackAimPoint, dirAttackt);
         firePoint = muzzle + shotDirection * spawnOffset;
 
@@ -67,18 +67,17 @@ public class RangeWeapon : Weapon, IProjectilePayload
             GameObject go = _objectPoolService.Spawn(stage.ProjectilePrefab, firePoint, rotation);
 
             if (go != null && go.TryGetComponent(out ProjectileBody body))
-                body.Launch(rotation * Vector3.right, config, this);
+                body.Launch(rotation * Vector3.right, config, this, attackPosition, finalDamage);
         }
-        this.finalDamage = finalDamage;
         nextFireTime = Time.time + stage.RecoveryTime;
     }
 
-    // Reads only power and target — never weapon state — so a shot in flight keeps the damage
-    // it was fired with even after a stage change or an unequip.
-    public void OnHit(Collider2D target, Vector2 hitPos)
+    // Reads only its arguments — never weapon state — so a shot in flight keeps the damage and the
+    // attacker position it was fired with even after another shot, a stage change or an unequip.
+    public void OnHit(Collider2D target, Vector2 attackPosition, float power)
     {
         if (target.TryGetComponent(out INegativeReceiver receiver))
-            receiver.TakeDamage(finalDamage, hitPos);
+            receiver.TakeDamage(power, attackPosition);
     }
 
     private void OnDrawGizmosSelected()

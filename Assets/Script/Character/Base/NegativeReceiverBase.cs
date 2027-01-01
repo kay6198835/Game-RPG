@@ -43,6 +43,8 @@ public abstract class NegativeReceiverBase<TCore> : CoreComponentBase<TCore>, IN
         if (currentHP <= 0) return;
         float finalDamage = Mitigate(amountDamage);
         if (finalDamage <= 0) return;
+        // Before the reduction: a lethal hit raises OnDeath from inside it.
+        input?.SetHitDirection(attackPosition);
         vital.Reduction(VitalStatType.HP, finalDamage);
         OnHit(attackPosition);
         if (vital.GetCurrentStatValue(VitalStatType.HP) <= 0)

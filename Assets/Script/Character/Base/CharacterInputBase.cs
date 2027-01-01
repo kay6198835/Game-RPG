@@ -41,18 +41,20 @@ public abstract class CharacterInputBase<TCore> : CoreComponentBase<TCore>, ICha
     {
         CancelInvoke(nameof(ResetTakeDamage));
         Invoke(nameof(ResetTakeDamage), GameConstants.SettingStats.TAKE_DAMAGE_FLAG_DURATION);
+        SetHitDirection(attackPosition);
+        isTakeDamage = true;
+    }
+
+    public void SetHitDirection(Vector2 attackPosition)
+    {
         hitDirectionVector = (attackPosition - (Vector2)transform.position).normalized;
         AngleCalculate(hitDirectionVector, ref hitDirectionAngle, ref hitDirection);
-        isTakeDamage = true;
     }
 
     // NEED CHECK: new 2026-11-05 — the lethal-hit signal lives on the input like every other state trigger;
     // the receiver no longer changes state itself. Sticky until ReloadComponent() (respawn / Reborn).
-    public virtual void OnDeath(Vector2 attackPosition)
+    public virtual void OnDeath()
     {
-        if (isDeath) return;
-        hitDirectionVector = (attackPosition - (Vector2)transform.position).normalized;
-        AngleCalculate(hitDirectionVector, ref hitDirectionAngle, ref hitDirection);
         isDeath = true;
     }
 
