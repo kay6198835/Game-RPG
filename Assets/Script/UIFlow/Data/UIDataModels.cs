@@ -173,6 +173,27 @@ namespace UIFlow
         public Sprite icon;            // null → ô hotbar chỉ tô iconColor
         public Color iconColor = Color.white;
         public float cooldownSeconds;
+        public List<SkillCostData> costs = new();   // Trống = miễn phí
+    }
+
+    /// <summary>One cost of a hotbar skill, as the player would pay it now. A skill can have several.</summary>
+    public readonly struct SkillCostData : IEquatable<SkillCostData>
+    {
+        public readonly VitalStatType Type;
+        public readonly float Amount;
+        public readonly bool Affordable;
+
+        public SkillCostData(VitalStatType type, float amount, bool affordable)
+        {
+            Type = type;
+            Amount = amount;
+            Affordable = affordable;
+        }
+
+        public bool Equals(SkillCostData other) =>
+            Type == other.Type && Amount == other.Amount && Affordable == other.Affordable;
+        public override bool Equals(object obj) => obj is SkillCostData other && Equals(other);
+        public override int GetHashCode() => HashCode.Combine(Type, Amount, Affordable);
     }
 
     [Serializable]

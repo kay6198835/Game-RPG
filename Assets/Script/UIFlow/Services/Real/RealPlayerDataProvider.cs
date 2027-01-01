@@ -40,10 +40,12 @@ namespace UIFlow
 
         private readonly PlayerStatsData _stats = new() { characterName = DefaultName, className = DefaultName, level = 1 };
         private readonly List<SkillSlotData> _hotbar = new();
+        private readonly List<AbilityDefinition> _hotbarAbilities = new();   // Same order as _hotbar; null = empty slot
         private readonly List<SkillNodeData> _skillTree = new();
         private readonly List<StatRowData> _statRows = new();
         private IVitalComponent _vital;
         private IPlayerStatService _statService;
+        private IStatService<Core> _statEvents;
         private IWallet _wallet;
         private CoreBase _core;
         private AbilityHolder _abilityHolder;
@@ -54,6 +56,7 @@ namespace UIFlow
         public event Action<PlayerStatsData> StatsChanged;
         public event Action PlayerDied;
         public event Action HotbarChanged;
+        public event Action HotbarCostsChanged;
         public event Action<StatusChangeKind, StatusIconData> StatusesChanged;
 
         public int GetStatuses(List<StatusIconData> buffer)
@@ -211,6 +214,8 @@ namespace UIFlow
 
             _deathReported = false;
             _vital.CurrentStatsChanged += OnVitalChanged;
+            _statEvents = root.GetComponentInChildren<IStatService<Core>>();
+            _statEvents?.ResignStatsChange(OnStatChanged);
             if (_abilityHolder != null) _abilityHolder.AbilityCooldownStarted += OnCooldownStarted;
             _statusFeed = root.GetComponentInChildren<IStatusFeed>();
             if (_statusFeed != null) _statusFeed.StatusesChanged += OnStatusesChanged;
@@ -218,6 +223,7 @@ namespace UIFlow
 
             _core = root.GetComponentInChildren<CoreBase>();
             BuildHotbar(_core);
+            RefreshHotbarCosts();
             HotbarChanged?.Invoke();
             OnVitalsChanged();
         }
@@ -225,6 +231,8 @@ namespace UIFlow
         private void Unbind()
         {
             if (_vital != null) _vital.CurrentStatsChanged -= OnVitalChanged;
+            _statEvents?.UnResignStatsChange(OnStatChanged);
+            _statEvents = null;
             if (_abilityHolder != null) _abilityHolder.AbilityCooldownStarted -= OnCooldownStarted;
             bool hadStatusFeed = _statusFeed != null;
             if (_statusFeed != null) _statusFeed.StatusesChanged -= OnStatusesChanged;
@@ -254,6 +262,13 @@ namespace UIFlow
         private void OnVitalChanged(VitalStatType vitalStatType)
         {
             if (vitalStatType == VitalStatType.HP || vitalStatType == VitalStatType.Mana) OnVitalsChanged();
+            RefreshHotbarCosts();
+        }
+
+        // INT scales the costs; an item or a buff can move it without touching HP or Mana.
+        private void OnStatChanged(StatType statType)
+        {
+            if (statType == StatType.INT) RefreshHotbarCosts();
         }
 
         private void OnVitalsChanged()
@@ -307,11 +322,13 @@ namespace UIFlow
         private void BuildHotbar(CoreBase core)
         {
             _hotbar.Clear();
+            _hotbarAbilities.Clear();
             List<AbilityBinding> bindings = core != null && core.Data != null ? core.Data.AbilityBindings : null;
 
             foreach ((AbilitySlot slot, string key) in HotbarSlots)
             {
                 AbilityDefinition ability = FindAbility(bindings, slot);
+                _hotbarAbilities.Add(ability);
                 _hotbar.Add(new SkillSlotData
                 {
                     keyLabel = key,
@@ -321,6 +338,56 @@ namespace UIFlow
                     cooldownSeconds = ability != null ? ability.Cooldown : 0f,
                 });
             }
+        }
+
+        private void RefreshHotbarCosts()
+        {
+            // Chạy bên trong Reduction/Recovery của gameplay như OnVitalsChanged: không để lỗi UI ném ngược vào đó.
+            try
+            {
+                if (_abilityHolder == null) return;
+                bool changed = false;
+                for (int i = 0; i < _hotbar.Count; i++) changed |= RefreshCosts(_hotbar[i].costs, _hotbarAbilities[i]);
+                if (changed) HotbarCostsChanged?.Invoke();
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+            }
+        }
+
+        private bool RefreshCosts(List<SkillCostData> shown, AbilityDefinition ability)
+        {
+            if (ability == null) return false;
+
+            bool changed = false;
+            int count = 0;
+            foreach (StatCost cost in ability.Costs)
+            {
+                if (cost == null) continue;
+                float amount = AbilityDefinition.GetCost(cost, _abilityHolder);
+                if (amount <= 0f) continue;
+
+                SkillCostData data = new(cost.statType, amount, amount <= _abilityHolder.GetCurrentStatValue(cost.statType));
+                if (count == shown.Count)
+                {
+                    shown.Add(data);
+                    changed = true;
+                }
+                else if (!shown[count].Equals(data))
+                {
+                    shown[count] = data;
+                    changed = true;
+                }
+                count++;
+            }
+
+            if (count < shown.Count)
+            {
+                shown.RemoveRange(count, shown.Count - count);
+                changed = true;
+            }
+            return changed;
         }
 
         private static AbilityDefinition FindAbility(List<AbilityBinding> bindings, AbilitySlot slot)

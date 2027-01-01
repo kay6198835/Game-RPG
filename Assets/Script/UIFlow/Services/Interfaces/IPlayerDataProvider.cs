@@ -20,6 +20,9 @@ namespace UIFlow
         /// <summary>Danh sách ô hotbar đổi (ví dụ Player thật vừa xuất hiện) → HUD dựng lại hotbar.</summary>
         event Action HotbarChanged;
 
+        /// <summary>A cost in GetHotbar() changed: its amount, or whether the player can pay it.</summary>
+        event Action HotbarCostsChanged;
+
         /// <summary>The player's status list changed (status icon strip). Cleared also fires on bind / unbind.</summary>
         event Action<StatusChangeKind, StatusIconData> StatusesChanged;
 

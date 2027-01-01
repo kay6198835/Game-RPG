@@ -28,12 +28,14 @@ namespace UIFlow
         {
             UIServices.Player.StatsChanged += Refresh;
             UIServices.Player.HotbarChanged += RebuildHotbar;
+            UIServices.Player.HotbarCostsChanged += hotbar.RefreshCosts;
         }
 
         private void OnDisable()
         {
             UIServices.Player.StatsChanged -= Refresh;
             UIServices.Player.HotbarChanged -= RebuildHotbar;
+            UIServices.Player.HotbarCostsChanged -= hotbar.RefreshCosts;
         }
 
         private void Start()

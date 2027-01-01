@@ -135,6 +135,9 @@ namespace UIFlow.EditorTools
             Stretch(key.gameObject, 8, 8, 6, 4);
             TextMeshProUGUI timer = Txt(slot.transform, "Timer", "", 34, TextAlignmentOptions.Center);
             Stretch(timer.gameObject);
+            TextMeshProUGUI cost = Txt(slot.transform, "Cost", "", 20, TextAlignmentOptions.TopRight);
+            cost.enableWordWrapping = false;
+            Stretch(cost.gameObject, 8, 8, 6, 4);
             SkillHotbar hotbar = hotbarObject.AddComponent<SkillHotbar>();
             Wire(hotbar, ("slotContainer", hotbarObject.transform), ("slotTemplate", slot));
 
