@@ -12,6 +12,8 @@ public class AbilityDefinitionTests
     {
         public float Hp;
         public float Mana;
+        public float AbilityHaste { get; set; }
+        public float ManaCostIncrease { get; set; }
         public Transform Transform => null;
         public float GetCurrentStatValue(VitalStatType statType) => statType == VitalStatType.HP ? Hp : statType == VitalStatType.Mana ? Mana : 0f;
         public float GetCurrentStatValue(StatType statType) => 0f;
@@ -53,6 +55,47 @@ public class AbilityDefinitionTests
 
         Assert.AreEqual(new Vector2(30f, -60f), effect.PositionFor(SpawnPositionType.CenterRoom, context));
         Assert.AreEqual(Vector2.right, effect.PositionFor(SpawnPositionType.Target, context));
+    }
+
+    [Test]
+    public void Scaling_NoBonus_KeepsTheAuthoredCostAndCooldown()
+    {
+        AbilityDefinition ability = NewAbility((VitalStatType.Mana, 8f));
+        ability.Cooldown = 0.6f;
+        var caster = new FakeCaster();
+
+        Assert.AreEqual(8f, AbilityDefinition.GetCost(ability.Costs[0], caster), 0.0001f);
+        Assert.AreEqual(0.6f, ability.GetCooldown(caster), 0.0001f);
+    }
+
+    [Test]
+    public void Scaling_WithBonus_CostsMoreManaAndCoolsDownFaster()
+    {
+        AbilityDefinition ability = NewAbility((VitalStatType.Mana, 8f));
+        ability.Cooldown = 0.6f;
+        var caster = new FakeCaster { AbilityHaste = 25.5f, ManaCostIncrease = 51f };
+
+        Assert.AreEqual(12f, AbilityDefinition.GetCost(ability.Costs[0], caster), 0.0001f);
+        Assert.AreEqual(0.478f, ability.GetCooldown(caster), 0.001f);
+    }
+
+    [Test]
+    public void Scaling_LeavesHpAndFreeCostsAlone()
+    {
+        AbilityDefinition ability = NewAbility((VitalStatType.HP, 50f), (VitalStatType.Mana, 0f));
+        var caster = new FakeCaster { ManaCostIncrease = 51f };
+
+        Assert.AreEqual(50f, AbilityDefinition.GetCost(ability.Costs[0], caster), 0.0001f);
+        Assert.AreEqual(0f, AbilityDefinition.GetCost(ability.Costs[1], caster), 0.0001f);
+    }
+
+    [Test]
+    public void TryStart_UsesTheScaledManaCost()
+    {
+        AbilityDefinition ability = NewAbility((VitalStatType.Mana, 8f));
+
+        Assert.IsFalse(ability.TryStart(new AbilityContext { Caster = new FakeCaster { Mana = 11f, ManaCostIncrease = 51f } }));
+        Assert.IsTrue(ability.TryStart(new AbilityContext { Caster = new FakeCaster { Mana = 12f, ManaCostIncrease = 51f } }));
     }
 
     [Test]

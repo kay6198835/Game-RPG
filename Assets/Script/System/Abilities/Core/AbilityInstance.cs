@@ -45,7 +45,7 @@ public class AbilityInstance
 
     public void ActivateInstant()
     {
-        PayCost(Definition.Costs);
+        PayAbilityCost();
         ChangeState(AbilityState.Cast);
         AbilityContext.HoldTime = Time.time;
     }
@@ -135,6 +135,15 @@ public class AbilityInstance
         };
     }
 
+    private void PayAbilityCost()
+    {
+        foreach (var statCost in Definition.Costs)
+        {
+            if (statCost == null) continue;
+            Owner.PayCost(statCost.statType, AbilityDefinition.GetCost(statCost, Owner));
+        }
+    }
+
     private void PayCost(List<StatCost> statCosts)
     {
         foreach (var statCost in statCosts)
@@ -158,7 +167,7 @@ public class AbilityInstance
 
     private void StartCooldown()
     {
-        CooldownRemaining = Definition.Cooldown;
+        CooldownRemaining = Definition.GetCooldown(Owner);
         CooldownStarted?.Invoke(CooldownRemaining);
     }
 }

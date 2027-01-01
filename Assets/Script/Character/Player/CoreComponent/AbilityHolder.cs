@@ -11,6 +11,13 @@ public class AbilityHolder : AbilityHolderBase<Core>
     /// <summary>An equipped ability started its cooldown: slot and full duration in seconds. Read by the HUD.</summary>
     public event Action<AbilitySlot, float> AbilityCooldownStarted;
 
+    public override float AbilityHaste => Core.Data is PlayerData data ? data.HastePerInt * BonusIntelligence : 0f;
+    public override float ManaCostIncrease => Core.Data is PlayerData data ? data.ManaCostPercentPerInt * BonusIntelligence : 0f;
+
+    // INT above the class base: spent points, items and buffs.
+    private float BonusIntelligence =>
+        Mathf.Max(0f, GetCurrentStatValue(StatType.INT) - Core.Data.Stats.GetPrimaryBase(StatType.INT));
+
     protected override void EquipAbilities()
     {
         _equipped.Clear();

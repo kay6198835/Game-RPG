@@ -10,6 +10,14 @@ public class PlayerData : CharacterData
     public string Description => description;
     public string Tip => tip;
 
+    [Header("Ability Scaling (per INT above the class base)")]
+    [Tooltip("Ability haste per point. Cooldown x 100 / (100 + haste).")]
+    [SerializeField, Range(0f, 10f)] private float hastePerInt;
+    [Tooltip("Percent added to the Mana cost of every ability per point.")]
+    [SerializeField, Range(0f, 20f)] private float manaCostPercentPerInt;
+    public float HastePerInt => hastePerInt;
+    public float ManaCostPercentPerInt => manaCostPercentPerInt;
+
     // NEED CHECK: 2026-11-09 (stat split) — ResetData() (wrote `stats.Level = 1` into the shared asset) removed:
     // it had no caller, and the profile asset is read-only data now.
 }

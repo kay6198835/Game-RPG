@@ -65,10 +65,21 @@ public class AbilityDefinition : ScriptableObject
         foreach (var cost in Costs)
         {
             if (cost == null) continue;
-            if (cost.value > abilityContext.Caster.GetCurrentStatValue(cost.statType)) return false;
+            if (GetCost(cost, abilityContext.Caster) > abilityContext.Caster.GetCurrentStatValue(cost.statType)) return false;
         }
         return true;
     }
+
+    /// <summary>What the caster pays for one of this ability's costs.</summary>
+    public static float GetCost(StatCost cost, IAbilityOwner caster)
+    {
+        if (cost.statType != VitalStatType.Mana || caster.ManaCostIncrease <= 0f) return cost.value;
+        return Mathf.Round(cost.value * (1f + caster.ManaCostIncrease / GameConstants.Formula.PERCENT));
+    }
+
+    /// <summary>This ability's cooldown for the caster.</summary>
+    public float GetCooldown(IAbilityOwner caster) =>
+        Cooldown * GameConstants.Formula.HASTE_SCALE / (GameConstants.Formula.HASTE_SCALE + caster.AbilityHaste);
 
     public float GetCostValues(VitalStatType statType)
     {

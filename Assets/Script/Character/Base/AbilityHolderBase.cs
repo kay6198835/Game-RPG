@@ -104,6 +104,9 @@ public abstract class AbilityHolderBase<TCore> : CoreComponentBase<TCore>, IAbil
     {
         return StatService.GetStatValue(statType);
     }
+    public virtual float AbilityHaste => 0f;
+    public virtual float ManaCostIncrease => 0f;
+
     public void PayCost(VitalStatType statType, float amount)
     {
         Vital.Reduction(statType, amount);

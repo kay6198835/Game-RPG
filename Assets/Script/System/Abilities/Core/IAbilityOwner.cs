@@ -12,4 +12,8 @@ public interface IAbilityOwner
     Vector2 TargetPosition();
     /// <summary>World position of the centre of the current room.</summary>
     Vector2 RoomCenter();
+    /// <summary>Shortens cooldowns: cooldown x 100 / (100 + AbilityHaste). 0 = authored cooldown.</summary>
+    float AbilityHaste { get; }
+    /// <summary>Percent added to Mana costs. 0 = authored cost.</summary>
+    float ManaCostIncrease { get; }
 }
