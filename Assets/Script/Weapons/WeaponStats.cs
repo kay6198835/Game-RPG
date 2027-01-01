@@ -19,6 +19,13 @@ public abstract class WeaponStats : ScriptableObject
 
     public AttackSO GetStage(int index) => AttackStages[index];
 
+    [field: Header("Combo Recovery")]
+    [field: Tooltip("Seconds to wait after the last stage before a new chain, before stats. 0 = no wait.")]
+    [field: SerializeField, Min(0f)] public float ComboRecovery { get; protected set; }
+
+    public float GetComboRecovery(float reduction) =>
+        Mathf.Max(GameConstants.SettingStats.COMBO_RECOVERY_MIN, ComboRecovery - reduction);
+
     // FormerlySerializedAs giữ dữ liệu đã author khi property đổi tên `modifiers` -> `StatModifiers`
     // (2026-08-21). Khóa cũ là dạng backing-field của auto-property, không phải "modifiers" trần.
     [field: SerializeField]

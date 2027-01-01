@@ -135,6 +135,9 @@ public static class GameConstants
         public static float DASH_DURATION = 0.1f;
         public static float DASH_MOVE_SPEED_FACTOR = 3.5f;
         public static float DASH_EVASION_FACTOR = 0.35f;
+        // Seconds taken off a weapon's ComboRecovery per point of DEX + STR.
+        public static float COMBO_RECOVERY_REDUCTION_FACTOR = 0.005f;
+        public static float COMBO_RECOVERY_MIN = 0.01f;
         // DEC-013: placeholder until the stat balance pass sets the value.
         public static float DASH_COOLDOWN = 0.5f;
         public static float TAKE_DAMAGE_FLAG_DURATION = 0.1f;

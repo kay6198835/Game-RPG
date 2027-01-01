@@ -12,6 +12,7 @@ public abstract class Weapon : InteractiveObjects
     protected AttackSO currentStage;
     protected float lastAttackTime;
     protected float chainWindow;
+    private float recoveryEndTime;
 
     protected IWeaponHolder holder;
     // Read through the holder every time: the holder may resolve its input after Equid() ran.
@@ -31,7 +32,7 @@ public abstract class Weapon : InteractiveObjects
     }
 
     /// <summary>True when a brand new attack may be started from a non-attacking state.</summary>
-    public virtual bool CanAttack() => stats != null && stats.StageCount > 0;
+    public virtual bool CanAttack() => stats != null && stats.StageCount > 0 && Time.time >= recoveryEndTime;
 
     /// <summary>
     /// True when the attack state may play another stage without leaving the state.
@@ -52,16 +53,28 @@ public abstract class Weapon : InteractiveObjects
 
         currentStage = stats.GetStage(CurrentStageIndex);
         animator.speed = ownerStats?.GetStatValue(StatType.AttackSpeed) ?? 1f;
-        chainWindow = Utility.DurationNextAttack(
-            Utility.GetOverrideClips(currentStage.directionAttackAnimatorOV, "Attack")) / animator.speed
-            + chainWindowGrace;
+        float clipDuration = Utility.DurationNextAttack(
+            Utility.GetOverrideClips(currentStage.directionAttackAnimatorOV, "Attack")) / animator.speed;
+        chainWindow = clipDuration + chainWindowGrace;
         animator.runtimeAnimatorController = currentStage.directionAttackAnimatorOV;
 
         lastAttackTime = Time.time;
         // Wrapping is what makes a zero index mean "the chain just completed", which is the whole
         // of CanChain(). A bare ++ leaves the index non-zero forever, so the combo never ends.
         CurrentStageIndex = (CurrentStageIndex + 1) % stats.StageCount;
+        if (CurrentStageIndex == 0 && stats.ComboRecovery > 0f)
+        {
+            // Counted from the planned end of the clip, so cancelling the last hit does not shorten the wait.
+            recoveryEndTime = lastAttackTime + clipDuration + stats.GetComboRecovery(ComboRecoveryReduction());
+        }
         dirAttackt = aim.AimDirection;
+    }
+
+    private float ComboRecoveryReduction()
+    {
+        if (ownerStats == null) return 0f;
+        return (ownerStats.GetStatValue(StatType.DEX) + ownerStats.GetStatValue(StatType.STR))
+            * GameConstants.SettingStats.COMBO_RECOVERY_REDUCTION_FACTOR;
     }
 
     /// <summary>The hit frame. Melee resolves a hitbox here, ranged spawns projectiles.</summary>

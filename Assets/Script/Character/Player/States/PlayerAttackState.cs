@@ -12,6 +12,7 @@ public class PlayerAttackState : PlayerUseWeaponState
     public override void Enter()
     {
         base.Enter();
+        inputHandler.ConsumeAttack();
         Status = StatusAnimation.None;
         startAttackTime = startTime;
         inputHandler.SetStatusAnimation(StatusAnimation.Start);
@@ -34,7 +35,7 @@ public class PlayerAttackState : PlayerUseWeaponState
     }
     public override void AnimationEnd()
     {
-        bool isChain = (inputHandler.BufferIsAttack || inputHandler.IsAttack) && weaponHolder.CanChain();
+        bool isChain = inputHandler.BufferIsAttack && weaponHolder.CanChain();
         inputHandler.SetBufferAttack(false);
         if (isChain)
         {

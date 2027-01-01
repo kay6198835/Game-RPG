@@ -406,6 +406,7 @@ public class PlayerInputHandler : CharacterInputBase<Core>
     {
         this.bufferIsAttack = bufferIsAttack;
     }
+    public void ConsumeAttack() => isAttack = false;
     public void SetStatusAnimation(StatusAnimation statusAnimation)
     {
         this.statusAnimation = statusAnimation;
