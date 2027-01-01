@@ -66,31 +66,33 @@ MonoBehaviour:
     - sourceStat: 3
       coefficient: 1
   - targetStat: 105
-    baseConstant: 0.8
+    baseConstant: 0.928
     perLevel: 0
     contributions:
     - sourceStat: 1
-      coefficient: 0.015
+      coefficient: 0.007
   - targetStat: 106
-    baseConstant: 0
+    baseConstant: -8.4
     perLevel: 0
     contributions:
     - sourceStat: 1
       coefficient: 0.05
     - sourceStat: 4
-      coefficient: 0.8
+      coefficient: 1.5
   - targetStat: 107
-    baseConstant: 150
+    baseConstant: 147.6
     perLevel: 0
     contributions:
     - sourceStat: 4
-      coefficient: 0.8
+      coefficient: 1
   - targetStat: 108
-    baseConstant: 2.8
+    baseConstant: 2.72
     perLevel: 0
     contributions:
+    - sourceStat: 1
+      coefficient: 0.02
     - sourceStat: 4
-      coefficient: 0.04
+      coefficient: 0.02
   - targetStat: 109
     baseConstant: 1
     perLevel: 0.1
@@ -106,10 +108,8 @@ MonoBehaviour:
     - sourceStat: 2
       coefficient: 0.08
   - targetStat: 111
-    baseConstant: 0
+    baseConstant: 1.2
     perLevel: 0
     contributions:
     - sourceStat: 1
       coefficient: 0.25
-    - sourceStat: 4
-      coefficient: 0.1
