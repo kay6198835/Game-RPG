@@ -5,8 +5,8 @@ namespace UIFlow
     /// <summary>
     /// Điều phối luồng trong scene MainGamePlay:
     ///   Logo → (Đăng nhập nếu skipLogin tắt) → Menu chính → Chơi mới / Chọn save / Cài đặt → vào game.
-    /// Không có màn tạo nhân vật: "Chơi mới" tạo ngay một save mặc định (class Paladin — class duy nhất
-    /// của game) rồi vào gameplay.
+    /// Không có màn tạo nhân vật: "Chơi mới" tạo ngay một save mặc định (chưa chọn class — người chơi chọn
+    /// ở bệ Champion) rồi vào gameplay.
     /// Các panel chỉ báo sự kiện ("người chơi bấm Chơi mới"); lớp này quyết định mở màn nào.
     /// Tách vậy để panel dùng lại được và luồng nằm gọn ở một chỗ.
     /// </summary>
@@ -19,7 +19,7 @@ namespace UIFlow
         [SerializeField] private SaveSelectPanel saveSelectPanel;
         [SerializeField] private SettingsPanel settingsPanel;
 
-        private const string DefaultClassName = "Paladin";
+        private const string DefaultClassName = "Chưa chọn class";
 
         // Chỉ hiện logo ở lần mở game đầu tiên; quay về menu từ gameplay thì vào thẳng menu chính.
         private static bool _splashShown;
@@ -81,7 +81,7 @@ namespace UIFlow
             ISaveProvider saves = UIServices.Save;
             saves.CreateNewSave(new NewCharacterRequest
             {
-                characterName = $"{DefaultClassName} {saves.GetSlots().Count + 1}",
+                characterName = DefaultClassName,
                 classId = DefaultClassName,
             });
             SceneFlow.EnterGameplay();

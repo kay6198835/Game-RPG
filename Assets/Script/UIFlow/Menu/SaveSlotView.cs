@@ -15,7 +15,7 @@ namespace UIFlow
 
         public void Bind(SaveSlotData data, Action<SaveSlotData> onLoad, Action<SaveSlotData> onDelete)
         {
-            titleText.text = $"{data.characterName}  <size=70%>{data.className} · Lv.{data.level}</size>";
+            titleText.text = $"{data.className}  <size=70%>Lv.{data.level}</size>";
             detailText.text = $"Thời gian chơi {data.PlayTimeText}   ·   {data.locationName}   ·   Lưu lúc {data.lastSavedText}";
 
             loadButton.onClick.RemoveAllListeners();

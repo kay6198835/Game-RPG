@@ -60,7 +60,7 @@ namespace UIFlow
         {
             hpBar.SetValue(stats.currentHP, stats.maxHP);
             manaBar.SetValue(stats.currentMana, stats.maxMana);
-            nameText.text = $"{stats.characterName}  <size=75%><color=#BBB>{stats.className}</color></size>";
+            nameText.text = stats.className;
             levelText.text = stats.level.ToString();
         }
     }

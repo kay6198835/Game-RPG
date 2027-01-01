@@ -64,13 +64,13 @@ namespace UIFlow
             if (_pendingDeleteSlot != slot.slotIndex)
             {
                 _pendingDeleteSlot = slot.slotIndex;
-                messageText.text = $"Bấm Xóa lần nữa để xóa vĩnh viễn save của {slot.characterName}.";
+                messageText.text = $"Bấm Xóa lần nữa để xóa vĩnh viễn save của {slot.className}.";
                 return;
             }
 
             UIServices.Save.Delete(slot.slotIndex);
             _pendingDeleteSlot = -1;
-            messageText.text = $"Đã xóa save của {slot.characterName}.";
+            messageText.text = $"Đã xóa save của {slot.className}.";
             Rebuild();
         }
     }

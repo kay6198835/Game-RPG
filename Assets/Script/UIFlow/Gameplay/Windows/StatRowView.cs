@@ -37,7 +37,7 @@ namespace UIFlow
             valueText.text = row.finalValue.ToString("0.#");
             if (bonusText != null)
             {
-                bonusText.text = row.spentThisSession > 0 ? $"<color=#8F8>+{row.spentThisSession}</color>"
+                bonusText.text = row.spentThisSession > 0 ? $"<color=#0A4A0A>+{row.spentThisSession}</color>"
                     : row.equipmentValue != 0f ? $"(+ {row.equipmentValue:0.#})" : string.Empty;
             }
 

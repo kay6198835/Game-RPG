@@ -23,7 +23,7 @@ namespace UIFlow
     /// </summary>
     public class RealPlayerDataProvider : IPlayerDataProvider, IDisposable
     {
-        private const string DefaultName = "Paladin";
+        private const string DefaultName = "Chưa chọn class";
 
         // Các ô của hotbar theo thứ tự hiển thị, kèm phím trong PlayerInput.inputactions (map Control).
         private static readonly (AbilitySlot slot, string key)[] HotbarSlots =
@@ -277,8 +277,10 @@ namespace UIFlow
             SaveSlotData save = FindSelectedSave();
             _stats.characterName = save != null && !string.IsNullOrEmpty(save.characterName) ? save.characterName : DefaultName;
             // Class = the PlayerData currently applied (changes when a Champion pedestal swaps it); save only as fallback.
-            _stats.className = _core != null && _core.Data != null ? _core.Data.name
+            _stats.className = _core != null && _core.Data != null ? _core.Data.DisplayName
                 : save != null && !string.IsNullOrEmpty(save.className) ? save.className : DefaultName;
+
+            if (save != null) save.className = _stats.className;
 
             if (_vital == null || _statService == null) return;
 
