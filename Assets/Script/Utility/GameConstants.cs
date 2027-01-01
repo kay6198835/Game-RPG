@@ -138,6 +138,8 @@ public static class GameConstants
         // DEC-013: placeholder until the stat balance pass sets the value.
         public static float DASH_COOLDOWN = 0.5f;
         public static float TAKE_DAMAGE_FLAG_DURATION = 0.1f;
+        // World units around a hit enemy in which idle enemies go to look at the attacker's position.
+        public static float ALERT_RADIUS = 6f;
         public static float WAVE_DELAY = 1.5f;
     }
     #endregion

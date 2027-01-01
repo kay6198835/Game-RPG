@@ -37,6 +37,12 @@ public class EntityBasicState : EntityAliveState
                 return;
             }
         }
+        // An ally was hit nearby (EntityNegativeReciver). Already investigating: that state follows the new point itself.
+        if (entityInput.HasInvestigatePoint && !entityInput.IsLockTarget && this != entity.InvestigateState)
+        {
+            stateMachine.ChangeState(entity.InvestigateState);
+            return;
+        }
         // Patrol has no state of its own: Idle, Move and Investigate each handle it.
         if (decision.Behavior == EntityBehavior.Patrol) return;
         // Optional component: not every enemy has abilities.

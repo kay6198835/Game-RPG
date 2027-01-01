@@ -44,6 +44,7 @@ public abstract class NegativeReceiverBase<TCore> : CoreComponentBase<TCore>, IN
         float finalDamage = Mitigate(amountDamage);
         if (finalDamage <= 0) return;
         vital.Reduction(VitalStatType.HP, finalDamage);
+        OnHit(attackPosition);
         if (vital.GetCurrentStatValue(VitalStatType.HP) <= 0)
         {
             InvicisibleHurtbox(true);
@@ -64,6 +65,11 @@ public abstract class NegativeReceiverBase<TCore> : CoreComponentBase<TCore>, IN
     {
         float defense = Mathf.Max(0f, stats.GetStatValue(defenseType));
         return Mathf.Max(0f, amountDamage * DEFENSE_SCALE / (DEFENSE_SCALE + defense));
+    }
+
+    /// <summary>Runs on every hit that reduced HP, the lethal one included; a lethal hit skips OnDamaged.</summary>
+    protected virtual void OnHit(Vector2 attackPosition)
+    {
     }
 
     /// <summary>Side effects after HP was reduced (UI, knockback…).</summary>

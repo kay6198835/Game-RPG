@@ -155,6 +155,7 @@ public class EntityInput : CharacterInputBase<EntityCore>
     public void SetLockTarget(bool isLockTarget)
     {
         this.isLockTarget = isLockTarget;
+        if (isLockTarget) ClearInvestigatePoint();
     }
 
     /// <summary>True when the player is in the scene, locked or not. A dead player is only deactivated (pooled).</summary>
