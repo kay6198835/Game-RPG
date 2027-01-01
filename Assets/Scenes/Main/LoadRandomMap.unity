@@ -32923,6 +32923,63 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 552ab3107dab278459da11353b61a9c3, type: 3}
+--- !u!1001 &8419595188109218103
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 964850647515767103, guid: df3ef80985bc01545814e264d743bc28, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -8.514696
+      objectReference: {fileID: 0}
+    - target: {fileID: 964850647515767103, guid: df3ef80985bc01545814e264d743bc28, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.15020055
+      objectReference: {fileID: 0}
+    - target: {fileID: 964850647515767103, guid: df3ef80985bc01545814e264d743bc28, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.020038169
+      objectReference: {fileID: 0}
+    - target: {fileID: 964850647515767103, guid: df3ef80985bc01545814e264d743bc28, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 964850647515767103, guid: df3ef80985bc01545814e264d743bc28, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 964850647515767103, guid: df3ef80985bc01545814e264d743bc28, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 964850647515767103, guid: df3ef80985bc01545814e264d743bc28, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 964850647515767103, guid: df3ef80985bc01545814e264d743bc28, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 964850647515767103, guid: df3ef80985bc01545814e264d743bc28, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 964850647515767103, guid: df3ef80985bc01545814e264d743bc28, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5819256520390842682, guid: df3ef80985bc01545814e264d743bc28, type: 3}
+      propertyPath: m_Name
+      value: LichWaveProjectile
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: df3ef80985bc01545814e264d743bc28, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -32934,3 +32991,4 @@ SceneRoots:
   - {fileID: 2053789484}
   - {fileID: 722370394}
   - {fileID: 542764709}
+  - {fileID: 8419595188109218103}
