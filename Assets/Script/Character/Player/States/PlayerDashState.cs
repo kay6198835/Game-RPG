@@ -52,7 +52,7 @@ public class PlayerDashState : PlayerAliveState
 
     public override void Exit()
     {
-        player.Anim.SetBool(GameConstants.AnimationName.Parameter.IS_DASH, inputHandler.IsDash);
+        player.Anim.SetBool(GameConstants.AnimationName.Parameter.IS_DASH, false);
         negativeReceiver.InvicisibleHurtbox(false);
         playerMovement.ExitDash();
         base.Exit();
