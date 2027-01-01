@@ -25,20 +25,7 @@ public class RoomGridController : BaseGrid<RoomCell>
         position.y = MazeController.Instance.GetCellEnd().Row;
         position.x = MazeController.Instance.GetCellEnd().Column;
         _endIndex = CaculateIndex(position);
-        roomGeneraterController.Setting(_startIndex, _endIndex, _list.Count, IndexBeforeEnd());
-    }
-
-    // The end cell is a dead end of the maze, so its only door leads to the room every path to the boss crosses.
-    private int IndexBeforeEnd()
-    {
-        Cell end = MazeController.Instance.GetCellEnd();
-        int row = end.Row;
-        int column = end.Column;
-        if (end.Doors[GameConstants.Direction.Name.TOP] != STATUS_DOOR.DISABLE) row--;
-        else if (end.Doors[GameConstants.Direction.Name.BOTTOM] != STATUS_DOOR.DISABLE) row++;
-        else if (end.Doors[GameConstants.Direction.Name.LEFT] != STATUS_DOOR.DISABLE) column--;
-        else if (end.Doors[GameConstants.Direction.Name.RIGHT] != STATUS_DOOR.DISABLE) column++;
-        return CaculateIndex(new Vector2(column, row));
+        roomGeneraterController.Setting(_startIndex, _endIndex, _list.Count);
     }
     public void OnEnable()
     {
