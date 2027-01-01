@@ -40,6 +40,23 @@ public class RoomJsonTests
     }
 
     [Test]
+    public void EveryCombatRoom_HasEnemiesAndOneBonfire()
+    {
+        var problems = new List<string>();
+
+        foreach (string file in Directory.GetFiles(RoomFolder, "CombatRoom_*.json").OrderBy(f => f))
+        {
+            LevelData data = JsonUtility.FromJson<LevelData>(File.ReadAllText(file));
+            int enemies = data.tiles.Count(t => t == GameConstants.TileName.SPAWN);
+            int bonfires = data.tiles.Count(t => t == "Tile_Spawn_Bonfire");
+            if (enemies == 0 || bonfires != 1)
+                problems.Add($"{System.IO.Path.GetFileNameWithoutExtension(file)}: {enemies} enemy markers, {bonfires} bonfires");
+        }
+
+        Assert.IsEmpty(problems, string.Join("\n", problems));
+    }
+
+    [Test]
     public void EveryRoomJson_HasAtLeastOneFloorTile()
     {
         var problems = new List<string>();

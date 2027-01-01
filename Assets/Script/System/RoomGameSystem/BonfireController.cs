@@ -5,7 +5,6 @@ using UnityEngine;
 
 public class BonfireController : InteractiveObjectsRoom
 {
-    private IVitalComponent vital;
     protected override void Awake()
     {
         base.Awake();
@@ -15,8 +14,6 @@ public class BonfireController : InteractiveObjectsRoom
     protected override void OnInteract()
     {
         UIEvents.RequestStats();
-        character.Core.TryGetCapability(out vital);
-        vital.ResetVital();
     }
 
     protected override void SetInteractData()

@@ -25,12 +25,19 @@ public class RoomGeneraterController : MonoBehaviour
     [SerializeField] PathfindingGrid pathfindingGrid;
     // Child object of Room: pathfinding grid + enemy spawning for the room being loaded.
     [SerializeField] private EnemyManager _enemyManager;
+    // Marker tile of the bonfire. Unlike other room objects it appears only once the room is cleared.
+    [SerializeField] private TileSO _bonfireTile;
+    private readonly List<Vector3> _bonfirePositions = new List<Vector3>();
     IPlayerService _playerService;
     [Inject]
     public void Construct(IPlayerService playerService)
     {
         _playerService = playerService;
     }
+
+    private void OnEnable() => EventManager.Resgister(EventID.ON_ROOM_CLEARED, SpawnBonfires);
+    private void OnDisable() => EventManager.UnResgister(EventID.ON_ROOM_CLEARED, SpawnBonfires);
+
     public void Setting(int startIndex, int endIndex, int listCount)
     {
         if (_enemyManager == null)
@@ -163,6 +170,11 @@ public class RoomGeneraterController : MonoBehaviour
             {
                 spawnPositions.Add((Vector2Int)worldPose);
             }
+            if (_bonfireTile != null && tilemap == _bonfireTile.name)
+            {
+                _bonfirePositions.Add(_genmap[layerIdx].GetCellCenterWorld(worldPose));
+                continue;
+            }
             // Room-object markers are never drawn: the object is spawned once, on the first visit only.
             if (_levelManager.TryGetSpawnPrefab(tilemap, out GameObject roomObjectPrefab))
             {
@@ -184,6 +196,15 @@ public class RoomGeneraterController : MonoBehaviour
             // on colider door
             nextRoomCell.OpenDoors();
         }
+        // A room without enemies never raises ON_ROOM_CLEARED, so its bonfire (which opens the doors) is there at once.
+        if (nextRoomCell.IsCleared || spawnPositions.Count == 0) SpawnBonfires();
+    }
+
+    private void SpawnBonfires(object obj = null)
+    {
+        foreach (Vector3 position in _bonfirePositions)
+            _levelManager.SpawnRoomObject(_bonfireTile.spawnPrefab, position);
+        _bonfirePositions.Clear();
     }
 
     // A room without enemy markers spawns nothing: its room object emits ON_OPEN_DOOR on interact.
@@ -236,6 +257,7 @@ public class RoomGeneraterController : MonoBehaviour
         this.DoorPoints.Clear();
         this.Data.Clear();
         this.spawnPositions.Clear();
+        _bonfirePositions.Clear();
     }
 
     public void DeleteDoorTileMap(RoomCell _current)

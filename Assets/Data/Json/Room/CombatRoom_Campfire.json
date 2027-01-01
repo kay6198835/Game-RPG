@@ -908,7 +908,12 @@
         "Tile_Floor",
         "Tile_Floor",
         "Tile_Floor",
-        "Tile_Spawn_Bonfire"
+        "Tile_Spawn_Bonfire",
+        "Tile_Spawn_Enemy",
+        "Tile_Spawn_Enemy",
+        "Tile_Spawn_Enemy",
+        "Tile_Spawn_Enemy",
+        "Tile_Spawn_Enemy"
     ],
     "poses": [
         {
@@ -5455,6 +5460,31 @@
             "x": -1,
             "y": 0,
             "z": 0
+        },
+        {
+            "x": -8,
+            "y": 7,
+            "z": 0
+        },
+        {
+            "x": 8,
+            "y": 8,
+            "z": 0
+        },
+        {
+            "x": -8,
+            "y": -8,
+            "z": 0
+        },
+        {
+            "x": 8,
+            "y": -8,
+            "z": 0
+        },
+        {
+            "x": 1,
+            "y": 9,
+            "z": 0
         }
     ],
     "layerIndices": [
@@ -6366,6 +6396,11 @@
         1,
         1,
         1,
-        4
+        4,
+        3,
+        3,
+        3,
+        3,
+        3
     ]
 }

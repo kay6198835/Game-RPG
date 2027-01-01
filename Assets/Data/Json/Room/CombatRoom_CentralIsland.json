@@ -912,7 +912,8 @@
         "Tile_Spawn_Enemy",
         "Tile_Spawn_Enemy",
         "Tile_Spawn_Enemy",
-        "Tile_Spawn_Enemy"
+        "Tile_Spawn_Enemy",
+        "Tile_Spawn_Bonfire"
     ],
     "poses": [
         {
@@ -5479,6 +5480,11 @@
             "x": 9,
             "y": 7,
             "z": 0
+        },
+        {
+            "x": -6,
+            "y": -1,
+            "z": 0
         }
     ],
     "layerIndices": [
@@ -6394,6 +6400,7 @@
         3,
         3,
         3,
-        3
+        3,
+        4
     ]
 }
