@@ -38,7 +38,7 @@ public class RoomGeneraterController : MonoBehaviour
     private void OnEnable() => EventManager.Resgister(EventID.ON_ROOM_CLEARED, SpawnBonfires);
     private void OnDisable() => EventManager.UnResgister(EventID.ON_ROOM_CLEARED, SpawnBonfires);
 
-    public void Setting(int startIndex, int endIndex, int listCount)
+    public void Setting(int startIndex, int endIndex, int beforeBossIndex, int listCount)
     {
         if (_enemyManager == null)
             _enemyManager = GetComponentInChildren<EnemyManager>(true);
@@ -56,20 +56,22 @@ public class RoomGeneraterController : MonoBehaviour
         _listTiles = _levelManager.GetTileSOs();
         _genmap = _levelManager.GetTilemaps();
 
-        if (!BuildMazeRooms(listCount, startIndex, endIndex)) return;
+        if (!BuildMazeRooms(listCount, startIndex, endIndex, beforeBossIndex)) return;
         pathfindingGrid = new PathfindingGrid();
         if (_enemyManager != null) _enemyManager.SetPathfindingGrid(pathfindingGrid);
     }
 
     // Start / end rooms are chosen by RoomType (StartRoom / BossRoom), never by their position in the
-    // library, so adding, deleting or re-sorting rooms cannot move them. Every other cell gets a distinct
-    // random room of any other type.
-    private bool BuildMazeRooms(int cellCount, int startIndex, int endIndex)
+    // library, so adding, deleting or re-sorting rooms cannot move them. The cell before the boss is always the
+    // ShopRoom, which is never drawn elsewhere. Every other cell gets a distinct random room of any other type.
+    private bool BuildMazeRooms(int cellCount, int startIndex, int endIndex, int beforeBossIndex)
     {
         List<RoomFile> library = _fullDungeonRoomSO.room;
         List<RoomFile> startRooms = library.FindAll(r => r.roomType == RoomType.StartRoom);
         List<RoomFile> bossRooms = library.FindAll(r => r.roomType == RoomType.BossRoom);
-        List<RoomFile> middleRooms = library.FindAll(r => r.roomType != RoomType.StartRoom && r.roomType != RoomType.BossRoom);
+        RoomFile shopRoom = library.Find(r => r.roomType == RoomType.ShopRoom);
+        List<RoomFile> middleRooms = library.FindAll(r => r.roomType != RoomType.StartRoom && r.roomType != RoomType.BossRoom
+                                                          && r.roomType != RoomType.ShopRoom);
         int middleCount = cellCount - 2;
 
         if (startRooms.Count == 0 || bossRooms.Count == 0 || middleRooms.Count < middleCount)
@@ -89,6 +91,13 @@ public class RoomGeneraterController : MonoBehaviour
             if (cell == startIndex) _mazeRooms.Add(startRooms[Random.Range(0, startRooms.Count)]);
             else if (cell == endIndex) _mazeRooms.Add(bossRooms[Random.Range(0, bossRooms.Count)]);
             else _mazeRooms.Add(picked[next++]);
+        }
+
+        // In a two-cell maze the room before the boss is the start room.
+        if (beforeBossIndex != startIndex)
+        {
+            if (shopRoom != null) _mazeRooms[beforeBossIndex] = shopRoom;
+            else Debug.LogWarning($"[{nameof(RoomGeneraterController)}] {_fullDungeonRoomSO.name} has no ShopRoom; the cell before the boss keeps a random room.");
         }
         return true;
     }

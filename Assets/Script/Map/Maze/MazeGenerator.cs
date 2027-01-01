@@ -10,6 +10,8 @@ public class MazeGenerator
     private readonly Random _random = new Random();
     public Cell Start { get; private set; }
     public Cell End { get; private set; }
+    // The only neighbour of End: End is always a dead end.
+    public Cell BeforeEnd { get; private set; }
     public void Generator(int rows, int cols)
     {
         _rows = rows;
@@ -61,6 +63,7 @@ public class MazeGenerator
             next.Visited = true;
             stack.Push(next);
             End = next;
+            BeforeEnd = current;
         }
 
         return this.Gird;

@@ -53,4 +53,9 @@ public class MazeController : MonoBehaviour
     {
         return _generator.End;
     }
+
+    public Cell GetCellBeforeEnd()
+    {
+        return _generator.BeforeEnd;
+    }
 }

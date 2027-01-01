@@ -25,7 +25,10 @@ public class RoomGridController : BaseGrid<RoomCell>
         position.y = MazeController.Instance.GetCellEnd().Row;
         position.x = MazeController.Instance.GetCellEnd().Column;
         _endIndex = CaculateIndex(position);
-        roomGeneraterController.Setting(_startIndex, _endIndex, _list.Count);
+
+        Cell beforeEnd = MazeController.Instance.GetCellBeforeEnd();
+        int beforeBossIndex = CaculateIndex(new Vector2(beforeEnd.Column, beforeEnd.Row));
+        roomGeneraterController.Setting(_startIndex, _endIndex, beforeBossIndex, _list.Count);
     }
     public void OnEnable()
     {
