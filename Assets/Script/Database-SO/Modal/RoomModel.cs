@@ -68,7 +68,7 @@ public class RoomModel : EntityModel
         }
         foreach (var enemy in enemiesOfRoom)
         {
-            if (Random.Range(0f, 100f) <= (int)enemy.rarityTier &&
+            if (Random.Range(0f, GameConstants.Formula.PERCENT) <= (int)enemy.rarityTier &&
             enemy.weight <= weightBudget)
             {
                 candidateEnemies.Add(enemy);

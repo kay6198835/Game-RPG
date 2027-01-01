@@ -147,6 +147,18 @@ public static class GameConstants
     }
     #endregion
 
+    #region Formula
+    public static class Formula
+    {
+        // Percent stats and rates are stored as 0-100: 5 = 5%.
+        public const float PERCENT = 100f;
+        // Defense that halves the damage: damage x 100 / (100 + defense).
+        public const float DEFENSE_SCALE = 100f;
+        // Haste that halves the cooldown: cooldown x 100 / (100 + haste).
+        public const float HASTE_SCALE = 100f;
+    }
+    #endregion
+
     #region Dics Type-Name
     public static readonly Dictionary<RoomType, string> RoomTypeNames = new Dictionary<RoomType, string>{
         { RoomType.NormalRoom,   "NormalRoom"   },

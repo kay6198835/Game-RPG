@@ -134,7 +134,7 @@ public class DepotItem : ScriptableObject
         if (!_cacheBuilt) BuildCache();
         if (_rollableTiers.Count == 0) return false;
 
-        float roll = Random.Range(0f, 100f);
+        float roll = Random.Range(0f, GameConstants.Formula.PERCENT);
         float acc = 0f;
 
         for (int i = 0; i < _rollableTiers.Count; i++)
@@ -204,7 +204,7 @@ public class DepotItem : ScriptableObject
             }
         }
 
-        if (declared > 100f)
+        if (declared > GameConstants.Formula.PERCENT)
         {
             Debug.LogWarning(
                 $"[{nameof(DepotItem)}] {name}: tổng TierRate khai là {declared} > 100. " +

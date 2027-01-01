@@ -126,13 +126,13 @@ public class UIController : MonoBehaviour
         Toggle fullscreen = _settingsRoot.Q<Toggle>("toggle-fullscreen");
 
         volume.value = AudioListener.volume;
-        volumeLabel.text = Mathf.RoundToInt(volume.value * 100f) + "%";
+        volumeLabel.text = Mathf.RoundToInt(volume.value * GameConstants.Formula.PERCENT) + "%";
         fullscreen.value = Screen.fullScreen;
 
         volume.RegisterValueChangedCallback(evt =>
         {
             AudioListener.volume = evt.newValue;
-            volumeLabel.text = Mathf.RoundToInt(evt.newValue * 100f) + "%";
+            volumeLabel.text = Mathf.RoundToInt(evt.newValue * GameConstants.Formula.PERCENT) + "%";
         });
 
         fullscreen.RegisterValueChangedCallback(evt => Screen.fullScreen = evt.newValue);

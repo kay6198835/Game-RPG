@@ -93,7 +93,7 @@ public abstract class WeaponHolderBase<TCore> : CoreComponentBase<TCore>, IWeapo
         float finalDamage = (stats != null ? stats.GetStatValue(weapon.Stats.DamageStat) : 0f)
             + weapon.CurrentStage.attackDamage;
         if (stats != null && Utility.RollChance(stats.GetStatValue(StatType.CritChance)))
-            finalDamage = finalDamage * stats.GetStatValue(StatType.CritDamage) / 100;
+            finalDamage = finalDamage * stats.GetStatValue(StatType.CritDamage) / GameConstants.Formula.PERCENT;
         return finalDamage;
     }
 }

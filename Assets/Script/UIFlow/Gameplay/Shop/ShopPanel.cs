@@ -90,7 +90,7 @@ namespace UIFlow
                     if (currentOnly) statName += " (hiện tại)";
                     string amount = modifier.Type == ModifierType.Flat
                         ? FormatNumber(modifier.Value)
-                        : FormatNumber(modifier.Value * 100f) + "%";
+                        : FormatNumber(modifier.Value * GameConstants.Formula.PERCENT) + "%";
                     (isBuff ? target.buffLines : target.debuffLines).Add($"{statName} {(isBuff ? "+" : "-")}{amount}");
                 }
             }

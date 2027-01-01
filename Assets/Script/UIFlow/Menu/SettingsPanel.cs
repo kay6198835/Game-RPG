@@ -156,6 +156,6 @@ namespace UIFlow
             foreach (KeyBindingRow row in _keyRows) row.Refresh();
         }
 
-        private static string Percent(float value) => Mathf.RoundToInt(value * 100f) + "%";
+        private static string Percent(float value) => Mathf.RoundToInt(value * GameConstants.Formula.PERCENT) + "%";
     }
 }

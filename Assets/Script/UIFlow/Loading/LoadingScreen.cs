@@ -93,7 +93,7 @@ namespace UIFlow
             // Thanh chạy mượt về giá trị thật, không nhảy cóc.
             _displayedProgress = Mathf.MoveTowards(_displayedProgress, target, Time.unscaledDeltaTime * 1.5f);
             progressFill.fillAmount = _displayedProgress;
-            percentText.text = Mathf.RoundToInt(_displayedProgress * 100f) + "%";
+            percentText.text = Mathf.RoundToInt(_displayedProgress * GameConstants.Formula.PERCENT) + "%";
         }
 
         private IEnumerator RotateTips()

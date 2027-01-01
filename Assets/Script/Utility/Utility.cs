@@ -217,7 +217,7 @@ public static class Utility
     /// <summary>True với xác suất percentChance (0-100). VD: RollChance(30f) → 30% true.</summary>
     public static bool RollChance(float percentChance)
     {
-        return Random.Range(0f, 100f) < percentChance;
+        return Random.Range(0f, GameConstants.Formula.PERCENT) < percentChance;
     }
 
     /// <summary>

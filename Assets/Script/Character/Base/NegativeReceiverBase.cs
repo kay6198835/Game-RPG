@@ -8,9 +8,6 @@ using UnityEngine;
 [RequireComponent(typeof(BoxCollider2D))]
 public abstract class NegativeReceiverBase<TCore> : CoreComponentBase<TCore>, INegativeReceiver<TCore> where TCore : CoreBase
 {
-    // Defense that halves the damage (design/balance/combat-balance-2026-07-07.md).
-    private const float DEFENSE_SCALE = 100f;
-
     protected IVitalComponent<TCore> vital;
     protected IStatService stats;
     protected ICharacterInput input;
@@ -66,7 +63,7 @@ public abstract class NegativeReceiverBase<TCore> : CoreComponentBase<TCore>, IN
     protected virtual float Mitigate(float amountDamage, StatType defenseType = StatType.Defense)
     {
         float defense = Mathf.Max(0f, stats.GetStatValue(defenseType));
-        return Mathf.Max(0f, amountDamage * DEFENSE_SCALE / (DEFENSE_SCALE + defense));
+        return Mathf.Max(0f, amountDamage * GameConstants.Formula.DEFENSE_SCALE / (GameConstants.Formula.DEFENSE_SCALE + defense));
     }
 
     /// <summary>Runs on every hit that reduced HP, the lethal one included; a lethal hit skips OnDamaged.</summary>
