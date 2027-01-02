@@ -14,8 +14,8 @@ public class PlayerSkillWeaponState : PlayerUseWeaponState
     {
         base.Enter();
         stateIndex = 0;
-        AbilityDefinition ability = abilityHolder.CurrentDefinition;
-        player.Anim.speed = ability != null ? ability.CastSpeed : 1f;
+        // An attack cancelled before its OffAction event leaves its AttackSpeed on the Animator.
+        player.Anim.speed = 1f;
         player.Anim.SetFloat(GameConstants.AnimationName.Parameter.STATE_SKILL, stateIndex);
         player.Anim.SetBool(GameConstants.AnimationName.Parameter.DO_ABILITY, false);
     }
@@ -66,7 +66,6 @@ public class PlayerSkillWeaponState : PlayerUseWeaponState
 
     public override void Exit()
     {
-        player.Anim.speed = 1f;
         base.Exit();
     }
 }

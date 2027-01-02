@@ -22,30 +22,30 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: 7214276158201393073, guid: b76f9b6f3b4244bea9deff06f48d3991, type: 3}
-    - time: 0.033333335
+    - time: 0.016666668
       value: {fileID: 1457480324166096578, guid: b76f9b6f3b4244bea9deff06f48d3991, type: 3}
-    - time: 0.06666667
+    - time: 0.033333335
       value: {fileID: -3646731655596680342, guid: b76f9b6f3b4244bea9deff06f48d3991, type: 3}
-    - time: 0.1
+    - time: 0.05
       value: {fileID: 7510813528821638957, guid: b76f9b6f3b4244bea9deff06f48d3991, type: 3}
-    - time: 0.13333334
+    - time: 0.06666667
       value: {fileID: -5852725950583476459, guid: b76f9b6f3b4244bea9deff06f48d3991, type: 3}
-    - time: 0.16666667
+    - time: 0.083333336
       value: {fileID: -6578339585875288719, guid: b76f9b6f3b4244bea9deff06f48d3991, type: 3}
-    - time: 0.2
+    - time: 0.1
       value: {fileID: 138585875841584943, guid: b76f9b6f3b4244bea9deff06f48d3991, type: 3}
-    - time: 0.23333333
+    - time: 0.11666667
       value: {fileID: 7059641471175379828, guid: b76f9b6f3b4244bea9deff06f48d3991, type: 3}
-    - time: 0.26666668
+    - time: 0.13333334
       value: {fileID: -6340191048427512912, guid: b76f9b6f3b4244bea9deff06f48d3991, type: 3}
-    - time: 0.3
+    - time: 0.15
       value: {fileID: -4315106236185478521, guid: b76f9b6f3b4244bea9deff06f48d3991, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
     script: {fileID: 0}
     flags: 2
-  m_SampleRate: 30
+  m_SampleRate: 60
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -77,7 +77,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.33333334
+    m_StopTime: 0.16666667
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -104,14 +104,14 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.26666668
+  - time: 0.13333334
     functionName: AnimationOnAction
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.3
+  - time: 0.15
     functionName: AnimationFinishTrigger
     data: 
     objectReferenceParameter: {fileID: 0}
