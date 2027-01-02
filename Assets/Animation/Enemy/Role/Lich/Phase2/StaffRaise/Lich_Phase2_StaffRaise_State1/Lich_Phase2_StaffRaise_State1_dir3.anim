@@ -48,12 +48,6 @@ AnimationClip:
       value: {fileID: -3427904416560240441, guid: d4a5c35367724430af0d362a63232681, type: 3}
     - time: 0.43333334
       value: {fileID: -1782943777776866939, guid: d4a5c35367724430af0d362a63232681, type: 3}
-    - time: 0.46666667
-      value: {fileID: -3285285440448405023, guid: d4a5c35367724430af0d362a63232681, type: 3}
-    - time: 0.5
-      value: {fileID: -1430897124385408945, guid: d4a5c35367724430af0d362a63232681, type: 3}
-    - time: 0.53333336
-      value: {fileID: -1934515582841422223, guid: d4a5c35367724430af0d362a63232681, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -90,15 +84,12 @@ AnimationClip:
     - {fileID: 4718546215355846784, guid: d4a5c35367724430af0d362a63232681, type: 3}
     - {fileID: -3427904416560240441, guid: d4a5c35367724430af0d362a63232681, type: 3}
     - {fileID: -1782943777776866939, guid: d4a5c35367724430af0d362a63232681, type: 3}
-    - {fileID: -3285285440448405023, guid: d4a5c35367724430af0d362a63232681, type: 3}
-    - {fileID: -1430897124385408945, guid: d4a5c35367724430af0d362a63232681, type: 3}
-    - {fileID: -1934515582841422223, guid: d4a5c35367724430af0d362a63232681, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.56666666
+    m_StopTime: 0.46666667
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -125,14 +116,21 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.5
+  - time: 0.033333335
     functionName: AnimationOnAction
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.53333336
+  - time: 0.4
+    functionName: AnimationOnAction
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 0.43333334
     functionName: AnimationFinishTrigger
     data: 
     objectReferenceParameter: {fileID: 0}
