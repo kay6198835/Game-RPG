@@ -32,6 +32,7 @@ public class Interact : CoreComponent<Core>
     public virtual bool FindInteraction()
     {
         numFound = Physics2D.OverlapCircleNonAlloc(transform.position, intertionPointRadius, colliders, interactableMask);
+        System.Array.Clear(colliders, numFound, colliders.Length - numFound);
         if (numFound > 0)
         {
             nearestObject = FindNearestObject();
