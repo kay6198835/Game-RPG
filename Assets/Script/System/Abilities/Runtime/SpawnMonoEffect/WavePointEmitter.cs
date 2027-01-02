@@ -63,7 +63,7 @@ public class WavePointEmitter : SpawnSummonBase
         _hitThisWave.Clear();
         foreach (Vector2 p in waves[waveIndex].points)
         {
-            _context.TargetPoint = transform.position + (Vector3)p;
+            _context.TargetPoint = WorldPoint(p);
             _context.Target = null;
             if (waves[waveIndex].radius <= 0f) base.Execute();
             else HitCharacters(_context.TargetPoint, waves[waveIndex].radius);
@@ -72,6 +72,9 @@ public class WavePointEmitter : SpawnSummonBase
         _context.TargetPoint = previousPoint;
         _context.AreaRadius = previousRadius;
     }
+
+    // Follows the rotation of the spawned object, like its picture. Not TransformPoint: the points ignore the scale.
+    private Vector3 WorldPoint(Vector2 point) => transform.position + transform.rotation * (Vector3)point;
 
     // One hit per character and wave, even where the points of the wave overlap.
     private void HitCharacters(Vector2 point, float radius)
@@ -102,7 +105,7 @@ public class WavePointEmitter : SpawnSummonBase
             Gizmos.color = color;
             float radius = w.radius > 0f ? w.radius : 0.3f;
             foreach (var p in w.points)
-                Gizmos.DrawWireSphere(transform.position + (Vector3)p, radius);
+                Gizmos.DrawWireSphere(WorldPoint(p), radius);
         }
     }
 }

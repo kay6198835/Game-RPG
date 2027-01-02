@@ -81,6 +81,20 @@ public class WavePointEmitterTests
     }
 
     [Test]
+    public void OnWaveImpact_RotatedAndScaled_RotatesThePointAndIgnoresTheScale()
+    {
+        var inner = NewEffect<RecordingDelivery>();
+        WavePointEmitter spawner = NewSpawner(new AbilityContext(), inner.Apply, new[] { new Vector2(1f, 2f) });
+        spawner.transform.rotation = Quaternion.Euler(0f, 0f, 90f);
+        spawner.transform.localScale = new Vector3(1.2f, 1.2f, 1.2f);
+
+        spawner.OnWaveImpact(0);
+
+        Assert.AreEqual(1, inner.Points.Count);
+        Assert.Less(Vector3.Distance(new Vector3(8f, 1f, 0f), inner.Points[0]), 0.001f);
+    }
+
+    [Test]
     public void OnArrowImpact_PassesTheRadiusOfThatWaveAndRestoresIt()
     {
         const int layer = 7;
